@@ -21,3 +21,6 @@ dist/
 # --- SYSTÈME ---
 Thumbs.db
 .DS_Store
+
+# --- COURSE MATERIAL (teachers' documents: never commit, repo is public) ---
+reference/courses/
