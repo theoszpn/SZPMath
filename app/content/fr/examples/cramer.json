@@ -1,0 +1,7 @@
+[
+  { "id": "two", "name": "Deux équations", "input": { "matrix": [["3", "2", "4"], ["1", "-5", "7"]] } },
+  { "id": "integer", "name": "Trois inconnues, solution entière", "input": { "matrix": [["2", "0", "1", "5"], ["1", "3", "-1", "-8"], ["0", "2", "4", "8"]] } },
+  { "id": "fractions", "name": "Trois inconnues, solution fractionnaire", "input": { "matrix": [["2", "1", "0", "3"], ["1", "-1", "2", "1"], ["0", "3", "1", "4"]] } },
+  { "id": "zero", "name": "Déterminant nul", "input": { "matrix": [["1", "2", "3", "1"], ["2", "4", "6", "3"], ["1", "0", "1", "2"]] } },
+  { "id": "parameter", "name": "Avec un paramètre", "input": { "matrix": [["m", "1", "2"], ["1", "m", "3"]] } }
+]

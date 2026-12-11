@@ -44,15 +44,16 @@ function visualLength(latex: string): number {
   return latex
     .replace(/\\htmlData\{[^}]*\}/g, "")
     .replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, (_, top: string, bottom: string) => (top.length >= bottom.length ? top : bottom))
-    .replace(/\\[a-zA-Z]+|[{}\s]/g, "").length;
+    .replace(/\\[a-zA-Z]+|[{}_^\s]/g, "").length;
 }
 
 export function MatrixDisplay({ rows, augmented = 0, highlight, rowNotes, colHeads, onCellClick, size = "m", delimiter = "paren" }: MatrixDisplayProps) {
   const cols = rows[0]?.length ?? 0;
   const split = augmented > 0 ? cols - augmented : -1;
-  const chars = Math.max(1, ...rows.flatMap((row) => row.map(visualLength)));
+  // Each column is as wide as its own longest entry needs, and never narrower than a cell.
+  const columns = Array.from({ length: cols }, (_, c) => `max(var(--m-cell), calc(${Math.max(1, ...rows.map((row) => visualLength(row[c] ?? "")))} * 1.25ch + var(--space-3)))`).join(" ");
   return (
-    <div className={cx(styles.matrixWrap, size === "s" && styles.small)} style={{ "--chars": chars } as React.CSSProperties}>
+    <div className={cx(styles.matrixWrap, size === "s" && styles.small)} style={{ "--m-columns": columns } as React.CSSProperties}>
       <div className={styles.matrixColumn}>
         {colHeads && (
           <div className={styles.heads} style={{ "--cols": cols } as React.CSSProperties}>

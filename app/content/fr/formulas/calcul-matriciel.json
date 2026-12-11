@@ -1,0 +1,78 @@
+{
+  "title": "Formulaire du calcul matriciel",
+  "sections": [
+    {
+      "title": "Opérations et conditions de taille",
+      "rows": [
+        {
+          "label": "[[Somme|somme-de-matrices]] ou différence : $A$ et $B$ de même taille $n \\times p$",
+          "formula": "(A \\pm B)_{i,j} = a_{i,j} \\pm b_{i,j}"
+        },
+        {
+          "label": "[[Multiplication par un réel|multiplication-par-un-reel]]",
+          "formula": "(\\lambda A)_{i,j} = \\lambda \\times a_{i,j}"
+        },
+        {
+          "label": "[[Produit|produit-matriciel]] : $A$ de taille $n \\times q$, $B$ de taille $q \\times p$",
+          "formula": "(AB)_{i,j} = \\sum_{k=1}^{q} a_{i,k}\\, b_{k,j}"
+        },
+        {
+          "label": "[[Transposée|transposee]] : $A$ de taille $n \\times p$",
+          "formula": "({}^tA)_{i,j} = a_{j,i}"
+        },
+        {
+          "label": "[[Puissance|puissance-de-matrice]] : $A$ carrée",
+          "formula": "A^k = \\underbrace{A \\times A \\times \\cdots \\times A}_{k \\text{ facteurs}}"
+        }
+      ],
+      "note": "Le produit $AB$ existe quand le nombre de colonnes de $A$ est égal au nombre de lignes de $B$. Il a alors autant de lignes que $A$ et autant de colonnes que $B$."
+    },
+    {
+      "title": "Taille du résultat",
+      "rows": [
+        {
+          "label": "Somme, différence, multiple",
+          "text": "Même taille que $A$"
+        },
+        {
+          "label": "Produit",
+          "formula": "M_{n,q} \\times M_{q,p} \\longrightarrow M_{n,p}"
+        },
+        {
+          "label": "Transposée",
+          "formula": "A \\in M_{n,p} \\Longrightarrow {}^tA \\in M_{p,n}"
+        }
+      ]
+    },
+    {
+      "title": "Propriétés",
+      "rows": [
+        {
+          "label": "Associativité du produit",
+          "formula": "A(BC) = (AB)C"
+        },
+        {
+          "label": "Distributivité à gauche",
+          "formula": "A(B + B') = AB + AB'"
+        },
+        {
+          "label": "Distributivité à droite",
+          "formula": "(A + A')B = AB + A'B"
+        },
+        {
+          "label": "Transposée d'une somme",
+          "formula": "{}^t(A + B) = {}^tA + {}^tB"
+        },
+        {
+          "label": "Transposée d'un produit (ordre inversé)",
+          "formula": "{}^t(AB) = {}^tB\\,{}^tA"
+        },
+        {
+          "label": "Transposée de la transposée",
+          "formula": "{}^t({}^tA) = A"
+        }
+      ],
+      "note": "Attention : [[le produit n'est pas commutatif|non-commutativite]]. En général, $AB \\neq BA$, même quand les deux produits existent."
+    }
+  ]
+}

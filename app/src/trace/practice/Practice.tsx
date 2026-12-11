@@ -95,8 +95,15 @@ function AnswerInput({ question, answer, onChange, shape, wrong }: { question: Q
       <div className={styles.fields}>
         {question.options?.map((option) => (
           <label key={option.id} className={styles.fieldRow}>
-            <InlineMath latex={`${option.latex ?? ""} =`} />
-            <TextField mono value={values[option.id] ?? ""} invalid={wrong.includes(option.id)} aria-label={t("practice.answer.value", { name: (option.latex ?? option.id).replace(/[\\_{}]/g, "") })} onChange={(text) => onChange({ values: { ...values, [option.id]: text } })} />
+            {/* An option is named by notation (`x_1`) or by words from the locale. */}
+            {option.latex ? <InlineMath latex={`${option.latex} =`} /> : <span>{t(option.key ?? "")}</span>}
+            <TextField
+              mono
+              value={values[option.id] ?? ""}
+              invalid={wrong.includes(option.id)}
+              aria-label={option.latex ? t("practice.answer.value", { name: option.latex.replace(/[\\_{}]/g, "") }) : t(option.key ?? "")}
+              onChange={(text) => onChange({ values: { ...values, [option.id]: text } })}
+            />
           </label>
         ))}
       </div>

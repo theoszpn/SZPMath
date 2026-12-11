@@ -33,7 +33,13 @@ export function Popover({ open, onClose, anchor, children, align = "start", labe
   useLayoutEffect(() => {
     if (!open || !anchor) return;
     const rect = anchor.getBoundingClientRect();
-    setStyle(align === "end" ? { top: rect.bottom, right: window.innerWidth - rect.right } : { top: rect.bottom, left: rect.left });
+    // Opens below its anchor, or above when there is more room there; never taller than the room it has.
+    const height = ref.current?.offsetHeight ?? 0;
+    const below = window.innerHeight - rect.bottom;
+    const above = height > below && rect.top > below;
+    const vertical: CSSProperties = above ? { bottom: window.innerHeight - rect.top, maxHeight: rect.top } : { top: rect.bottom, maxHeight: below };
+    const horizontal: CSSProperties = align === "end" ? { right: window.innerWidth - rect.right } : { left: rect.left };
+    setStyle({ ...vertical, ...horizontal, overflowY: "auto" });
   }, [open, anchor, align]);
   if (!open) return null;
   return (

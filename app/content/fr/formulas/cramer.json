@@ -1,0 +1,51 @@
+{
+  "title": "Formulaire de Cramer",
+  "sections": [
+    {
+      "title": "Le critère",
+      "rows": [
+        {
+          "label": "Système de Cramer",
+          "formula": "D = \\det(A) \\neq 0"
+        },
+        {
+          "label": "Quand $D \\neq 0$",
+          "text": "Le système a une unique solution"
+        }
+      ],
+      "note": "Un [[système de Cramer|systeme-de-cramer]] est un système carré : autant d'équations que d'inconnues. $A$ est la matrice des coefficients, sans la colonne des seconds membres."
+    },
+    {
+      "title": "Les formules",
+      "rows": [
+        {
+          "label": "Deux inconnues",
+          "formula": "x_1 = \\dfrac{\\begin{vmatrix} b_1 & a_{1,2} \\\\ b_2 & a_{2,2} \\end{vmatrix}}{\\begin{vmatrix} a_{1,1} & a_{1,2} \\\\ a_{2,1} & a_{2,2} \\end{vmatrix}}, \\qquad x_2 = \\dfrac{\\begin{vmatrix} a_{1,1} & b_1 \\\\ a_{2,1} & b_2 \\end{vmatrix}}{\\begin{vmatrix} a_{1,1} & a_{1,2} \\\\ a_{2,1} & a_{2,2} \\end{vmatrix}}"
+        },
+        {
+          "label": "Deux inconnues, développé",
+          "formula": "x_1 = \\dfrac{b_1 a_{2,2} - a_{1,2} b_2}{a_{1,1} a_{2,2} - a_{1,2} a_{2,1}}, \\qquad x_2 = \\dfrac{a_{1,1} b_2 - b_1 a_{2,1}}{a_{1,1} a_{2,2} - a_{1,2} a_{2,1}}"
+        },
+        {
+          "label": "Cas général",
+          "formula": "x_i = \\dfrac{D_i}{D}, \\qquad 1 \\leq i \\leq n"
+        }
+      ],
+      "note": "$D_i$ est le déterminant $D$ dans lequel la colonne $i$ est remplacée par la colonne $b$ des seconds membres. Les autres colonnes ne changent pas."
+    },
+    {
+      "title": "Quand le déterminant est nul",
+      "rows": [
+        {
+          "label": "Le système n'est pas de Cramer",
+          "text": "Il n'a aucune solution ou en a une infinité"
+        },
+        {
+          "label": "Que faire",
+          "text": "Résoudre par le [[pivot de Gauss|pivot-de-gauss]]"
+        }
+      ],
+      "note": "Les formules de Cramer ne s'appliquent pas, et le pivot de Gauss reste la méthode à employer pour un système non carré."
+    }
+  ]
+}

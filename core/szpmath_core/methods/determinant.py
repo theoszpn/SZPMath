@@ -134,12 +134,21 @@ def expansion_terms(rows: list[list[Expr]], axis: str, index: int) -> list[tuple
     return [(i, j) for i, j in positions if rows[i][j] != 0]
 
 
-def explain(step: Step, grid: Grid, name: str, *, depth: int = 0, fold_from: int = 1, lead: tuple = ()) -> str:
+def _merged(*highlights: dict | None) -> dict:
+    out: dict = {}
+    for highlight in highlights:
+        for key, entries in (highlight or {}).items():
+            out[key] = [*out.get(key, []), *entries]
+    return out
+
+
+def explain(step: Step, grid: Grid, name: str, *, depth: int = 0, fold_from: int = 1, lead: tuple = (), mark: dict | None = None) -> str:
     """Writes into `step` how the determinant of `grid` is computed; returns the id of its value.
 
     name       LaTeX of what is being computed (`\\det(A)`, `D_1`, `\\Delta_{2,1}`).
     fold_from  minors created at this depth or deeper are folded when shown (0 folds them all).
     lead       items shown before the first display (used for a minor: the matrix with a row and a column struck out).
+    mark       a highlight added to the matrix as first displayed (e.g. the column Cramer's formulas replaced).
     """
     trace, rows, n = step.trace, grid.rows, grid.n
     head = [*lead, f"{name} ="]
@@ -149,7 +158,7 @@ def explain(step: Step, grid: Grid, name: str, *, depth: int = 0, fold_from: int
 
     if method == "order1":
         value = step.value(rows[0][0], "determinant", derivation=rf"{name} = {to_latex(rows[0][0])}")
-        step.add(matrices(*head, grid.item("bars"), rf"= {trace.ref(value)}"))
+        step.add(matrices(*head, grid.item("bars", highlight=mark), rf"= {trace.ref(value)}"))
         return value
 
     if method == "order2":
@@ -157,7 +166,7 @@ def explain(step: Step, grid: Grid, name: str, *, depth: int = 0, fold_from: int
         total = expand(a * d - b * c)
         value = step.value(total, "determinant", derivation=rf"{par(a)} \times {par(d)} - {par(b)} \times {par(c)} = {to_latex(total)}")
         products = rf"{grid.ref(0, 0, True)} \times {grid.ref(1, 1, True)} - {grid.ref(0, 1, True)} \times {grid.ref(1, 0, True)}"
-        step.add(matrices(*head, grid.item("bars")))
+        step.add(matrices(*head, grid.item("bars", highlight=mark)))
         step.add(math(rf"{name} = {products} = {trace.ref(value)}", [value]))
         return value
 
@@ -165,7 +174,7 @@ def explain(step: Step, grid: Grid, name: str, *, depth: int = 0, fold_from: int
         axis, index = decision["line"]
         value = step.value(Integer(0), "determinant")
         key = "rows" if axis == "row" else "cols"
-        step.add(matrices(*head, grid.item("bars", highlight={key: [{axis: index, "role": "target"}]})))
+        step.add(matrices(*head, grid.item("bars", highlight=_merged({key: [{axis: index, "role": "target"}]}, mark))))
         step.add(paragraph(f"det.zero_line.{axis}", line=tex(line_label(axis, index)), name=tex(name), value=val(value)))
         return value
 
@@ -173,7 +182,7 @@ def explain(step: Step, grid: Grid, name: str, *, depth: int = 0, fold_from: int
         diagonal = [rows[i][i] for i in range(n)]
         total = expand(Mul(*diagonal))
         value = step.value(total, "determinant", derivation=rf"{TIMES.join(par(c) for c in diagonal)} = {to_latex(total)}")
-        step.add(matrices(*head, grid.item("bars", highlight={"cells": [{"row": i, "col": i, "role": "pivot"} for i in range(n)]})))
+        step.add(matrices(*head, grid.item("bars", highlight=_merged({"cells": [{"row": i, "col": i, "role": "pivot"} for i in range(n)]}, mark))))
         step.add(paragraph(f"det.triangular.{decision['shape']}"))
         step.add(math(rf"{name} = {TIMES.join(grid.ref(i, i, True) for i in range(n))} = {trace.ref(value)}", [value]))
         step.concept("matrice-triangulaire")
@@ -182,7 +191,8 @@ def explain(step: Step, grid: Grid, name: str, *, depth: int = 0, fold_from: int
     changed: dict = {}
     if method == "operation":
         op = decision["operation"]
-        step.add(matrices(*head, grid.item("bars")))
+        step.add(matrices(*head, grid.item("bars", highlight=mark)))
+        mark = None
         line_axis, line_index = decision["line"]
         step.add(paragraph(f"det.operation.{op['axis']}", op=tex(operation_latex(op)), line=tex(line_label(line_axis, line_index))))
         after = apply_operation(rows, op)
@@ -209,9 +219,9 @@ def explain(step: Step, grid: Grid, name: str, *, depth: int = 0, fold_from: int
             step.add(paragraph("det.expand.default"))
 
     # The line expanded along is marked; a line just changed by an operation stays marked too.
-    highlight = dict(changed)
+    # The line being expanded along comes first: it wins where highlights overlap.
     key = "rows" if axis == "row" else "cols"
-    highlight[key] = [*highlight.get(key, []), {axis: index, "role": "target"}]
+    highlight = _merged({key: [{axis: index, "role": "target"}]}, changed, mark)
     step.add(matrices(*head, grid.item("bars", highlight=highlight)))
 
     symbolic, numeric, plain_terms, refs, total = [], [], [], [], Integer(0)

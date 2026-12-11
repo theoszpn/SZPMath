@@ -4,9 +4,8 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 
 ## Now
 
-- **Current milestone:** M4 — Algèbre A (`calcul-matriciel`, `determinant`, `inverse`, `cramer`), in progress.
-- **Done in M4:** the shared layer for matrix pages (`matrices` block, foldable child steps, `Grid`, `parse_matrix`, the shared determinant method `core/szpmath_core/methods/determinant.py`, shared glossary entries in `algebre.matrices.json`, `SolverPage` and `MatrixField`); the `determinant` page, complete.
-- **Next action:** `calcul-matriciel`, `inverse`, `cramer` (one subagent each, from "How to add a page" in `CLAUDE.md`), then review each, run every check, capture `docs/pages/`, commit and push.
+- **Current milestone:** M5 — Algèbre B (`sous-espaces`, `familles-vecteurs`, `applications-lineaires`, `diagonalisation`, `transformations`). Not started.
+- **Next action:** read SPEC §11.2 and §12.1 for the five pages and the digest's chapters 4 to 6; decide what they share before delegating (a vector input, the Gauss elimination reused as child steps for `familles-vecteurs`, the characteristic polynomial for `diagonalisation`, the 2D/3D canvas for `transformations`, which is a `visual` page and needs its own layout); then one subagent per page as in M4.
 - **Waiting on the author:** nothing.
 
 ## Milestones
@@ -17,7 +16,7 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 | M1 Risk spike (hard stop if it fails) | done 2026-12-11 | All acceptance criteria met; see Measurements |
 | M2 Shell and design system (planned stop for approval) | done 2026-12-11, design approved by the author | Tokens, 50 shared components, shell, gallery, lints, 18 web tests, desktop offline test |
 | M3 `pivot-gauss` template | done 2026-12-11 | Page complete with practice, inspector, glossary, formula sheet, history, export; 58 core tests, 10 unit tests, 12 web tests per browser, packaged-app test with export |
-| M4 Algèbre A | in progress | shared matrix layer and `determinant` done |
+| M4 Algèbre A | done 2026-12-11 | Four pages; shared matrix layer, determinant method, `SolverPage`; 195 core tests, 20 new web tests per browser |
 | M5 Algèbre B | not started | |
 | M6 Analyse A | not started | |
 | M7 Analyse B | not started | |
@@ -32,11 +31,11 @@ Status: `—` not started, `core` solver done, `ui` page done, `done` contract a
 
 | Module | Page | Status |
 |---|---|---|
-| algebre | calcul-matriciel | — |
+| algebre | calcul-matriciel | done |
 | algebre | pivot-gauss | done |
 | algebre | determinant | done |
-| algebre | inverse | — |
-| algebre | cramer | — |
+| algebre | inverse | done |
+| algebre | cramer | done |
 | algebre | sous-espaces | — |
 | algebre | familles-vecteurs | — |
 | algebre | applications-lineaires | — |
@@ -109,6 +108,13 @@ Windows 11; Node 24.20, npm 12; uv 0.12; Python 3.14 (matches Pyodide 314, pinne
 - **Pages outside modules.** `shell/Glossary.tsx` (searchable, entries link to each other) and `shell/Statistics.tsx` (totals and a table per page; the full view of SPEC §8.10 is M11).
 - **Checks added.** `scripts/lint-concepts.mjs`, ruff (`npm run core:lint`), Vitest unit tests (`app/tests/`, `npm run unit`), `e2e/tests/web.gauss.spec.ts`, and the packaged-app test now solves a page and exports both formats. Review tools: `e2e/tools/gauss-shot.mjs`, `e2e/tools/print-shot.mjs`.
 
+## How M4 was built (the pattern for M5 to M10)
+
+1. Main session: read the specs and the digest sections, write what the pages share (block types, core helpers, shared methods, glossary entries, any shared UI), and build the smallest page of the batch as a second model.
+2. One cheaper-model subagent per remaining page, in parallel, each with a brief naming the files to read, the files to create (its own only: solver, tests, locale file, examples, formula sheet, page folder, end-to-end spec), the trace design, the checkpoints and the checks to run. Subagents never build, never run end-to-end tests and never touch git or shared files, so they cannot collide.
+3. Main session: set `ready: true` in the registry, run every check, run the new end-to-end specs, look at each page, fix what is shared in the shared layer, then commit and push.
+In M4 the three delegated pages passed 18 of their 20 end-to-end tests on the first run; the two failures were a popover running off the window (fixed in `Popover`) and an ambiguous heading in a test.
+
 ## Open problems
 
 - `reference/exam_2025.pdf`, cited by the earlier spec, is lost. The four real tests recorded in the digests replace it.
@@ -119,6 +125,9 @@ Windows 11; Node 24.20, npm 12; uv 0.12; Python 3.14 (matches Pyodide 314, pinne
 
 ## Deviations and decisions log
 
+- 2026-12-11 (M4): `inverse` by a system reuses the Gauss elimination on `(A | b)` with literal `b_i` (the Gauss steps appear as on the Gauss page), then reads the inverse from the coefficients of the `b_j`. Its Gauss-Jordan method on `(A | I)` is labelled "Hors programme".
+- 2026-12-11 (M4): `cramer` with `D = 0` stops with an explained result that points to the Gauss page; with a parameter it carries on "for the values that do not cancel D" and does not ask the yes/no question. `calcul-matriciel` treats an undefined operation as a result with its reason, and details a product coefficient by coefficient in foldable steps.
+- 2026-12-11 (M4): popovers open upward when there is no room below; matrix columns are sized one by one from their entries.
 - 2026-12-11 (M4): the generic wiring of a page moved out of the Gauss page into `app/src/pages/SolverPage.tsx` and `MatrixField.tsx`; a page is now one `SolverPage` with its fields. The Gauss page was rebuilt on it (same tests, all green).
 - 2026-12-11 (M4): minors are titled child steps shown under the expansion as foldable details (open for the minors of the matrix asked, folded for minors of minors), and each minor's value opens the inspector on its own computation. This is how "every minor is a child step" (SPEC §11.2) is shown.
 - 2026-12-11 (M4): before expanding, one operation is used only with an integer factor (`L2 <- L2 - 2L1`), never a fraction: its purpose is to save work. Formula lines of an explanation are left-aligned, like a written solution.

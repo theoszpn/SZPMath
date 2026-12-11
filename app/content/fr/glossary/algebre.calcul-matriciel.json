@@ -1,0 +1,34 @@
+{
+  "somme-de-matrices": {
+    "term": "Somme de matrices",
+    "module": "algebre",
+    "short": "On additionne deux matrices de même taille en additionnant les coefficients situés à la même place.",
+    "detail": "Si $A$ et $B$ ont $n$ lignes et $p$ colonnes, leur somme $A + B$ est la matrice de même taille dont le coefficient de la ligne $i$ et de la colonne $j$ vaut $a_{i,j} + b_{i,j}$.\n\nDeux matrices de tailles différentes ne s'additionnent pas. La différence $A - B$ se calcule de la même façon.",
+    "example": "$\\begin{pmatrix} 1 & 2 \\\\ 0 & -1 \\end{pmatrix} + \\begin{pmatrix} 3 & -2 \\\\ 4 & 5 \\end{pmatrix} = \\begin{pmatrix} 4 & 0 \\\\ 4 & 4 \\end{pmatrix}$",
+    "related": ["matrice", "multiplication-par-un-reel"]
+  },
+  "multiplication-par-un-reel": {
+    "term": "Multiplication par un réel",
+    "module": "algebre",
+    "short": "Multiplier une matrice par un réel, c'est multiplier chacun de ses coefficients par ce réel.",
+    "detail": "Pour un réel $\\lambda$ et une matrice $A$, la matrice $\\lambda A$ a la même taille que $A$ et son coefficient de la ligne $i$ et de la colonne $j$ vaut $\\lambda \\times a_{i,j}$.\n\nMultiplier par $1$ ne change rien ; multiplier par $0$ donne la matrice nulle.",
+    "example": "$3 \\begin{pmatrix} 1 & -2 \\\\ 0 & 4 \\end{pmatrix} = \\begin{pmatrix} 3 & -6 \\\\ 0 & 12 \\end{pmatrix}$",
+    "related": ["matrice", "somme-de-matrices"]
+  },
+  "puissance-de-matrice": {
+    "term": "Puissance d'une matrice",
+    "module": "algebre",
+    "short": "La puissance $A^k$ d'une matrice carrée est le produit de $A$ par elle-même, $k$ fois.",
+    "detail": "Seule une matrice carrée peut être élevée à une puissance, car il faut pouvoir la multiplier par elle-même. On calcule $A^2 = A \\times A$, puis $A^3 = A^2 \\times A$, et ainsi de suite.",
+    "example": "$A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ donne $A^2 = \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}$.",
+    "related": ["matrice-carree", "produit-matriciel"]
+  },
+  "non-commutativite": {
+    "term": "Non-commutativité du produit",
+    "module": "algebre",
+    "short": "En général, $AB$ et $BA$ sont différents, même quand les deux produits existent.",
+    "detail": "Pour des nombres, l'ordre des facteurs ne change pas le produit. Pour des matrices, il compte : $AB$ peut exister sans que $BA$ existe, et quand les deux existent, ils sont en général différents.\n\nIl faut donc toujours respecter l'ordre des facteurs.",
+    "example": "$\\begin{pmatrix} 1 & 1 \\\\ 0 & 0 \\end{pmatrix} \\begin{pmatrix} 1 & 0 \\\\ 1 & 0 \\end{pmatrix} = \\begin{pmatrix} 2 & 0 \\\\ 0 & 0 \\end{pmatrix}$, mais dans l'autre ordre on obtient $\\begin{pmatrix} 1 & 1 \\\\ 1 & 1 \\end{pmatrix}$.",
+    "related": ["produit-matriciel", "matrice"]
+  }
+}

@@ -46,11 +46,11 @@ const page = (module: ModuleId, id: string, extra: Partial<PageEntry> = {}): Pag
 const later = (module: ModuleId, id: string, extra: Partial<PageEntry> = {}): PageEntry => page(module, id, { year: 2, scope: "later", ...extra });
 
 export const PAGES: PageEntry[] = [
-  page("algebre", "calcul-matriciel"),
+  page("algebre", "calcul-matriciel", { ready: true }),
   page("algebre", "pivot-gauss", { ready: true }),
   page("algebre", "determinant", { ready: true }),
-  page("algebre", "inverse"),
-  page("algebre", "cramer"),
+  page("algebre", "inverse", { ready: true }),
+  page("algebre", "cramer", { ready: true }),
   page("algebre", "sous-espaces"),
   page("algebre", "familles-vecteurs"),
   page("algebre", "applications-lineaires", { labels: ["bonus"] }),
