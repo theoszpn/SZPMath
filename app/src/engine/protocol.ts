@@ -151,8 +151,8 @@ export type EngineRequest =
   | { type: "check"; id: number; page: string; kind: string; answer: unknown; context: unknown }
   | { type: "generate"; id: number; page: string; level: number; seed: number };
 
-/** What a field holds: an exact number, a matrix entry (number or parameter), an expression. */
-export type PreviewKind = "number" | "entry" | "expression";
+/** What a field holds: an exact number, a matrix entry (number or parameter), an expression, an equation between two expressions. */
+export type PreviewKind = "number" | "entry" | "expression" | "equation";
 
 export type Preview =
   | { ok: true; latex: string }

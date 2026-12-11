@@ -94,6 +94,22 @@ def parse_expression(text: str, variables: tuple[str, ...] = ("x",), field: str 
     return expr.xreplace({f: Rational(str(f)) for f in expr.atoms() if f.is_Float})
 
 
+def parse_equation(text: str, variables: tuple[str, ...] = ("x",), field: str | None = None, evaluate: bool = True) -> tuple[Expr, Expr]:
+    """An equation `left = right` in the given variables, as its two sides.
+
+    Without an `=` sign the text is read as `expression = 0`, the usual shorthand.
+    """
+    source = (text or "").strip()
+    if not source:
+        raise InvalidInput("input.error.empty", field=field)
+    sides = source.split("=")
+    if len(sides) > 2 or any(not side.strip() for side in sides):
+        raise InvalidInput("input.error.equation", field=field)
+    left = parse_expression(sides[0], variables, field, evaluate)
+    right = parse_expression(sides[1], variables, field, evaluate) if len(sides) == 2 else Rational(0)
+    return left, right
+
+
 def parse_entry(text: str, field: str | None = None) -> Expr:
     """A matrix entry: a number, or an expression in single-letter parameters. Empty means 0."""
     if not (text or "").strip():
@@ -114,6 +130,11 @@ def preview(kind: str, text: str, variables: list[str] | None = None, locale: st
             value = parse_number(text)
         elif kind == "entry":
             value = parse_entry(text)
+        elif kind == "equation":
+            names = tuple(variables or ("x",))
+            parse_equation(text, names)  # validates with the real parser
+            left, right = parse_equation(text, names, evaluate=False)
+            return {"ok": True, "latex": f"{to_latex(left, locale)} = {to_latex(right, locale)}"}
         else:
             names = tuple(variables or ("x",))
             parse_expression(text, names)  # validates with the real parser

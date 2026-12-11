@@ -56,3 +56,17 @@ def test_preview_renders_or_explains():
     # The preview keeps the shape that was typed.
     assert preview("expression", "x^2/exp(x)")["latex"] == r"\frac{x^{2}}{e^{x}}"
     assert preview("expression", "foo(x)") == {"ok": False, "messageKey": "input.error.unknown_name", "params": {"name": "foo"}}
+
+
+def test_equations_have_two_sides_and_a_missing_one_is_zero():
+    from szpmath_core.parsing import parse_equation, preview
+
+    left, right = parse_equation("x + 2y = 3z", ("x", "y", "z"))
+    assert str(left - right) == "x + 2*y - 3*z"
+    assert parse_equation("x^2 + y", ("x", "y"))[1] == 0
+    for bad in ["x = y = z", "x =", "= 2"]:
+        with pytest.raises(InvalidInput) as error:
+            parse_equation(bad, ("x", "y", "z"), field="equations.0")
+        assert error.value.message_key == "input.error.equation" and error.value.field == "equations.0"
+    assert preview("equation", "x+2y=0", ["x", "y"]) == {"ok": True, "latex": "x + 2 y = 0"}
+    assert preview("equation", "x = = 1", ["x"])["ok"] is False

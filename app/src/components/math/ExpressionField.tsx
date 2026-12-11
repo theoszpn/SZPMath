@@ -70,13 +70,15 @@ export interface ExpressionFieldProps {
   label: string;
   /** Extra buttons at the end of the field (history, copy, paste). */
   actions?: ReactNode;
+  /** What is typed: an expression (default) or an equation `left = right`. */
+  kind?: "expression" | "equation";
 }
 
-export function ExpressionField({ value, onChange, prefix, variables, placeholder, symbols = EXPRESSION_SYMBOLS, label, actions }: ExpressionFieldProps) {
+export function ExpressionField({ value, onChange, prefix, variables, placeholder, symbols = EXPRESSION_SYMBOLS, label, actions, kind = "expression" }: ExpressionFieldProps) {
   const input = useRef<HTMLInputElement>(null);
   const paletteButton = useRef<HTMLSpanElement>(null);
   const [open, setOpen] = useState(false);
-  const preview = usePreview("expression", value, variables);
+  const preview = usePreview(kind, value, variables);
 
   const insert = (symbol: PaletteSymbol) => {
     const field = input.current;

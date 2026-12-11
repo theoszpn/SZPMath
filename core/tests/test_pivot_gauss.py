@@ -202,3 +202,27 @@ def test_generated_exercises_are_reproducible_and_solvable(level):
         if level == 1:
             assert trace["summary"]["nature"] == "unique"
             assert all(sympify(v).is_integer for v in trace["summary"]["solution"].values())
+
+
+def test_the_elimination_can_be_written_inside_another_pages_step():
+    from sympy import Symbol
+
+    from szpmath_core.trace.model import Trace, text
+
+    trace = Trace("host-page", {})
+    phase = trace.phase("calcul", "trace.conclusion")
+    host = trace.step("host.system", phase)
+    host.title = text("trace.conclusion")
+    names = [Symbol("a"), Symbol("b"), Symbol("c")]
+    rows = [[sympify(c) for c in row] for row in [[1, 2, -1, 0], [2, 4, 1, 0], [1, 2, 2, 0]]]
+    found = gauss.explain_system(trace, rows, parent=host, unknowns=names, collapsed=True)
+    out = trace.to_dict()
+    assert_valid_trace(out)
+    # Nothing of the host trace is touched: no extra phase, conclusion or question.
+    assert [p["id"] for p in out["phases"]] == ["calcul"] and out["conclusion"] == [] and out["questions"] == []
+    children = [s for s in out["steps"] if s["parentId"] == host.id]
+    assert children and all("title" in s and s["collapsed"] for s in children)
+    assert out["steps"][0]["blocks"][0]["type"] == "system"
+    assert found["rank"] == 2 and found["nature"] == "infinite" and found["principal"] == [0, 2]
+    assert found["symbols"] == names and found["expressions"][0] == -2 * names[1] and found["expressions"][2] == 0
+    assert out["steps"][0]["blocks"][0]["matrix"]["colHeads"][:3] == ["a", "b", "c"]

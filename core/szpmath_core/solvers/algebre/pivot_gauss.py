@@ -124,12 +124,12 @@ def equivalent(first: list[list[Expr]], second: list[list[Expr]]) -> bool:
 class System:
     """The augmented matrix [A|B], each entry tied to the value that produced it."""
 
-    def __init__(self, trace: Trace, rows: list[list[Expr]]):
+    def __init__(self, trace: Trace, rows: list[list[Expr]], unknowns: list[Symbol] | None = None):
         self.trace = trace
         self.rows = [list(row) for row in rows]
         self.n = len(rows)
         self.p = len(rows[0]) - 1
-        self.unknowns = unknowns_of(self.p)
+        self.unknowns = list(unknowns) if unknowns else unknowns_of(self.p)
         self.ids = [[trace.value(c, "rhs" if j == self.p else "coefficient") for j, c in enumerate(row)] for row in rows]
 
     def block(self, highlight: dict | None = None, notes: dict[int, str] | None = None) -> dict:
@@ -236,18 +236,38 @@ def solve(input: dict, options: dict) -> dict:
     return trace.to_dict()
 
 
-def _run(trace: Trace, rows: list[list[Expr]], method: str) -> None:
-    system = System(trace, rows)
+def _run(trace: Trace, rows: list[list[Expr]], method: str, *, parent: Step | None = None, unknowns: list[Symbol] | None = None, collapsed: bool = False) -> dict:
+    """Solves the system and writes the explanation. Returns what was found (see `explain_system`).
+
+    Without `parent`, this is the Gauss page: phases, numbered steps, conclusion and questions.
+    With `parent`, the same steps become titled children of that step (foldable details of
+    another page's explanation) and nothing else of the trace is touched.
+    """
+    system = System(trace, rows, unknowns)
     n, p, unknowns = system.n, system.p, system.unknowns
     jordan = method == "gauss-jordan"
+    conclusion: list[dict] = [] if parent else trace.conclusion
 
-    trace.intro.append(paragraph("gauss.intro.jordan" if jordan else "gauss.intro"))
-    if jordan:
-        trace.intro.append(callout("hors-programme", "gauss.jordan.note"))
-    trace.intro.append(system.block())
+    def new_step(kind: str, phase: str | None) -> Step:
+        if not parent:
+            return trace.step(kind, phase)
+        child = parent.child(kind)
+        child.collapsed = collapsed
+        return child
+
+    def open_phase(phase_id: str, title_key: str) -> str | None:
+        return parent.phase if parent else trace.phase(phase_id, title_key)
+
+    if parent:
+        parent.add(system.block())
+    else:
+        trace.intro.append(paragraph("gauss.intro.jordan" if jordan else "gauss.intro"))
+        if jordan:
+            trace.intro.append(callout("hors-programme", "gauss.jordan.note"))
+        trace.intro.append(system.block())
 
     # ----- Échelonnement -----
-    phase = trace.phase("echelonnement", "gauss.phase.echelonnement")
+    phase = open_phase("echelonnement", "gauss.phase.echelonnement")
     pivots: list[tuple[int, int]] = []
     h = k = 0
     while h < n and k < p:
@@ -256,7 +276,7 @@ def _run(trace: Trace, rows: list[list[Expr]], method: str) -> None:
         x = tex(unknowns[k])
         candidates = [i for i in range(h, n) if not _zero(system.rows[i][k])]
         if not candidates:
-            skip = trace.step("gauss.column_skip", phase)
+            skip = new_step("gauss.column_skip", phase)
             skip.title = text("gauss.step.skip.title", x=x)
             skip.concepts = ["inconnue-secondaire", "pivot"]
             skip.add(paragraph("gauss.column_skip", x=x))
@@ -264,7 +284,7 @@ def _run(trace: Trace, rows: list[list[Expr]], method: str) -> None:
             k += 1
             continue
 
-        step = trace.step("gauss.elimination", phase)
+        step = new_step("gauss.elimination", phase)
         step.title = text("gauss.step.column.title", x=x)
         step.concepts = ["pivot", "operation-elementaire"]
         step.data = {"column": k, "pivotRow": h, "before": system.exact()}
@@ -349,7 +369,7 @@ def _run(trace: Trace, rows: list[list[Expr]], method: str) -> None:
         k += 1
 
     triangular = len(pivots) == n == p
-    echelon = trace.step("gauss.echelon", phase)
+    echelon = new_step("gauss.echelon", phase)
     echelon.title = text("gauss.step.echelon.title")
     echelon.concepts = ["systeme-echelonne"]
     echelon.data = {"matrix": system.exact(), "pivots": [list(pv) for pv in pivots]}
@@ -360,13 +380,13 @@ def _run(trace: Trace, rows: list[list[Expr]], method: str) -> None:
     echelon_rows = [list(row) for row in system.rows]
 
     # ----- Résolution -----
-    phase = trace.phase("resolution", "gauss.phase.resolution")
+    phase = open_phase("resolution", "gauss.phase.resolution")
     pivot_columns = [c for _, c in pivots]
     principal = [unknowns[c] for c in pivot_columns]
     secondary = [u for j, u in enumerate(unknowns) if j not in pivot_columns]
     names = lambda symbols: tex(r",\ ".join(to_latex(s) for s in symbols))
 
-    classification = trace.step("gauss.classification", phase)
+    classification = new_step("gauss.classification", phase)
     classification.title = text("gauss.step.classification.title")
     classification.concepts = ["inconnue-principale", "inconnue-secondaire", "pivot"]
     classification.data = {"principal": pivot_columns, "rank": len(pivots)}
@@ -378,7 +398,7 @@ def _run(trace: Trace, rows: list[list[Expr]], method: str) -> None:
         paragraph("gauss.classification.secondary", count=plain(len(secondary)), secondary=names(secondary)) if secondary else paragraph("gauss.classification.no_secondary")
     )
 
-    compatibility = trace.step("gauss.compatibility", phase)
+    compatibility = new_step("gauss.compatibility", phase)
     compatibility.title = text("gauss.step.compatibility.title")
     compatibility.concepts = ["systeme-compatible"]
     impossible = None
@@ -399,15 +419,17 @@ def _run(trace: Trace, rows: list[list[Expr]], method: str) -> None:
         "rank": len(pivots),
     }
     if impossible is not None:
-        trace.conclusion.append(result("gauss.conclusion.none", tone="rejected"))
-        trace.summary = {**summary, "nature": "none", "solution": {}}
-        trace.questions = _checkpoints(trace, summary, "none", unknowns, pivot_columns)
-        return
+        conclusion.append(result("gauss.conclusion.none", tone="rejected"))
+        found = {**summary, "nature": "none", "solution": {}}
+        if not parent:
+            trace.summary = found
+            trace.questions = _checkpoints(trace, summary, "none", unknowns, pivot_columns)
+        return {**found, "symbols": unknowns, "expressions": {}, "values": {}}
 
     # ----- Gauss-Jordan: eliminate above the pivots -----
     if jordan:
         for r, c in reversed(pivots):
-            reduction = trace.step("gauss.reduction", phase)
+            reduction = new_step("gauss.reduction", phase)
             reduction.title = text("gauss.step.reduction.title", x=tex(unknowns[c]))
             reduction.concepts = ["operation-elementaire", "pivot"]
             notes = {}
@@ -437,7 +459,7 @@ def _run(trace: Trace, rows: list[list[Expr]], method: str) -> None:
                 reduction.add(paragraph("gauss.reduction.nothing", x=tex(unknowns[c])))
 
     # ----- Back substitution (or direct reading after Gauss-Jordan) -----
-    back = trace.step("gauss.back_substitution", phase)
+    back = new_step("gauss.back_substitution", phase)
     back.title = text("gauss.step.back.title.jordan" if jordan else "gauss.step.back.title")
     back.concepts = ["remontee", "inconnue-principale"]
     back.add(paragraph("gauss.back.intro.jordan" if jordan else "gauss.back.intro"))
@@ -468,13 +490,28 @@ def _run(trace: Trace, rows: list[list[Expr]], method: str) -> None:
     solution_latex = r",\quad ".join(rf"{to_latex(unknowns[c])} = {trace.ref(solution_ids[c])}" for c in ordered)
     nature = "infinite" if secondary else "unique"
     if nature == "unique":
-        trace.conclusion.append(result("gauss.conclusion.unique"))
+        conclusion.append(result("gauss.conclusion.unique"))
     else:
-        trace.conclusion.append(result("gauss.conclusion.infinite", count=plain(len(secondary)), secondary=names(secondary)))
+        conclusion.append(result("gauss.conclusion.infinite", count=plain(len(secondary)), secondary=names(secondary)))
     if ordered:
-        trace.conclusion.append(math(solution_latex, [solution_ids[c] for c in ordered]))
-    trace.summary = {**summary, "nature": nature, "solution": {str(c): srepr(known[unknowns[c]]) for c in ordered}}
-    trace.questions = _checkpoints(trace, summary, nature, unknowns, pivot_columns)
+        conclusion.append(math(solution_latex, [solution_ids[c] for c in ordered]))
+    found = {**summary, "nature": nature, "solution": {str(c): srepr(known[unknowns[c]]) for c in ordered}}
+    if not parent:
+        trace.summary = found
+        trace.questions = _checkpoints(trace, summary, nature, unknowns, pivot_columns)
+    return {**found, "symbols": unknowns, "expressions": {c: known[unknowns[c]] for c in ordered}, "values": dict(solution_ids)}
+
+
+def explain_system(trace: Trace, rows: list[list[Expr]], *, parent: Step, unknowns: list[Symbol] | None = None, collapsed: bool = False) -> dict:
+    """The Gauss elimination of `[A | b]`, written as foldable children of `parent`: for the pages
+    whose question comes down to a linear system (families of vectors, kernels, eigenspaces).
+
+    Returns the summary of the Gauss page (`rank`, `principal` and `nature`: unique | infinite | none,
+    `echelon`, `solution` as srepr) plus live objects: `symbols` (the unknowns), `expressions`
+    (column -> the unknown's expression in the secondary unknowns) and `values` (column -> value id).
+    Secondary unknowns are the columns absent from `principal`; they keep their names.
+    """
+    return _run(trace, rows, "gauss", parent=parent, unknowns=unknowns, collapsed=collapsed)
 
 
 # ---------------------------------------------------------------------------
