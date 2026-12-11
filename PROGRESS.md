@@ -6,7 +6,7 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 
 - **Current milestone:** M2 — shell and design system: built, **waiting for the author's approval of the visual design** (the planned stop).
 - **Next action after approval:** apply the author's changes to tokens and components, then start M3 (`pivot-gauss` as the template page). Do not build any page before the approval.
-- **Waiting on the author:** approval of the gallery (`docs/gallery/`, route `#/galerie`), including two proposals: the serif title face (Source Serif 4) and the module hues as adjusted for contrast.
+- **Waiting on the author:** approval of the gallery (`docs/gallery/`, route `#/galerie`) after the first round of changes (log below, 2026-12-11 review).
 
 ## Milestones
 
@@ -107,6 +107,7 @@ Windows 11; Node 24.20, npm 12; uv 0.12; Python 3.14 (matches Pyodide 314, pinne
 
 ## Deviations and decisions log
 
+- 2026-12-11 (M2 review, author's requests, all applied): Arial everywhere (serif titles and Inter dropped); home shows the static logo and name, no typed greeting; no label on the Reprendre card and a neutral button; no glow on module cards; Menu is an ordinary sidebar item with a blue house icon; pills only outline on hover and glide on click; pointer cursor on every clickable element; value highlights without underline and a little taller; result boxes without side border; darker augmented bar; variation-table arrows long, thin, in the text colour; matrix and vector inputs between parentheses with flat cells; data table input as a ruled table; charts with two solid axes, a grid setting and a hover readout; main buttons use a muted accent; ReactBits Stepper replaced by our own `PracticeStepper`. ReactBits list is now Pill Nav, Text Type, Fade Content, Count Up.
 - 2026-12-11 (M2): titles use a serif face (Source Serif 4) and module hues were darkened in the light theme for contrast: both to be confirmed by the author at the gallery stop.
 - 2026-12-11 (M2): `exactOptionalPropertyTypes` dropped from the TypeScript config (too strict for third-party prop types); settings live in localStorage, history and results will use IndexedDB (M3).
 - 2026-12-11 (M2): the 3D canvas and the contour chart are deferred to the pages that need them (M5, M7).

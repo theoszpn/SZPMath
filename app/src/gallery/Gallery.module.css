@@ -166,6 +166,12 @@
   line-height: var(--line-body);
 }
 
+.formulas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--space-12) * 9), 1fr));
+  gap: var(--space-4);
+}
+
 .charts {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(calc(var(--space-12) * 7), 1fr));

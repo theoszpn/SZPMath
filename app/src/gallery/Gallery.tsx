@@ -55,6 +55,21 @@ function Swatch(props: { token: string; name?: string; border?: boolean; text?: 
   );
 }
 
+const FORMULAS: [string, string][] = [
+  ["Dérivée d'un quotient", "f'(x)=\\frac{u'v-uv'}{v^2}=\\frac{2x\\,e^{x}-x^2e^{x}}{\\left(e^{x}\\right)^2}=\\frac{x(2-x)}{e^{x}}"],
+  ["Limite par factorisation", "\\lim_{x\\to 2}\\frac{x^2-4}{x-2}=\\lim_{x\\to 2}\\frac{(x-2)(x+2)}{x-2}=\\lim_{x\\to 2}(x+2)=4"],
+  ["Intégrale", "\\int_0^2 3e^{-x}\\,\\mathrm{d}x=\\Big[-3e^{-x}\\Big]_0^2=3-\\frac{3}{e^2}"],
+  ["Développement d'un déterminant", "\\begin{vmatrix}2&1&-1\\\\1&3&2\\\\4&0&1\\end{vmatrix}=(-1)^{3+1}\\times4\\times\\begin{vmatrix}1&-1\\\\3&2\\end{vmatrix}+(-1)^{3+3}\\times1\\times\\begin{vmatrix}2&1\\\\1&3\\end{vmatrix}=25"],
+  ["Sous-espace propre", "E_2(A)=\\left\\{\\begin{pmatrix}-2x_2\\\\x_2\\end{pmatrix},\\ x_2\\in\\mathbb{R}\\right\\}=\\left\\{x_2\\begin{pmatrix}-2\\\\1\\end{pmatrix},\\ x_2\\in\\mathbb{R}\\right\\}"],
+  ["Gradient et hessienne", "\\nabla f(x,y)=\\begin{pmatrix}2x+2y-12\\\\2x+4y-16\\end{pmatrix}\\qquad H_f=\\begin{pmatrix}2&2\\\\2&4\\end{pmatrix}"],
+  ["Fonction par morceaux", "f(x)=\\begin{cases}x^2+1&\\text{si }x<1\\\\2x&\\text{si }x\\geq 1\\end{cases}"],
+  ["Variance (formule de Koenig)", "V_x=\\frac1n\\sum_{i=1}^{k}n_i x_i^2-\\bar x^{\\,2}=\\frac{2013}{16}-\\left(\\frac{179}{16}\\right)^2"],
+  ["Loi binomiale", "P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}\\qquad E(X)=np\\qquad V(X)=np(1-p)"],
+  ["Loi normale centrée réduite", "P(X\\leq 190)=P\\!\\left(\\frac{X-175}{15}\\leq\\frac{190-175}{15}\\right)=\\Phi(1)\\approx 0{,}8413"],
+  ["Intervalle de confiance", "\\left[\\,\\bar x-t_\\beta\\sqrt{\\frac{V_x}{n}}\\ ;\\ \\bar x+t_\\beta\\sqrt{\\frac{V_x}{n}}\\,\\right]"],
+  ["Khi-deux d'indépendance", "d^2=\\sum_{i,j}\\frac{(n_{ij}-e_{ij})^2}{e_{ij}}\\qquad e_{ij}=\\frac{n_{i\\cdot}\\times n_{\\cdot j}}{n}"],
+];
+
 const NORMAL = Array.from({ length: 81 }, (_, i) => {
   const x = -4 + i * 0.1;
   return [x, Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI)] as [number, number];
@@ -120,8 +135,8 @@ export function Gallery() {
         </Row>
       </Section>
 
-      <Section title="Typographie" note="Inter pour l'interface, Source Serif 4 pour les titres, KaTeX pour les mathématiques.">
-        <Row label="Affichage 34"><span className={styles.tDisplay}>Bonjour. Que révise-t-on aujourd'hui ?</span></Row>
+      <Section title="Typographie" note="Arial pour toute l'interface, KaTeX pour les mathématiques.">
+        <Row label="Affichage 34"><span className={styles.tDisplay}>SZPMath</span></Row>
         <Row label="Titre 24"><span className={styles.tTitle}>Pivot de Gauss</span></Row>
         <Row label="Intertitre 17"><span className={styles.tHeading}>Échelonnement du système</span></Row>
         <Row label="Explication 15"><span className={styles.tBody}>On choisit comme pivot le coefficient 1 de la deuxième ligne, puis on élimine <InlineMath latex="x_1" /> dans les lignes suivantes.</span></Row>
@@ -201,7 +216,18 @@ export function Gallery() {
         </Row>
       </Section>
 
-      <Section title="Graphiques">
+      <Section title="Formules" note="Exemples de ce que les explications afficheront dans chaque module.">
+        <div className={styles.formulas}>
+          {FORMULAS.map(([name, latex]) => (
+            <Card key={name}>
+              <span className={styles.tCaption}>{name}</span>
+              <MathBlock latex={latex} />
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Graphiques" note="Survolez un graphique : la valeur la plus proche s'affiche. La grille de fond se règle dans les Réglages.">
         <div className={styles.charts}>
           <Card><BarChart title="Loi binomiale" xLabel="k" yLabel="P(X = k)" data={[0.03, 0.12, 0.23, 0.27, 0.2, 0.1, 0.04, 0.01].map((y, x) => ({ x, y }))} selected={(x) => x <= 2} /></Card>
           <Card><Histogram title="Histogramme" xLabel="taille (cm)" yLabel="densité" classes={[{ from: 150, to: 160, height: 0.8 }, { from: 160, to: 170, height: 2.1 }, { from: 170, to: 175, height: 3.4 }, { from: 175, to: 185, height: 1.9 }, { from: 185, to: 200, height: 0.5 }]} /></Card>
@@ -252,7 +278,7 @@ export function Gallery() {
         </div>
       </Section>
 
-      <Section title="Mouvement" note="Six composants ReactBits, pas un de plus : barre de pages, texte tapé, apparition des étapes, étapes de l'entraînement, compteurs, cartes de modules.">
+      <Section title="Mouvement" note="Quatre composants ReactBits seulement : barre de pages, texte tapé (messages des pages vides), apparition des étapes, compteurs. Les étapes de l'entraînement sont maintenant un composant maison.">
         <Row label="Texte tapé"><TextType as="span" className={styles.tHeading} text={["Saisissez un système, ou chargez un exemple.", "Collez une matrice depuis une autre page."]} typingSpeed={32} pauseDuration={1800} showCursor cursorStyle="bar" /></Row>
         <Row label="Apparition" top><FadeContent trigger="mount" duration={0.35} stagger={0.08} className={styles.fade}><Card>Étape 1</Card><Card>Étape 2</Card><Card>Étape 3</Card></FadeContent></Row>
         <Row label="Entraînement" top>

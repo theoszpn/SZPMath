@@ -28,9 +28,8 @@
 
 .interactive [data-v] {
   display: inline-block;
-  padding: 0 var(--space-1);
+  padding: var(--space-1);
   background: var(--accent-tint);
-  box-shadow: inset 0 calc(-1 * var(--stroke-icon)) 0 var(--accent);
 }
 
 .interactive [data-v]:hover,
@@ -39,10 +38,9 @@
 }
 
 .chip {
-  padding: 0 var(--space-1);
+  padding: var(--space-0) var(--space-1);
   border: 0;
   background: var(--accent-tint);
-  box-shadow: inset 0 calc(-1 * var(--stroke-icon)) 0 var(--accent);
 }
 
 .concept {
@@ -136,7 +134,7 @@
 }
 
 .afterBar {
-  box-shadow: calc(-1 * var(--hairline)) 0 0 var(--color-border-strong);
+  box-shadow: calc(-1 * var(--hairline)) 0 0 var(--color-text-secondary);
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
 }
@@ -202,7 +200,7 @@
 
 .vRow {
   display: grid;
-  grid-template-columns: var(--space-12) repeat(var(--cols), minmax(var(--space-10), 1fr));
+  grid-template-columns: var(--space-12) repeat(var(--cols), minmax(calc(var(--space-10) * 2), 1fr));
   min-height: var(--control-l);
   align-items: center;
 }
@@ -239,11 +237,18 @@
   align-content: end;
 }
 
+.vArrow {
+  padding: var(--space-1);
+}
+
 .vArrow svg {
-  width: var(--space-8);
-  height: var(--space-8);
-  stroke-width: var(--stroke-icon);
-  color: var(--accent);
+  width: calc(var(--space-10) * 2);
+  height: var(--space-12);
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: var(--hairline);
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .forbidden {
@@ -335,11 +340,9 @@
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-m);
   background: var(--hl-result-bg);
-  box-shadow: inset var(--space-1) 0 0 var(--hl-result);
   font-weight: var(--weight-medium);
 }
 
 .result[data-tone="rejected"] {
   background: var(--hl-rejected-bg);
-  box-shadow: inset var(--space-1) 0 0 var(--hl-rejected);
 }

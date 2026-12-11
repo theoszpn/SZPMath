@@ -1,7 +1,7 @@
 import { BookOpen, ChartNoAxesColumn } from "lucide-react";
 import { useState } from "react";
 import { Button } from "../components/Button";
-import { Segmented } from "../components/Choice";
+import { Segmented, Switch } from "../components/Choice";
 import { EmptyState } from "../components/Feedback";
 import { Select } from "../components/Field";
 import { Card, Dialog } from "../components/Surface";
@@ -13,7 +13,7 @@ import styles from "./Shell.module.css";
 const DECIMALS = ["1", "2", "3", "4", "5", "6"].map((value) => ({ value, label: t("settings.rounding.decimals", { count: value }) }));
 
 export function Settings() {
-  const { theme, systemDisplay, rounding, set, reset } = useStore();
+  const { theme, systemDisplay, rounding, chartGrid, set, reset } = useStore();
   const [confirm, setConfirm] = useState(false);
   const state = engine.getState();
   return (
@@ -56,6 +56,13 @@ export function Settings() {
             <span className={styles.muted}>{t("settings.rounding.probability")}</span>
             <Select label={t("settings.rounding.probability")} value={String(rounding.probability)} options={DECIMALS} onChange={(value) => set({ rounding: { ...rounding, probability: Number(value) } })} />
           </span>
+        </div>
+        <div className={styles.setting}>
+          <span className={styles.settingLabel}>
+            {t("settings.charts")}
+            <small>{t("settings.charts.hint")}</small>
+          </span>
+          <Switch checked={chartGrid} onChange={(value) => set({ chartGrid: value })} label={t("settings.charts.grid")} />
         </div>
         <div className={styles.setting}>
           <span className={styles.settingLabel}>

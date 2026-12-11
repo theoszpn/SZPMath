@@ -1,0 +1,104 @@
+.stepper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.track {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  text-align: center;
+}
+
+/* The line joining a step to the next one. */
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--control-m) / 2);
+  left: calc(50% + var(--control-m) / 2 + var(--space-2));
+  right: calc(-50% + var(--control-m) / 2 + var(--space-2));
+  height: var(--hairline);
+  background: var(--color-border-strong);
+  transition: background var(--dur-slow) var(--ease-out);
+}
+
+.step[data-state="done"]:not(:last-child)::after {
+  background: var(--accent);
+}
+
+.marker {
+  display: grid;
+  place-items: center;
+  width: var(--control-m);
+  height: var(--control-m);
+  padding: 0;
+  border: var(--hairline) solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: var(--text-ui);
+  font-variant-numeric: tabular-nums;
+  transition: background var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+}
+
+.marker svg {
+  width: var(--icon-m);
+  height: var(--icon-m);
+}
+
+.step[data-state="current"] .marker {
+  border-color: var(--accent);
+  background: var(--accent-tint-strong);
+  color: var(--accent-ink);
+  font-weight: var(--weight-semibold);
+}
+
+.step[data-state="done"] .marker {
+  border-color: var(--accent-solid);
+  background: var(--accent-solid);
+  color: var(--on-accent);
+}
+
+.title {
+  max-width: 100%;
+  padding: 0 var(--space-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-caption);
+  color: var(--color-text-secondary);
+}
+
+.step[data-state="current"] .title {
+  color: var(--color-text);
+  font-weight: var(--weight-semibold);
+}
+
+.content {
+  min-height: var(--space-12);
+  animation: reveal var(--dur-base) var(--ease-out);
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-1));
+  }
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+}

@@ -1,7 +1,7 @@
 {
   "ui.matrix.cell": "Ligne {{row}}, colonne {{col}}",
-  "ui.matrix.rows": "{{count}} lignes",
-  "ui.matrix.cols": "{{count}} colonnes",
+  "ui.matrix.rows": "Lignes",
+  "ui.matrix.cols": "Colonnes",
   "ui.matrix.addRow": "Ajouter une ligne",
   "ui.matrix.removeRow": "Retirer une ligne",
   "ui.matrix.addCol": "Ajouter une colonne",
@@ -28,6 +28,5 @@
   "input.error.unknown_symbol": "Un caractère de cette expression n'est pas reconnu.",
   "input.error.unknown_name": "« {{name}} » n'est pas reconnu.",
   "input.error.division_by_zero": "Division par zéro.",
-  "ui.matrix.rows.one": "{{count}} ligne",
-  "ui.matrix.cols.one": "{{count}} colonne"
+  "ui.chart.grid": "Grille"
 }

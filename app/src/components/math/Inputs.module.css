@@ -1,3 +1,4 @@
+/* ---------- Matrix and vector input: entries between parentheses, as on paper ---------- */
 .matrixInput {
   display: inline-flex;
   flex-direction: column;
@@ -7,78 +8,114 @@
 
 .heads {
   display: grid;
-  gap: var(--space-1);
-  padding: 0 var(--space-0);
-  color: var(--color-text-tertiary);
+  gap: var(--space-0);
+  padding: 0 var(--space-3);
+  color: var(--color-text-secondary);
   font-size: var(--text-caption);
   text-align: center;
 }
 
+.paren {
+  position: relative;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: var(--space-1) var(--space-3);
+  overflow-x: auto;
+}
+
+.paren::before,
+.paren::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--space-2);
+  border: var(--stroke-icon) solid var(--color-text);
+  pointer-events: none;
+}
+
+.paren::before {
+  left: 0;
+  border-right: 0;
+  border-radius: var(--space-2) 0 0 var(--space-2) / 40% 0 0 40%;
+}
+
+.paren::after {
+  right: 0;
+  border-left: 0;
+  border-radius: 0 var(--space-2) var(--space-2) 0 / 0 40% 40% 0;
+}
+
 .grid {
   display: grid;
-  gap: var(--space-1);
-  overflow-x: auto;
-  padding: var(--space-0);
+  gap: var(--space-0);
 }
 
 .cellInput {
   width: var(--cell);
   height: var(--control-l);
   padding: 0 var(--space-1);
-  border: var(--hairline) solid var(--color-border-strong);
-  border-radius: var(--radius-s);
-  background: var(--color-surface);
+  border: 0;
+  border-radius: var(--space-1);
+  background: var(--color-fill);
   text-align: center;
   font-size: var(--text-body);
   font-variant-numeric: tabular-nums;
-  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  transition: background var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
 
 .cellInput::placeholder {
   color: var(--color-text-tertiary);
 }
 
-.cellInput:focus-visible,
-.dataInput:focus-visible {
-  border-color: var(--accent);
-  box-shadow: var(--focus-ring);
+.cellInput:hover {
+  background: var(--color-fill-hover);
 }
 
-.cellInput[aria-invalid],
-.dataInput[aria-invalid] {
-  border-color: var(--color-danger);
+.cellInput:focus-visible {
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 var(--stroke-icon) var(--accent);
+}
+
+.cellInput[aria-invalid] {
   background: var(--tint-danger);
+  box-shadow: inset 0 0 0 var(--stroke-icon) var(--color-danger);
 }
 
 .bar {
   justify-self: center;
   width: var(--hairline);
-  background: var(--color-border-strong);
+  background: var(--color-text-secondary);
 }
 
 .sizeControls {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  gap: var(--space-4);
 }
 
 .sizeGroup {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  padding: var(--space-0);
-  border-radius: var(--radius-m);
-  background: var(--color-fill);
-}
-
-.sizeLabel {
-  min-width: calc(var(--space-12) + var(--space-6));
-  text-align: center;
   font-size: var(--text-caption);
   color: var(--color-text-secondary);
 }
 
-/* ---------- Data table ---------- */
+.sizeCount {
+  min-width: var(--space-5);
+  text-align: center;
+  font-size: var(--text-ui);
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.sizeGroup button {
+  border: var(--hairline) solid var(--color-border-strong);
+  background: var(--color-surface);
+}
+
+/* ---------- Data table: a real table, with a header row and ruled cells ---------- */
 .dataTable {
   display: flex;
   flex-direction: column;
@@ -88,32 +125,72 @@
 
 .dataTable table {
   border-collapse: separate;
-  border-spacing: var(--space-1);
-}
-
-.dataTable th {
-  padding-bottom: var(--space-1);
-  font-weight: var(--weight-medium);
-  color: var(--color-text-secondary);
-}
-
-.gutter {
-  width: var(--space-6);
-  color: var(--color-text-tertiary);
-  font-size: var(--text-caption);
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-.dataInput {
-  width: calc(var(--cell) * 2);
-  height: var(--control-m);
-  padding: 0 var(--space-2);
+  border-spacing: 0;
   border: var(--hairline) solid var(--color-border-strong);
   border-radius: var(--radius-s);
   background: var(--color-surface);
+  overflow: hidden;
+}
+
+.dataTable th {
+  height: var(--control-m);
+  padding: 0 var(--space-3);
+  border-bottom: var(--hairline) solid var(--color-border-strong);
+  background: var(--color-fill);
+  color: var(--color-text);
+  font-weight: var(--weight-semibold);
+}
+
+.dataTable td {
+  padding: 0;
+  border-top: var(--hairline) solid var(--color-border);
+}
+
+.dataTable tbody tr:first-child td {
+  border-top: 0;
+}
+
+.dataTable th + th,
+.dataTable td + td {
+  border-left: var(--hairline) solid var(--color-border);
+}
+
+.gutter {
+  width: var(--space-8);
+  background: var(--color-fill);
+  color: var(--color-text-secondary);
+  font-size: var(--text-caption);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.gutter button {
+  margin: 0 var(--space-0);
+}
+
+.dataInput {
+  display: block;
+  width: calc(var(--cell) * 2.25);
+  height: var(--control-m);
+  padding: 0 var(--space-3);
+  border: 0;
+  background: transparent;
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+
+.dataInput:hover {
+  background: var(--color-fill);
+}
+
+.dataInput:focus-visible {
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 var(--stroke-icon) var(--accent);
+}
+
+.dataInput[aria-invalid] {
+  background: var(--tint-danger);
+  box-shadow: inset 0 0 0 var(--stroke-icon) var(--color-danger);
 }
 
 /* ---------- Expression ---------- */
@@ -131,7 +208,7 @@
   height: var(--control-l);
   padding: 0 var(--space-1) 0 var(--space-3);
   border: var(--hairline) solid var(--color-border-strong);
-  border-radius: var(--radius-m);
+  border-radius: var(--radius-s);
   background: var(--color-surface);
   transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
@@ -167,7 +244,7 @@
 }
 
 .preview {
-  min-height: var(--space-8);
+  min-height: var(--space-10);
   padding: var(--space-1) var(--space-3);
   color: var(--color-text-secondary);
   overflow-x: auto;

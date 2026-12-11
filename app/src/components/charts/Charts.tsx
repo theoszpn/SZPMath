@@ -2,12 +2,20 @@
 import { extent } from "d3-array";
 import { scaleBand, scaleLinear, type ScaleLinear } from "d3-scale";
 import { area, line } from "d3-shape";
-import type { ReactNode } from "react";
+import { useState, type PointerEvent, type ReactNode } from "react";
 import { formatNumber } from "../../i18n/format";
+import { useStore } from "../../state/store";
 import styles from "./Charts.module.css";
 
 const W = 560;
 const M = { top: 26, right: 16, bottom: 44, left: 44 };
+
+/** A point the reader can hover: where it is, and what to show. */
+interface HoverPoint {
+  x: number;
+  y: number;
+  label: string;
+}
 
 interface FrameProps {
   x: [number, number];
@@ -18,6 +26,8 @@ interface FrameProps {
   yLabel?: string;
   xTicks?: number[];
   hideY?: boolean;
+  /** Points that show a readout when the pointer is near them. */
+  hover?: HoverPoint[];
   children: (scales: { sx: ScaleLinear<number, number>; sy: ScaleLinear<number, number>; h: number }) => ReactNode;
 }
 
@@ -26,29 +36,58 @@ function pad([lo, hi]: [number, number], ratio = 0.06): [number, number] {
   return [lo - span * ratio, hi + span * ratio];
 }
 
-function Frame({ x, y, height = 260, title, xLabel, yLabel, xTicks, hideY, children }: FrameProps) {
+const pair = (x: number, y: number) => `(${formatNumber(x, 3)} ; ${formatNumber(y, 4)})`;
+
+function Frame({ x, y, height = 260, title, xLabel, yLabel, xTicks, hideY, hover, children }: FrameProps) {
+  const grid = useStore((s) => s.chartGrid);
+  const [active, setActive] = useState<HoverPoint>();
   const sx = scaleLinear().domain(x).range([M.left, W - M.right]);
   const sy = scaleLinear().domain(y).range([height - M.bottom, M.top]).nice();
   const tx = xTicks ?? sx.ticks(8);
   const ty = sy.ticks(5);
+  const bottom = height - M.bottom;
+
+  const onMove = (event: PointerEvent<SVGSVGElement>) => {
+    if (!hover?.length) return;
+    const box = event.currentTarget.getBoundingClientRect();
+    const px = ((event.clientX - box.left) / box.width) * W;
+    let best = hover[0]!;
+    for (const point of hover) if (Math.abs(sx(point.x) - px) < Math.abs(sx(best.x) - px)) best = point;
+    setActive(Math.abs(sx(best.x) - px) < 40 ? best : undefined);
+  };
+  const tipWidth = active ? active.label.length * 6.4 + 16 : 0;
+  const tipX = active ? Math.min(Math.max(sx(active.x) - tipWidth / 2, M.left), W - M.right - tipWidth) : 0;
+  const tipY = active ? Math.max(sy(active.y) - 34, 2) : 0;
+
   return (
-    <svg className={styles.chart} viewBox={`0 0 ${W} ${height}`} role="img" aria-label={title}>
+    <svg className={styles.chart} viewBox={`0 0 ${W} ${height}`} role="img" aria-label={title} onPointerMove={onMove} onPointerLeave={() => setActive(undefined)}>
+      {grid && !hideY && ty.map((v) => <line key={`gy${v}`} className={styles.grid} x1={M.left} x2={W - M.right} y1={sy(v)} y2={sy(v)} />)}
+      {grid && tx.map((v) => <line key={`gx${v}`} className={styles.grid} x1={sx(v)} x2={sx(v)} y1={M.top} y2={bottom} />)}
       {!hideY && ty.map((v) => (
         <g key={v}>
-          <line className={styles.grid} x1={M.left} x2={W - M.right} y1={sy(v)} y2={sy(v)} />
+          <line className={styles.axis} x1={M.left - 4} x2={M.left} y1={sy(v)} y2={sy(v)} />
           <text className={styles.tick} x={M.left - 8} y={sy(v)} dy="0.32em" textAnchor="end">{formatNumber(v, 3)}</text>
         </g>
       ))}
-      <line className={styles.axis} x1={M.left} x2={W - M.right} y1={height - M.bottom} y2={height - M.bottom} />
       {tx.map((v) => (
         <g key={v}>
-          <line className={styles.axis} x1={sx(v)} x2={sx(v)} y1={height - M.bottom} y2={height - M.bottom + 4} />
-          <text className={styles.tick} x={sx(v)} y={height - M.bottom + 16} textAnchor="middle">{formatNumber(v, 3)}</text>
+          <line className={styles.axis} x1={sx(v)} x2={sx(v)} y1={bottom} y2={bottom + 4} />
+          <text className={styles.tick} x={sx(v)} y={bottom + 16} textAnchor="middle">{formatNumber(v, 3)}</text>
         </g>
       ))}
       {xLabel && <text className={styles.label} x={W - M.right} y={height - 6} textAnchor="end">{xLabel}</text>}
       {yLabel && <text className={styles.label} x={4} y={12}>{yLabel}</text>}
       {children({ sx, sy, h: height })}
+      <line className={styles.axis} x1={M.left} x2={W - M.right} y1={bottom} y2={bottom} />
+      {!hideY && <line className={styles.axis} x1={M.left} x2={M.left} y1={M.top} y2={bottom} />}
+      {active && (
+        <g pointerEvents="none">
+          <line className={styles.guide} x1={sx(active.x)} x2={sx(active.x)} y1={M.top} y2={bottom} />
+          <circle className={styles.hoverDot} cx={sx(active.x)} cy={sy(active.y)} r={4.5} />
+          <rect className={styles.tip} x={tipX} y={tipY} width={tipWidth} height={22} rx={6} />
+          <text className={styles.tipText} x={tipX + tipWidth / 2} y={tipY + 15} textAnchor="middle">{active.label}</text>
+        </g>
+      )}
     </svg>
   );
 }
@@ -61,7 +100,7 @@ export function BarChart(props: { data: { x: number; y: number }[]; selected?: (
   const band = scaleBand<number>().domain(xs).range([0, W - M.left - M.right]).bandwidth();
   const width = Math.max(2, Math.min(18, band * 0.5 || 6));
   return (
-    <Frame x={pad([lo, hi], 0.08)} y={[0, ymax]} title={props.title} xLabel={props.xLabel} yLabel={props.yLabel} xTicks={xs.length <= 16 ? xs : undefined}>
+    <Frame x={pad([lo, hi], 0.08)} y={[0, ymax]} title={props.title} xLabel={props.xLabel} yLabel={props.yLabel} xTicks={xs.length <= 16 ? xs : undefined} hover={props.data.map((d) => ({ x: d.x, y: d.y, label: pair(d.x, d.y) }))}>
       {({ sx, sy }) => props.data.map((d) => (
         <rect key={d.x} className={styles.bar} data-selected={props.selected?.(d.x) || undefined} data-dim={(props.selected && !props.selected(d.x)) || undefined} x={sx(d.x) - width / 2} width={width} y={sy(d.y)} height={sy(0) - sy(d.y)} rx={2} />
       ))}
@@ -75,7 +114,7 @@ export function Histogram(props: { classes: { from: number; to: number; height: 
   const hi = Math.max(...props.classes.map((c) => c.to));
   const bounds = [...new Set(props.classes.flatMap((c) => [c.from, c.to]))];
   return (
-    <Frame x={[lo, hi]} y={[0, Math.max(...props.classes.map((c) => c.height))]} title={props.title} xLabel={props.xLabel} yLabel={props.yLabel} xTicks={bounds}>
+    <Frame x={[lo, hi]} y={[0, Math.max(...props.classes.map((c) => c.height))]} title={props.title} xLabel={props.xLabel} yLabel={props.yLabel} xTicks={bounds} hover={props.classes.map((c) => ({ x: (c.from + c.to) / 2, y: c.height, label: `[${formatNumber(c.from, 3)} ; ${formatNumber(c.to, 3)}[ : ${formatNumber(c.height, 4)}` }))}>
       {({ sx, sy }) => props.classes.map((c) => (
         <rect key={c.from} className={styles.histogram} x={sx(c.from)} width={sx(c.to) - sx(c.from)} y={sy(c.height)} height={sy(0) - sy(c.height)} />
       ))}
@@ -88,7 +127,7 @@ export function LineChart(props: { points: [number, number][]; title: string; xL
   const [x0 = 0, x1 = 1] = extent(props.points, (p) => p[0]);
   const [y0 = 0, y1 = 1] = extent(props.points, (p) => p[1]);
   return (
-    <Frame x={pad([x0, x1], 0.04)} y={[Math.min(0, y0), y1]} title={props.title} xLabel={props.xLabel} yLabel={props.yLabel}>
+    <Frame x={pad([x0, x1], 0.04)} y={[Math.min(0, y0), y1]} title={props.title} xLabel={props.xLabel} yLabel={props.yLabel} hover={props.points.map((p) => ({ x: p[0], y: p[1], label: pair(p[0], p[1]) }))}>
       {({ sx, sy }) => (
         <>
           {props.reference && <line className={styles.reference} x1={M.left} x2={W - M.right} y1={sy(props.reference.y)} y2={sy(props.reference.y)} />}
@@ -106,7 +145,7 @@ export function DensityChart(props: { curve: [number, number][]; shade?: [number
   const ymax = Math.max(...props.curve.map((p) => p[1]));
   const shaded = props.shade ? props.curve.filter((p) => p[0] >= props.shade![0] && p[0] <= props.shade![1]) : [];
   return (
-    <Frame x={[x0, x1]} y={[0, ymax]} title={props.title} xLabel={props.xLabel} hideY>
+    <Frame x={[x0, x1]} y={[0, ymax]} title={props.title} xLabel={props.xLabel} hideY hover={props.curve.map((p) => ({ x: p[0], y: p[1], label: pair(p[0], p[1]) }))}>
       {({ sx, sy }) => (
         <>
           {shaded.length > 1 && <path className={styles.area} d={area<[number, number]>().x((p) => sx(p[0])).y0(sy(0)).y1((p) => sy(p[1]))(shaded) ?? ""} />}
@@ -118,6 +157,8 @@ export function DensityChart(props: { curve: [number, number][]; shade?: [number
   );
 }
 
+const FIVE = ["min", "Q₁", "Mₑ", "Q₃", "max"];
+
 /** Boîte à moustaches, horizontal, with outliers drawn apart. */
 export function BoxPlot(props: { min: number; q1: number; median: number; q3: number; max: number; outliers?: number[]; title: string; xLabel?: string }) {
   const all = [props.min, props.max, ...(props.outliers ?? [])];
@@ -125,7 +166,7 @@ export function BoxPlot(props: { min: number; q1: number; median: number; q3: nu
   const mid = (height - M.bottom + M.top) / 2;
   const half = 20;
   return (
-    <Frame x={pad([Math.min(...all), Math.max(...all)], 0.08)} y={[0, 1]} height={height} title={props.title} xLabel={props.xLabel} hideY xTicks={[props.min, props.q1, props.median, props.q3, props.max]}>
+    <Frame x={pad([Math.min(...all), Math.max(...all)], 0.08)} y={[0, 1]} height={height} title={props.title} xLabel={props.xLabel} hideY xTicks={[props.min, props.q1, props.median, props.q3, props.max]} hover={FIVE.map((name, i) => ({ x: [props.min, props.q1, props.median, props.q3, props.max][i]!, y: 0.5, label: `${name} = ${formatNumber([props.min, props.q1, props.median, props.q3, props.max][i]!, 3)}` }))}>
       {({ sx }) => (
         <>
           <line className={styles.whisker} x1={sx(props.min)} x2={sx(props.q1)} y1={mid} y2={mid} />
@@ -147,7 +188,7 @@ export function ScatterChart(props: { points: [number, number][]; fit?: { a: num
   const [y0 = 0, y1 = 1] = extent(props.points, (p) => p[1]);
   const xd = pad([x0, x1]);
   return (
-    <Frame x={xd} y={pad([y0, y1])} title={props.title} xLabel={props.xLabel} yLabel={props.yLabel}>
+    <Frame x={xd} y={pad([y0, y1])} title={props.title} xLabel={props.xLabel} yLabel={props.yLabel} hover={props.points.map((p) => ({ x: p[0], y: p[1], label: pair(p[0], p[1]) }))}>
       {({ sx, sy }) => (
         <>
           {props.fit && <line className={styles.fit} x1={sx(xd[0])} x2={sx(xd[1])} y1={sy(props.fit.a * xd[0] + props.fit.b)} y2={sy(props.fit.a * xd[1] + props.fit.b)} />}

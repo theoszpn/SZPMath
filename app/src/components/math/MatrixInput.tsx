@@ -96,6 +96,7 @@ export function MatrixInput({ value, onChange, augmented = 0, colHeads, resizabl
           ))}
         </div>
       )}
+      <div className={styles.paren}>
       <div ref={grid} className={styles.grid} style={template} role="grid" aria-label={label}>
         {split > 0 && <span className={styles.bar} style={{ gridColumn: split + 1, gridRow: `1 / span ${rows}` }} aria-hidden />}
         {value.map((row, r) =>
@@ -119,16 +120,19 @@ export function MatrixInput({ value, onChange, augmented = 0, colHeads, resizabl
           )),
         )}
       </div>
+      </div>
       {resizable && (
         <div className={styles.sizeControls}>
           <span className={styles.sizeGroup}>
+            {t("ui.matrix.rows")}
             <IconButton size="s" label={t("ui.matrix.removeRow")} disabled={rows <= minRows} onClick={() => onChange(resize(value, rows - 1, cols))}><Minus /></IconButton>
-            <span className={styles.sizeLabel}>{t("ui.matrix.rows", { count: rows })}</span>
+            <span className={styles.sizeCount}>{rows}</span>
             <IconButton size="s" label={t("ui.matrix.addRow")} disabled={rows >= maxRows} onClick={() => onChange(resize(value, rows + 1, cols))}><Plus /></IconButton>
           </span>
           {!fixedCols && <span className={styles.sizeGroup}>
+            {t("ui.matrix.cols")}
             <IconButton size="s" label={t("ui.matrix.removeCol")} disabled={cols <= minCols + augmented} onClick={() => onChange(value.map((row) => row.filter((_, c) => c !== cols - augmented - 1)))}><Minus /></IconButton>
-            <span className={styles.sizeLabel}>{t("ui.matrix.cols", { count: cols - augmented })}</span>
+            <span className={styles.sizeCount}>{cols - augmented}</span>
             <IconButton size="s" label={t("ui.matrix.addCol")} disabled={cols >= maxCols} onClick={() => onChange(value.map((row) => [...row.slice(0, cols - augmented), "", ...row.slice(cols - augmented)]))}><Plus /></IconButton>
           </span>}
         </div>

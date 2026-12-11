@@ -8,5 +8,5 @@ They are kept as published, apart from a first line that disables type checking 
 compiler settings are stricter than theirs). Restyle them only through props and CSS variables
 set from `app/src/design/tokens.css`; do not edit their source.
 
-The complete list is fixed by SPEC §9.3: Pill Nav, Text Type, Fade Content, Animated Content,
-Stepper, Count Up, Spotlight Card. Adding another requires changing that section.
+The complete list is fixed by SPEC §9.3: Pill Nav, Text Type, Fade Content, Count Up.
+Adding another requires changing that section.

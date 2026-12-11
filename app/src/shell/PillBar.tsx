@@ -78,7 +78,7 @@ export function PillBar(props: { pages: PageEntry[]; current: PageEntry }) {
         layout="joined"
         surface="none"
         itemStyle="pill"
-        hoverEffect="glide"
+        hoverEffect="none"
         indicator="pill"
         collapse="never"
         intro={false}

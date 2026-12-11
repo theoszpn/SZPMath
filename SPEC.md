@@ -269,9 +269,9 @@ Direction approved by the author: closer to macOS than to Notion; restrained chr
 
 ### 9.1 Navigation
 
-- **Sidebar**, foldable to an icon rail (56 px; 240 px open). Top to bottom: logo and name; `Menu` button (brand blue) leading to the home screen; search box; `Favoris`; `Récents`; the modules, each with its colour dot; then, at the bottom, `Glossaire`, `Statistiques`, `Réglages`. Choosing a module opens the page last used there, or its first page.
+- **Sidebar**, foldable to an icon rail (56 px; 240 px open). Top to bottom: logo and name; `Menu`, an ordinary item with a blue house icon (icon only when folded), leading to the home screen; search box; `Favoris`; `Récents`; the modules, each with its colour dot; then, at the bottom, `Glossaire`, `Statistiques`, `Réglages`. Choosing a module opens the page last used there, or its first page.
 - **Top bar**, always visible inside a module: the module's pages as a pill bar (ReactBits Pill Nav restyled with tokens, active pill in the module tint). Pages that do not fit collapse into a final `Plus` pill opening a menu. Labels `Hors programme` and `Bonus` appear as a small tag on the pill and in the page header.
-- **Home (`Menu`)**: greeting line (Text Type, once), `Reprendre` card (last page and its last input), module cards (Spotlight Card, module hue), recent pages, a practice summary, links to Glossaire, Statistiques and Réglages.
+- **Home (`Menu`)**: the logo and the name, static; `Reprendre` card (last page, neutral button); module cards (plain, module hue on the icon tile and on the hover border); recent pages; a practice summary; links to Glossaire, Statistiques and Réglages.
 - There is no intermediate module screen and no year filter.
 
 ### 9.2 Colour
@@ -290,19 +290,21 @@ All values live in `design/tokens.css`, which is the authority: the values below
 
 Module hues (solid, used with a 10–14 % tint and a darker text shade derived in tokens): algèbre violet `#7C3AED`, analyse orange `#EA580C`, statistique descriptive green `#16A34A`, probabilités fuchsia `#C026D3`, statistique inférentielle teal `#0D9488`, optimisation amber `#CA8A04`, modèles d'apprentissage rose `#E0457B`. The module hue colours the active pill, the page's main button, step numbers, interactive tokens and the module card. Nothing else.
 
+Main buttons and module tiles use `--accent-solid`, the module hue slightly muted, so that no button is flashy. Clickable values in formulas are a tinted box with no underline; result boxes have no side border. Every clickable element shows the pointer cursor.
+
 Explanation highlight roles, fixed across modules: `pivot` (amber), `target` (blue, the entry or column being eliminated or computed), `changed` (neutral tint, the row or cell just modified), `result` (green), `rejected` (red, a rejection region or an impossible row).
 
 Rules: no hex value outside `tokens.css`; every text and tint pair meets WCAG AA contrast in both themes (checked by a script); semantic colours never replace module hues and vice versa.
 
 ### 9.3 Typography, spacing, shape, motion
 
-- **Type:** Inter Variable for the interface; Source Serif 4 Variable for page titles, the home greeting, module names and large numbers (a textbook voice inside quiet system chrome; proposed at milestone 2, to be confirmed in the gallery); KaTeX fonts for mathematics. Sizes: 12 caption, 13 interface, 15 explanation body (line height 1.6), 17 section heading, 24 page title, 34 home greeting. Weights 400, 500, 600. Tabular numbers in tables.
+- **Type:** Arial for the whole interface, titles included (the author's choice at the milestone 2 review; system font, nothing to bundle); KaTeX fonts for mathematics. Sizes: 12 caption, 13 interface, 15 explanation body (line height 1.6), 17 section heading, 24 page title, 34 home wordmark. Arial has two weights, regular and bold. Tabular numbers in tables.
 - **Spacing:** 4 px grid: 4, 8, 12, 16, 20, 24, 32, 40, 48.
 - **Radius:** 6 small controls, 8 controls, 12 cards and zones, 16 dialogs, full for pills.
 - **Depth:** hairline borders everywhere; shadows only on floating elements (popover, inspector, dialog, toast), two levels.
 - **Icons:** Lucide, 1.5 px stroke, 16 px in controls and 20 px in the sidebar.
 - **Motion:** durations 120 / 180 / 260 ms, one ease-out curve; page change is a 150 ms cross-fade; explanation steps fade in once when computed (Fade Content, staggered, total under 400 ms); nothing ever makes the user wait for an animation; with the system's reduced-motion setting, all motion collapses to instant.
-- **ReactBits, the complete list:** Pill Nav (top bar), Text Type (home greeting and empty-state hints only), Fade Content or Animated Content (step reveal), Stepper (practice), Count Up (statistics), Spotlight Card (module cards). Adding another requires changing this line. Their sources live in `app/src/vendor/react-bits/` with the ReactBits licence notice (MIT + Commons Clause) and are restyled only through tokens.
+- **ReactBits, the complete list:** Pill Nav (top bar; the highlight glides only when a page is chosen, hovering just outlines a pill), Text Type (empty-state hints only), Fade Content (step reveal), Count Up (statistics). The author removed three at the milestone 2 review: the typed home greeting, the glow on module cards (Spotlight Card) and the ReactBits Stepper, which is replaced by our own `PracticeStepper`. Adding another requires changing this line. Their sources live in `app/src/vendor/react-bits/` with the ReactBits licence notice (MIT + Commons Clause) and are restyled only through tokens.
 - **Logo:** option C2: a white Σ with a pale typing cursor on a rounded square, background gradient sky blue `#38BDF8` to deep blue `#1D4ED8`. Master SVG in `desktop/icons/`, exported to `.ico` and `.icns`.
 
 ### 9.4 Page layouts
@@ -310,7 +312,7 @@ Rules: no hex value outside `tokens.css`; every text and tint pair meets WCAG AA
 - **`solver` and `data` pages:** page header (title, labels, favourite star, `Explication` / `Entraînement` switch, `Formulaire` when available, export). Below: input zone on the left, output zone on the right, separated by a draggable divider limited to 280–520 px for the input zone (360 default; 440 default on `data` pages). When the page has a figure, it sits **above the explanation** in the output zone. The inspector floats over the content area only.
 - **`visual` pages:** controls on the left (same limits), canvas on the right at full height, optional readout below the canvas.
 - **Home, Glossaire, Statistiques, Réglages:** a single centred column, 960 px maximum.
-- **Réglages:** theme (clair, sombre, système), default system display (matrice, accolade), rounding (decimals for approximate values: 2 by default, 4 for probabilities), reset local data (with confirmation).
+- **Réglages:** theme (clair, sombre, système), default system display (matrice, accolade), rounding (decimals for approximate values: 2 by default, 4 for probabilities), chart background grid (on by default; the two axes are always drawn), reset local data (with confirmation).
 
 ### 9.5 States
 
@@ -324,7 +326,7 @@ Rules: no hex value outside `tokens.css`; every text and tint pair meets WCAG AA
 
 A first-class deliverable, shown in the gallery route in both themes. Every page is assembled only from it. Controls: Button (primary, secondary, ghost, danger), IconButton, Segmented, Switch, Checkbox, Radio, Select, TextField, NumberField, ExpressionField (with palette and preview), Slider. Mathematical inputs: MatrixInput, VectorInput, DataTableInput (raw series, value–count table, class table, paired data, contingency table), RowOperationField. Mathematical display: InlineMath, MathBlock, MatrixDisplay, SystemDisplay, VariationTable, DataTableDisplay, RuleBox, Callout, ResultBox. Charts: axes, bars, histogram, line, shaded area, box plot, scatter with line, contour, 3D canvas. Navigation and surfaces: Sidebar items, PillNav, SearchBox with results, Card, ModuleCard, Tag, Tooltip, Popover, Dialog, Toast, SideSheet, Inspector, SplitPane, Stepper. Feedback: Skeleton, EmptyState, ErrorState, Progress, Kbd, HistoryPopover, StatTile.
 
-One matrix input and one matrix display exist, used everywhere (v1 had five copies of each).
+One matrix input and one matrix display exist, used everywhere (v1 had five copies of each). The matrix and vector inputs are drawn between parentheses with flat, tightly packed cells; the data table input is a ruled table with a header row. Charts draw both axes as solid lines, an optional background grid, and a readout of the nearest value on hover.
 
 ### 9.7 Window and keyboard
 

@@ -134,21 +134,10 @@
   text-overflow: ellipsis;
 }
 
-.brand {
-  height: var(--control-l);
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: var(--weight-medium);
-  box-shadow: var(--shadow-control);
-}
-
-.brand:hover,
-.brand.itemActive {
-  background: var(--accent-ink);
-}
-
-.brand .itemIcon {
-  color: inherit;
+.menuIcon {
+  display: grid;
+  place-items: center;
+  color: var(--color-brand);
 }
 
 .moduleIcon {
@@ -321,6 +310,15 @@
   min-width: 0;
 }
 
+/* Hovering a pill only outlines it; the highlight moves when a page is chosen. */
+.pillNav :global(.pill-nav__item) {
+  transition: box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.pillNav :global(.pill-nav__item:hover) {
+  box-shadow: inset 0 0 0 var(--hairline) var(--color-border-strong);
+}
+
 .morePill {
   display: inline-flex;
   align-items: center;
@@ -336,7 +334,7 @@
 
 .morePill:hover,
 .morePillOpen {
-  background: var(--color-fill-hover);
+  box-shadow: inset 0 0 0 var(--hairline) var(--color-border-strong);
   color: var(--color-text);
 }
 
@@ -400,13 +398,14 @@
 }
 
 /* ---------- Home ---------- */
-.greeting {
-  min-height: calc(var(--text-display) * var(--line-tight));
-  font-family: var(--font-title);
+.homeBrand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
   font-size: var(--text-display);
   font-weight: var(--weight-semibold);
   line-height: var(--line-tight);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 .resume {
@@ -414,12 +413,6 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-6);
-}
-
-.kicker {
-  font-size: var(--text-caption);
-  font-weight: var(--weight-medium);
-  color: var(--accent-ink);
 }
 
 .resumeTitle {
@@ -441,22 +434,19 @@
   gap: var(--space-4);
 }
 
-.moduleLink {
-  border-radius: var(--radius-xl);
-}
-
 .moduleCard {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  height: 100%;
   padding: var(--space-5);
+  border: var(--hairline) solid var(--color-border);
   border-radius: var(--radius-xl);
-  transition: transform var(--dur-base) var(--ease-out);
+  background: var(--color-surface);
+  transition: border-color var(--dur-fast) var(--ease-out);
 }
 
-.moduleLink:hover .moduleCard {
-  transform: translateY(calc(-1 * var(--space-0)));
+.moduleCard:hover {
+  border-color: var(--accent);
 }
 
 .moduleTile {
@@ -466,7 +456,7 @@
   height: var(--space-10);
   margin-bottom: var(--space-3);
   border-radius: var(--radius-l);
-  background: var(--accent);
+  background: var(--accent-solid);
   color: var(--on-accent);
 }
 

@@ -1,5 +1,5 @@
 // Mathematical display components shared by every explanation.
-import { ArrowDownRight, ArrowUpRight, Info, Lightbulb, Shuffle, TriangleAlert } from "lucide-react";
+import { Info, Lightbulb, Shuffle, TriangleAlert } from "lucide-react";
 import type { ReactNode } from "react";
 import { cx } from "../cx";
 import { InlineMath, tex } from "./tex";
@@ -135,10 +135,13 @@ export function VariationTable({ labels, points, intervals }: VariationTableProp
           const point = at(i);
           const interval = between(i);
           if (interval) {
-            const Arrow = interval.direction === "up" ? ArrowUpRight : ArrowDownRight;
+            const up = interval.direction === "up";
             return (
               <span key={i} className={cx(styles.vCell, styles.vArrow)}>
-                <Arrow aria-hidden />
+                <svg viewBox="0 0 80 48" aria-hidden>
+                  <line x1="6" y1={up ? 42 : 6} x2="74" y2={up ? 6 : 42} />
+                  <polyline points={up ? "66,6 74,6 71,13.5" : "66,42 74,42 71,34.5"} />
+                </svg>
               </span>
             );
           }
@@ -147,7 +150,7 @@ export function VariationTable({ labels, points, intervals }: VariationTableProp
           const high = before === "up" || (before === undefined && after === "down");
           return (
             <span key={i} className={cx(styles.vCell, point?.forbidden && styles.forbidden, high ? styles.vHigh : styles.vLow)}>
-              {point?.value && <InlineMath latex={point.value} />}
+              {point?.value && <InlineMath latex={`\\displaystyle ${point.value}`} />}
             </span>
           );
         })}

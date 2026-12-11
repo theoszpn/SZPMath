@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("home lists the five modules and opens one", async ({ page }) => {
-  const cards = page.locator('main a[data-module]:has(.spotlight-card)');
+  const cards = page.getByTestId("module-card");
   await expect(cards).toHaveCount(5);
   await cards.first().click();
   await expect(page).toHaveURL(/#\/m\/algebre\/calcul-matriciel$/);
@@ -39,8 +39,11 @@ test("search finds a page from the keyboard", async ({ page }) => {
 
 test("Tab folds the sidebar only when nothing has focus; Ctrl+B always does", async ({ page }) => {
   await expect(app(page)).toHaveAttribute("data-sidebar", "open");
-  await page.keyboard.press("Tab");
-  await expect(app(page)).toHaveAttribute("data-sidebar", "rail");
+  // Retried: a freshly loaded page may not have keyboard focus yet.
+  await expect(async () => {
+    if ((await app(page).getAttribute("data-sidebar")) === "open") await page.keyboard.press("Tab");
+    await expect(app(page)).toHaveAttribute("data-sidebar", "rail", { timeout: 500 });
+  }).toPass();
   await page.keyboard.press("Control+b");
   await expect(app(page)).toHaveAttribute("data-sidebar", "open");
   await page.getByPlaceholder("Rechercher").focus();
@@ -117,6 +120,7 @@ test("text colours meet WCAG AA contrast in both themes and every module", async
         probe.appendChild(scope);
         const name = `${theme} ${module || "brand"}`;
         check(`${name} on-accent on accent`, scope, "var(--on-accent)", ["var(--accent)"], 4.5);
+        check(`${name} on-accent on solid accent`, scope, "var(--on-accent)", ["var(--accent-solid)"], 4.5);
         check(`${name} ink on tint`, scope, "var(--accent-ink)", ["var(--color-surface)", "var(--accent-tint-strong)"], 4.5);
         check(`${name} ink on surface`, scope, "var(--accent-ink)", ["var(--color-surface)"], 4.5);
       }

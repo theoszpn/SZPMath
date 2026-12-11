@@ -13,14 +13,14 @@ import { MODULE_ICON } from "./icons";
 import { search, type SearchResult } from "./search";
 import styles from "./Shell.module.css";
 
-function Item(props: { to: string; icon: ReactNode; children: ReactNode; module?: ModuleId; brand?: boolean; end?: boolean; active?: boolean }) {
+function Item(props: { to: string; icon: ReactNode; children: ReactNode; module?: ModuleId; end?: boolean; active?: boolean }) {
   return (
     <NavLink
       to={props.to}
       end={props.end}
       data-module={props.module}
       title={typeof props.children === "string" ? props.children : undefined}
-      className={({ isActive }) => cx(styles.item, props.brand && styles.brand, (props.active ?? isActive) && styles.itemActive)}
+      className={({ isActive }) => cx(styles.item, (props.active ?? isActive) && styles.itemActive)}
     >
       <span className={styles.itemIcon}>{props.icon}</span>
       <span className={styles.itemLabel}>{props.children}</span>
@@ -145,7 +145,7 @@ export function Sidebar() {
         </IconButton>
       </div>
 
-      <Item to="/" end icon={<House aria-hidden />} brand>
+      <Item to="/" end icon={<span className={styles.menuIcon}><House aria-hidden /></span>}>
         {t("shell.menu")}
       </Item>
       <SearchBox folded={!open} onUnfold={() => set({ sidebarOpen: true })} />

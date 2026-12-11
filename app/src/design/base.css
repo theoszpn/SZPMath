@@ -18,7 +18,6 @@ body {
   font-family: var(--font-ui);
   font-size: var(--text-ui);
   line-height: var(--line-ui);
-  font-feature-settings: "cv11", "ss03";
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
 }
@@ -38,8 +37,14 @@ textarea {
   color: inherit;
 }
 
-button {
-  cursor: default;
+button:not(:disabled),
+a,
+select,
+label:has(input:not(:disabled)),
+input[type="range"],
+input[type="checkbox"],
+input[type="radio"] {
+  cursor: pointer;
 }
 
 a {

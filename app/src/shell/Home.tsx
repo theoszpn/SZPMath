@@ -5,9 +5,8 @@ import { StatTile } from "../components/Feedback";
 import { Card } from "../components/Surface";
 import { findPage, moduleTitleKey, pagesOf, pageTitleKey, visibleModules } from "../curriculum/registry";
 import { t } from "../i18n";
-import { resolveTheme, useStore } from "../state/store";
-import SpotlightCard from "../vendor/react-bits/SpotlightCard";
-import TextType from "../vendor/react-bits/TextType";
+import { Logo } from "../components/Logo";
+import { useStore } from "../state/store";
 import { MODULE_ICON } from "./icons";
 import styles from "./Shell.module.css";
 
@@ -19,23 +18,23 @@ function pageFromPath(path: string) {
 export function Home() {
   const recents = useStore((s) => s.recents);
   const lastPage = useStore((s) => s.lastPage);
-  const theme = useStore((s) => resolveTheme(s.theme));
   const navigate = useNavigate();
   const resume = recents[0] ? pageFromPath(recents[0]) : undefined;
-  const greeting = t(new Date().getHours() < 18 ? "home.greeting.morning" : "home.greeting.evening");
 
   return (
     <div className={styles.column}>
-      <TextType as="h1" className={styles.greeting} text={greeting} typingSpeed={28} loop={false} showCursor cursorStyle="bar" hideCursorWhileTyping={false} />
+      <h1 className={styles.homeBrand}>
+        <Logo size={56} />
+        {t("app.name")}
+      </h1>
 
       <Card className={styles.resume} data-module={resume?.module}>
         <div>
-          <p className={styles.kicker}>{t("home.resume")}</p>
           <p className={styles.resumeTitle}>{resume ? t(pageTitleKey(resume)) : t("home.resume.empty")}</p>
           {resume && <p className={styles.muted}>{t(moduleTitleKey(resume.module))}</p>}
         </div>
         {resume && (
-          <Button variant="primary" size="l" icon={<ArrowRight />} onClick={() => navigate(recents[0]!)}>
+          <Button size="l" icon={<ArrowRight />} onClick={() => navigate(recents[0]!)}>
             {t("home.resume")}
           </Button>
         )}
@@ -48,13 +47,11 @@ export function Home() {
           const pages = pagesOf(module.id);
           const target = `/m/${module.id}/${lastPage[module.id] ?? pages[0]?.id}`;
           return (
-            <Link key={module.id} to={target} data-module={module.id} className={styles.moduleLink}>
-              <SpotlightCard className={styles.moduleCard} theme={theme} spotlightColor="var(--accent)" intensity={0.16} borderGlow={0.5} grain={0}>
-                <span className={styles.moduleTile}><Icon aria-hidden /></span>
-                <span className={styles.moduleName}>{t(moduleTitleKey(module.id))}</span>
-                <span className={styles.muted}>{t(`${moduleTitleKey(module.id)}.summary`)}</span>
-                <span className={styles.moduleCount}>{t("home.pages", { count: pages.length })}</span>
-              </SpotlightCard>
+            <Link key={module.id} to={target} data-module={module.id} data-testid="module-card" className={styles.moduleCard}>
+              <span className={styles.moduleTile}><Icon aria-hidden /></span>
+              <span className={styles.moduleName}>{t(moduleTitleKey(module.id))}</span>
+              <span className={styles.muted}>{t(`${moduleTitleKey(module.id)}.summary`)}</span>
+              <span className={styles.moduleCount}>{t("home.pages", { count: pages.length })}</span>
             </Link>
           );
         })}

@@ -12,6 +12,8 @@ interface State {
   theme: Theme;
   systemDisplay: SystemDisplay;
   rounding: { general: number; probability: number };
+  /** Background grid behind charts. */
+  chartGrid: boolean;
   sidebarOpen: boolean;
   favourites: string[];
   recents: string[];
@@ -29,6 +31,7 @@ const DEFAULTS = {
   theme: "light" as Theme,
   systemDisplay: "matrix" as SystemDisplay,
   rounding: { general: 2, probability: 4 },
+  chartGrid: true,
   sidebarOpen: true,
   favourites: [] as string[],
   recents: [] as string[],

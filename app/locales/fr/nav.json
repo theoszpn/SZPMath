@@ -82,8 +82,6 @@
   "page.building.title": "Cette page est en construction",
   "page.building.body": "Elle arrivera dans une prochaine étape de la version 2.",
   "page.divider": "Séparateur entre la saisie et l'explication",
-  "home.greeting.morning": "Bonjour. Que révise-t-on aujourd'hui ?",
-  "home.greeting.evening": "Bonsoir. Que révise-t-on ce soir ?",
   "home.resume": "Reprendre",
   "home.resume.empty": "Choisissez un module pour commencer.",
   "home.modules": "Modules",
@@ -121,5 +119,8 @@
   "settings.about": "SZPMath {{version}}. Moteur de calcul : SymPy {{sympy}}.",
   "home.pages.one": "{{count}} page",
   "settings.rounding.decimals.one": "{{count}} décimale",
-  "shell.search.shortcut": "Ctrl K"
+  "shell.search.shortcut": "Ctrl K",
+  "settings.charts": "Graphiques",
+  "settings.charts.hint": "Les deux axes sont toujours tracés ; la grille de fond aide à lire les valeurs.",
+  "settings.charts.grid": "Afficher la grille"
 }
