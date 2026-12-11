@@ -271,7 +271,7 @@ Direction approved by the author: closer to macOS than to Notion; restrained chr
 
 - **Sidebar**, foldable to an icon rail (56 px; 240 px open). Top to bottom: logo and name; `Menu`, an ordinary item with a blue house icon (icon only when folded), leading to the home screen; search box; `Favoris`; `Récents`; the modules, each with its colour dot; then, at the bottom, `Glossaire`, `Statistiques`, `Réglages`. Choosing a module opens the page last used there, or its first page.
 - **Top bar**, always visible inside a module: the module's pages as a pill bar (ReactBits Pill Nav restyled with tokens, active pill in the module tint). Pages that do not fit collapse into a final `Plus` pill opening a menu. Labels `Hors programme` and `Bonus` appear as a small tag on the pill and in the page header.
-- **Home (`Menu`)**: the logo and the name, static; `Reprendre` card (last page, neutral button); module cards (plain, module hue on the icon tile and on the hover border); recent pages; a practice summary; links to Glossaire, Statistiques and Réglages.
+- **Home (`Menu`)**: the logo and the name, static; `Reprendre` card (last page, neutral button); module cards (no glow; they grow by a couple of pixels on hover, with the module hue on the icon tile and the hover border); recent pages; a practice summary; links to Glossaire, Statistiques and Réglages.
 - There is no intermediate module screen and no year filter.
 
 ### 9.2 Colour
