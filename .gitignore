@@ -35,3 +35,21 @@ reference/fixtures/
 node_modules/
 release/
 .vite/
+
+# --- GENERATED ENGINE ASSETS (npm run setup) ---
+app/public/pyodide/
+app/public/py/
+
+# --- PYTHON DEV ENV ---
+core/.venv/
+.pytest_cache/
+.hypothesis/
+
+# --- TEST OUTPUT ---
+e2e/test-results/
+e2e/playwright-report/
+desktop/dist/
+desktop/release/
+app/dist/
+.cache/
+e2e/measurements/

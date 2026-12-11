@@ -1,0 +1,69 @@
+.page {
+  max-width: var(--layout-column);
+  margin: var(--space-8) auto;
+  padding: 0 var(--space-6);
+}
+
+.title {
+  font-size: var(--text-title);
+  font-weight: 600;
+  margin: 0 0 var(--space-2);
+}
+
+.status {
+  font-size: var(--text-ui);
+  color: var(--color-text-secondary);
+}
+
+.status[data-state="failed"] {
+  color: var(--color-danger);
+  white-space: pre-wrap;
+}
+
+.button {
+  margin: var(--space-4) 0;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  font: inherit;
+  font-size: var(--text-ui);
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity var(--motion-fast) var(--ease-out);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-4) var(--space-6);
+}
+
+.result {
+  font-weight: 600;
+  color: var(--color-success);
+}
+
+.value,
+.card [data-v] {
+  cursor: pointer;
+  border-radius: var(--space-1);
+  background: var(--color-tint);
+  padding: 0 var(--space-1);
+}
+
+.provenance {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-float);
+  font-size: var(--text-ui);
+}

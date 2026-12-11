@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [v2]
+  pull_request:
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run --project core pytest core/tests -q
+
+  app:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: astral-sh/setup-uv@v6
+      - run: npm ci
+      - run: npm run setup
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run pack -w desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - run: npx playwright install chromium webkit
+        working-directory: e2e
+      - run: npm run e2e:desktop
+      - run: npm run e2e:web
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-${{ matrix.os }}
+          path: |
+            e2e/test-results
+            e2e/measurements

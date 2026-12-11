@@ -38,7 +38,23 @@ SZPMath is an offline desktop app (Windows and macOS) that helps students learn 
 
 ## Commands
 
-To be filled in at M1 and kept current (setup, dev, core tests, UI tests, end-to-end tests, lints, package).
+Run from the repository root.
+
+| Command | What it does |
+|---|---|
+| `npm install` then `npm run setup` | Install dependencies; vendor Pyodide and build the bytecode archives (`app/public/pyodide`, `app/public/py`). Needed once, and again when Pyodide or SymPy versions change |
+| `npm run core:test` | Core tests, natively (pytest through uv) |
+| `npm run core:build` | Rebuild `core.zip` after changing Python code (also run by `dev` and `build`) |
+| `npm run typecheck` | TypeScript, app and desktop |
+| `npm run test` | Core tests and type check |
+| `npm run dev` | Web app in the browser with hot reload |
+| `npm run build` | Production web build in `app/dist` |
+| `npm run pack -w desktop` | Package the desktop app unpacked (`desktop/release/win-unpacked`); needs a fresh `npm run build` |
+| `npm run dist -w desktop` | Build the installer |
+| `npm run e2e:desktop` | End-to-end tests against the **packaged** app (run `build` and `pack` first) |
+| `npm run e2e:web` | End-to-end tests of the web build in Chromium and WebKit |
+
+Notes: npm 12 blocks install scripts by default, which is fine for this project. Playwright empties `e2e/test-results` at each run; measurements go to `e2e/measurements`. The desktop shell refuses every request that is not `app://`, and tests assert that none was attempted.
 
 ## How to add a page
 

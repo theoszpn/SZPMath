@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Trace (protocol version 1, milestone 1 subset)",
+  "type": "object",
+  "required": ["page", "input", "blocks", "steps", "values", "conclusion", "questions", "figures", "concepts"],
+  "properties": {
+    "page": {"type": "string"},
+    "input": {"type": "object"},
+    "blocks": {"type": "array", "items": {"$ref": "#/$defs/block"}},
+    "steps": {"type": "array", "items": {"$ref": "#/$defs/step"}},
+    "values": {"type": "object", "additionalProperties": {"$ref": "#/$defs/value"}},
+    "conclusion": {"$ref": "#/$defs/block"},
+    "questions": {"type": "array"},
+    "figures": {"type": "object"},
+    "concepts": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "token": {
+      "type": "object",
+      "required": ["type"],
+      "oneOf": [
+        {"properties": {"type": {"const": "text"}, "key": {"type": "string"}, "params": {"type": "object"}}, "required": ["key"]},
+        {"properties": {"type": {"const": "value"}, "valueId": {"type": "string"}}, "required": ["valueId"]},
+        {"properties": {"type": {"const": "concept"}, "conceptId": {"type": "string"}}, "required": ["conceptId"]},
+        {"properties": {"type": {"const": "math"}, "latex": {"type": "string"}}, "required": ["latex"]}
+      ]
+    },
+    "block": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {"enum": ["paragraph", "math", "matrix", "system", "table", "variation-table", "figure", "callout", "result", "rule"]},
+        "tokens": {"type": "array", "items": {"$ref": "#/$defs/token"}}
+      }
+    },
+    "step": {
+      "type": "object",
+      "required": ["id", "kind", "parentId", "children", "blocks", "values", "concepts"],
+      "properties": {
+        "id": {"type": "string"},
+        "kind": {"type": "string", "pattern": "^[a-z0-9-]+\\.[a-z0-9_]+$"},
+        "parentId": {"type": ["string", "null"]},
+        "children": {"type": "array", "items": {"type": "string"}},
+        "blocks": {"type": "array", "items": {"$ref": "#/$defs/block"}},
+        "values": {"type": "array", "items": {"type": "string"}},
+        "concepts": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "value": {
+      "type": "object",
+      "required": ["id", "latex", "exact", "role", "producedBy", "concepts"],
+      "properties": {
+        "id": {"type": "string"},
+        "latex": {"type": "string"},
+        "exact": {"type": "string"},
+        "approx": {"type": "string"},
+        "role": {"type": "string"},
+        "producedBy": {"type": ["string", "null"]},
+        "concepts": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

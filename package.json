@@ -1,0 +1,26 @@
+{
+  "name": "szpmath",
+  "version": "2.0.0-dev",
+  "private": true,
+  "description": "SZPMath: inspectable, practisable step-by-step mathematics for students",
+  "license": "MIT",
+  "workspaces": [
+    "app",
+    "desktop",
+    "e2e"
+  ],
+  "scripts": {
+    "setup": "node scripts/fetch-python-deps.mjs && uv run --project core python scripts/build_engine_assets.py deps core",
+    "core:build": "uv run --project core python scripts/build_engine_assets.py core",
+    "core:test": "uv run --project core pytest core/tests -q",
+    "dev": "npm run core:build && npm run dev -w app",
+    "build": "npm run core:build && npm run build -w app",
+    "typecheck": "npm run typecheck -w app && npm run typecheck -w desktop",
+    "desktop:pack": "npm run build && npm run pack -w desktop",
+    "desktop:dist": "npm run build && npm run dist -w desktop",
+    "e2e:desktop": "npm run test:desktop -w e2e",
+    "e2e:web": "npm run test:web -w e2e",
+    "test": "npm run core:test && npm run typecheck",
+    "e2e": "npm run e2e:desktop && npm run e2e:web"
+  }
+}

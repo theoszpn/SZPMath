@@ -113,7 +113,7 @@ Every choice was re-evaluated for this build. Hard constraints: exact rational a
 
 | Layer | Choice |
 |---|---|
-| Mathematical core | Python 3.13 + SymPy (with mpmath), package `szpmath_core`, running under **Pyodide** in a **Web Worker** |
+| Mathematical core | Python 3.14 + SymPy 1.14 (with mpmath 1.3), package `szpmath_core`, running under **Pyodide 314** in a **Web Worker** |
 | Interface | **React 19 + TypeScript (strict) + Vite** |
 | Styling | CSS Modules over design tokens (CSS custom properties) |
 | Math rendering | KaTeX, fonts bundled |
@@ -124,19 +124,20 @@ Every choice was re-evaluated for this build. Hard constraints: exact rational a
 | Storage | IndexedDB behind one storage interface |
 | Desktop shell | **Electron**, packaged with electron-builder (Windows NSIS per-user installer; macOS dmg for arm64 and x64) |
 | Tests | pytest + hypothesis (core, native); Vitest (UI); Playwright (end to end, driving the packaged Electron app and the web build) |
-| Package management | npm workspaces; `uv` for the Python dev environment |
+| Package management | npm workspaces; `uv` for the Python dev environment (Python 3.14, pinned) |
 
 Why:
 
 - **SymPy must run in the shipped product**, and the web version must reuse it. Pyodide gives one runtime for desktop and web, with no second process to build, ship and supervise. The worker boundary enforces §3 structurally.
 - **No SciPy.** Normal, Student, khi-deux and Fisher distribution functions and quantiles are implemented in the core on mpmath special functions. SciPy under Pyodide would add tens of megabytes and seconds of load time. SciPy is a dev-only dependency used to cross-check these functions in native tests.
 - **TypeScript** because nobody will read the code: the compiler is the reviewer, especially for the engine protocol and the trace types.
-- **Electron instead of Tauri** (a change from the earlier spec). Classmates use Windows and Mac; the build machine is Windows and nothing can be checked visually on a Mac. Electron renders with the same Chromium on both, Playwright can drive the real packaged app for acceptance checks, and no extra toolchain is needed. The cost is a larger download (roughly 100–130 MB).
+- **Electron instead of Tauri** (a change from the earlier spec). Classmates use Windows and Mac; the build machine is Windows and nothing can be checked visually on a Mac. Electron renders with the same Chromium on both, Playwright can drive the real packaged app for acceptance checks, and no extra toolchain is needed. The cost is a larger download (128 MB installer measured at milestone 1).
 - **Function plotting in the UI, not the worker.** The core serialises expressions as a JSON tree; a small TypeScript evaluator samples them. No `eval`, and sliders stay smooth.
 
 Binding requirements:
 
-- **Everything is bundled.** Pyodide runtime, the SymPy and mpmath wheels (pinned versions, fetched once by `scripts/fetch-python-deps` at setup and vendored into the app assets), `szpmath_core`, fonts. At run time the app makes no network request except the optional update check (§8.11).
+- **Everything is bundled.** Pyodide runtime, SymPy and mpmath (pinned versions, fetched once at setup), `szpmath_core`, fonts. At run time the app makes no network request except the optional update check (§8.11).
+- **Python code ships as precompiled bytecode archives** (`deps.zip`, `core.zip`), imported in place with zipimport. This cut engine start-up from about 13 s to under 4 s at milestone 1. The bytecode must be built by the same Python minor version as Pyodide's interpreter; `scripts/build_engine_assets.py` refuses to run otherwise, and `core/.python-version` pins it.
 - **The app is served from a custom `app://` protocol in Electron**, not `file://`, so WebAssembly streaming, module workers and fetch behave as on the web.
 - **The shell never waits for the engine.** Navigation renders immediately; the engine warms up in the background; pages show an engine-loading state until it is ready.
 - **Electron security defaults:** context isolation on, node integration off, a strict Content Security Policy, a minimal preload API (`platform` functions only).

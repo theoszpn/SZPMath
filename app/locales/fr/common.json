@@ -1,0 +1,19 @@
+{
+  "app.name": "SZPMath",
+  "engine.status.loading": "Chargement du moteur de calcul…",
+  "engine.status.ready": "Moteur de calcul prêt",
+  "engine.status.failed": "Le moteur de calcul n'a pas pu démarrer",
+  "engine.error.internal": "Une erreur interne est survenue. Réessayez.",
+  "input.error.not_a_number": "Cette valeur n'est pas un nombre.",
+  "input.error.not_square": "Le système doit avoir autant d'équations que d'inconnues.",
+  "spike.title": "Essai du moteur",
+  "spike.action.solve": "Résoudre",
+  "spike.intro": "On considère le système suivant, écrit sous forme de matrice augmentée.",
+  "spike.step.determinant": "Le déterminant de la matrice du système vaut",
+  "spike.step.solution": "Le déterminant est non nul, donc le système admet une unique solution :",
+  "spike.conclusion.unique": "Le système admet une unique solution.",
+  "spike.conclusion.not_cramer": "Le déterminant est nul : le système n'est pas de Cramer.",
+  "spike.provenance.title": "D'où vient cette valeur ?",
+  "spike.provenance.body": "Valeur {{latex}} produite à l'étape {{step}}.",
+  "spike.timing": "Moteur prêt en {{ready}} ms, résolution en {{solve}} ms."
+}
