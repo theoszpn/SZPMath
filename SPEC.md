@@ -505,6 +505,8 @@ Acceptance: all lints green; Playwright screenshots of the gallery and the shell
 Trace model and schema, Gauss solver with every step kind, explanation renderer, both displays, inspector with navigation stack, practice mode with decomposition and alternative-answer handling, generator, glossary entries, formula sheet mechanism, history, typed copy and paste, export, statistics recording.
 Acceptance: §13 complete for the page; original test systems covering unique solution, one and two free unknowns, incompatible, column skip, symbolic entry, each branch of the pivot rule; practice accepts a valid non-reference row operation and continues from the student's matrix; export produces a full-derivation PDF and PNG; a written "how to add a page" checklist in `CLAUDE.md` refined from the experience.
 
+**Order after M5 (changed by the author on 2026-12-11):** the two year-2 modules are built before M6: **MO — Optimisation** (`modelisation`, `sans-contrainte`, `descente-gradient-2d`, `programmation-lineaire`, `prix-fictifs`, `lagrange`), then **MA — Modèles d'apprentissage** (its nine pages). Their page specifications are added to §12 when each module is designed. Same acceptance as M4–M10. Then M6 to M11 as below.
+
 **M4 — Algèbre A:** `calcul-matriciel`, `determinant`, `inverse`, `cramer`.
 **M5 — Algèbre B:** `sous-espaces`, `familles-vecteurs`, `applications-lineaires`, `diagonalisation`, `transformations`.
 **M6 — Analyse A:** `traceur`, `derivation`, `etude-fonction`, `convexite`, `integrales`.

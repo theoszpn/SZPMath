@@ -29,6 +29,7 @@ SZPMath is an offline desktop app (Windows and macOS) that helps students learn 
 ## Process rules
 
 - **Models:** never above Fable 5.2 at high effort, for the main session or any subagent. Use a cheaper model for subagents building pages from the template; keep the main session for architecture, the shell, the template page and reviews.
+- **Sessions and tokens (author's request, 2026-12-11):** one fresh session per milestone or half-milestone; never keep working in a very long session. The strongest model is only for designing what a module's pages share; page batches, their review and their fixes run on a cheaper model. Look at one screenshot per page at most: the tests carry the review, and the author does the visual review himself in the Browser pane. Run the full suites once, at the end of a milestone.
 - **Tokens:** be economical. Prefer text assertions to screenshots; view images only for visual judgments; do not re-read files just written; give subagents the exact sections they need.
 - **Milestones** (SPEC §14) end with all checks green, `PROGRESS.md` updated, a commit and a push to `origin v2`.
 - **M1 is a hard stop if it fails. M2 ends with a planned stop:** show the gallery and wait for the author's approval before building any page.

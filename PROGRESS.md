@@ -4,8 +4,17 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 
 ## Now
 
-- **Current milestone:** M6 — Analyse A (`traceur`, `derivation`, `etude-fonction`, `convexite`, `integrales`). Not started.
-- **Next action:** read SPEC §11.3 and §12.2 and the digest `annee-1-calcul-differentiel.md`; decide the shared layer first (expression input is ready; new blocks `table` and `variation-table`, a function plot shown above the explanation, shared methods for derivatives and sign tables); build `traceur` (a `visual` page, on the function-plot canvas) in the main session; delegate the solver pages as in M4 and M5.
+**Order changed by the author on 2026-12-11:** the year-2 modules come before the rest of year 1, because the class has exams on them. Optimisation first, then Modèles d'apprentissage, then M6 to M10. Token budget is tight: follow the "Sessions and tokens" rules in `CLAUDE.md`.
+
+- **Current milestone:** MO — Optimisation (year 2): `modelisation`, `sans-contrainte`, `descente-gradient-2d`, `programmation-lineaire`, `prix-fictifs`, `lagrange`. Not started. These pages are declared with `later(...)` in `app/src/curriculum/registry.ts` and have no entry in SPEC §12 yet.
+- **Session A (design; the only part that needs the strongest model; keep it short):**
+  1. Read from `reference/digests/annee-2-optimisation-sous-contrainte.md` only: §1, the "Methods, step by step" and "Notation and conventions" sections of each chapter (2.2, 2.4, 3.2, 3.4, 4.2, 4.4, 5.2, 5.4) and §7 (exam format). The exam decides what matters most.
+  2. Write SPEC §12.6 (one entry per page: what the student gives, what is explained, the checkpoints) and complete §11.6 (conventions). Ask the author at most one message of questions, only where the course leaves a real choice.
+  3. Build what the pages share, and nothing else: constraints and objective typed as expressions in several variables (`parse_expression` and `parse_equation` exist; inequalities are new), partial derivatives, gradient and Hessian explained as steps (a shared method in `core/szpmath_core/methods/`), a plot of the plane with lines, a shaded feasible region, level curves and points (extend `components/charts/`), and a `table` block if a page needs one.
+  4. Move the six pages into scope in the registry (the module appears in the sidebar and on the home page), build ONE page completely as the model of the module (the one the exam weighs most), with its tests.
+  5. Write in this file, for each remaining page, the few lines a brief needs (input shape, trace design, checkpoints). Commit, push, stop.
+- **Session B (cheaper model):** the remaining pages, one subagent each, as described under "How M4 was built"; then MA (Modèles d'apprentissage) the same way.
+- **Later, in this order:** M6 to M10 (year 1), M11. Backlog after the exams: restyle `transformations` (dark canvas in both themes, faint original grid under a bright transformed grid, one fixed colour per basis vector shared with the matrix columns, the unit square filled with its area written inside, autoplay when the matrix changes; then dragging the basis vectors; a real 3D engine only if the restyled 3D still disappoints).
 - **Waiting on the author:** nothing.
 
 ## Milestones
@@ -18,7 +27,9 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 | M3 `pivot-gauss` template | done 2026-12-11 | Page complete with practice, inspector, glossary, formula sheet, history, export; 58 core tests, 10 unit tests, 12 web tests per browser, packaged-app test with export |
 | M4 Algèbre A | done 2026-12-11 | Four pages; shared matrix layer, determinant method, `SolverPage`; 195 core tests, 20 new web tests per browser |
 | M5 Algèbre B | done 2026-12-11 | Five pages (one visual, with the 2D/3D scene); Gauss reuse; 405 core tests, about 45 new web tests per browser |
-| M6 Analyse A | not started | |
+| MO Optimisation (year 2) | next | inserted before M6 on 2026-12-11 |
+| MA Modèles d'apprentissage (year 2) | after MO | |
+| M6 Analyse A | not started | after the year-2 modules |
 | M7 Analyse B | not started | |
 | M8 Statistique descriptive | not started | |
 | M9 Probabilités | not started | |
