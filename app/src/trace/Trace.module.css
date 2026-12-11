@@ -217,3 +217,65 @@
   font-size: var(--text-title);
   font-weight: var(--weight-semibold);
 }
+
+/* ---------- A line of matrices and notation ---------- */
+.matrices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  max-width: 100%;
+}
+
+/* ---------- A titled child step, folded or open ---------- */
+.substep {
+  margin: var(--space-2) 0;
+  border-left: var(--stroke-icon) solid var(--color-border);
+}
+
+.substepTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-ui);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  list-style: none;
+}
+
+.substepTitle::-webkit-details-marker {
+  display: none;
+}
+
+.substepTitle::before {
+  content: "";
+  flex: none;
+  width: var(--space-2);
+  height: var(--space-2);
+  border-right: var(--stroke-icon) solid currentColor;
+  border-bottom: var(--stroke-icon) solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.substep[open] > .substepTitle::before {
+  transform: rotate(45deg);
+}
+
+.substepTitle:hover {
+  background: var(--color-fill-hover);
+  color: var(--color-text);
+}
+
+.substepBody {
+  padding: var(--space-1) var(--space-4) var(--space-2);
+}
+
+@media print {
+  .substepTitle::before {
+    display: none;
+  }
+}

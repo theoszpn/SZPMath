@@ -70,6 +70,8 @@ class Step:
         self.values: list[str] = []
         self.concepts: list[str] = []
         self.title: dict | None = None
+        # A titled child is shown inside its parent; `collapsed` folds it until the reader opens it.
+        self.collapsed = False
         self.data: dict = {}
 
     def add(self, *blocks: dict) -> Step:
@@ -79,6 +81,13 @@ class Step:
     def value(self, expr: Any, role: str, derivation: str | None = None, concepts: tuple[str, ...] = ()) -> str:
         """A value produced by this step. `derivation` is the LaTeX of its own computation."""
         return self.trace.value(expr, role, produced_by=self.id, derivation=derivation, concepts=concepts)
+
+    def concept(self, *concept_ids: str) -> Step:
+        """Attaches glossary concepts to this step, once each (checked by lint-concepts)."""
+        for concept_id in concept_ids:
+            if concept_id not in self.concepts:
+                self.concepts.append(concept_id)
+        return self
 
     def child(self, kind: str) -> Step:
         return self.trace.step(kind, phase=self.phase, parent=self)
@@ -96,6 +105,8 @@ class Step:
         }
         if self.title:
             out["title"] = self.title
+        if self.collapsed:
+            out["collapsed"] = True
         if self.data:
             out["data"] = self.data
         return out

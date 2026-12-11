@@ -48,7 +48,7 @@ const later = (module: ModuleId, id: string, extra: Partial<PageEntry> = {}): Pa
 export const PAGES: PageEntry[] = [
   page("algebre", "calcul-matriciel"),
   page("algebre", "pivot-gauss", { ready: true }),
-  page("algebre", "determinant"),
+  page("algebre", "determinant", { ready: true }),
   page("algebre", "inverse"),
   page("algebre", "cramer"),
   page("algebre", "sous-espaces"),

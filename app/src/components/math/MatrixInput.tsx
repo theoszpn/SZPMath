@@ -33,6 +33,8 @@ export interface MatrixInputProps {
   /** LaTeX above the columns. */
   colHeads?: string[];
   resizable?: boolean;
+  /** Keeps as many coefficient columns as rows. */
+  square?: boolean;
   minRows?: number;
   maxRows?: number;
   minCols?: number;
@@ -72,14 +74,14 @@ function SizeField(props: { label: string; value: number; limits: [number, numbe
 }
 
 /** The size of a matrix: a small button showing it, opening a grid to click and fields to type. */
-function SizePicker(props: { rows: number; cols: number; rowLimits: [number, number]; colLimits?: [number, number] | undefined; onChange: (rows: number, cols: number) => void }) {
+function SizePicker(props: { rows: number; cols: number; rowLimits: [number, number]; colLimits?: [number, number] | undefined; square?: boolean; onChange: (rows: number, cols: number) => void }) {
   const [open, setOpen] = useState(false);
   const [hover, setHover] = useState<[number, number]>();
   const anchor = useRef<HTMLButtonElement>(null);
   const maxRows = props.rowLimits[1];
   const maxCols = props.colLimits?.[1] ?? 1;
   const [shownRows, shownCols] = hover ?? [props.rows, props.cols];
-  const text = props.colLimits ? t("ui.matrix.size", { rows: props.rows, cols: props.cols }) : String(props.rows);
+  const text = props.colLimits || props.square ? t("ui.matrix.size", { rows: props.rows, cols: props.square ? props.rows : props.cols }) : String(props.rows);
   return (
     <>
       <button ref={anchor} type="button" className={cx(styles.sizeButton, open && styles.sizeButtonOpen)} aria-label={t("ui.matrix.resize")} title={t("ui.matrix.resize")} onClick={() => setOpen(!open)}>
@@ -121,7 +123,7 @@ function resize(value: string[][], rows: number, cols: number): string[][] {
   return Array.from({ length: rows }, (_, r) => Array.from({ length: cols }, (_, c) => value[r]?.[c] ?? ""));
 }
 
-export function MatrixInput({ value, onChange, augmented = 0, colHeads, resizable = true, minRows = 1, maxRows = 6, minCols = 1, maxCols = 7, invalid, label }: MatrixInputProps) {
+export function MatrixInput({ value, onChange, augmented = 0, colHeads, resizable = true, square = false, minRows = 1, maxRows = 6, minCols = 1, maxCols = 7, invalid, label }: MatrixInputProps) {
   const rows = value.length;
   const cols = value[0]?.length ?? 0;
   const split = augmented > 0 ? cols - augmented : -1;
@@ -131,7 +133,7 @@ export function MatrixInput({ value, onChange, augmented = 0, colHeads, resizabl
     gridTemplateColumns: split > 0 ? `repeat(${split}, var(--cell)) var(--space-2) repeat(${augmented}, var(--cell))` : `repeat(${cols}, var(--cell))`,
   };
   const column = (c: number) => (split > 0 && c >= split ? c + 2 : c + 1);
-  const fixedCols = minCols === maxCols;
+  const fixedCols = square || minCols === maxCols;
 
   const setCell = (r: number, c: number, text: string) => onChange(value.map((row, i) => (i === r ? row.map((cell, j) => (j === c ? text : cell)) : row)));
   const focus = (r: number, c: number) => grid.current?.querySelector<HTMLInputElement>(`[data-cell="${r},${c}"]`)?.focus();
@@ -203,9 +205,11 @@ export function MatrixInput({ value, onChange, augmented = 0, colHeads, resizabl
           cols={cols - augmented}
           rowLimits={[minRows, maxRows]}
           colLimits={fixedCols ? undefined : [minCols, maxCols - augmented]}
-          onChange={(nextRows, nextCols) => {
+          square={square}
+          onChange={(nextRows, pickedCols) => {
             // Coefficient columns are added or removed before the right-hand sides.
             const body = cols - augmented;
+            const nextCols = square ? nextRows : pickedCols;
             onChange(
               Array.from({ length: nextRows }, (_, r) => [
                 ...Array.from({ length: nextCols }, (_, c) => (c < body ? (value[r]?.[c] ?? "") : "")),

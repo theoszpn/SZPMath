@@ -4,8 +4,9 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 
 ## Now
 
-- **Current milestone:** M4 — Algèbre A (`calcul-matriciel`, `determinant`, `inverse`, `cramer`). Not started.
-- **Next action:** build the four M4 pages from the template, following "How to add a page" in `CLAUDE.md`. They share matrix inputs and several concepts (déterminant, matrice inversible): write the shared glossary entries and any missing block type (`matrix`, see SPEC §6.3) in the main session first, then the pages.
+- **Current milestone:** M4 — Algèbre A (`calcul-matriciel`, `determinant`, `inverse`, `cramer`), in progress.
+- **Done in M4:** the shared layer for matrix pages (`matrices` block, foldable child steps, `Grid`, `parse_matrix`, the shared determinant method `core/szpmath_core/methods/determinant.py`, shared glossary entries in `algebre.matrices.json`, `SolverPage` and `MatrixField`); the `determinant` page, complete.
+- **Next action:** `calcul-matriciel`, `inverse`, `cramer` (one subagent each, from "How to add a page" in `CLAUDE.md`), then review each, run every check, capture `docs/pages/`, commit and push.
 - **Waiting on the author:** nothing.
 
 ## Milestones
@@ -16,7 +17,7 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 | M1 Risk spike (hard stop if it fails) | done 2026-12-11 | All acceptance criteria met; see Measurements |
 | M2 Shell and design system (planned stop for approval) | done 2026-12-11, design approved by the author | Tokens, 50 shared components, shell, gallery, lints, 18 web tests, desktop offline test |
 | M3 `pivot-gauss` template | done 2026-12-11 | Page complete with practice, inspector, glossary, formula sheet, history, export; 58 core tests, 10 unit tests, 12 web tests per browser, packaged-app test with export |
-| M4 Algèbre A | not started | |
+| M4 Algèbre A | in progress | shared matrix layer and `determinant` done |
 | M5 Algèbre B | not started | |
 | M6 Analyse A | not started | |
 | M7 Analyse B | not started | |
@@ -33,7 +34,7 @@ Status: `—` not started, `core` solver done, `ui` page done, `done` contract a
 |---|---|---|
 | algebre | calcul-matriciel | — |
 | algebre | pivot-gauss | done |
-| algebre | determinant | — |
+| algebre | determinant | done |
 | algebre | inverse | — |
 | algebre | cramer | — |
 | algebre | sous-espaces | — |
@@ -118,6 +119,9 @@ Windows 11; Node 24.20, npm 12; uv 0.12; Python 3.14 (matches Pyodide 314, pinne
 
 ## Deviations and decisions log
 
+- 2026-12-11 (M4): the generic wiring of a page moved out of the Gauss page into `app/src/pages/SolverPage.tsx` and `MatrixField.tsx`; a page is now one `SolverPage` with its fields. The Gauss page was rebuilt on it (same tests, all green).
+- 2026-12-11 (M4): minors are titled child steps shown under the expansion as foldable details (open for the minors of the matrix asked, folded for minors of minors), and each minor's value opens the inspector on its own computation. This is how "every minor is a child step" (SPEC §11.2) is shown.
+- 2026-12-11 (M4): before expanding, one operation is used only with an integer factor (`L2 <- L2 - 2L1`), never a fraction: its purpose is to save work. Formula lines of an explanation are left-aligned, like a written solution.
 - 2026-12-11 (author, after seeing the Gauss page): the module colour is kept only on the home page, in the sidebar and in the top bar. Page content uses the brand blue in every module (`data-accent="brand"` on the content area in `shell/App.tsx`); SPEC §9.2 updated.
 - 2026-12-11 (M3): sentences are an i18n key with typed parameters, and the French template carries the placeholders and the glossary links (`[[text|concept]]`). This replaces the token lists first described in SPEC §6.3 and keeps word order in the locale. SPEC §6 was rewritten to match what is built (no `detail` request: traces are computed whole).
 - 2026-12-11 (M3): a question that decomposes is worked through with a guide the page provides (for Gauss: one row operation at a time, any valid operation accepted, with a note when the course method would do otherwise), instead of a generic list of sub-questions.

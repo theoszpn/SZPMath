@@ -31,14 +31,14 @@ export interface PracticeProps {
   context: unknown;
   statement: ReactNode;
   /** Shape of a matrix answer. */
-  matrixShape?: { rows: number; cols: number; augmented: number; colHeads: string[] };
+  matrixShape?: { rows: number; cols: number; augmented?: number; colHeads?: string[] };
   /** Step-by-step help for a question that `decomposes`. */
   guide?: (props: GuideProps) => ReactNode;
   onShowExplanation: () => void;
   footer?: ReactNode;
 }
 
-type Answer = { matrix?: string[][]; selected?: string[]; choice?: string; values?: Record<string, string> };
+type Answer = { matrix?: string[][]; selected?: string[]; choice?: string; values?: Record<string, string>; value?: string };
 interface Progress {
   answer: Answer;
   verdict?: Verdict;
@@ -54,6 +54,11 @@ interface Progress {
 const TONE = { correct: "success", "valid-alternative": "success", incorrect: "danger" } as const;
 
 function AnswerInput({ question, answer, onChange, shape, wrong }: { question: Question; answer: Answer; onChange: (answer: Answer) => void; shape: PracticeProps["matrixShape"]; wrong: string[] }) {
+  // A question may give the size of its own matrix answer; otherwise the page's shape applies.
+  if (question.shape) shape = { ...question.shape };
+  if (question.answerType === "expression" || question.answerType === "number") {
+    return <TextField mono value={answer.value ?? ""} invalid={wrong.length > 0} aria-label={t("practice.answer.single")} onChange={(value) => onChange({ value })} />;
+  }
   if (question.answerType === "matrix" && shape) {
     const value = answer.matrix ?? Array.from({ length: shape.rows }, () => Array.from({ length: shape.cols }, () => ""));
     return <MatrixInput label={t("practice.answer.matrix")} value={value} onChange={(matrix) => onChange({ matrix })} augmented={shape.augmented} colHeads={shape.colHeads} resizable={false} />;

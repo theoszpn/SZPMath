@@ -1,7 +1,7 @@
 // The main renderer of a trace: the whole derivation, top to bottom (SPEC §8.1).
 // It maps blocks to shared components and contains no mathematics.
 import { Callout, MatrixDisplay, ResultBox, RuleBox, SystemDisplay } from "../components/math/Display";
-import { MathBlock } from "../components/math/tex";
+import { InlineMath, MathBlock } from "../components/math/tex";
 import { Tag } from "../components/Surface";
 import type { Block, Step, Trace } from "../engine/protocol";
 import { t } from "../i18n";
@@ -20,7 +20,8 @@ export function BlockView({ block }: { block: Block }) {
         </p>
       );
     case "math":
-      return <MathBlock latex={block.latex} onValueClick={onValue ? (id) => onValue(id) : undefined} />;
+      // Left-aligned, like the lines of a written solution.
+      return <MathBlock latex={block.latex} align="start" onValueClick={onValue ? (id) => onValue(id) : undefined} />;
     case "callout":
       return (
         <Callout tone={block.tone === "hors-programme" ? "remark" : block.tone}>
@@ -40,6 +41,33 @@ export function BlockView({ block }: { block: Block }) {
       );
     case "rule":
       return <RuleBox name={t(block.nameKey)} latex={block.latex} />;
+    case "matrices":
+      return (
+        <div className={styles.matrices}>
+          {block.items.map((item, i) =>
+            item.kind === "latex" ? (
+              <InlineMath key={i} latex={item.latex} onValueClick={onValue ? (id) => onValue(id) : undefined} />
+            ) : (
+              <MatrixDisplay
+                key={i}
+                rows={item.rows}
+                delimiter={item.delimiter}
+                augmented={item.augmented}
+                highlight={item.highlight}
+                size={compact ? "s" : "m"}
+                onCellClick={
+                  onValue && item.cellValues
+                    ? (row, col) => {
+                        const id = item.cellValues?.[row]?.[col];
+                        if (id) onValue(id);
+                      }
+                    : undefined
+                }
+              />
+            ),
+          )}
+        </div>
+      );
     case "system":
       if (display === "brace") return <SystemDisplay rows={block.brace.rows} labels={block.brace.labels} />;
       return (
@@ -63,6 +91,29 @@ export function BlockView({ block }: { block: Block }) {
   }
 }
 
+/** What a step shows: its blocks, then its titled children, each folded or open as the solver decided. */
+export function StepBody({ step }: { step: Step }) {
+  const { trace } = useTrace();
+  const children = trace ? step.children.map((id) => trace.steps.find((s) => s.id === id)).filter((child): child is Step => Boolean(child?.title)) : [];
+  return (
+    <>
+      {step.blocks.map((block, i) => (
+        <BlockView key={i} block={block} />
+      ))}
+      {children.map((child) => (
+        <details key={child.id} className={styles.substep} open={!child.collapsed} data-step={child.id} data-kind={child.kind}>
+          <summary className={styles.substepTitle}>
+            <span>{child.title && <RichText text={child.title} />}</span>
+          </summary>
+          <div className={styles.substepBody}>
+            <StepBody step={child} />
+          </div>
+        </details>
+      ))}
+    </>
+  );
+}
+
 export function StepView({ step, number }: { step: Step; number?: number }) {
   return (
     <section className={styles.step} data-step={step.id} data-kind={step.kind}>
@@ -74,9 +125,7 @@ export function StepView({ step, number }: { step: Step; number?: number }) {
           </span>
         </h3>
       )}
-      {step.blocks.map((block, i) => (
-        <BlockView key={i} block={block} />
-      ))}
+      <StepBody step={step} />
     </section>
   );
 }

@@ -63,23 +63,24 @@ Notes: after changing Python code, run `npm run build` (not only `-w app`) so `c
 
 ## How to add a page
 
-Written from building `pivot-gauss`, the template. Read its files first: `core/szpmath_core/solvers/algebre/pivot_gauss.py`, `core/tests/test_pivot_gauss.py`, `app/src/pages/algebre/pivot-gauss/`, `e2e/tests/web.gauss.spec.ts`. The contract is SPEC §7; the trace and sentence formats are SPEC §6.
+Written from building `pivot-gauss`, the template, and `determinant`, the smallest complete page. Read the determinant page first, it is the model to copy: `core/szpmath_core/solvers/algebre/determinant.py`, `core/tests/test_determinant.py`, `app/src/pages/algebre/determinant/index.tsx`, `app/locales/fr/algebre.determinant.json`, `app/content/fr/examples/determinant.json`, `app/content/fr/formulas/determinant.json`, `e2e/tests/web.determinant.spec.ts`. The Gauss page shows a page with its own system display and a practice guide. The contract is SPEC §7; the trace and sentence formats are SPEC §6.
 
 Solvers, pages, strings, glossary files and formula sheets are found from their folders. The only shared file a page edits is its line in the registry.
 
 1. **Read** the digest section for the page, its entry in SPEC §12 and the conventions in SPEC §11.
 2. **Solver** `core/szpmath_core/solvers/<module>/<page>.py`:
    - parse the input with `szpmath_core.parsing`; a bad field raises `InvalidInput(key, field="matrix.2.3")`;
-   - build a `Trace` (`trace/model.py`): phases, numbered top-level steps with a title, children for the detail of a step;
+   - build a `Trace` (`trace/model.py`): phases, numbered top-level steps with a title. A child step with a title is shown inside its parent as a foldable detail (`collapsed = True` folds it); a child without a title only carries provenance for the inspector;
+   - matrices are `Grid`s (`trace/matrices.py`): `Grid.from_input`, `Grid.produced(step, rows, role, derivations)`, shown with `matrices("A =", grid.item(), ...)`; read typed matrices with `parse_matrix`. A determinant is never computed by a page: call `methods/determinant.explain(step, grid, name)`;
    - every number shown is a `trace.value(...)` with a role, the step that produced it and, when computed, its `derivation`; refer to it in LaTeX with `trace.ref(id)` and in sentences with `val(id)`;
    - sentences are `text("key", name=tex(...) | val(...) | plain(...))`; never a French word, never HTML;
-   - state the method used and mention the accepted alternative in a `callout`; a mathematical dead end is a result with an explanation, not an error;
+   - attach concepts with `step.concept("id", ...)`; state the method used and mention the accepted alternative in a `callout`; a mathematical dead end is a result with an explanation, not an error;
    - fill `summary` (machine-readable result) and `questions` (three or four checkpoints, each with the `stepId` that corrects it);
    - register with `@register`, `@register_check`, `@register_generate`. `check` compares SymPy objects, accepts every valid alternative with a note, and takes the state it applies to in `context`.
 3. **Core tests** `core/tests/test_<page>.py`: `assert_valid_trace` on every case (schema, provenance, every key present in the locale); invariants; a hypothesis cross-check against SymPy's direct result; the step kinds of a few original examples; `check` accepts the reference answer and a valid alternative; `generate` is reproducible and solvable at the three levels. Test data is original, never the teachers'.
-4. **Strings** in `app/locales/fr/` (the module's file, or a new file: every file there is loaded). Templates use `{{name}}`, `[[shown text|concept-id]]`, `<key>.one` for the singular, and `<prompt key>.short` for a question's title in the stepper.
-5. **Content**: a glossary entry for every concept linked or attached to a step (`app/content/fr/glossary/`), two to four built-in examples (`app/content/fr/examples/<page>.json`), a formula sheet when the page has reference formulas (`app/content/fr/formulas/<page>.json`).
-6. **Page** `app/src/pages/<module>/<page>/index.tsx`, default export, same structure as the template: `usePageState` for the input, `useSolve`, `useInspector`, `useFormulaSheet`, then `PageHeader` and `PageBody` with the form on the left and `Explanation` or `Practice` on the right. Use the input layout classes of `app/src/trace/Trace.module.css`. Record solved inputs with `addHistory`; wire copy, paste and export as the template does. Only shared components; if one is missing or must change, stop: that is a change to the shared layer, made and reviewed by the main session.
+4. **Strings** in a new file `app/locales/fr/<module>.<page>.json` (every file there is loaded; keys start with the page's name). Templates use `{{name}}`, `[[shown text|concept-id]]`, `<key>.one` for the singular, and `<prompt key>.short` for a question's title in the stepper.
+5. **Content**: a glossary entry for every concept linked or attached to a step (reuse the existing ones; new ones go in `app/content/fr/glossary/<module>.<page>.json`), two to four built-in examples (`app/content/fr/examples/<page>.json`), a formula sheet when the page has reference formulas (`app/content/fr/formulas/<page>.json`).
+6. **Page** `app/src/pages/<module>/<page>/index.tsx`, default export: one `<SolverPage>` (`app/src/pages/SolverPage.tsx`) given the solver id, the empty input, the examples, the label of the main button, the `form` (fields only: `MatrixField` for a matrix, shared controls for the rest, laid out with the input classes of `app/src/trace/Trace.module.css`), `remember` for the history, and `practice`. The skeleton does everything else (engine, Ctrl+Entrée, examples, inspector, formula sheet, export, new exercises). Only shared components; if one is missing or must change, stop: that is a change to the shared layer, made and reviewed by the main session.
 7. **Registry**: add `{ ready: true }` to the page's line in `app/src/curriculum/registry.ts`.
 8. **End-to-end test** `e2e/tests/web.<page>.spec.ts`: an example solved, the inspector on a value and on a key word, one practice run including a wrong answer, an invalid input.
 9. **Check**: `npm run test`, then `npm run build`, then `npm run e2e:web`. Capture the page in both themes into `docs/pages/` and look at it.
@@ -87,6 +88,8 @@ Solvers, pages, strings, glossary files and formula sheets are found from their 
 What went wrong the first time, so it does not again:
 - The preview server serves `app/dist`: rebuild before running end-to-end tests or taking screenshots, or they test the old build.
 - Accessible names are user-facing text: `aria-label` values come from the locale too.
-- Practice answers have fixed shapes: `{matrix}`, `{selected}`, `{choice}`, `{values}`, `{text}`. Options carry `data-option` for tests.
+- Practice answers have fixed shapes, one per `answerType`: `matrix` → `{matrix}` (the question gives its `shape`), `choices` → `{selected}`, `choice` → `{choice}`, `expressions` → `{values}` keyed by option id, `expression` / `number` → `{value}`. Options carry `data-option` for tests. An unreadable answer should raise `InvalidInput`: it is shown inline and not counted.
+- Parameters typed in a matrix are real symbols: compare with `expand(a - b) == 0`, parse a student's expression with `parse_expression(text, names=...)`, and in tests build SymPy objects through the page's own parser.
+- Titles of question steps need `<prompt key>.short`; roles need `role.<name>` (see `algebre.shared.json`).
 - A wide matrix entry needs no CSS: `MatrixDisplay` sizes its columns from the entries.
 - A new block type is not a page change: it touches the schema, `protocol.ts` and `BlockView`, and SPEC §6.3.

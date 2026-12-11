@@ -26,6 +26,8 @@ export interface MatrixDisplayProps {
   colHeads?: string[];
   onCellClick?: (row: number, col: number) => void;
   size?: "m" | "s";
+  /** Vertical bars instead of parentheses: the writing of a determinant. */
+  delimiter?: "paren" | "bars";
 }
 
 function roleOf(h: MatrixHighlight | undefined, r: number, c: number): HighlightRole | undefined {
@@ -45,7 +47,7 @@ function visualLength(latex: string): number {
     .replace(/\\[a-zA-Z]+|[{}\s]/g, "").length;
 }
 
-export function MatrixDisplay({ rows, augmented = 0, highlight, rowNotes, colHeads, onCellClick, size = "m" }: MatrixDisplayProps) {
+export function MatrixDisplay({ rows, augmented = 0, highlight, rowNotes, colHeads, onCellClick, size = "m", delimiter = "paren" }: MatrixDisplayProps) {
   const cols = rows[0]?.length ?? 0;
   const split = augmented > 0 ? cols - augmented : -1;
   const chars = Math.max(1, ...rows.flatMap((row) => row.map(visualLength)));
@@ -61,7 +63,7 @@ export function MatrixDisplay({ rows, augmented = 0, highlight, rowNotes, colHea
             ))}
           </div>
         )}
-        <div className={styles.matrix} style={{ "--cols": cols } as React.CSSProperties} role="table">
+        <div className={cx(styles.matrix, delimiter === "bars" && styles.bars)} style={{ "--cols": cols } as React.CSSProperties} role="table">
           {rows.map((row, r) => (
             <div key={r} role="row" className={styles.matrixRow}>
               {row.map((cell, c) => {

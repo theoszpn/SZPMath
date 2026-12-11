@@ -36,12 +36,30 @@ export interface SystemBlock {
   brace: { rows: string[][]; labels: (string | null)[] };
 }
 
+/** One matrix inside a `matrices` block. */
+export interface MatrixItem {
+  kind: "matrix";
+  rows: string[][];
+  /** Parentheses for a matrix, vertical bars for a determinant. */
+  delimiter: "paren" | "bars";
+  augmented?: number;
+  highlight?: Highlight;
+  /** The value behind each entry, so that an entry can be inspected. */
+  cellValues?: (string | null)[][];
+}
+/** A line of matrices and notation, such as `A × B = C` or `det(A) = |…| = 5`. */
+export interface MatricesBlock {
+  type: "matrices";
+  items: (MatrixItem | { kind: "latex"; latex: string })[];
+}
+
 export type Block =
   | { type: "paragraph"; text: TextRef }
   | { type: "math"; latex: string; valueRefs: string[] }
   | { type: "callout"; tone: "remark" | "alternative" | "warning" | "tip" | "hors-programme"; text: TextRef }
   | { type: "result"; tone: "result" | "rejected"; text: TextRef }
   | { type: "rule"; nameKey: string; latex: string }
+  | MatricesBlock
   | SystemBlock;
 
 export interface Value {
@@ -66,6 +84,8 @@ export interface Step {
   blocks: Block[];
   values: string[];
   concepts: string[];
+  /** A titled child step is shown inside its parent; `collapsed` folds it until the reader opens it. */
+  collapsed?: boolean;
   data?: Record<string, unknown>;
 }
 
@@ -82,6 +102,8 @@ export interface Question {
   answerType: "matrix" | "row-operation" | "expression" | "expressions" | "number" | "choice" | "choices" | "cell";
   prompt: TextRef;
   options?: QuestionOption[];
+  /** Size of a matrix answer. */
+  shape?: { rows: number; cols: number; augmented?: number };
   decomposes: boolean;
 }
 

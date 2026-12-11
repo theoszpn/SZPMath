@@ -43,7 +43,7 @@
   "display.brace": "Accolade",
   "ui.examples": "Exemples",
   "ui.clear": "Effacer",
-  "page.empty.hint": "Saisissez un système à gauche, ou partez d'un exemple.",
+  "page.empty.hint": "Saisissez vos données à gauche, ou partez d'un exemple.",
   "page.empty.title": "Rien à expliquer pour l'instant",
   "page.engine.loading": "Le moteur de calcul démarre. La saisie est déjà possible.",
   "page.error.title": "Le calcul n'a pas abouti",
@@ -65,8 +65,8 @@
   "practice.level.2": "Niveau examen",
   "practice.level.3": "Plus difficile",
   "practice.statement": "Énoncé",
-  "practice.empty.title": "Entraînez-vous sur un système",
-  "practice.empty.body": "Générez un exercice ci-dessous, ou saisissez un système à gauche.",
+  "practice.empty.title": "Entraînez-vous sur un exercice",
+  "practice.empty.body": "Générez un exercice ci-dessous, ou saisissez vos données à gauche.",
   "practice.done.title": "Exercice terminé",
   "practice.done.score": "{{count}} réponses justes du premier coup sur {{total}}.",
   "practice.done.score.one": "{{count}} réponse juste du premier coup sur {{total}}.",
@@ -76,6 +76,7 @@
   "practice.guide.apply": "Appliquer",
   "practice.guide.undo": "Annuler la dernière opération",
   "practice.guide.done": "Le système est échelonné. Vous pouvez passer à la question suivante.",
-  "practice.answer.matrix": "Votre forme échelonnée",
-  "practice.answer.value": "Valeur de {{name}}"
+  "practice.answer.matrix": "Votre matrice",
+  "practice.answer.value": "Valeur de {{name}}",
+  "practice.answer.single": "Votre réponse"
 }

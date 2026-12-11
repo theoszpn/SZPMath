@@ -58,10 +58,11 @@ for (const dir of ["app/locales/fr", "app/content/fr"]) {
 
 // Concepts attached to steps by the solvers.
 let attached = 0;
-walk(path.join(root, "core/szpmath_core/solvers"), (file) => {
+// Two writings: `step.concepts = ["a", "b"]` and `step.concept("a", "b")`.
+walk(path.join(root, "core/szpmath_core"), (file) => {
   if (!file.endsWith(".py")) return;
-  for (const match of read(file).matchAll(/\bconcepts\s*=\s*\[([^\]]*)\]/g)) {
-    for (const id of match[1].matchAll(/"([^"]+)"/g)) {
+  for (const match of read(file).matchAll(/\bconcepts\s*=\s*\[([^\]]*)\]|\.concept\(([^)]*)\)/g)) {
+    for (const id of (match[1] ?? match[2]).matchAll(/"([^"]+)"/g)) {
       attached += 1;
       if (!known(id[1])) problems.push(`${rel(file)}: step concept "${id[1]}" is not in the glossary`);
     }

@@ -9,7 +9,7 @@ import type { Trace } from "../engine/protocol";
 import { hasKey, t } from "../i18n";
 import { useStore } from "../state/store";
 import { TraceContext, type TraceContextValue } from "./context";
-import { BlockView } from "./Explanation";
+import { StepBody } from "./Explanation";
 import { ContentText, RichText } from "./RichText";
 import styles from "./Trace.module.css";
 
@@ -69,9 +69,7 @@ function ValueView({ trace, id }: { trace: Trace; id: string }) {
                 <RichText text={step.title} />
               </p>
             )}
-            {step.blocks.map((block, i) => (
-              <BlockView key={i} block={block} />
-            ))}
+            <StepBody step={step} />
           </div>
         </>
       )}

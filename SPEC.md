@@ -197,14 +197,14 @@ Question{ id, kind, stepId (the step that corrects it), answerType, prompt: Text
 
 - `kind` is namespaced by solver (`gauss.pivot_choice`). `role` is a small shared vocabulary (`pivot`, `coefficient`, `multiplier`, `rhs`, `determinant`, `result`, `parameter`, `statistic`, `critical-value`, `p-value`, …); each role has a label `role.<name>` in the locale.
 - Exact values are never floats. `approx` is produced by the core's rounding layer, never by the UI.
-- Top-level steps are numbered and titled; children are the detail of a step and render inside it.
+- Top-level steps are numbered and titled. A child step that has a title renders inside its parent as a foldable detail, folded from the start when `collapsed` is set (minors of minors, cofactors); a child without a title is provenance only, reached through the inspector.
 - The schema is `core/szpmath_core/trace/schema.json`; every core test validates its traces against it.
 
 ### 6.3 Blocks and sentences
 
 A step's content is an ordered list of typed blocks. Renderers map block types to shared components; adding a block type is a deliberate change to this section, to the schema and to `protocol.ts`.
 
-Blocks built so far: `paragraph {text}`, `math {latex, valueRefs}`, `system {matrix, brace}` (a linear system at one moment in both writings, with highlights, row notes and the value behind each entry), `callout {tone, text}` (remark, alternative method, warning, tip, hors-programme note), `result {tone, text}`, `rule {nameKey, latex}` (a named formula or theorem being applied). To come with the pages that need them: `matrix`, `table`, `variation-table`, `figure`.
+Blocks built so far: `paragraph {text}`, `math {latex, valueRefs}`, `system {matrix, brace}` (a linear system at one moment in both writings, with highlights, row notes and the value behind each entry), `matrices {items}` (a line of matrices and notation such as `A × B = C` or `det(A) = |…|`; each matrix has parentheses or determinant bars, highlights and the value behind each entry), `callout {tone, text}` (remark, alternative method, warning, tip, hors-programme note), `result {tone, text}`, `rule {nameKey, latex}` (a named formula or theorem being applied). To come with the pages that need them: `table`, `variation-table`, `figure`.
 
 A sentence (`Text`) is `{key, params}`. The key names a French template in `app/locales/fr/`; each parameter is typed: `{latex}` (notation), `{value}` (the id of a value: rendered as a clickable chip that opens the inspector) or `{plain}` (a word or a count). The template decides the words and their order:
 
@@ -231,7 +231,7 @@ The core owns mathematical notation: one LaTeX printer with French conventions (
 A page is added by providing exactly these. Solvers, pages, strings, glossary files and formula sheets are found from their folders, so no shared file is edited except the one registry line:
 
 1. **Solver** `core/szpmath_core/solvers/<module>/<page>.py`: `solve` registered with `@register`, and where applicable `check` (`@register_check`) and `generate` (`@register_generate`), under the page id.
-2. **Page definition** `app/src/pages/<module>/<page>/index.tsx` (default export): the input form built from shared input components, wired to `usePageState`, `useSolve`, `useInspector`, `Explanation`, `Practice`, `PageHeader` and `PageBody`; the list of modes if the page has several tasks; a guide component if a question decomposes; optional figure components.
+2. **Page definition** `app/src/pages/<module>/<page>/index.tsx` (default export): a `SolverPage` given the page's fields (built from shared input components such as `MatrixField`), its examples and its practice options; a guide component if a question decomposes; optional figure components. `SolverPage` owns everything common to pages: input memory, the engine call and its states, examples, inspector, formula sheet, export, history, new exercises.
 3. **Strings** in `app/locales/fr/` for every key the solver emits and every label the page shows.
 4. **Content**: glossary entries for its concepts (`content/fr/glossary/`), two to four original built-in examples (`content/fr/examples/<page>.json`), a formula sheet if the page has one (`content/fr/formulas/<page>.json`).
 5. **Registry entry**: `ready: true` on the page's line in `app/src/curriculum/registry.ts`.

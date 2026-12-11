@@ -1,0 +1,161 @@
+{
+  "matrice": {
+    "term": "Matrice",
+    "module": "algebre",
+    "short": "Un tableau rectangulaire de nombres, rangés en lignes et en colonnes.",
+    "detail": "Une matrice à $n$ lignes et $p$ colonnes est dite de taille $n \\times p$. Le coefficient $a_{i,j}$ se trouve à la ligne $i$ et à la colonne $j$ : on donne toujours la ligne d'abord.\n\nOn écrit une matrice entre parenthèses et on la désigne par une lettre majuscule.",
+    "example": "$A = \\begin{pmatrix} 1 & 0 & -2 \\\\ 3 & 5 & 4 \\end{pmatrix}$ est de taille $2 \\times 3$, et $a_{2,1} = 3$.",
+    "related": [
+      "matrice-carree",
+      "produit-matriciel",
+      "transposee"
+    ]
+  },
+  "matrice-carree": {
+    "term": "Matrice carrée",
+    "module": "algebre",
+    "short": "Une matrice qui a autant de lignes que de colonnes.",
+    "detail": "Une matrice carrée à $n$ lignes et $n$ colonnes est dite d'ordre $n$. Ses coefficients $a_{1,1}, a_{2,2}, \\dots, a_{n,n}$ forment sa diagonale.\n\nSeules les matrices carrées ont un [[déterminant|determinant]] et peuvent être [[inversibles|matrice-inversible]].",
+    "example": "$\\begin{pmatrix} 2 & 1 \\\\ 0 & 3 \\end{pmatrix}$ est carrée d'ordre 2 ; sa diagonale contient 2 et 3.",
+    "related": [
+      "matrice",
+      "matrice-identite",
+      "matrice-triangulaire",
+      "determinant"
+    ]
+  },
+  "matrice-identite": {
+    "term": "Matrice identité",
+    "module": "algebre",
+    "short": "La matrice carrée qui a des 1 sur la diagonale et des 0 partout ailleurs.",
+    "detail": "On la note $I_n$. Elle joue pour le [[produit de matrices|produit-matriciel]] le rôle du nombre 1 : pour toute matrice carrée $A$ d'ordre $n$, $A I_n = I_n A = A$.",
+    "example": "$I_3 = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}$.",
+    "related": [
+      "matrice-carree",
+      "matrice-inversible",
+      "produit-matriciel"
+    ]
+  },
+  "matrice-triangulaire": {
+    "term": "Matrice triangulaire",
+    "module": "algebre",
+    "short": "Une matrice carrée dont tous les coefficients d'un même côté de la diagonale sont nuls.",
+    "detail": "Elle est triangulaire supérieure si les coefficients sous la diagonale sont nuls, triangulaire inférieure si ce sont ceux au-dessus. Une matrice diagonale est les deux à la fois.\n\nSon [[déterminant|determinant]] se lit directement : c'est le produit des coefficients de la diagonale.",
+    "example": "$\\begin{vmatrix} 2 & 7 & -1 \\\\ 0 & 3 & 4 \\\\ 0 & 0 & 5 \\end{vmatrix} = 2 \\times 3 \\times 5 = 30$.",
+    "related": [
+      "matrice-carree",
+      "determinant"
+    ]
+  },
+  "transposee": {
+    "term": "Transposée",
+    "module": "algebre",
+    "short": "La matrice obtenue en écrivant les lignes en colonnes.",
+    "detail": "La transposée de $A$ se note ${}^tA$ (on rencontre aussi $A^T$). La première ligne de $A$ devient la première colonne de ${}^tA$, et ainsi de suite : une matrice de taille $n \\times p$ devient une matrice de taille $p \\times n$.\n\nTransposer ne change pas le [[déterminant|determinant]] : $\\det({}^tA) = \\det(A)$.",
+    "example": "Si $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\end{pmatrix}$, alors ${}^tA = \\begin{pmatrix} 1 & 4 \\\\ 2 & 5 \\\\ 3 & 6 \\end{pmatrix}$.",
+    "related": [
+      "matrice",
+      "comatrice"
+    ]
+  },
+  "produit-matriciel": {
+    "term": "Produit de matrices",
+    "module": "algebre",
+    "short": "Le produit $AB$, calculé ligne par colonne, quand $A$ a autant de colonnes que $B$ a de lignes.",
+    "detail": "Si $A$ est de taille $n \\times q$ et $B$ de taille $q \\times p$, le produit $AB$ est de taille $n \\times p$. Son coefficient à la ligne $i$ et à la colonne $j$ s'obtient avec la ligne $i$ de $A$ et la colonne $j$ de $B$ : on multiplie les coefficients de même rang et on additionne.\n\nL'ordre compte : en général $AB \\neq BA$, et l'un des deux produits peut même ne pas exister.",
+    "example": "$\\begin{pmatrix} 1 & 2 \\\\ 0 & 3 \\end{pmatrix} \\begin{pmatrix} 4 \\\\ 5 \\end{pmatrix} = \\begin{pmatrix} 1 \\times 4 + 2 \\times 5 \\\\ 0 \\times 4 + 3 \\times 5 \\end{pmatrix} = \\begin{pmatrix} 14 \\\\ 15 \\end{pmatrix}$.",
+    "related": [
+      "matrice",
+      "matrice-identite",
+      "matrice-inversible"
+    ]
+  },
+  "determinant": {
+    "term": "Déterminant",
+    "module": "algebre",
+    "short": "Le nombre associé à une matrice carrée qui dit, entre autres, si elle est inversible.",
+    "detail": "On le note $\\det(A)$, ou en remplaçant les parenthèses de la matrice par des barres verticales.\n\nÀ l'ordre 2, c'est le produit de la diagonale moins le produit de l'autre diagonale. Au-delà, on le [[développe|developpement-determinant]] suivant une ligne ou une colonne, ce qui ramène à des déterminants plus petits.\n\nUne matrice est [[inversible|matrice-inversible]] exactement quand son déterminant n'est pas nul. Attention : $\\det(AB) = \\det(A) \\times \\det(B)$, mais en général $\\det(A + B) \\neq \\det(A) + \\det(B)$.",
+    "example": "$\\begin{vmatrix} 3 & 2 \\\\ 1 & 4 \\end{vmatrix} = 3 \\times 4 - 2 \\times 1 = 10$.",
+    "related": [
+      "developpement-determinant",
+      "mineur",
+      "cofacteur",
+      "matrice-triangulaire",
+      "matrice-inversible"
+    ]
+  },
+  "developpement-determinant": {
+    "term": "Développement d'un déterminant",
+    "module": "algebre",
+    "short": "Le calcul d'un déterminant à partir d'une ligne ou d'une colonne, coefficient par coefficient.",
+    "detail": "On choisit une ligne ou une colonne. Pour chacun de ses coefficients $a_{i,j}$, on forme le terme $(-1)^{i+j} \\times a_{i,j} \\times \\Delta_{i,j}$, où $\\Delta_{i,j}$ est le [[mineur|mineur]] de ce coefficient, puis on additionne les termes.\n\nLe résultat ne dépend pas de la rangée choisie. On prend donc celle qui contient le plus de zéros : chaque zéro supprime un terme. On peut aussi faire apparaître des zéros avant de développer, en ajoutant à une ligne un multiple d'une autre, ce qui ne change pas le déterminant.",
+    "example": "En développant suivant la première colonne : $\\begin{vmatrix} 2 & 1 & 0 \\\\ 0 & 3 & 1 \\\\ 0 & 4 & 2 \\end{vmatrix} = (-1)^{1+1} \\times 2 \\times \\begin{vmatrix} 3 & 1 \\\\ 4 & 2 \\end{vmatrix} = 2 \\times 2 = 4$.",
+    "related": [
+      "determinant",
+      "mineur",
+      "cofacteur"
+    ]
+  },
+  "mineur": {
+    "term": "Mineur",
+    "module": "algebre",
+    "short": "Le déterminant qui reste quand on supprime la ligne et la colonne d'un coefficient.",
+    "detail": "Le mineur $\\Delta_{i,j}$ du coefficient $a_{i,j}$ est le [[déterminant|determinant]] de la matrice obtenue en retirant la ligne $i$ et la colonne $j$. Il est d'un ordre de moins que la matrice de départ.\n\nMuni du signe $(-1)^{i+j}$, il devient le [[cofacteur|cofacteur]].",
+    "example": "Dans $\\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & 8 & 9 \\end{pmatrix}$, le mineur de $a_{1,2} = 2$ est $\\Delta_{1,2} = \\begin{vmatrix} 4 & 6 \\\\ 7 & 9 \\end{vmatrix} = -6$.",
+    "related": [
+      "cofacteur",
+      "developpement-determinant",
+      "determinant"
+    ]
+  },
+  "cofacteur": {
+    "term": "Cofacteur",
+    "module": "algebre",
+    "short": "Le mineur d'un coefficient, muni du signe $(-1)^{i+j}$.",
+    "detail": "Le cofacteur de $a_{i,j}$ est $A_{i,j} = (-1)^{i+j} \\Delta_{i,j}$, où $\\Delta_{i,j}$ est son [[mineur|mineur]]. Le signe est $+$ quand $i + j$ est pair et $-$ quand il est impair : les signes alternent comme les cases d'un damier, en commençant par $+$ en haut à gauche.\n\nLes cofacteurs servent à [[développer un déterminant|developpement-determinant]] et à former la [[comatrice|comatrice]].",
+    "example": "Dans $\\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & 8 & 9 \\end{pmatrix}$, le cofacteur de $a_{1,2}$ est $A_{1,2} = (-1)^{1+2} \\times (-6) = 6$.",
+    "related": [
+      "mineur",
+      "comatrice",
+      "developpement-determinant"
+    ]
+  },
+  "comatrice": {
+    "term": "Comatrice",
+    "module": "algebre",
+    "short": "La matrice formée par les cofacteurs de tous les coefficients.",
+    "detail": "On la note $\\mathrm{com}(A)$ : à la place de chaque coefficient $a_{i,j}$, on écrit son [[cofacteur|cofacteur]] $A_{i,j}$.\n\nElle donne l'inverse d'une [[matrice inversible|matrice-inversible]] : $A^{-1} = \\dfrac{1}{\\det(A)}\\,{}^t\\mathrm{com}(A)$. Il ne faut pas oublier de [[transposer|transposee]] la comatrice.",
+    "example": "Pour $A = \\begin{pmatrix} 3 & 2 \\\\ 1 & 4 \\end{pmatrix}$ : $\\mathrm{com}(A) = \\begin{pmatrix} 4 & -1 \\\\ -2 & 3 \\end{pmatrix}$.",
+    "related": [
+      "cofacteur",
+      "transposee",
+      "matrice-inversible"
+    ]
+  },
+  "matrice-inversible": {
+    "term": "Matrice inversible",
+    "module": "algebre",
+    "short": "Une matrice carrée $A$ pour laquelle il existe une matrice $A^{-1}$ telle que $A A^{-1} = A^{-1} A = I_n$.",
+    "detail": "La matrice $A^{-1}$ s'appelle l'inverse de $A$ ; quand elle existe, elle est unique.\n\nUne matrice carrée est inversible exactement quand son [[déterminant|determinant]] n'est pas nul. On peut alors calculer l'inverse avec la [[comatrice|comatrice]], ou en résolvant le système $AX = B$ pour un second membre quelconque.",
+    "example": "$A = \\begin{pmatrix} 3 & 2 \\\\ 1 & 4 \\end{pmatrix}$ a pour déterminant $10 \\neq 0$ : elle est inversible, et $A^{-1} = \\dfrac{1}{10} \\begin{pmatrix} 4 & -2 \\\\ -1 & 3 \\end{pmatrix}$.",
+    "related": [
+      "determinant",
+      "comatrice",
+      "matrice-identite",
+      "systeme-de-cramer"
+    ]
+  },
+  "systeme-de-cramer": {
+    "term": "Système de Cramer",
+    "module": "algebre",
+    "short": "Un système qui a autant d'équations que d'inconnues et une unique solution.",
+    "detail": "Un système carré est de Cramer exactement quand le [[déterminant|determinant]] $D$ de sa matrice n'est pas nul.\n\nSa solution se calcule alors par les formules de Cramer : $x_i = \\dfrac{D_i}{D}$, où $D_i$ est le déterminant $D$ dans lequel on a remplacé la colonne $i$ par la colonne des seconds membres.\n\nSi $D = 0$, les formules ne s'appliquent pas : le système n'a aucune solution ou en a une infinité, et on le résout par le [[pivot de Gauss|pivot-de-gauss]].",
+    "example": "Pour $\\begin{cases} 2x + y = 5 \\\\ x + 3y = 5 \\end{cases}$ : $D = \\begin{vmatrix} 2 & 1 \\\\ 1 & 3 \\end{vmatrix} = 5$, $D_1 = \\begin{vmatrix} 5 & 1 \\\\ 5 & 3 \\end{vmatrix} = 10$, donc $x = \\dfrac{10}{5} = 2$.",
+    "related": [
+      "determinant",
+      "systeme-lineaire",
+      "pivot-de-gauss",
+      "matrice-inversible"
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "title": "Formulaire du déterminant",
+  "sections": [
+    {
+      "title": "Définitions",
+      "rows": [
+        {
+          "label": "Ordre 2",
+          "formula": "\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix} = ad - bc"
+        },
+        {
+          "label": "Développement suivant la colonne $j$",
+          "formula": "\\det(A) = \\sum_{i=1}^{n} (-1)^{i+j}\\, a_{i,j}\\, \\Delta_{i,j}"
+        },
+        {
+          "label": "Développement suivant la ligne $i$",
+          "formula": "\\det(A) = \\sum_{j=1}^{n} (-1)^{i+j}\\, a_{i,j}\\, \\Delta_{i,j}"
+        }
+      ],
+      "note": "$\\Delta_{i,j}$ est le [[mineur|mineur]] de $a_{i,j}$ : le déterminant obtenu en supprimant la ligne $i$ et la colonne $j$. Le produit $(-1)^{i+j} \\Delta_{i,j}$ est son [[cofacteur|cofacteur]]."
+    },
+    {
+      "title": "Ce qui simplifie le calcul",
+      "rows": [
+        {
+          "label": "Matrice triangulaire ou diagonale",
+          "text": "Le déterminant est le produit des coefficients de la diagonale"
+        },
+        {
+          "label": "Une ligne ou une colonne de zéros",
+          "formula": "\\det(A) = 0"
+        },
+        {
+          "label": "Ajouter à une ligne un multiple d'une autre ligne",
+          "text": "Le déterminant ne change pas"
+        },
+        {
+          "label": "Ajouter à une colonne un multiple d'une autre colonne",
+          "text": "Le déterminant ne change pas"
+        },
+        {
+          "label": "Multiplier une ligne ou une colonne par $\\lambda$",
+          "text": "Le déterminant est multiplié par $\\lambda$"
+        }
+      ],
+      "note": "On développe suivant la rangée qui contient le plus de zéros : chaque zéro supprime un terme."
+    },
+    {
+      "title": "Propriétés",
+      "rows": [
+        {
+          "label": "Produit",
+          "formula": "\\det(AB) = \\det(A) \\times \\det(B)"
+        },
+        {
+          "label": "[[Transposée|transposee]]",
+          "formula": "\\det({}^tA) = \\det(A)"
+        },
+        {
+          "label": "Inversibilité",
+          "formula": "A \\text{ inversible} \\iff \\det(A) \\neq 0"
+        }
+      ],
+      "note": "Attention : en général, $\\det(A + B) \\neq \\det(A) + \\det(B)$."
+    }
+  ]
+}
