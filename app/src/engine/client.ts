@@ -1,5 +1,5 @@
 // The only way the interface talks to the mathematical core.
-import type { EngineError, EngineResponse, EngineTimings, EngineVersions, Preview, PreviewKind, SolveOptions, Trace } from "./protocol";
+import type { EngineError, EngineResponse, EngineTimings, EngineVersions, Preview, PreviewKind, SolveOptions, Trace, Verdict } from "./protocol";
 
 export type EngineState =
   | { status: "loading" }
@@ -46,6 +46,16 @@ class EngineClient {
   /** The rendered form of what is being typed, or the reason it is not valid. */
   preview(kind: PreviewKind, text: string, variables?: string[]): Promise<Preview> {
     return this.request<Preview>({ type: "preview", kind, text, variables, options: { locale: "fr", rounding: 2 } });
+  }
+
+  /** Marks a practice answer. `context` is the state the answer applies to. */
+  check(page: string, kind: string, answer: unknown, context: unknown): Promise<Verdict> {
+    return this.request<Verdict>({ type: "check", page, kind, answer, context });
+  }
+
+  /** A new exercise for a page. The same level and seed give the same exercise. */
+  generate<T>(page: string, level: number, seed: number): Promise<T> {
+    return this.request<T>({ type: "generate", page, level, seed });
   }
 
   private request<T>(message: Record<string, unknown>): Promise<T> {

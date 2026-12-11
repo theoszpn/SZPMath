@@ -1,0 +1,90 @@
+{
+  "systeme-lineaire": {
+    "term": "Système linéaire",
+    "module": "algebre",
+    "short": "Plusieurs équations du premier degré, portant sur les mêmes inconnues, que l'on veut vérifier en même temps.",
+    "detail": "Un système linéaire de $n$ équations à $p$ inconnues $x_1, \\dots, x_p$ ne contient que des inconnues multipliées par des nombres et additionnées entre elles : ni carré, ni produit d'inconnues.\n\nRésoudre le système, c'est trouver toutes les listes $(x_1, \\dots, x_p)$ qui vérifient les $n$ équations à la fois. Il y a trois possibilités : une unique solution, une infinité de solutions, ou aucune.",
+    "example": "$\\begin{cases} x_1 + 2x_2 = 5 \\\\ 3x_1 - x_2 = 1 \\end{cases}$ est un système linéaire de 2 équations à 2 inconnues. Sa seule solution est $x_1 = 1$, $x_2 = 2$.",
+    "related": ["matrice-augmentee", "systemes-equivalents", "pivot-de-gauss"]
+  },
+  "matrice-augmentee": {
+    "term": "Matrice augmentée",
+    "module": "algebre",
+    "short": "Le tableau des coefficients du système, auquel on ajoute à droite la colonne des seconds membres.",
+    "detail": "Écrire un système sous forme de matrice augmentée, c'est ne garder que les nombres : chaque ligne est une équation, chaque colonne correspond à une inconnue, et la dernière colonne, séparée par un trait, contient les seconds membres.\n\nC'est exactement le même système que l'écriture avec une accolade : seule la présentation change. En examen, on attend l'écriture avec l'accolade.",
+    "example": "Le système $\\begin{cases} x_1 + 2x_2 = 5 \\\\ 3x_1 - x_2 = 1 \\end{cases}$ a pour matrice augmentée $\\left(\\begin{array}{cc|c} 1 & 2 & 5 \\\\ 3 & -1 & 1 \\end{array}\\right)$.",
+    "related": ["systeme-lineaire", "operation-elementaire"]
+  },
+  "systemes-equivalents": {
+    "term": "Systèmes équivalents",
+    "module": "algebre",
+    "short": "Deux systèmes qui ont exactement les mêmes solutions.",
+    "detail": "Toute la méthode du pivot repose sur cette idée : on remplace le système par un autre, plus simple, qui a les mêmes solutions. Les [[opérations élémentaires|operation-elementaire]] sont précisément les transformations qui ne changent pas l'ensemble des solutions.",
+    "example": "$\\begin{cases} x_1 + x_2 = 2 \\\\ 2x_1 + 3x_2 = 1 \\end{cases}$ et $\\begin{cases} x_1 + x_2 = 2 \\\\ x_2 = -3 \\end{cases}$ sont équivalents : on passe de l'un à l'autre par $L_2 \\leftarrow L_2 - 2L_1$.",
+    "related": ["operation-elementaire", "systeme-lineaire"]
+  },
+  "operation-elementaire": {
+    "term": "Opération élémentaire",
+    "module": "algebre",
+    "short": "Une transformation des lignes d'un système qui ne change pas ses solutions.",
+    "detail": "Il y en a trois :\n\n$L_i \\leftrightarrow L_j$ : échanger deux lignes.\n\n$L_i \\leftarrow a\\,L_i$ avec $a \\neq 0$ : multiplier une ligne par un nombre non nul.\n\n$L_i \\leftarrow L_i + b\\,L_j$ avec $i \\neq j$ : ajouter à une ligne un multiple d'une autre.\n\nOn peut combiner les deux dernières en une seule écriture, par exemple $L_2 \\leftarrow 2L_2 - 3L_1$. La ligne modifiée doit toujours figurer dans sa propre opération avec un coefficient non nul, sinon une équation est perdue.\n\nOn note l'opération à droite de la ligne qu'elle a produite.",
+    "example": "Avec $L_1 : x_1 + x_2 = 2$ et $L_2 : 2x_1 + 3x_2 = 1$, l'opération $L_2 \\leftarrow L_2 - 2L_1$ donne la nouvelle ligne $x_2 = -3$.",
+    "related": ["systemes-equivalents", "pivot", "pivot-de-gauss"]
+  },
+  "pivot": {
+    "term": "Pivot",
+    "module": "algebre",
+    "short": "Le premier coefficient non nul d'une ligne, dont on se sert pour éliminer une inconnue dans les lignes suivantes.",
+    "detail": "À chaque étape de l'[[échelonnement|pivot-de-gauss]], on choisit une ligne dont le coefficient devant l'inconnue à éliminer n'est pas nul : ce coefficient est le pivot. On retranche ensuite des multiples de cette ligne aux lignes suivantes pour y faire disparaître l'inconnue.\n\nLe choix du pivot est libre, mais il change la difficulté des calculs. Un pivot égal à 1 est le plus commode : on échange deux lignes pour l'amener en place quand c'est possible. Sinon, on combine les lignes de façon à éviter les fractions.\n\nDans un [[système échelonné|systeme-echelonne]], les pivots sont les premiers coefficients non nuls de chaque ligne.",
+    "example": "Dans $\\begin{cases} 2x_1 + x_2 = 3 \\\\ x_1 + 3x_2 = 1 \\end{cases}$, on échange les deux lignes pour prendre comme pivot le coefficient 1 de $x_1$.",
+    "related": ["operation-elementaire", "systeme-echelonne", "inconnue-principale"]
+  },
+  "pivot-de-gauss": {
+    "term": "Méthode du pivot de Gauss",
+    "module": "algebre",
+    "short": "La méthode qui transforme n'importe quel système linéaire en un système échelonné équivalent, facile à résoudre.",
+    "detail": "Elle se déroule en deux temps.\n\nL'échelonnement : on choisit un [[pivot|pivot]] pour la première inconnue, on élimine cette inconnue dans les lignes suivantes par des [[opérations élémentaires|operation-elementaire]], puis on recommence avec l'inconnue suivante sur les lignes restantes.\n\nLa résolution : le [[système échelonné|systeme-echelonne]] obtenu se résout [[en remontant|remontee]], de la dernière ligne à la première.",
+    "example": "Voir la page Pivot de Gauss : chargez un exemple pour suivre la méthode pas à pas.",
+    "related": ["pivot", "systeme-echelonne", "remontee"]
+  },
+  "systeme-echelonne": {
+    "term": "Système échelonné",
+    "module": "algebre",
+    "short": "Un système où chaque ligne commence par plus de zéros que la précédente.",
+    "detail": "Les premiers coefficients non nuls de chaque ligne, les [[pivots|pivot]], sont décalés vers la droite d'une ligne à la suivante, comme les marches d'un escalier. Les lignes entièrement nulles à gauche, s'il y en a, sont à la fin.\n\nUn système échelonné se lit directement : les inconnues qui portent un pivot sont les [[inconnues principales|inconnue-principale]], les autres sont les [[inconnues secondaires|inconnue-secondaire]], et une ligne $0 = b$ avec $b \\neq 0$ montre que le système n'est pas [[compatible|systeme-compatible]].\n\nLes pivots n'ont pas besoin de valoir 1.",
+    "example": "$\\begin{cases} x_1 + 3x_2 + 2x_3 = 1 \\\\ -5x_2 - 5x_3 = 1 \\\\ 5x_3 = -7 \\end{cases}$ est échelonné, et même triangulaire.",
+    "related": ["pivot", "inconnue-principale", "remontee"]
+  },
+  "inconnue-principale": {
+    "term": "Inconnue principale",
+    "module": "algebre",
+    "short": "Une inconnue qui porte un pivot dans le système échelonné.",
+    "detail": "Les inconnues principales sont celles que le système détermine : chacune se calcule à partir de sa ligne, en fonction des [[inconnues secondaires|inconnue-secondaire]] s'il y en a.\n\nLeur nombre est le nombre de pivots.",
+    "example": "Dans $\\begin{cases} x_1 + x_2 - 2x_3 = -4 \\\\ 3x_3 = 7 \\end{cases}$, les inconnues principales sont $x_1$ et $x_3$.",
+    "related": ["inconnue-secondaire", "pivot", "systeme-echelonne"]
+  },
+  "inconnue-secondaire": {
+    "term": "Inconnue secondaire",
+    "module": "algebre",
+    "short": "Une inconnue sans pivot : elle peut prendre n'importe quelle valeur réelle.",
+    "detail": "Quand une inconnue ne porte aucun pivot dans le [[système échelonné|systeme-echelonne]], rien ne fixe sa valeur. Si le système est [[compatible|systeme-compatible]], chaque valeur qu'on lui donne fournit une solution : il y a alors une infinité de solutions.\n\nOn garde son nom, et on exprime les [[inconnues principales|inconnue-principale]] en fonction d'elle. On dit aussi inconnue auxiliaire.",
+    "example": "Dans $\\begin{cases} x_1 + x_2 - 2x_3 = -4 \\\\ 3x_3 = 7 \\end{cases}$, $x_2$ est secondaire : $x_3 = \\frac{7}{3}$ et $x_1 = \\frac{2}{3} - x_2$, pour tout réel $x_2$.",
+    "related": ["inconnue-principale", "systeme-compatible"]
+  },
+  "systeme-compatible": {
+    "term": "Système compatible",
+    "module": "algebre",
+    "short": "Un système qui a au moins une solution.",
+    "detail": "Sur le [[système échelonné|systeme-echelonne]], la compatibilité se lit sur les lignes dont tous les coefficients sont nuls.\n\nUne ligne $0 = 0$ est toujours vérifiée : on la supprime.\n\nUne ligne $0 = b$ avec $b \\neq 0$ est impossible : le système n'est pas compatible, il n'a aucune solution.\n\nUn système dont tous les seconds membres sont nuls (homogène) est toujours compatible.",
+    "example": "$\\begin{cases} x_1 + x_2 = 1 \\\\ 0 = 4 \\end{cases}$ n'est pas compatible.",
+    "related": ["systeme-echelonne", "inconnue-secondaire"]
+  },
+  "remontee": {
+    "term": "Résolution en remontant",
+    "module": "algebre",
+    "short": "Calculer les inconnues d'un système échelonné de la dernière ligne à la première.",
+    "detail": "La dernière ligne d'un [[système échelonné|systeme-echelonne]] ne contient qu'une [[inconnue principale|inconnue-principale]] : on la calcule. On reporte sa valeur dans la ligne du dessus, qui donne l'inconnue principale suivante, et ainsi de suite jusqu'à la première ligne.",
+    "example": "Avec $\\begin{cases} x_1 + x_2 = 2 \\\\ x_2 = -3 \\end{cases}$ : la dernière ligne donne $x_2 = -3$, puis la première $x_1 = 2 - x_2 = 5$.",
+    "related": ["systeme-echelonne", "pivot-de-gauss"]
+  }
+}

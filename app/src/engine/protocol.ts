@@ -4,23 +4,53 @@
 
 export const PROTOCOL_VERSION = 1;
 
-export type Token =
-  | { type: "text"; key: string; params?: Record<string, string | number> }
-  | { type: "value"; valueId: string }
-  | { type: "concept"; conceptId: string }
-  | { type: "math"; latex: string };
+/** A parameter of a sentence: notation, a clickable value, or a plain word or number. */
+export type Param = { latex: string } | { value: string } | { plain: string };
+
+/** A sentence: an i18n key and its parameters. The locale decides the words and their order. */
+export interface TextRef {
+  key: string;
+  params: Record<string, Param>;
+}
+
+export type HighlightRole = "pivot" | "target" | "changed" | "result" | "rejected";
+
+export interface Highlight {
+  cells?: { row: number; col: number; role: HighlightRole }[];
+  rows?: { row: number; role: HighlightRole }[];
+  cols?: { col: number; role: HighlightRole }[];
+}
+
+/** A linear system at one moment, in both writings: augmented matrix and brace. */
+export interface SystemBlock {
+  type: "system";
+  matrix: {
+    rows: string[][];
+    augmented: number;
+    colHeads: string[];
+    highlight?: Highlight;
+    rowNotes: (string | null)[];
+    /** The value behind each entry, so that an entry can be inspected. */
+    cellValues: (string | null)[][];
+  };
+  brace: { rows: string[][]; labels: (string | null)[] };
+}
 
 export type Block =
-  | { type: "paragraph"; tokens: Token[] }
+  | { type: "paragraph"; text: TextRef }
   | { type: "math"; latex: string; valueRefs: string[] }
-  | { type: "matrix"; ref: { rows: string[][] }; augmented?: boolean }
-  | { type: "result"; tokens: Token[] };
+  | { type: "callout"; tone: "remark" | "alternative" | "warning" | "tip" | "hors-programme"; text: TextRef }
+  | { type: "result"; tone: "result" | "rejected"; text: TextRef }
+  | { type: "rule"; nameKey: string; latex: string }
+  | SystemBlock;
 
 export interface Value {
   id: string;
   latex: string;
   exact: string;
   approx?: string;
+  /** LaTeX of the computation that produced this value. */
+  derivation?: string;
   role: string;
   producedBy: string | null;
   concepts: string[];
@@ -29,23 +59,51 @@ export interface Value {
 export interface Step {
   id: string;
   kind: string;
+  phase: string | null;
   parentId: string | null;
   children: string[];
+  title?: TextRef;
   blocks: Block[];
   values: string[];
   concepts: string[];
+  data?: Record<string, unknown>;
+}
+
+export interface QuestionOption {
+  id: string;
+  latex?: string;
+  key?: string;
+}
+
+export interface Question {
+  id: string;
+  kind: string;
+  stepId: string | null;
+  answerType: "matrix" | "row-operation" | "expression" | "expressions" | "number" | "choice" | "choices" | "cell";
+  prompt: TextRef;
+  options?: QuestionOption[];
+  decomposes: boolean;
 }
 
 export interface Trace {
   page: string;
   input: Record<string, unknown>;
-  blocks: Block[];
+  phases: { id: string; titleKey: string }[];
+  intro: Block[];
   steps: Step[];
   values: Record<string, Value>;
-  conclusion: Block;
-  questions: unknown[];
-  figures: Record<string, unknown>;
+  conclusion: Block[];
+  summary: Record<string, unknown>;
+  questions: Question[];
   concepts: string[];
+}
+
+/** The marking of an answer in practice mode (SPEC §8.3). */
+export interface Verdict {
+  verdict: "correct" | "valid-alternative" | "incorrect";
+  noteKey?: string;
+  params?: Record<string, string>;
+  [extra: string]: unknown;
 }
 
 export interface EngineVersions {
@@ -67,7 +125,9 @@ export interface EngineTimings {
 export type EngineRequest =
   | { type: "init"; baseUrl: string }
   | { type: "solve"; id: number; page: string; input: unknown; options: SolveOptions }
-  | { type: "preview"; id: number; kind: PreviewKind; text: string; variables?: string[]; options: SolveOptions };
+  | { type: "preview"; id: number; kind: PreviewKind; text: string; variables?: string[]; options: SolveOptions }
+  | { type: "check"; id: number; page: string; kind: string; answer: unknown; context: unknown }
+  | { type: "generate"; id: number; page: string; level: number; seed: number };
 
 /** What a field holds: an exact number, a matrix entry (number or parameter), an expression. */
 export type PreviewKind = "number" | "entry" | "expression";

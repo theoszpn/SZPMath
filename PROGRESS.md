@@ -10,13 +10,18 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 
 ### M3 checklist
 
-- [ ] Core: trace model (`core/szpmath_core/trace/model.py`), schema, Gauss solver (`solvers/algebre/pivot_gauss.py`)
-- [ ] Core tests: invariants, cross-checks with SymPy, every branch of the pivot rule
-- [ ] UI: explanation renderer (`app/src/trace/`), the Gauss page (`app/src/pages/algebre/pivot-gauss/`), both displays
-- [ ] Inspector with navigation stack; glossary content and page
-- [ ] Practice mode: checkpoints, decomposition, valid alternatives, generator
-- [ ] Input history (IndexedDB), typed copy and paste, export PNG/PDF, statistics recording
-- [ ] End-to-end test of the page; "How to add a page" in CLAUDE.md; SPEC kept in step
+- [x] Core: trace model (`core/szpmath_core/trace/model.py`), schema, Gauss solver with `check` and `generate` (`solvers/algebre/pivot_gauss.py`). Committed.
+- [x] Core tests: 58 passing (invariants, random systems cross-checked with SymPy, every pivot rule, practice checks, generator).
+- [ ] **In progress (work saved in a WIP commit, 2026-12-11):** UI for the page. Done so far: protocol types for the new trace (`app/src/engine/protocol.ts`), `engine.check` / `engine.generate`, `template()` in `app/src/i18n/index.ts`, French strings (`app/locales/fr/algebre.json`), glossary entries (`app/content/fr/glossary/algebre.json`, loader `app/src/content/glossary.ts`), examples (`app/content/fr/examples/pivot-gauss.json`).
+  Still to write, in this order:
+  1. `app/src/trace/RichText.tsx`: renders a `TextRef` (placeholders `{{name}}` from params; `[[shown text|concept-id]]` as a `ConceptLink`; `count` param selects the `.one` form).
+  2. `app/src/trace/Explanation.tsx`: intro, phases, top-level steps (numbered, with titles), blocks mapped to shared components; `system` blocks shown as `MatrixDisplay` or `SystemDisplay` according to the display setting; cells and values open the inspector.
+  3. `app/src/trace/InspectorHost.tsx`: stack of views (value: its derivation and the step that produced it; concept: the glossary entry), back button, uses `components/Inspector`.
+  4. `app/src/pages/algebre/pivot-gauss/index.tsx` and a page registry so `ModulePage` (in `shell/App.tsx`) renders built pages; set `ready: true` in the curriculum registry.
+  5. Glossary page listing the entries; `scripts/lint-concepts.mjs`.
+- [ ] Practice mode UI: checkpoints from `trace.questions`, decomposition into row operations through `engine.check("gauss.row_operation")` continuing from `nextState`, `Nouvel exercice` through `engine.generate`.
+- [ ] Input history (IndexedDB), typed copy and paste, export PNG/PDF, statistics recording.
+- [ ] End-to-end test of the page; "How to add a page" in CLAUDE.md; SPEC §6.3 updated (sentences are keys with typed parameters and concept links in the locale, not token lists).
 
 ## Milestones
 
