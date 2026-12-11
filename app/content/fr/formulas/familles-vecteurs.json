@@ -1,0 +1,88 @@
+{
+  "title": "Formulaire des familles de vecteurs",
+  "sections": [
+    {
+      "title": "Les définitions",
+      "rows": [
+        {
+          "label": "[[Combinaison linéaire|combinaison-lineaire]]",
+          "formula": "w = \\lambda_1 u_1 + \\lambda_2 u_2 + \\dots + \\lambda_k u_k"
+        },
+        {
+          "label": "[[Famille libre|famille-libre]]",
+          "formula": "\\lambda_1 u_1 + \\dots + \\lambda_k u_k = 0 \\Longrightarrow \\lambda_1 = \\dots = \\lambda_k = 0"
+        },
+        {
+          "label": "[[Famille liée|famille-liee]]",
+          "text": "Une combinaison nulle a des coefficients qui ne sont pas tous nuls"
+        },
+        {
+          "label": "[[Famille génératrice|famille-generatrice]]",
+          "formula": "\\mathrm{Vect}(u_1, \\dots, u_k) = \\mathbb{R}^n"
+        },
+        {
+          "label": "[[Base|base]]",
+          "text": "Une famille à la fois libre et génératrice"
+        }
+      ],
+      "note": "$\\mathrm{Vect}(u_1, \\dots, u_k)$ est le [[sous-espace engendré|sous-espace-engendre]] : l'ensemble de toutes les combinaisons linéaires des $u_i$."
+    },
+    {
+      "title": "Compter les vecteurs",
+      "rows": [
+        {
+          "label": "Famille libre de $\\mathbb{R}^n$",
+          "formula": "k \\leq n"
+        },
+        {
+          "label": "Famille génératrice de $\\mathbb{R}^n$",
+          "formula": "k \\geq n"
+        },
+        {
+          "label": "Base de $\\mathbb{R}^n$",
+          "formula": "k = n"
+        },
+        {
+          "label": "Base, avec $k = n$",
+          "text": "Il suffit que la famille soit libre, ou qu'elle soit génératrice"
+        }
+      ],
+      "note": "Ces règles donnent des conclusions sans calcul (par exemple, plus de $n$ vecteurs dans $\\mathbb{R}^n$ forment toujours une famille liée), mais elles ne prouvent jamais qu'une famille est libre ou génératrice : le calcul reste nécessaire. Le nombre $n$ est la [[dimension|dimension]] de l'espace."
+    },
+    {
+      "title": "Le rang",
+      "rows": [
+        {
+          "label": "[[Rang|rang]]",
+          "formula": "\\mathrm{rg}(u_1, \\dots, u_k) = \\dim \\mathrm{Vect}(u_1, \\dots, u_k)"
+        },
+        {
+          "label": "Borne",
+          "formula": "\\mathrm{rg}(u_1, \\dots, u_k) \\leq \\min(n, k)"
+        },
+        {
+          "label": "Famille libre",
+          "formula": "\\mathrm{rg} = k"
+        },
+        {
+          "label": "Famille génératrice de $\\mathbb{R}^n$",
+          "formula": "\\mathrm{rg} = n"
+        }
+      ],
+      "note": "Le rang est le nombre de pivots du système de la combinaison nulle. Les vecteurs des colonnes principales forment une famille libre extraite de la famille."
+    },
+    {
+      "title": "Deux vecteurs",
+      "rows": [
+        {
+          "label": "[[Colinéaires|vecteurs-colineaires]]",
+          "formula": "v = \\lambda u \\quad \\text{ou} \\quad u = \\lambda v"
+        },
+        {
+          "label": "Libres",
+          "text": "Deux vecteurs sont libres exactement lorsqu'ils ne sont pas colinéaires"
+        }
+      ]
+    }
+  ]
+}

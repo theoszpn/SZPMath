@@ -1,0 +1,176 @@
+[
+  {
+    "id": "shear",
+    "name": "Cisaillement",
+    "input": {
+      "dimension": 2,
+      "matrix": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "scale",
+    "name": "Étirement",
+    "input": {
+      "dimension": 2,
+      "matrix": [
+        [
+          "2",
+          "0"
+        ],
+        [
+          "0",
+          "1/2"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "rotation",
+    "name": "Rotation d'un quart de tour",
+    "input": {
+      "dimension": 2,
+      "matrix": [
+        [
+          "0",
+          "-1"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "reflection",
+    "name": "Symétrie",
+    "input": {
+      "dimension": 2,
+      "matrix": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "mix",
+    "name": "Deux directions conservées",
+    "input": {
+      "dimension": 2,
+      "matrix": [
+        [
+          "2",
+          "1"
+        ],
+        [
+          "1",
+          "2"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "projection",
+    "name": "Projection (déterminant nul)",
+    "input": {
+      "dimension": 2,
+      "matrix": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "space-scale",
+    "name": "Étirement dans l'espace",
+    "input": {
+      "dimension": 3,
+      "matrix": [
+        [
+          "2",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1/2"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "space-rotation",
+    "name": "Rotation autour d'un axe",
+    "input": {
+      "dimension": 3,
+      "matrix": [
+        [
+          "0",
+          "-1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "space-shear",
+    "name": "Cisaillement dans l'espace",
+    "input": {
+      "dimension": 3,
+      "matrix": [
+        [
+          "1",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ]
+      ]
+    }
+  }
+]

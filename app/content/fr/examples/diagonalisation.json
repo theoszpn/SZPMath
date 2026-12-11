@@ -1,0 +1,8 @@
+[
+  { "id": "two", "name": "Deux valeurs propres", "input": { "matrix": [["4", "1"], ["2", "3"]] } },
+  { "id": "three", "name": "Trois valeurs propres", "input": { "matrix": [["2", "1", "0"], ["0", "3", "0"], ["1", "-1", "4"]] } },
+  { "id": "double", "name": "Valeur propre double, diagonalisable", "input": { "matrix": [["2", "0", "1"], ["2", "1", "2"], ["0", "0", "1"]] } },
+  { "id": "not-diagonalisable", "name": "Non diagonalisable", "input": { "matrix": [["2", "1", "0"], ["0", "2", "0"], ["1", "0", "5"]] } },
+  { "id": "no-real", "name": "Aucune valeur propre réelle", "input": { "matrix": [["0", "-3"], ["1", "0"]] } },
+  { "id": "symmetric", "name": "Matrice symétrique, valeurs irrationnelles", "input": { "matrix": [["2", "1"], ["1", "0"]] } }
+]

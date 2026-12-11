@@ -1,0 +1,26 @@
+{
+  "espace-vectoriel": {
+    "term": "Espace vectoriel",
+    "module": "algebre",
+    "short": "Un ensemble dont on peut additionner les éléments et multiplier chacun par un réel, avec les règles de calcul habituelles.",
+    "detail": "Dans ce cours, un espace vectoriel est toujours réel : les nombres par lesquels on multiplie sont des réels. Ses éléments s'appellent des vecteurs. Deux opérations sont possibles : additionner deux vecteurs, et multiplier un vecteur par un réel. Elles obéissent à des règles que l'on connaît déjà pour les nombres : l'addition est commutative et associative, elle a un élément neutre, le [[vecteur nul|vecteur-nul]], et chaque vecteur a un opposé.\n\nOn ne vérifie presque jamais ces règles : on travaille dans des espaces connus, comme $\\mathbb{R}^n$ (les colonnes de $n$ réels) ou l'ensemble des matrices d'une taille donnée. Il n'existe pas de produit de deux vecteurs.",
+    "example": "$\\mathbb{R}^3$ est un espace vectoriel : $\\begin{pmatrix} 1 \\\\ 2 \\\\ 0 \\end{pmatrix} + \\begin{pmatrix} 0 \\\\ 1 \\\\ 4 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 3 \\\\ 4 \\end{pmatrix}$ et $2 \\begin{pmatrix} 1 \\\\ 2 \\\\ 0 \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ 4 \\\\ 0 \\end{pmatrix}$.",
+    "related": ["sous-espace-vectoriel", "vecteur-nul", "base", "dimension"]
+  },
+  "sous-espace-vectoriel": {
+    "term": "Sous-espace vectoriel",
+    "module": "algebre",
+    "short": "Une partie d'un espace vectoriel qui contient le vecteur nul et que l'on ne quitte ni en additionnant, ni en multipliant par un réel.",
+    "detail": "Une partie $F$ d'un espace vectoriel $E$ est un sous-espace vectoriel de $E$ si elle vérifie trois conditions :\n\n1. le [[vecteur nul|vecteur-nul]] appartient à $F$ ;\n2. pour tous $u$ et $v$ de $F$, la somme $u + v$ est dans $F$ ;\n3. pour tout réel $\\lambda$ et tout $u$ de $F$, le vecteur $\\lambda u$ est dans $F$.\n\nPour montrer qu'une partie n'est pas un sous-espace, il suffit d'exhiber une condition qui échoue, avec un contre-exemple précis. On commence par le vecteur nul : un ensemble défini par une équation avec un terme constant ne le contient pas. Une équation non linéaire échoue le plus souvent sur la somme. Un sous-espace de $\\mathbb{R}^n$ a toujours une [[base|base]], donc une [[dimension|dimension]].",
+    "example": "$F = \\left\\{ \\begin{pmatrix} x \\\\ y \\end{pmatrix} \\in \\mathbb{R}^2,\\ y = 3x \\right\\}$ est un sous-espace de $\\mathbb{R}^2$ (une droite). L'ensemble des $\\begin{pmatrix} x \\\\ y \\end{pmatrix}$ tels que $y = 3x + 2$ n'en est pas un : $\\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$ n'y est pas.",
+    "related": ["espace-vectoriel", "vecteur-nul", "sous-espace-engendre", "base", "dimension"]
+  },
+  "vecteur-nul": {
+    "term": "Vecteur nul",
+    "module": "algebre",
+    "short": "L'élément neutre de l'addition : le vecteur qui ne change aucun vecteur auquel on l'ajoute.",
+    "detail": "On le note simplement $0$. Dans $\\mathbb{R}^n$, c'est la colonne dont toutes les coordonnées valent $0$ ; parmi les matrices d'une taille donnée, c'est la matrice nulle. Il appartient à tout [[sous-espace vectoriel|sous-espace-vectoriel]] : c'est la première condition à vérifier, et un ensemble qui ne le contient pas ne peut pas être un sous-espace. L'inverse n'est pas vrai : contenir le vecteur nul ne suffit pas.",
+    "example": "Dans $\\mathbb{R}^3$, le vecteur nul est $\\begin{pmatrix} 0 \\\\ 0 \\\\ 0 \\end{pmatrix}$. Il vérifie $x + y = 2z$ (car $0 + 0 = 2 \\times 0$) mais pas $x + y = 2z + 1$.",
+    "related": ["espace-vectoriel", "sous-espace-vectoriel", "famille-libre"]
+  }
+}

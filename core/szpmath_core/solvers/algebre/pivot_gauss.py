@@ -236,7 +236,7 @@ def solve(input: dict, options: dict) -> dict:
     return trace.to_dict()
 
 
-def _run(trace: Trace, rows: list[list[Expr]], method: str, *, parent: Step | None = None, unknowns: list[Symbol] | None = None, collapsed: bool = False) -> dict:
+def _run(trace: Trace, rows: list[list[Expr]], method: str, *, parent: Step | None = None, unknowns: list[Symbol] | None = None, collapsed: bool = False, show: bool = True) -> dict:
     """Solves the system and writes the explanation. Returns what was found (see `explain_system`).
 
     Without `parent`, this is the Gauss page: phases, numbered steps, conclusion and questions.
@@ -259,7 +259,8 @@ def _run(trace: Trace, rows: list[list[Expr]], method: str, *, parent: Step | No
         return parent.phase if parent else trace.phase(phase_id, title_key)
 
     if parent:
-        parent.add(system.block())
+        if show:
+            parent.add(system.block())
     else:
         trace.intro.append(paragraph("gauss.intro.jordan" if jordan else "gauss.intro"))
         if jordan:
@@ -502,7 +503,7 @@ def _run(trace: Trace, rows: list[list[Expr]], method: str, *, parent: Step | No
     return {**found, "symbols": unknowns, "expressions": {c: known[unknowns[c]] for c in ordered}, "values": dict(solution_ids)}
 
 
-def explain_system(trace: Trace, rows: list[list[Expr]], *, parent: Step, unknowns: list[Symbol] | None = None, collapsed: bool = False) -> dict:
+def explain_system(trace: Trace, rows: list[list[Expr]], *, parent: Step, unknowns: list[Symbol] | None = None, collapsed: bool = False, show: bool = True) -> dict:
     """The Gauss elimination of `[A | b]`, written as foldable children of `parent`: for the pages
     whose question comes down to a linear system (families of vectors, kernels, eigenspaces).
 
@@ -510,8 +511,9 @@ def explain_system(trace: Trace, rows: list[list[Expr]], *, parent: Step, unknow
     `echelon`, `solution` as srepr) plus live objects: `symbols` (the unknowns), `expressions`
     (column -> the unknown's expression in the secondary unknowns) and `values` (column -> value id).
     Secondary unknowns are the columns absent from `principal`; they keep their names.
+    `show=False` leaves out the system itself, for a host that has just displayed it.
     """
-    return _run(trace, rows, "gauss", parent=parent, unknowns=unknowns, collapsed=collapsed)
+    return _run(trace, rows, "gauss", parent=parent, unknowns=unknowns, collapsed=collapsed, show=show)
 
 
 # ---------------------------------------------------------------------------

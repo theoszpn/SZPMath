@@ -1,0 +1,78 @@
+/* Layout shared by `visual` pages (SPEC §9.4): the drawing, its controls, then the readout. */
+.visual {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+
+.progress {
+  flex: 1;
+  min-width: calc(var(--space-12) * 3);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--text-caption);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.swatch {
+  width: var(--space-4);
+  height: 0;
+  border-top: calc(var(--stroke-icon) * 1.8) solid var(--color-text-tertiary);
+}
+
+.swatch[data-tone="after"] {
+  border-color: var(--accent);
+}
+
+.swatch[data-tone="direction"] {
+  border-color: var(--hl-pivot);
+  border-top-style: dashed;
+}
+
+.swatch[data-tone="result"] {
+  border-color: var(--color-success);
+}
+
+.readout {
+  padding-top: var(--space-3);
+  border-top: var(--hairline) solid var(--color-border);
+}
+
+.sliders {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sliderRow {
+  display: grid;
+  grid-template-columns: var(--space-10) 1fr var(--space-10);
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.examples {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}

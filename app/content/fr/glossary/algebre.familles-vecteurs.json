@@ -1,0 +1,122 @@
+{
+  "combinaison-lineaire": {
+    "term": "Combinaison linéaire",
+    "module": "algebre",
+    "short": "Un vecteur obtenu en multipliant des vecteurs par des réels, puis en additionnant les résultats.",
+    "detail": "Si $u_1, \\dots, u_p$ sont des vecteurs, toute somme $\\lambda_1 u_1 + \\dots + \\lambda_p u_p$, où les $\\lambda_i$ sont des réels, est une combinaison linéaire de $u_1, \\dots, u_p$. Les réels $\\lambda_i$ sont les coefficients de la combinaison.\n\nPour savoir si un vecteur $w$ est une combinaison linéaire de $u_1, \\dots, u_p$, on écrit $w = \\lambda_1 u_1 + \\dots + \\lambda_p u_p$ coordonnée par coordonnée : on obtient un [[système linéaire|systeme-lineaire]] dont les inconnues sont les $\\lambda_i$.",
+    "example": "Avec $u = \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}$ et $v = \\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$, le vecteur $3u - v = \\begin{pmatrix} 2 \\\\ -2 \\end{pmatrix}$ est une combinaison linéaire de $u$ et $v$.",
+    "related": [
+      "famille-libre",
+      "famille-generatrice",
+      "sous-espace-engendre",
+      "systeme-lineaire"
+    ]
+  },
+  "famille-libre": {
+    "term": "Famille libre",
+    "module": "algebre",
+    "short": "Une famille de vecteurs dont la seule combinaison linéaire nulle est celle dont tous les coefficients sont nuls.",
+    "detail": "La famille $(u_1, \\dots, u_p)$ est libre si l'égalité $\\lambda_1 u_1 + \\dots + \\lambda_p u_p = 0$ entraîne $\\lambda_1 = \\dots = \\lambda_p = 0$. Autrement dit, aucun vecteur de la famille n'est une [[combinaison linéaire|combinaison-lineaire]] des autres.\n\nPour le vérifier, on résout le système de la combinaison nulle : la famille est libre exactement lorsqu'il n'a que la solution nulle, c'est-à-dire lorsque son [[rang|rang]] est égal au nombre de vecteurs. Dans $\\mathbb{R}^n$, une famille libre a au plus $n$ vecteurs.",
+    "example": "$\\left(\\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix}, \\begin{pmatrix} 0 \\\\ 1 \\\\ 2 \\end{pmatrix}\\right)$ est libre : $\\lambda_1 u_1 + \\lambda_2 u_2 = 0$ donne $\\lambda_1 = 0$ (première coordonnée) puis $\\lambda_2 = 0$ (deuxième coordonnée).",
+    "related": [
+      "famille-liee",
+      "famille-generatrice",
+      "base",
+      "rang",
+      "vecteur-nul"
+    ]
+  },
+  "famille-liee": {
+    "term": "Famille liée",
+    "module": "algebre",
+    "short": "Une famille de vecteurs qui n'est pas libre : une combinaison linéaire nulle a des coefficients qui ne sont pas tous nuls.",
+    "detail": "La famille $(u_1, \\dots, u_p)$ est liée s'il existe des réels $\\lambda_1, \\dots, \\lambda_p$, non tous nuls, tels que $\\lambda_1 u_1 + \\dots + \\lambda_p u_p = 0$. Une telle égalité est une relation de dépendance. Elle permet d'écrire l'un des vecteurs comme [[combinaison linéaire|combinaison-lineaire]] des autres.\n\nUne famille qui contient le [[vecteur nul|vecteur-nul]] est liée. Dans $\\mathbb{R}^n$, une famille de plus de $n$ vecteurs est toujours liée.",
+    "example": "Avec $u_1 = \\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$, $u_2 = \\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix}$ et $u_3 = \\begin{pmatrix} 2 \\\\ 5 \\end{pmatrix}$, on a $2u_1 + u_2 - u_3 = 0$ : la famille est liée.",
+    "related": [
+      "famille-libre",
+      "vecteurs-colineaires",
+      "combinaison-lineaire",
+      "rang"
+    ]
+  },
+  "famille-generatrice": {
+    "term": "Famille génératrice",
+    "module": "algebre",
+    "short": "Une famille de vecteurs dont les combinaisons linéaires donnent tous les vecteurs de l'espace.",
+    "detail": "La famille $(u_1, \\dots, u_p)$ est génératrice de $\\mathbb{R}^n$ si tout vecteur $w$ de $\\mathbb{R}^n$ s'écrit $w = \\lambda_1 u_1 + \\dots + \\lambda_p u_p$. Pour le vérifier, on prend un $w$ quelconque, dont les coordonnées sont des lettres, et on résout le système : il doit avoir une solution quelles que soient ces lettres.\n\nCela revient à dire que le [[rang|rang]] de la famille est égal à $n$. Une famille génératrice de $\\mathbb{R}^n$ a au moins $n$ vecteurs.",
+    "example": "$\\left(\\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}, \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}\\right)$ est génératrice de $\\mathbb{R}^2$ : $\\begin{pmatrix} a \\\\ b \\end{pmatrix} = (a - b) \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix} + b \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$.",
+    "related": [
+      "famille-libre",
+      "base",
+      "sous-espace-engendre",
+      "rang",
+      "combinaison-lineaire"
+    ]
+  },
+  "base": {
+    "term": "Base",
+    "module": "algebre",
+    "short": "Une famille de vecteurs à la fois libre et génératrice.",
+    "detail": "Une base de $\\mathbb{R}^n$ est une famille [[libre|famille-libre]] et [[génératrice|famille-generatrice]]. Tout vecteur s'y écrit alors d'une seule façon comme [[combinaison linéaire|combinaison-lineaire]] des vecteurs de la base.\n\nToutes les bases de $\\mathbb{R}^n$ ont exactement $n$ vecteurs : c'est la [[dimension|dimension]]. Une famille de $n$ vecteurs de $\\mathbb{R}^n$ qui est libre, ou qui est génératrice, est donc une base. En revanche, une famille qui n'a pas $n$ vecteurs n'est jamais une base de $\\mathbb{R}^n$.",
+    "example": "$\\left(\\begin{pmatrix} 1 \\\\ 0 \\\\ 0 \\end{pmatrix}, \\begin{pmatrix} 1 \\\\ 1 \\\\ 0 \\end{pmatrix}, \\begin{pmatrix} 1 \\\\ 1 \\\\ 1 \\end{pmatrix}\\right)$ est une base de $\\mathbb{R}^3$ : elle est libre et elle a 3 vecteurs.",
+    "related": [
+      "famille-libre",
+      "famille-generatrice",
+      "dimension",
+      "rang"
+    ]
+  },
+  "dimension": {
+    "term": "Dimension",
+    "module": "algebre",
+    "short": "Le nombre de vecteurs d'une base de l'espace, le même pour toutes les bases.",
+    "detail": "Toutes les bases d'un espace vectoriel de dimension finie ont le même nombre de vecteurs : ce nombre est la dimension de l'espace. L'espace $\\mathbb{R}^n$ est de dimension $n$.\n\nLa dimension fixe ce qu'une famille peut être : une famille [[libre|famille-libre]] a au plus $n$ vecteurs, une famille [[génératrice|famille-generatrice]] en a au moins $n$, et une [[base|base]] en a exactement $n$.",
+    "example": "$\\mathbb{R}^3$ a pour dimension 3 : trois vecteurs libres en forment une base, et quatre vecteurs de $\\mathbb{R}^3$ sont toujours liés.",
+    "related": [
+      "base",
+      "famille-libre",
+      "famille-generatrice",
+      "rang",
+      "espace-vectoriel"
+    ]
+  },
+  "rang": {
+    "term": "Rang d'une famille",
+    "module": "algebre",
+    "short": "La dimension de l'espace engendré par la famille : le nombre de vecteurs indépendants qu'elle contient.",
+    "detail": "Le rang de la famille $(u_1, \\dots, u_p)$ est la [[dimension|dimension]] du [[sous-espace engendré|sous-espace-engendre]] par ces vecteurs. On le lit sur le système de la combinaison nulle échelonné : c'est le nombre de pivots.\n\nLe rang est au plus égal au nombre de vecteurs et à la dimension de l'espace. Il est égal au nombre de vecteurs exactement lorsque la famille est libre, et à la dimension de l'espace exactement lorsqu'elle est génératrice. Les vecteurs des colonnes qui contiennent un pivot forment une famille libre extraite de la famille.",
+    "example": "La famille $\\left(\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}, \\begin{pmatrix} 2 \\\\ 4 \\end{pmatrix}, \\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix}\\right)$ a 3 vecteurs mais son rang est 2 : le deuxième vecteur est le double du premier.",
+    "related": [
+      "famille-libre",
+      "famille-generatrice",
+      "dimension",
+      "pivot",
+      "sous-espace-engendre"
+    ]
+  },
+  "sous-espace-engendre": {
+    "term": "Sous-espace engendré",
+    "module": "algebre",
+    "short": "L'ensemble de toutes les combinaisons linéaires d'une famille de vecteurs, noté Vect.",
+    "detail": "L'ensemble de toutes les [[combinaisons linéaires|combinaison-lineaire]] de $u_1, \\dots, u_p$ se note $\\mathrm{Vect}(u_1, \\dots, u_p)$. C'est un [[sous-espace vectoriel|sous-espace-vectoriel]] : le plus petit qui contient ces vecteurs.\n\nLa famille est [[génératrice|famille-generatrice]] de l'espace exactement lorsque $\\mathrm{Vect}(u_1, \\dots, u_p)$ est l'espace tout entier. La dimension de $\\mathrm{Vect}(u_1, \\dots, u_p)$ est le [[rang|rang]] de la famille.",
+    "example": "$\\mathrm{Vect}\\left(\\begin{pmatrix} 1 \\\\ 0 \\\\ 0 \\end{pmatrix}, \\begin{pmatrix} 0 \\\\ 1 \\\\ 0 \\end{pmatrix}\\right)$ est le plan des vecteurs $\\begin{pmatrix} x \\\\ y \\\\ 0 \\end{pmatrix}$ de $\\mathbb{R}^3$.",
+    "related": [
+      "combinaison-lineaire",
+      "famille-generatrice",
+      "rang",
+      "sous-espace-vectoriel"
+    ]
+  },
+  "vecteurs-colineaires": {
+    "term": "Vecteurs colinéaires",
+    "module": "algebre",
+    "short": "Deux vecteurs dont l'un est un multiple de l'autre.",
+    "detail": "Deux vecteurs $u$ et $v$ sont colinéaires s'il existe un réel $\\lambda$ tel que $v = \\lambda u$, ou tel que $u = \\lambda v$. Deux vecteurs sont [[liés|famille-liee]] exactement lorsqu'ils sont colinéaires, et [[libres|famille-libre]] lorsqu'ils ne le sont pas.\n\nLe [[vecteur nul|vecteur-nul]] est colinéaire à tout vecteur, puisque $0 = 0 \\cdot u$.",
+    "example": "$\\begin{pmatrix} 1 \\\\ -2 \\\\ 3 \\end{pmatrix}$ et $\\begin{pmatrix} -2 \\\\ 4 \\\\ -6 \\end{pmatrix}$ sont colinéaires : le second est $-2$ fois le premier.",
+    "related": [
+      "famille-liee",
+      "famille-libre",
+      "vecteur-nul"
+    ]
+  }
+}

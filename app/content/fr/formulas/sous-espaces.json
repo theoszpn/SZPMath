@@ -1,0 +1,59 @@
+{
+  "title": "Formulaire des sous-espaces",
+  "sections": [
+    {
+      "title": "Les trois conditions",
+      "rows": [
+        {
+          "label": "Vecteur nul",
+          "formula": "0 \\in F"
+        },
+        {
+          "label": "Stabilité par addition",
+          "formula": "\\forall u, v \\in F,\\quad u + v \\in F"
+        },
+        {
+          "label": "Stabilité par multiplication par un réel",
+          "formula": "\\forall \\lambda \\in \\mathbb{R},\\ \\forall u \\in F,\\quad \\lambda u \\in F"
+        }
+      ],
+      "note": "$F$ est un [[sous-espace vectoriel|sous-espace-vectoriel]] de $E$ exactement quand les trois conditions sont vérifiées, dans cet ordre. Le [[vecteur nul|vecteur-nul]] se teste en remplaçant chaque coordonnée par $0$."
+    },
+    {
+      "title": "Ce qui échoue",
+      "rows": [
+        {
+          "label": "Équation avec un terme constant",
+          "formula": "y = 2x + 1 \\quad\\Longrightarrow\\quad 0 \\neq 2 \\times 0 + 1"
+        },
+        {
+          "label": "Équation non linéaire",
+          "formula": "x^2 + y^2 = z^2 : \\quad (1, 0, 1) + (0, 1, 1) = (1, 1, 2) \\notin F"
+        },
+        {
+          "label": "Équation linéaire sans terme constant",
+          "text": "Les trois conditions sont toujours vérifiées"
+        }
+      ],
+      "note": "Pour montrer qu'un ensemble n'est pas un sous-espace, il suffit d'une condition qui échoue, avec un contre-exemple précis. Contenir le vecteur nul ne suffit pas à être un sous-espace."
+    },
+    {
+      "title": "Base et dimension",
+      "rows": [
+        {
+          "label": "Méthode",
+          "text": "Résoudre le système homogène, exprimer les coordonnées principales avec les coordonnées libres, séparer en « coordonnée libre fois vecteur fixe »"
+        },
+        {
+          "label": "Conclusion",
+          "formula": "F = \\mathrm{Vect}(v_1, \\dots, v_d), \\qquad \\dim F = d"
+        },
+        {
+          "label": "Équations indépendantes",
+          "formula": "\\dim F = n - \\mathrm{rg}"
+        }
+      ],
+      "note": "Les vecteurs fixes forment une [[famille libre|famille-libre]] : chacun a un $1$ là où les autres ont $0$. Ils forment donc une [[base|base]] de $F$. Le [[rang|rang]] est celui du système des équations : si certaines équations sont redondantes, il est plus petit que leur nombre."
+    }
+  ]
+}

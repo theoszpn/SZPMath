@@ -1,0 +1,161 @@
+.scene {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  height: min(58vh, calc(var(--space-12) * 11));
+  min-height: calc(var(--space-12) * 6);
+  border: var(--hairline) solid var(--color-border);
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-ui);
+  user-select: none;
+  touch-action: none;
+}
+
+.turnable {
+  cursor: grab;
+}
+
+.turnable:active {
+  cursor: grabbing;
+}
+
+.line {
+  stroke-width: var(--stroke-icon);
+  stroke-linecap: round;
+  fill: none;
+}
+
+.bold {
+  stroke-width: calc(var(--stroke-icon) * 1.8);
+}
+
+.dashed line {
+  stroke-dasharray: var(--space-1) var(--space-1);
+}
+
+.head {
+  stroke: none;
+}
+
+.label {
+  stroke: none;
+  font-size: var(--text-ui);
+}
+
+.line-grid {
+  stroke: var(--color-border-strong);
+  stroke-width: var(--hairline);
+}
+
+.line-axis {
+  stroke: var(--color-text-secondary);
+}
+
+.line-axis .head,
+.line-axis .label {
+  fill: var(--color-text-secondary);
+}
+
+.line-before {
+  stroke: var(--color-text-tertiary);
+}
+
+.line-before .head,
+.line-before .label {
+  fill: var(--color-text-tertiary);
+}
+
+.line-after {
+  stroke: var(--accent);
+}
+
+.line-after .head,
+.line-after .label {
+  fill: var(--accent-ink);
+}
+
+.line-direction {
+  stroke: var(--hl-pivot);
+}
+
+.line-direction .head,
+.line-direction .label {
+  fill: var(--hl-pivot);
+}
+
+.line-path {
+  stroke: var(--color-text-secondary);
+}
+
+.line-path .head,
+.line-path .label {
+  fill: var(--color-text-secondary);
+}
+
+.line-result {
+  stroke: var(--color-success);
+}
+
+.line-result .head,
+.line-result .label {
+  fill: var(--color-success);
+}
+
+.face {
+  stroke: none;
+}
+
+.face-before {
+  fill: var(--color-fill-hover);
+}
+
+.face-after {
+  fill: var(--accent-tint-strong);
+}
+
+.face-grid,
+.face-axis,
+.face-direction,
+.face-path {
+  fill: none;
+}
+
+.face-result {
+  fill: var(--tint-success);
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: var(--text-caption);
+}
+
+.reset {
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--accent-ink);
+  font-size: var(--text-caption);
+}
+
+.reset:hover {
+  background: var(--color-fill-hover);
+}

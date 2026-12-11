@@ -1,0 +1,81 @@
+{
+  "title": "Formulaire des applications linéaires",
+  "sections": [
+    {
+      "title": "L'application et sa matrice",
+      "rows": [
+        {
+          "label": "Image d'un vecteur",
+          "formula": "f(u) = A\\,u"
+        },
+        {
+          "label": "Taille de $A$",
+          "text": "$p$ lignes et $n$ colonnes pour une [[application linéaire|application-lineaire]] de $\\mathbb{R}^n$ dans $\\mathbb{R}^p$"
+        },
+        {
+          "label": "Colonnes de $A$",
+          "formula": "f(e_j) = \\text{colonne } j \\text{ de } A"
+        }
+      ],
+      "note": "La matrice est écrite dans les bases canoniques. Le produit $A\\,u$ se calcule « ligne par colonne »."
+    },
+    {
+      "title": "Noyau et image",
+      "rows": [
+        {
+          "label": "[[Noyau|noyau]]",
+          "formula": "\\ker(f) = \\{ u \\mid f(u) = 0 \\} = \\{ u \\mid A\\,u = 0 \\}"
+        },
+        {
+          "label": "[[Image|image-application]]",
+          "formula": "\\mathrm{Im}(f) = \\{ f(u) \\} = \\mathrm{Vect}\\big(f(e_1), \\dots, f(e_n)\\big)"
+        },
+        {
+          "label": "Rang",
+          "formula": "\\mathrm{rg}(f) = \\dim \\mathrm{Im}(f)"
+        },
+        {
+          "label": "[[Théorème du rang|theoreme-du-rang]]",
+          "formula": "\\dim \\ker(f) + \\mathrm{rg}(f) = n"
+        }
+      ],
+      "note": "Pour le noyau, on résout le système homogène $A\\,u = 0$ : sa dimension est le nombre d'inconnues secondaires. Pour l'image, on garde les colonnes de $A$ qui portent un pivot."
+    },
+    {
+      "title": "Injective, surjective, bijective",
+      "rows": [
+        {
+          "label": "[[Injective|injective]]",
+          "formula": "\\ker(f) = \\{0\\} \\iff \\mathrm{rg}(f) = n"
+        },
+        {
+          "label": "[[Surjective|surjective]]",
+          "formula": "\\mathrm{Im}(f) = \\mathbb{R}^p \\iff \\mathrm{rg}(f) = p"
+        },
+        {
+          "label": "[[Bijective|bijective]]",
+          "text": "Injective et surjective à la fois : cela impose $n = p$"
+        }
+      ],
+      "note": "Pour une matrice carrée, on a aussi : bijective $\\iff$ déterminant non nul $\\iff$ matrice inversible."
+    },
+    {
+      "title": "Changement de base",
+      "rows": [
+        {
+          "label": "La famille des colonnes de $P$ est une base",
+          "formula": "\\det(P) \\neq 0"
+        },
+        {
+          "label": "Inverse de $P$",
+          "formula": "P^{-1} = \\dfrac{1}{\\det(P)}\\,{}^t\\mathrm{com}(P)"
+        },
+        {
+          "label": "Matrice de $f$ dans la nouvelle base",
+          "formula": "A' = P^{-1} A P"
+        }
+      ],
+      "note": "$P$ est la [[matrice de passage|matrice-de-passage]] : ses colonnes sont les nouveaux vecteurs, écrits dans l'ancienne base. L'ordre des facteurs compte : $P^{-1} A P$ n'est pas $P A P^{-1}$."
+    }
+  ]
+}

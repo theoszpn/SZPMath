@@ -118,7 +118,7 @@ Every choice was re-evaluated for this build. Hard constraints: exact rational a
 | Styling | CSS Modules over design tokens (CSS custom properties) |
 | Math rendering | KaTeX, fonts bundled |
 | Animation | ReactBits components (TS + CSS variants) with their dependencies (`gsap`, `motion`) |
-| Charts | Own SVG chart components on `d3-scale`, `d3-shape`, `d3-contour`; canvas for the function plotter; `three` for 3D |
+| Charts | Own SVG chart components on `d3-scale`, `d3-shape`, `d3-contour`; canvas for the function plotter; 3D drawn by our own `Scene` component (an SVG projection the reader turns by dragging), not `three`: the scenes are a few dozen segments and faces, and SVG keeps them on the design tokens, light and testable |
 | Icons, fonts | Lucide icons; Inter Variable; all bundled |
 | State, routing | Zustand; React Router with hash routing |
 | Storage | localStorage for settings, favourites, recents and layout (Zustand `persist`); IndexedDB for input history and practice results; both behind `state/` and `platform/storage` |
@@ -325,7 +325,7 @@ Rules: no hex value outside `tokens.css`; every text and tint pair meets WCAG AA
 ### 9.4 Page layouts
 
 - **`solver` and `data` pages:** page header (title, labels, favourite star, `Explication` / `Entraînement` switch, `Formulaire` when available, export). Below: input zone on the left, output zone on the right, separated by a draggable divider limited to 280–520 px for the input zone (360 default; 440 default on `data` pages). When the page has a figure, it sits **above the explanation** in the output zone. The inspector floats over the content area only.
-- **`visual` pages:** controls on the left (same limits), canvas on the right at full height, optional readout below the canvas.
+- **`visual` pages:** controls on the left (same limits), the drawing on the right with its own controls (animation, legend), then the readout: the short explanation the engine returns, with the inspector. A visual page follows its input as it is typed, with no button to run. It places shapes on the screen itself (interpolation of an animation, projection, a combination driven by sliders); everything displayed as mathematics, and every number read in the explanation, still comes from the engine.
 - **Home, Glossaire, Statistiques, Réglages:** a single centred column, 960 px maximum.
 - **Réglages:** theme (clair, sombre, système), default system display (matrice, accolade), rounding (decimals for approximate values: 2 by default, 4 for probabilities), chart background grid (on by default; the two axes are always drawn), reset local data (with confirmation).
 

@@ -4,8 +4,8 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 
 ## Now
 
-- **Current milestone:** M5 — Algèbre B (`sous-espaces`, `familles-vecteurs`, `applications-lineaires`, `diagonalisation`, `transformations`). Not started.
-- **Next action:** read SPEC §11.2 and §12.1 for the five pages and the digest's chapters 4 to 6; decide what they share before delegating (a vector input, the Gauss elimination reused as child steps for `familles-vecteurs`, the characteristic polynomial for `diagonalisation`, the 2D/3D canvas for `transformations`, which is a `visual` page and needs its own layout); then one subagent per page as in M4.
+- **Current milestone:** M6 — Analyse A (`traceur`, `derivation`, `etude-fonction`, `convexite`, `integrales`). Not started.
+- **Next action:** read SPEC §11.3 and §12.2 and the digest `annee-1-calcul-differentiel.md`; decide the shared layer first (expression input is ready; new blocks `table` and `variation-table`, a function plot shown above the explanation, shared methods for derivatives and sign tables); build `traceur` (a `visual` page, on the function-plot canvas) in the main session; delegate the solver pages as in M4 and M5.
 - **Waiting on the author:** nothing.
 
 ## Milestones
@@ -17,7 +17,7 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 | M2 Shell and design system (planned stop for approval) | done 2026-12-11, design approved by the author | Tokens, 50 shared components, shell, gallery, lints, 18 web tests, desktop offline test |
 | M3 `pivot-gauss` template | done 2026-12-11 | Page complete with practice, inspector, glossary, formula sheet, history, export; 58 core tests, 10 unit tests, 12 web tests per browser, packaged-app test with export |
 | M4 Algèbre A | done 2026-12-11 | Four pages; shared matrix layer, determinant method, `SolverPage`; 195 core tests, 20 new web tests per browser |
-| M5 Algèbre B | not started | |
+| M5 Algèbre B | done 2026-12-11 | Five pages (one visual, with the 2D/3D scene); Gauss reuse; 405 core tests, about 45 new web tests per browser |
 | M6 Analyse A | not started | |
 | M7 Analyse B | not started | |
 | M8 Statistique descriptive | not started | |
@@ -36,11 +36,11 @@ Status: `—` not started, `core` solver done, `ui` page done, `done` contract a
 | algebre | determinant | done |
 | algebre | inverse | done |
 | algebre | cramer | done |
-| algebre | sous-espaces | — |
-| algebre | familles-vecteurs | — |
-| algebre | applications-lineaires | — |
-| algebre | diagonalisation | — |
-| algebre | transformations | — |
+| algebre | sous-espaces | done |
+| algebre | familles-vecteurs | done |
+| algebre | applications-lineaires | done |
+| algebre | diagonalisation | done |
+| algebre | transformations | done |
 | analyse | traceur | — |
 | analyse | derivation | — |
 | analyse | etude-fonction | — |
@@ -117,6 +117,9 @@ In M4 the three delegated pages passed 18 of their 20 end-to-end tests on the fi
 
 ## Open problems
 
+- The core test suite now takes about four minutes (405 tests, many with hypothesis and generators). Fine for a milestone, slow for a quick check: run one page's file while working on it; consider a smaller hypothesis profile for the default run at M11.
+- `diagonalisation` does not yet have the button that sends its matrix to `transformations` (SPEC §12.1); the typed copy and paste does the same in two clicks. To add when `SolverPage` gets a slot for page actions.
+- `diagonalisation` refuses a matrix whose characteristic polynomial has an irreducible factor of degree 3 or 4 with real roots (no usable closed form), with a clear message.
 - `reference/exam_2025.pdf`, cited by the earlier spec, is lost. The four real tests recorded in the digests replace it.
 - macOS packages can only be built and smoke-tested through GitHub Actions; nothing can be checked visually on a Mac from this machine.
 - PDF export cannot be opened for visual review on this machine (no PDF renderer installed); it is checked by its header, size and page count, and the same print layout is reviewed as a screenshot.
@@ -125,6 +128,12 @@ In M4 the three delegated pages passed 18 of their 20 end-to-end tests on the fi
 
 ## Deviations and decisions log
 
+- 2026-12-11 (M5): `sous-espaces` really verifies the three conditions with the actual coefficients; an affine set stops at the zero vector; for a non-linear equation it searches a concrete counter-example among small integer points and, when it finds none, says that the page cannot decide instead of guessing (v1 declared any set containing the zero vector a sub-space).
+- 2026-12-11 (M5): in `familles-vecteurs` the dependency relation gives the value 1 to the first secondary unknown (a larger integer when that avoids fractions); `applications-lineaires` extracts a basis of the image from the columns at the principal positions of the kernel's elimination.
+- 2026-12-11 (M5): the four delegated pages passed their 37 end-to-end tests on the first run; review fixed a clipped task selector, labels in a font without the double-struck R, a system displayed twice, and set braces that did not scale.
+- 2026-12-11 (M5): 3D is drawn by our own SVG `Scene` component (`app/src/components/charts/Scene.tsx`), not `three` as SPEC §4 first said: the scenes are small, SVG keeps them on the design tokens and makes them testable, and the bundle stays light. To revisit only if `plusieurs-variables` (M7) needs shaded surfaces that SVG cannot draw well.
+- 2026-12-11 (M5): `transformations` is the first `visual` page: no practice mode, the drawing follows the matrix as it is typed, and screen geometry (animation, projection, the combination of columns under sliders) is computed in the page; the determinant, the kept directions and every number read in the explanation come from the engine. For a cubic characteristic polynomial that does not factor, the kept direction is found numerically and shown with "≈".
+- 2026-12-11 (M5): the Gauss elimination is reused by other pages through `pivot_gauss.explain_system`, which writes its steps as foldable children of the host step (families of vectors, kernels, eigenspaces, sub-spaces).
 - 2026-12-11 (M4): `inverse` by a system reuses the Gauss elimination on `(A | b)` with literal `b_i` (the Gauss steps appear as on the Gauss page), then reads the inverse from the coefficients of the `b_j`. Its Gauss-Jordan method on `(A | I)` is labelled "Hors programme".
 - 2026-12-11 (M4): `cramer` with `D = 0` stops with an explained result that points to the Gauss page; with a parameter it carries on "for the values that do not cancel D" and does not ask the yes/no question. `calcul-matriciel` treats an undefined operation as a result with its reason, and details a product coefficient by coefficient in foldable steps.
 - 2026-12-11 (M4): popovers open upward when there is no room below; matrix columns are sized one by one from their entries.

@@ -1,0 +1,115 @@
+{
+  "title": "Formulaire de diagonalisation",
+  "sections": [
+    {
+      "title": "Éléments propres",
+      "rows": [
+        {
+          "label": "Valeur propre et vecteur propre",
+          "formula": "AX = \\lambda X, \\qquad X \\neq 0"
+        },
+        {
+          "label": "Sous-espace propre",
+          "formula": "E_{\\lambda}(A) = \\{ X,\\ AX = \\lambda X \\}"
+        },
+        {
+          "label": "Système à résoudre",
+          "formula": "(A - \\lambda I)X = 0"
+        }
+      ],
+      "note": "Un [[vecteur propre|vecteur-propre]] est toujours non nul. Le [[sous-espace propre|sous-espace-propre]] contient en plus le vecteur nul."
+    },
+    {
+      "title": "Polynôme caractéristique",
+      "rows": [
+        {
+          "label": "Définition",
+          "formula": "P_A(\\lambda) = \\det(A - \\lambda I)"
+        },
+        {
+          "label": "Ordre 2",
+          "formula": "P_A(\\lambda) = \\lambda^2 - \\operatorname{tr}(A)\\,\\lambda + \\det(A)"
+        },
+        {
+          "label": "Valeurs propres",
+          "text": "Les racines réelles de $P_A$"
+        },
+        {
+          "label": "Multiplicité",
+          "text": "L'exposant du facteur $(\\lambda - \\lambda_0)$ dans $P_A$"
+        }
+      ],
+      "note": "Le [[polynôme caractéristique|polynome-caracteristique]] se garde factorisé. Le cours emploie $A - \\lambda I$, et non $\\lambda I - A$ : les deux ont les mêmes racines, mais leurs signes diffèrent si l'ordre est impair. Pour $a\\lambda^2 + b\\lambda + c$, le discriminant est $\\Delta = b^2 - 4ac$ et les racines sont $\\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$ si $\\Delta > 0$."
+    },
+    {
+      "title": "Quand $A$ est diagonalisable",
+      "rows": [
+        {
+          "label": "Critère",
+          "text": "Pour chaque valeur propre, $\\dim E_{\\lambda}(A)$ est égale à sa multiplicité"
+        },
+        {
+          "label": "Autrement dit",
+          "formula": "\\sum_{\\lambda} \\dim E_{\\lambda}(A) = n"
+        },
+        {
+          "label": "Toujours vrai",
+          "formula": "1 \\leq \\dim E_{\\lambda}(A) \\leq \\text{multiplicité de } \\lambda"
+        },
+        {
+          "label": "$n$ valeurs propres distinctes",
+          "text": "$A$ est diagonalisable"
+        },
+        {
+          "label": "$A$ symétrique réelle",
+          "text": "$A$ est diagonalisable"
+        }
+      ],
+      "note": "Un facteur de $P_A$ sans racine réelle, comme $\\lambda^2 + 1$, empêche la diagonalisation dans $\\mathbb{R}$. Une valeur propre multiple ne suffit pas : il faut aussi assez de vecteurs propres indépendants."
+    },
+    {
+      "title": "Les matrices $D$ et $P$",
+      "rows": [
+        {
+          "label": "Relation",
+          "formula": "D = P^{-1} A P \\iff A = P D P^{-1}"
+        },
+        {
+          "label": "$D$",
+          "text": "Les valeurs propres sur la diagonale, chacune répétée autant que sa multiplicité"
+        },
+        {
+          "label": "$P$",
+          "text": "Les vecteurs propres en colonnes, dans le même ordre que les valeurs propres de $D$"
+        },
+        {
+          "label": "Vérification",
+          "formula": "AP = PD"
+        }
+      ],
+      "note": "La colonne $j$ de $P$ va avec le $j$-ième coefficient de la diagonale de $D$. Tout multiple non nul d'un vecteur propre convient, et l'ordre des valeurs propres est libre s'il est le même dans $D$ et dans $P$."
+    },
+    {
+      "title": "Puissances et contrôles",
+      "rows": [
+        {
+          "label": "Puissance de $A$",
+          "formula": "A^n = P D^n P^{-1}, \\qquad n \\geq 1"
+        },
+        {
+          "label": "Puissance de $D$",
+          "formula": "D^n = \\operatorname{diag}(\\lambda_1^n, \\dots, \\lambda_n^n)"
+        },
+        {
+          "label": "Trace",
+          "formula": "\\operatorname{tr}(A) = \\lambda_1 + \\dots + \\lambda_n"
+        },
+        {
+          "label": "Déterminant",
+          "formula": "\\det(A) = \\lambda_1 \\times \\dots \\times \\lambda_n"
+        }
+      ],
+      "note": "Chaque valeur propre est comptée avec sa multiplicité. La trace et le déterminant donnent deux contrôles rapides des valeurs propres trouvées."
+    }
+  ]
+}

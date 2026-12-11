@@ -1,0 +1,8 @@
+[
+  { "id": "line", "name": "Une droite de R²", "input": { "n": 2, "equations": ["y = 3x"] } },
+  { "id": "plane", "name": "Un plan de R³", "input": { "n": 3, "equations": ["2x - y + z = 0"] } },
+  { "id": "line3", "name": "Une droite de R³ par deux équations", "input": { "n": 3, "equations": ["x + 2y = z", "y - z = 0"] } },
+  { "id": "affine", "name": "Un ensemble affine", "input": { "n": 2, "equations": ["y = 3x + 2"] } },
+  { "id": "nonlinear", "name": "Un ensemble non linéaire", "input": { "n": 3, "equations": ["x^2 + 2y^2 = z^2"] } },
+  { "id": "space4", "name": "Un sous-espace de R⁴", "input": { "n": 4, "equations": ["x + t = y", "z = 2x - t"] } }
+]

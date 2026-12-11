@@ -1,0 +1,66 @@
+{
+  "application-lineaire": {
+    "term": "Application linéaire",
+    "module": "algebre",
+    "short": "Une application linéaire respecte les sommes et les multiples : elle envoie une combinaison de vecteurs sur la même combinaison de leurs images.",
+    "detail": "Une application $f$ d'un espace vectoriel dans un autre est linéaire si $f(u + v) = f(u) + f(v)$ et $f(\\lambda u) = \\lambda f(u)$ pour tous vecteurs $u$, $v$ et tout réel $\\lambda$. En particulier $f$ envoie le vecteur nul sur le vecteur nul.\n\nDe $\\mathbb{R}^n$ dans $\\mathbb{R}^p$, une application linéaire est donnée par une matrice $A$ à $p$ lignes et $n$ colonnes : $f(u) = A\\,u$. La $j$-ième colonne de $A$ est l'image du $j$-ième vecteur de la base canonique.",
+    "example": "$A = \\begin{pmatrix} 1 & 2 \\\\ 0 & 3 \\end{pmatrix}$ définit $f : \\mathbb{R}^2 \\to \\mathbb{R}^2$, et $f\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix}$.",
+    "related": ["matrice", "produit-matriciel", "noyau", "image-application", "espace-vectoriel"]
+  },
+  "noyau": {
+    "term": "Noyau",
+    "module": "algebre",
+    "short": "Le noyau d'une application linéaire est l'ensemble des vecteurs que l'application envoie sur le vecteur nul.",
+    "detail": "Le noyau de $f$ est $\\ker(f) = \\{ u \\mid f(u) = 0 \\}$. C'est un sous-espace vectoriel de l'espace de départ.\n\nAvec la matrice $A$ de $f$, on l'obtient en résolvant le système homogène $A\\,u = 0$. Sa dimension est le nombre d'inconnues secondaires. L'application est injective exactement quand son noyau est réduit au vecteur nul.",
+    "example": "Pour $A = \\begin{pmatrix} 1 & -1 \\\\ 2 & -2 \\end{pmatrix}$, le système $A\\,u = 0$ se réduit à $x = y$ : le noyau est $\\mathrm{Vect}\\left(\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}\\right)$.",
+    "related": ["application-lineaire", "systeme-lineaire", "sous-espace-vectoriel", "vecteur-nul", "injective", "dimension"]
+  },
+  "image-application": {
+    "term": "Image d'une application linéaire",
+    "module": "algebre",
+    "short": "L'image d'une application linéaire est l'ensemble de tous les vecteurs que l'on obtient comme $f(u)$.",
+    "detail": "L'image de $f$ est $\\mathrm{Im}(f) = \\{ f(u) \\mid u \\in E \\}$. C'est un sous-espace vectoriel de l'espace d'arrivée.\n\nAvec la matrice $A$ de $f$, l'image est engendrée par les colonnes de $A$ : $\\mathrm{Im}(f) = \\mathrm{Vect}(f(e_1), \\dots, f(e_n))$. Les colonnes principales de l'élimination en forment une base, et le nombre de ces colonnes est le rang de $f$. L'application est surjective exactement quand son image est tout l'espace d'arrivée.",
+    "example": "Pour $A = \\begin{pmatrix} 1 & 2 \\\\ 2 & 4 \\end{pmatrix}$, la seconde colonne vaut deux fois la première : l'image est $\\mathrm{Vect}\\left(\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}\\right)$, de dimension $1$.",
+    "related": ["application-lineaire", "sous-espace-engendre", "rang", "famille-libre", "surjective", "base"]
+  },
+  "theoreme-du-rang": {
+    "term": "Théorème du rang",
+    "module": "algebre",
+    "short": "Pour une application linéaire définie sur un espace de dimension $n$, la dimension du noyau plus le rang vaut $n$.",
+    "detail": "Si $f$ est une application linéaire de $E$ dans $F$ et que $E$ est de dimension $n$, alors $\\dim \\ker(f) + \\mathrm{rg}(f) = n$.\n\nAvec une matrice, $n$ est le nombre de colonnes : les colonnes à pivot donnent le rang, les autres donnent les inconnues secondaires, donc la dimension du noyau. Le théorème sert à vérifier un calcul, ou à déduire l'un des deux nombres de l'autre.",
+    "example": "Une matrice à $4$ colonnes de rang $3$ a un noyau de dimension $4 - 3 = 1$.",
+    "related": ["noyau", "image-application", "rang", "dimension", "application-lineaire"]
+  },
+  "injective": {
+    "term": "Application injective",
+    "module": "algebre",
+    "short": "Une application est injective quand deux vecteurs différents ont toujours deux images différentes.",
+    "detail": "Pour une application linéaire $f$, être injective équivaut à avoir un noyau réduit au vecteur nul : $\\ker(f) = \\{0\\}$, c'est-à-dire $\\dim \\ker(f) = 0$. Avec une matrice $A$ à $n$ colonnes, cela revient à $\\mathrm{rg}(A) = n$.\n\nUne application d'un espace vers un espace de dimension plus petite ne peut jamais être injective.",
+    "example": "$f : \\mathbb{R}^2 \\to \\mathbb{R}^3$ de matrice $\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\\\ 1 & 1 \\end{pmatrix}$ est injective : son rang vaut $2$, son noyau est réduit à $\\{0\\}$.",
+    "related": ["noyau", "surjective", "bijective", "application-lineaire", "vecteur-nul"]
+  },
+  "surjective": {
+    "term": "Application surjective",
+    "module": "algebre",
+    "short": "Une application est surjective quand tout vecteur de l'espace d'arrivée est l'image d'au moins un vecteur.",
+    "detail": "Pour une application linéaire $f$, être surjective équivaut à avoir une image égale à tout l'espace d'arrivée. Avec une matrice $A$ à $p$ lignes, cela revient à $\\mathrm{rg}(A) = p$.\n\nUne application d'un espace vers un espace de dimension plus grande ne peut jamais être surjective.",
+    "example": "$f : \\mathbb{R}^3 \\to \\mathbb{R}^2$ de matrice $\\begin{pmatrix} 1 & 0 & 2 \\\\ 0 & 1 & -1 \\end{pmatrix}$ est surjective : son rang vaut $2$, le nombre de lignes.",
+    "related": ["image-application", "injective", "bijective", "rang", "application-lineaire"]
+  },
+  "bijective": {
+    "term": "Application bijective",
+    "module": "algebre",
+    "short": "Une application est bijective quand elle est à la fois injective et surjective.",
+    "detail": "Une application linéaire bijective a des espaces de départ et d'arrivée de même dimension : sa matrice $A$ est carrée, et elle est inversible. L'application réciproque est alors linéaire, de matrice $A^{-1}$.\n\nPour une matrice carrée d'ordre $n$, être bijective équivaut à avoir un rang égal à $n$, un noyau réduit à $\\{0\\}$, ou un déterminant non nul.",
+    "example": "$f$ de matrice $\\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix}$ est bijective : son déterminant vaut $1$, donc $A$ est inversible.",
+    "related": ["injective", "surjective", "matrice-inversible", "determinant", "application-lineaire"]
+  },
+  "matrice-de-passage": {
+    "term": "Matrice de passage",
+    "module": "algebre",
+    "short": "La matrice de passage vers une nouvelle base contient, en colonnes, les vecteurs de cette base écrits dans l'ancienne.",
+    "detail": "Si $P$ a pour colonnes les vecteurs d'une famille de $n$ vecteurs de $\\mathbb{R}^n$, ces vecteurs forment une base exactement quand $P$ est inversible, c'est-à-dire quand $\\det(P) \\neq 0$.\n\nLa matrice d'un endomorphisme $f$, donnée par $A$ dans la base canonique, devient $A' = P^{-1} A P$ dans la nouvelle base. L'ordre des facteurs est essentiel.",
+    "example": "Les colonnes de $P = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ forment une base de $\\mathbb{R}^2$, car $\\det(P) = 1$.",
+    "related": ["base", "matrice-inversible", "determinant", "produit-matriciel", "application-lineaire"]
+  }
+}

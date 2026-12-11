@@ -1,0 +1,100 @@
+{
+  "valeur-propre": {
+    "term": "Valeur propre",
+    "module": "algebre",
+    "short": "Un nombre $\\lambda$ pour lequel $AX = \\lambda X$ a une solution $X$ non nulle.",
+    "detail": "Soit $A$ une matrice carrée. Un nombre réel $\\lambda$ est une valeur propre de $A$ s'il existe une colonne $X$ non nulle telle que $AX = \\lambda X$ : la matrice $A$ ne fait alors que multiplier $X$ par $\\lambda$. Une telle colonne est un [[vecteur propre|vecteur-propre]] associé à $\\lambda$.\n\nLes valeurs propres de $A$ sont exactement les racines de son [[polynôme caractéristique|polynome-caracteristique]]. Chacune a une [[multiplicité|multiplicite]], c'est-à-dire son exposant dans la factorisation de ce polynôme.",
+    "example": "Pour $A = \\begin{pmatrix} 2 & 0 \\\\ 0 & 5 \\end{pmatrix}$, on a $A \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix} = 2 \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}$ : 2 est une valeur propre de $A$.",
+    "related": [
+      "vecteur-propre",
+      "sous-espace-propre",
+      "polynome-caracteristique",
+      "multiplicite",
+      "matrice-diagonalisable"
+    ]
+  },
+  "vecteur-propre": {
+    "term": "Vecteur propre",
+    "module": "algebre",
+    "short": "Une colonne non nulle $X$ que la matrice $A$ envoie sur un multiple d'elle-même : $AX = \\lambda X$.",
+    "detail": "Un vecteur propre de $A$ est associé à une [[valeur propre|valeur-propre]] $\\lambda$. Il est toujours non nul : le [[vecteur nul|vecteur-nul]] vérifie $AX = \\lambda X$ pour tout $\\lambda$, ce qui n'apprendrait rien.\n\nTout multiple non nul d'un vecteur propre est encore un vecteur propre pour la même valeur propre. Les vecteurs propres d'une valeur propre, avec le vecteur nul, forment son [[sous-espace propre|sous-espace-propre]].",
+    "example": "Pour $A = \\begin{pmatrix} 1 & 2 \\\\ 0 & 3 \\end{pmatrix}$, la colonne $\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$ donne $A \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix}$ : c'est un vecteur propre pour la valeur propre 3.",
+    "related": [
+      "valeur-propre",
+      "sous-espace-propre",
+      "vecteur-nul",
+      "matrice-diagonalisable"
+    ]
+  },
+  "sous-espace-propre": {
+    "term": "Sous-espace propre",
+    "module": "algebre",
+    "short": "L'ensemble des colonnes $X$ telles que $AX = \\lambda X$, pour une valeur propre $\\lambda$ fixée.",
+    "detail": "On le note $E_\\lambda(A) = \\{ X,\\ AX = \\lambda X \\}$. Il contient les [[vecteurs propres|vecteur-propre]] associés à $\\lambda$ et le [[vecteur nul|vecteur-nul]] : c'est un [[sous-espace vectoriel|sous-espace-vectoriel]].\n\nOn le détermine en résolvant le système homogène $(A - \\lambda I)X = 0$. Sa [[dimension|dimension]] est le nombre de vecteurs propres indépendants qu'on y trouve ; elle ne dépasse jamais la [[multiplicité|multiplicite]] de $\\lambda$.",
+    "example": "Pour $\\lambda = 2$ et $A - 2I = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$, le système impose $x_2 = 0$ : $E_2(A) = \\left\\{ x_1 \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix},\\ x_1 \\in \\mathbb{R} \\right\\}$, de dimension 1.",
+    "related": [
+      "valeur-propre",
+      "vecteur-propre",
+      "sous-espace-vectoriel",
+      "dimension",
+      "base",
+      "multiplicite"
+    ]
+  },
+  "polynome-caracteristique": {
+    "term": "Polynôme caractéristique",
+    "module": "algebre",
+    "short": "Le polynôme $P_A(\\lambda) = \\det(A - \\lambda I)$, dont les racines sont les valeurs propres de $A$.",
+    "detail": "On retranche $\\lambda$ à chaque coefficient de la diagonale de $A$, puis on calcule le [[déterminant|determinant]] de la matrice obtenue. Pour une matrice d'ordre $n$, c'est un polynôme de degré $n$ en $\\lambda$, de coefficient dominant $(-1)^n$ avec la convention $A - \\lambda I$.\n\nOn le garde factorisé : chaque facteur $(\\lambda - \\lambda_0)$ donne une [[valeur propre|valeur-propre]] $\\lambda_0$, et son exposant est la [[multiplicité|multiplicite]]. Un facteur sans racine réelle, comme $\\lambda^2 + 1$, n'apporte aucune valeur propre réelle.",
+    "example": "Pour $A = \\begin{pmatrix} 3 & 1 \\\\ 0 & 2 \\end{pmatrix}$ : $P_A(\\lambda) = (3 - \\lambda)(2 - \\lambda) = (\\lambda - 2)(\\lambda - 3)$. Les valeurs propres sont 2 et 3.",
+    "related": [
+      "valeur-propre",
+      "multiplicite",
+      "determinant",
+      "matrice-identite",
+      "matrice-diagonalisable"
+    ]
+  },
+  "multiplicite": {
+    "term": "Multiplicité",
+    "module": "algebre",
+    "short": "Pour une valeur propre, son exposant dans la factorisation du polynôme caractéristique.",
+    "detail": "Si $P_A(\\lambda)$ contient le facteur $(\\lambda - \\lambda_0)^m$ et pas de puissance plus grande, la [[valeur propre|valeur-propre]] $\\lambda_0$ est de multiplicité $m$. La somme des multiplicités de toutes les valeurs propres est l'ordre de $A$ quand toutes les racines de $P_A$ sont réelles.\n\nLa [[dimension|dimension]] du [[sous-espace propre|sous-espace-propre]] est au moins 1 et au plus $m$. La matrice est [[diagonalisable|matrice-diagonalisable]] exactement quand cette dimension vaut $m$ pour chaque valeur propre.",
+    "example": "Si $P_A(\\lambda) = -(\\lambda + 2)^2(\\lambda - 3)$, alors $-2$ est de multiplicité 2 et $3$ de multiplicité 1.",
+    "related": [
+      "valeur-propre",
+      "polynome-caracteristique",
+      "sous-espace-propre",
+      "dimension",
+      "matrice-diagonalisable"
+    ]
+  },
+  "matrice-diagonalisable": {
+    "term": "Matrice diagonalisable",
+    "module": "algebre",
+    "short": "Une matrice carrée $A$ pour laquelle il existe $P$ inversible avec $P^{-1}AP$ diagonale.",
+    "detail": "Les colonnes de $P$ sont des [[vecteurs propres|vecteur-propre]] de $A$ et les coefficients de la [[matrice diagonale|matrice-diagonale]] $D = P^{-1}AP$ sont les [[valeurs propres|valeur-propre]], dans le même ordre. C'est une [[matrice de passage|matrice-de-passage]] vers une [[base|base]] de vecteurs propres.\n\nCritère : $A$ est diagonalisable exactement quand, pour chaque valeur propre, la [[dimension|dimension]] du [[sous-espace propre|sous-espace-propre]] est égale à la [[multiplicité|multiplicite]]. Cas particuliers : une matrice d'ordre $n$ qui a $n$ valeurs propres distinctes est diagonalisable, et toute matrice symétrique réelle l'est aussi. Si $A = PDP^{-1}$, alors $A^n = PD^nP^{-1}$.",
+    "example": "$A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ n'est pas diagonalisable : la valeur propre 1 est de multiplicité 2, mais son sous-espace propre est de dimension 1.",
+    "related": [
+      "matrice-diagonale",
+      "valeur-propre",
+      "vecteur-propre",
+      "multiplicite",
+      "matrice-de-passage",
+      "matrice-inversible"
+    ]
+  },
+  "matrice-diagonale": {
+    "term": "Matrice diagonale",
+    "module": "algebre",
+    "short": "Une matrice carrée dont tous les coefficients en dehors de la diagonale sont nuls.",
+    "detail": "On la note souvent $D = \\mathrm{diag}(d_1, \\dots, d_n)$. Les calculs y sont très simples : son [[déterminant|determinant]] est le produit des $d_i$, et sa puissance $D^n$ est la matrice diagonale des $d_i^n$.\n\nC'est la forme visée par la diagonalisation : si $A$ est [[diagonalisable|matrice-diagonalisable]], on a $D = P^{-1}AP$, avec les [[valeurs propres|valeur-propre]] de $A$ sur la diagonale.",
+    "example": "$D = \\begin{pmatrix} 2 & 0 & 0 \\\\ 0 & -1 & 0 \\\\ 0 & 0 & 3 \\end{pmatrix}$ et $D^n = \\begin{pmatrix} 2^n & 0 & 0 \\\\ 0 & (-1)^n & 0 \\\\ 0 & 0 & 3^n \\end{pmatrix}$.",
+    "related": [
+      "matrice-carree",
+      "matrice-diagonalisable",
+      "valeur-propre",
+      "matrice-identite"
+    ]
+  }
+}
