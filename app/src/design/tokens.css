@@ -1,6 +1,7 @@
 /* SZPMath design tokens.
    The only file where raw colours, sizes and durations may appear (lint-tokens enforces it).
-   Themes: [data-theme="light" | "dark"] on <html>. Module hue: [data-module="…"] on any ancestor. */
+   Themes: [data-theme="light" | "dark"] on <html>. Module hue: [data-module="…"], used only by the home page, the sidebar and the top bar;
+   page content is always under [data-accent="brand"]. */
 
 :root {
   /* ---------- Type ---------- */

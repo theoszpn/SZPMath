@@ -118,6 +118,7 @@ Windows 11; Node 24.20, npm 12; uv 0.12; Python 3.14 (matches Pyodide 314, pinne
 
 ## Deviations and decisions log
 
+- 2026-12-11 (author, after seeing the Gauss page): the module colour is kept only on the home page, in the sidebar and in the top bar. Page content uses the brand blue in every module (`data-accent="brand"` on the content area in `shell/App.tsx`); SPEC §9.2 updated.
 - 2026-12-11 (M3): sentences are an i18n key with typed parameters, and the French template carries the placeholders and the glossary links (`[[text|concept]]`). This replaces the token lists first described in SPEC §6.3 and keeps word order in the locale. SPEC §6 was rewritten to match what is built (no `detail` request: traces are computed whole).
 - 2026-12-11 (M3): a question that decomposes is worked through with a guide the page provides (for Gauss: one row operation at a time, any valid operation accepted, with a note when the course method would do otherwise), instead of a generic list of sub-questions.
 - 2026-12-11 (M3): the last pivot gets its own short sentence ("dernier pivot, rien à éliminer") instead of the general pivot-choice explanation, which read oddly when no choice was left.

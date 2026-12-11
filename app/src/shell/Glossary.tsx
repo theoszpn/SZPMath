@@ -42,12 +42,12 @@ export function Glossary() {
             ))}
           </ul>
         </div>
-        <Card className={styles.glossaryEntry} data-module={entry?.module}>
+        <Card className={styles.glossaryEntry}>
           {entry ? (
             <>
               <div className={styles.glossaryHead}>
                 <h2 className={styles.glossaryTerm}>{entry.term}</h2>
-                <Tag tone="accent">{t(`module.${entry.module}`)}</Tag>
+                <Tag>{t(`module.${entry.module}`)}</Tag>
               </div>
               {/* Links inside an entry lead to other entries. */}
               <TraceContext.Provider value={{ trace: undefined, display, compact: true, onConcept: setSelected }}>

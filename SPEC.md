@@ -303,7 +303,7 @@ All values live in `design/tokens.css`, which is the authority: the values below
 | Brand blue | `#2563EB` | `#60A5FA` |
 | Success / warning / danger | `#16A34A` / `#D97706` / `#DC2626` | `#4ADE80` / `#FBBF24` / `#F87171` |
 
-Module hues (solid, used with a 10–14 % tint and a darker text shade derived in tokens): algèbre violet `#7C3AED`, analyse orange `#EA580C`, statistique descriptive green `#16A34A`, probabilités fuchsia `#C026D3`, statistique inférentielle teal `#0D9488`, optimisation amber `#CA8A04`, modèles d'apprentissage rose `#E0457B`. The module hue colours the active pill, the page's main button, step numbers, interactive tokens and the module card. Nothing else.
+Module hues (solid, used with a 10–14 % tint and a darker text shade derived in tokens): algèbre violet `#7C3AED`, analyse orange `#EA580C`, statistique descriptive green `#16A34A`, probabilités fuchsia `#C026D3`, statistique inférentielle teal `#0D9488`, optimisation amber `#CA8A04`, modèles d'apprentissage rose `#E0457B`. The module hue appears in three places only: the home page (module cards, recent pages), the sidebar (module icons, search results) and the top bar (the active pill). **Page content never takes the module hue** (author's decision, 2026-12-11): inside a page, the main button, step numbers, key words, clickable values and every other accent use the brand blue, so that an explanation looks the same in every module.
 
 Main buttons and module tiles use `--accent-solid`, the module hue slightly muted, so that no button is flashy. Clickable values in formulas are a tinted box with no underline; result boxes have no side border. Every clickable element shows the pointer cursor.
 

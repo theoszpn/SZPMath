@@ -34,11 +34,12 @@ function ModulePage() {
   }
   const Built = PAGE_COMPONENTS[`${page.module}/${page.id}`];
   return (
-    <div className={styles.moduleFrame} data-print="flow" data-module={page.module}>
-      <div className={styles.topbar} data-print="hide">
+    <div className={styles.moduleFrame} data-print="flow">
+      {/* The module's colour stops at the top bar: page content looks the same in every module. */}
+      <div className={styles.topbar} data-print="hide" data-module={page.module}>
         <PillBar pages={pagesOf(page.module)} current={page} />
       </div>
-      <div className={styles.content} data-print="flow" key={page.id}>
+      <div className={styles.content} data-print="flow" data-accent="brand" key={page.id}>
         {Built ? (
           <Suspense fallback={null}>
             <Built page={page} />
