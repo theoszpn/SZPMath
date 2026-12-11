@@ -61,7 +61,7 @@ def parse_number(text: str, field: str | None = None) -> Rational:
     return -value if sign == "-" else value
 
 
-def parse_expression(text: str, variables: tuple[str, ...] = ("x",), field: str | None = None, evaluate: bool = True) -> Expr:
+def parse_expression(text: str, variables: tuple[str, ...] = ("x",), field: str | None = None, evaluate: bool = True, names: dict[str, Symbol] | None = None) -> Expr:
     """An exact expression in the given variables, with the functions and constants of the courses.
 
     With `evaluate=False` the expression keeps the shape the student typed (for previews only).
@@ -76,7 +76,8 @@ def parse_expression(text: str, variables: tuple[str, ...] = ("x",), field: str 
     if not _ALLOWED_CHARS.match(source):
         raise InvalidInput("input.error.unknown_symbol", field=field)
 
-    names = {name: Symbol(name, real=True) for name in variables}
+    # `names` gives the symbols explicitly (several spellings may map to one symbol).
+    names = dict(names) if names is not None else {name: Symbol(name, real=True) for name in variables}
     allowed = {**_FUNCTIONS, **_CONSTANTS, **names}
     for name in _NAME.findall(source):
         if name not in allowed and not all(ch in names for ch in name):

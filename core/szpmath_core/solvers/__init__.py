@@ -1,3 +1,3 @@
 """Importing this package registers every solver."""
 
-from . import spike  # noqa: F401
+from .algebre import pivot_gauss  # noqa: F401

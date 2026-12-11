@@ -1,0 +1,44 @@
+"""Shared helpers for the core tests."""
+
+import json
+from pathlib import Path
+
+import jsonschema
+
+ROOT = Path(__file__).resolve().parents[2]
+SCHEMA = json.loads((ROOT / "core/szpmath_core/trace/schema.json").read_text(encoding="utf-8"))
+LOCALE: dict[str, str] = {}
+for _file in (ROOT / "app/locales/fr").glob("*.json"):
+    LOCALE.update(json.loads(_file.read_text(encoding="utf-8")))
+
+
+def text_keys(node):
+    """Every i18n key a trace refers to: texts, phase titles, rule names, question options."""
+    if isinstance(node, dict):
+        if set(node) >= {"key", "params"}:
+            yield node["key"]
+        for name in ("titleKey", "nameKey", "noteKey"):
+            if isinstance(node.get(name), str):
+                yield node[name]
+        if isinstance(node.get("key"), str) and "params" not in node:
+            yield node["key"]
+        for child in node.values():
+            yield from text_keys(child)
+    elif isinstance(node, list):
+        for child in node:
+            yield from text_keys(child)
+
+
+def assert_valid_trace(trace: dict) -> None:
+    """The contract every solver obeys (SPEC §13.1)."""
+    jsonschema.validate(trace, SCHEMA)
+    step_ids = {step["id"] for step in trace["steps"]}
+    for value in trace["values"].values():
+        assert value["producedBy"] is None or value["producedBy"] in step_ids
+    for step in trace["steps"]:
+        assert step["parentId"] is None or step["parentId"] in step_ids
+        assert set(step["children"]) <= step_ids
+        assert set(step["values"]) <= set(trace["values"])
+    missing = sorted(set(text_keys(trace)) - set(LOCALE))
+    assert not missing, f"keys without a French string: {missing}"
+    json.dumps(trace)  # everything is plain JSON

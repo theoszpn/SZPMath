@@ -15,6 +15,8 @@ from .errors import InvalidInput
 
 Solver = Callable[[dict, dict], dict]
 _SOLVERS: dict[str, Solver] = {}
+_CHECKERS: dict[str, Callable[[str, dict, dict], dict]] = {}
+_GENERATORS: dict[str, Callable[[int, int], dict]] = {}
 
 
 def register(page: str) -> Callable[[Solver], Solver]:
@@ -25,6 +27,38 @@ def register(page: str) -> Callable[[Solver], Solver]:
         return fn
 
     return decorator
+
+
+def register_check(page: str):
+    """Register the `check(kind, answer, context)` function of a page (practice mode)."""
+
+    def decorator(fn):
+        _CHECKERS[page] = fn
+        return fn
+
+    return decorator
+
+
+def register_generate(page: str):
+    """Register the `generate(level, seed)` function of a page (new exercises)."""
+
+    def decorator(fn):
+        _GENERATORS[page] = fn
+        return fn
+
+    return decorator
+
+
+def check(page: str, kind: str, answer: dict, context: dict) -> dict:
+    """Pure: marks an answer given the state it applies to."""
+    _load_solvers()
+    return _CHECKERS[page](kind, answer, context)
+
+
+def generate(page: str, level: int, seed: int) -> dict:
+    """Pure: the same level and seed always give the same exercise."""
+    _load_solvers()
+    return _GENERATORS[page](level, seed)
 
 
 def solve(page: str, input: dict, options: dict | None = None) -> dict:
@@ -54,6 +88,10 @@ def handle(request_json: str) -> str:
         kind = request["type"]
         if kind == "solve":
             payload = solve(request["page"], request["input"], request.get("options"))
+        elif kind == "check":
+            payload = check(request["page"], request["kind"], request.get("answer") or {}, request.get("context") or {})
+        elif kind == "generate":
+            payload = generate(request["page"], int(request.get("level", 1)), int(request.get("seed", 0)))
         elif kind == "preview":
             from .parsing import preview
 

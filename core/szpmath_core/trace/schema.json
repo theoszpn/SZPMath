@@ -1,49 +1,89 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Trace (protocol version 1, milestone 1 subset)",
+  "title": "Trace (protocol version 1)",
   "type": "object",
-  "required": ["page", "input", "blocks", "steps", "values", "conclusion", "questions", "figures", "concepts"],
+  "required": ["page", "input", "phases", "intro", "steps", "values", "conclusion", "summary", "questions", "concepts"],
+  "additionalProperties": false,
   "properties": {
     "page": {"type": "string"},
     "input": {"type": "object"},
-    "blocks": {"type": "array", "items": {"$ref": "#/$defs/block"}},
+    "phases": {"type": "array", "items": {"type": "object", "required": ["id", "titleKey"], "properties": {"id": {"type": "string"}, "titleKey": {"type": "string"}}}},
+    "intro": {"type": "array", "items": {"$ref": "#/$defs/block"}},
     "steps": {"type": "array", "items": {"$ref": "#/$defs/step"}},
     "values": {"type": "object", "additionalProperties": {"$ref": "#/$defs/value"}},
-    "conclusion": {"$ref": "#/$defs/block"},
-    "questions": {"type": "array"},
-    "figures": {"type": "object"},
+    "conclusion": {"type": "array", "items": {"$ref": "#/$defs/block"}},
+    "summary": {"type": "object"},
+    "questions": {"type": "array", "items": {"$ref": "#/$defs/question"}},
     "concepts": {"type": "array", "items": {"type": "string"}}
   },
   "$defs": {
-    "token": {
+    "param": {
       "type": "object",
-      "required": ["type"],
-      "oneOf": [
-        {"properties": {"type": {"const": "text"}, "key": {"type": "string"}, "params": {"type": "object"}}, "required": ["key"]},
-        {"properties": {"type": {"const": "value"}, "valueId": {"type": "string"}}, "required": ["valueId"]},
-        {"properties": {"type": {"const": "concept"}, "conceptId": {"type": "string"}}, "required": ["conceptId"]},
-        {"properties": {"type": {"const": "math"}, "latex": {"type": "string"}}, "required": ["latex"]}
-      ]
+      "minProperties": 1,
+      "maxProperties": 1,
+      "properties": {"latex": {"type": "string"}, "value": {"type": "string"}, "plain": {"type": "string"}}
+    },
+    "text": {
+      "type": "object",
+      "required": ["key", "params"],
+      "properties": {"key": {"type": "string"}, "params": {"type": "object", "additionalProperties": {"$ref": "#/$defs/param"}}}
+    },
+    "highlight": {
+      "type": "object",
+      "properties": {
+        "cells": {"type": "array", "items": {"type": "object", "required": ["row", "col", "role"]}},
+        "rows": {"type": "array", "items": {"type": "object", "required": ["row", "role"]}},
+        "cols": {"type": "array", "items": {"type": "object", "required": ["col", "role"]}}
+      }
     },
     "block": {
       "type": "object",
       "required": ["type"],
-      "properties": {
-        "type": {"enum": ["paragraph", "math", "matrix", "system", "table", "variation-table", "figure", "callout", "result", "rule"]},
-        "tokens": {"type": "array", "items": {"$ref": "#/$defs/token"}}
-      }
+      "oneOf": [
+        {"properties": {"type": {"const": "paragraph"}, "text": {"$ref": "#/$defs/text"}}, "required": ["text"]},
+        {"properties": {"type": {"const": "math"}, "latex": {"type": "string"}, "valueRefs": {"type": "array", "items": {"type": "string"}}}, "required": ["latex", "valueRefs"]},
+        {"properties": {"type": {"const": "callout"}, "tone": {"enum": ["remark", "alternative", "warning", "tip", "hors-programme"]}, "text": {"$ref": "#/$defs/text"}}, "required": ["tone", "text"]},
+        {"properties": {"type": {"const": "result"}, "tone": {"enum": ["result", "rejected"]}, "text": {"$ref": "#/$defs/text"}}, "required": ["tone", "text"]},
+        {"properties": {"type": {"const": "rule"}, "nameKey": {"type": "string"}, "latex": {"type": "string"}}, "required": ["nameKey", "latex"]},
+        {
+          "properties": {
+            "type": {"const": "system"},
+            "matrix": {
+              "type": "object",
+              "required": ["rows", "augmented", "colHeads", "rowNotes", "cellValues"],
+              "properties": {
+                "rows": {"type": "array", "items": {"type": "array", "items": {"type": "string"}}},
+                "augmented": {"type": "integer"},
+                "colHeads": {"type": "array", "items": {"type": "string"}},
+                "highlight": {"$ref": "#/$defs/highlight"},
+                "rowNotes": {"type": "array", "items": {"type": ["string", "null"]}},
+                "cellValues": {"type": "array", "items": {"type": "array", "items": {"type": ["string", "null"]}}}
+              }
+            },
+            "brace": {
+              "type": "object",
+              "required": ["rows", "labels"],
+              "properties": {"rows": {"type": "array", "items": {"type": "array", "items": {"type": "string"}}}, "labels": {"type": "array", "items": {"type": ["string", "null"]}}}
+            }
+          },
+          "required": ["matrix", "brace"]
+        }
+      ]
     },
     "step": {
       "type": "object",
-      "required": ["id", "kind", "parentId", "children", "blocks", "values", "concepts"],
+      "required": ["id", "kind", "phase", "parentId", "children", "blocks", "values", "concepts"],
       "properties": {
         "id": {"type": "string"},
         "kind": {"type": "string", "pattern": "^[a-z0-9-]+\\.[a-z0-9_]+$"},
+        "phase": {"type": ["string", "null"]},
         "parentId": {"type": ["string", "null"]},
         "children": {"type": "array", "items": {"type": "string"}},
+        "title": {"$ref": "#/$defs/text"},
         "blocks": {"type": "array", "items": {"$ref": "#/$defs/block"}},
         "values": {"type": "array", "items": {"type": "string"}},
-        "concepts": {"type": "array", "items": {"type": "string"}}
+        "concepts": {"type": "array", "items": {"type": "string"}},
+        "data": {"type": "object"}
       }
     },
     "value": {
@@ -54,9 +94,23 @@
         "latex": {"type": "string"},
         "exact": {"type": "string"},
         "approx": {"type": "string"},
+        "derivation": {"type": "string"},
         "role": {"type": "string"},
         "producedBy": {"type": ["string", "null"]},
         "concepts": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "question": {
+      "type": "object",
+      "required": ["id", "kind", "answerType", "prompt", "decomposes"],
+      "properties": {
+        "id": {"type": "string"},
+        "kind": {"type": "string"},
+        "stepId": {"type": ["string", "null"]},
+        "answerType": {"enum": ["matrix", "row-operation", "expression", "expressions", "number", "choice", "choices", "cell"]},
+        "prompt": {"$ref": "#/$defs/text"},
+        "options": {"type": "array"},
+        "decomposes": {"type": "boolean"}
       }
     }
   }
