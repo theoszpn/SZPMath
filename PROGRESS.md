@@ -4,9 +4,9 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 
 ## Now
 
-- **Current milestone:** M2 — shell and design system (not started).
-- **Next action:** design tokens and themes, then the shared component library and the shell (SPEC §9, §14 M2). M2 ends with the planned stop: show the gallery and wait for approval.
-- **Waiting on the author:** nothing.
+- **Current milestone:** M2 — shell and design system: built, **waiting for the author's approval of the visual design** (the planned stop).
+- **Next action after approval:** apply the author's changes to tokens and components, then start M3 (`pivot-gauss` as the template page). Do not build any page before the approval.
+- **Waiting on the author:** approval of the gallery (`docs/gallery/`, route `#/galerie`), including two proposals: the serif title face (Source Serif 4) and the module hues as adjusted for contrast.
 
 ## Milestones
 
@@ -14,7 +14,7 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 |---|---|---|
 | M0 Planning | done 2026-12-11 | Digests written, curriculum map and UI direction approved, SPEC.md and CLAUDE.md written |
 | M1 Risk spike (hard stop if it fails) | done 2026-12-11 | All acceptance criteria met; see Measurements |
-| M2 Shell and design system (planned stop for approval) | not started | |
+| M2 Shell and design system (planned stop for approval) | built 2026-12-11, awaiting approval | Tokens, 50 shared components, shell, gallery, lints, 18 web tests, desktop offline test |
 | M3 `pivot-gauss` template | not started | |
 | M4 Algèbre A | not started | |
 | M5 Algèbre B | not started | |
@@ -83,10 +83,21 @@ Milestone 1, on the build machine (Windows 11), all with every external request 
 - Before precompiling to bytecode archives: 13.2 s (Chromium) and 14.3 s (WebKit), of which 8.5 s importing SymPy. Do not go back to unpacking wheels.
 - Windows installer: 128 MB. Unpacked app: 334 MB. Web build: 24 MB.
 - Limits from SPEC M1: ready ≤ 10 s (target 6), warm solve ≤ 500 ms. Both met with margin.
+- CI (GitHub Actions) passed for M1 on windows-latest and macos-latest: the packaged Mac app starts the engine offline and the WebKit run is green.
+- M2, packaged app with the full shell: engine ready 4.2 s, launch to ready 6.8 s.
 
 ## Environment (build machine, 2026-12-11)
 
 Windows 11; Node 24.20, npm 12; uv 0.12; Python 3.14 (matches Pyodide 314, pinned in `core/.python-version`); WebView2 present; Visual Studio 18 installed. Not installed: Rust, GitHub CLI, pnpm. Remote: `origin` = github.com/theoszpn/SZPMath, branch `v2`.
+
+## What M2 built (for whoever resumes)
+
+- `app/src/design/tokens.css` is the only place with raw values; `[data-theme]` switches theme, `[data-module]` sets `--accent` and its derived tint and ink.
+- Shared components in `app/src/components/` (controls, fields, surfaces, feedback, `math/` displays and inputs, `charts/`, `Inspector`, `InputActions`, `PracticeStepper`). Overlays share one stack (`overlay.ts`) so Escape closes the topmost.
+- Shell in `app/src/shell/`: `App` (routes, shortcuts), `Sidebar` (search, favourites, recents, modules), `PillBar` (ReactBits Pill Nav with a "Plus" overflow), `PageScaffold` (`PageHeader`, `PageBody`, `BuildingPage`), `Home`, `Settings`.
+- `app/src/curriculum/registry.ts` declares the 38 pages (`ready: false` until built) and the 15 later ones (hidden).
+- The engine answers `preview` requests (`core/szpmath_core/parsing.py`): the safe parser for numbers, matrix entries and expressions.
+- Vendored ReactBits components carry `// @ts-nocheck`; they take real colours through props or `--pn-*` variables (see `PillBar.tsx`, `PracticeStepper.tsx`, `useToken.ts`).
 
 ## Open problems
 
@@ -96,6 +107,10 @@ Windows 11; Node 24.20, npm 12; uv 0.12; Python 3.14 (matches Pyodide 314, pinne
 
 ## Deviations and decisions log
 
+- 2026-12-11 (M2): titles use a serif face (Source Serif 4) and module hues were darkened in the light theme for contrast: both to be confirmed by the author at the gallery stop.
+- 2026-12-11 (M2): `exactOptionalPropertyTypes` dropped from the TypeScript config (too strict for third-party prop types); settings live in localStorage, history and results will use IndexedDB (M3).
+- 2026-12-11 (M2): the 3D canvas and the contour chart are deferred to the pages that need them (M5, M7).
+- 2026-12-11 (M2): search keywords live in `app/locales/fr/search.json`, not in the registry, to keep French text out of code.
 - 2026-12-11 (M1): Pyodide's current release is 314.0.8 on Python 3.14, so the core targets 3.14 (the spec first said 3.13). TypeScript 7, Vite 8, React 19, Electron 45.
 - 2026-12-11 (M1): Python code ships as precompiled bytecode archives loaded with zipimport (SPEC §4).
 - 2026-12-11 (M1): a CI workflow was added early (`.github/workflows/ci.yml`) to get a macOS signal on the riskiest piece; M11 extends it to build installers.

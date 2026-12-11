@@ -1,0 +1,128 @@
+// Milestone 2: navigation, shortcuts, themes and colour contrast of the shell.
+import { expect, test, type Page } from "@playwright/test";
+
+const ORIGIN = "http://localhost:4173";
+const app = (page: Page) => page.locator("[data-sidebar]");
+
+test.beforeEach(async ({ page }) => {
+  await page.goto(ORIGIN);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});
+
+test("home lists the five modules and opens one", async ({ page }) => {
+  const cards = page.locator('main a[data-module]:has(.spotlight-card)');
+  await expect(cards).toHaveCount(5);
+  await cards.first().click();
+  await expect(page).toHaveURL(/#\/m\/algebre\/calcul-matriciel$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Calcul matriciel");
+});
+
+test("the pill bar switches pages and the module is remembered", async ({ page }) => {
+  await page.goto(`${ORIGIN}/#/m/analyse/derivation`);
+  await page.locator(".pill-nav").getByRole("link", { name: "Limites" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Limites");
+  await page.getByRole("link", { name: "Algèbre linéaire" }).click();
+  await page.getByRole("link", { name: "Analyse", exact: true }).click();
+  await expect(page).toHaveURL(/#\/m\/analyse\/limites$/);
+});
+
+test("search finds a page from the keyboard", async ({ page }) => {
+  // The shortcut is retried: a freshly loaded page may not have keyboard focus yet.
+  await expect(async () => {
+    await page.keyboard.press("Control+k");
+    await expect(page.getByPlaceholder("Rechercher")).toBeFocused({ timeout: 500 });
+  }).toPass();
+  await page.keyboard.type("echelon");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#\/m\/algebre\/pivot-gauss$/);
+});
+
+test("Tab folds the sidebar only when nothing has focus; Ctrl+B always does", async ({ page }) => {
+  await expect(app(page)).toHaveAttribute("data-sidebar", "open");
+  await page.keyboard.press("Tab");
+  await expect(app(page)).toHaveAttribute("data-sidebar", "rail");
+  await page.keyboard.press("Control+b");
+  await expect(app(page)).toHaveAttribute("data-sidebar", "open");
+  await page.getByPlaceholder("Rechercher").focus();
+  await page.keyboard.press("Tab");
+  await expect(app(page)).toHaveAttribute("data-sidebar", "open");
+});
+
+test("Escape closes what is open, then asks before going back to the menu", async ({ page }) => {
+  await page.goto(`${ORIGIN}/#/galerie`);
+  await page.getByRole("button", { name: "Popover" }).click();
+  await expect(page.getByRole("dialog", { name: "Exemple" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog", { name: "Exemple" })).toBeHidden();
+
+  await page.goto(`${ORIGIN}/#/m/algebre/pivot-gauss`);
+  await page.keyboard.press("Escape");
+  const dialog = page.getByRole("alertdialog");
+  await expect(dialog).toContainText("Retour au menu ?");
+  await dialog.getByRole("button", { name: "Retour au menu" }).click();
+  await expect(page).toHaveURL(/#\/$/);
+});
+
+test("favourites and recents appear in the sidebar", async ({ page }) => {
+  await page.goto(`${ORIGIN}/#/m/probabilites/lois-continues`);
+  await page.getByRole("button", { name: "Ajouter aux favoris" }).click();
+  const sidebar = page.getByRole("navigation", { name: "Menu" });
+  await expect(sidebar.getByRole("link", { name: "Lois continues" })).toHaveCount(2);
+});
+
+test("the theme setting switches to dark and persists", async ({ page }) => {
+  await page.goto(`${ORIGIN}/#/reglages`);
+  await page.getByRole("radio", { name: "Sombre" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+
+test("text colours meet WCAG AA contrast in both themes and every module", async ({ page }) => {
+  const failures = await page.evaluate(() => {
+    const probe = document.createElement("div");
+    document.body.appendChild(probe);
+    const rgba = (value: string, scope: HTMLElement): [number, number, number, number] => {
+      scope.style.color = value;
+      const [r, g, b, a = "1"] = getComputedStyle(scope).color.match(/[\d.]+/g) ?? [];
+      const srgb = getComputedStyle(scope).color.startsWith("color(srgb");
+      const k = srgb ? 255 : 1;
+      return [Number(r) * k, Number(g) * k, Number(b) * k, Number(a)];
+    };
+    const over = (top: number[], bottom: number[]) => top.slice(0, 3).map((c, i) => c! * top[3]! + bottom[i]! * (1 - top[3]!));
+    const luminance = (c: number[]) => {
+      const [r, g, b] = c.map((v) => { const s = v! / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; });
+      return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+    };
+    const ratio = (a: number[], b: number[]) => { const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x); return (hi! + 0.05) / (lo! + 0.05); };
+    const out: string[] = [];
+    const check = (label: string, scope: HTMLElement, text: string, layers: string[], minimum: number) => {
+      let bg = rgba(layers[0]!, scope).slice(0, 3);
+      for (const layer of layers.slice(1)) bg = over(rgba(layer, scope), bg);
+      const fg = over(rgba(text, scope), bg);
+      const value = ratio(fg, bg);
+      if (value < minimum) out.push(`${label}: ${value.toFixed(2)} < ${minimum}`);
+    };
+    for (const theme of ["light", "dark"]) {
+      document.documentElement.dataset["theme"] = theme;
+      for (const surface of ["--color-window", "--color-surface", "--color-sidebar"]) {
+        check(`${theme} text on ${surface}`, probe, "var(--color-text)", [`var(${surface})`], 7);
+        check(`${theme} secondary on ${surface}`, probe, "var(--color-text-secondary)", [`var(${surface})`], 4.5);
+        check(`${theme} tertiary on ${surface}`, probe, "var(--color-text-tertiary)", [`var(${surface})`], 3);
+      }
+      for (const role of ["success", "warning", "danger"]) check(`${theme} ${role} ink on tint`, probe, `var(--ink-${role})`, ["var(--color-surface)", `var(--tint-${role})`], 4.5);
+      for (const module of ["", "algebre", "analyse", "stat-descriptive", "probabilites", "stat-inferentielle", "optimisation", "modeles-apprentissage"]) {
+        const scope = document.createElement("div");
+        if (module) scope.dataset["module"] = module; else scope.dataset["accent"] = "brand";
+        probe.appendChild(scope);
+        const name = `${theme} ${module || "brand"}`;
+        check(`${name} on-accent on accent`, scope, "var(--on-accent)", ["var(--accent)"], 4.5);
+        check(`${name} ink on tint`, scope, "var(--accent-ink)", ["var(--color-surface)", "var(--accent-tint-strong)"], 4.5);
+        check(`${name} ink on surface`, scope, "var(--accent-ink)", ["var(--color-surface)"], 4.5);
+      }
+    }
+    probe.remove();
+    return out;
+  });
+  expect(failures).toEqual([]);
+});

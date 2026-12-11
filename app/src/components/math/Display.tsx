@@ -1,0 +1,219 @@
+// Mathematical display components shared by every explanation.
+import { ArrowDownRight, ArrowUpRight, Info, Lightbulb, Shuffle, TriangleAlert } from "lucide-react";
+import type { ReactNode } from "react";
+import { cx } from "../cx";
+import { InlineMath, tex } from "./tex";
+import styles from "./Math.module.css";
+
+/** Fixed highlight roles (SPEC §9.2): the same colour means the same thing in every module. */
+export type HighlightRole = "pivot" | "target" | "changed" | "result" | "rejected";
+
+export interface MatrixHighlight {
+  cells?: { row: number; col: number; role: HighlightRole }[];
+  rows?: { row: number; role: HighlightRole }[];
+  cols?: { col: number; role: HighlightRole }[];
+}
+
+export interface MatrixDisplayProps {
+  /** LaTeX of each entry. */
+  rows: string[][];
+  /** Draws the separator of an augmented matrix before the last `augmented` columns. */
+  augmented?: number;
+  highlight?: MatrixHighlight;
+  /** LaTeX written to the right of each row, e.g. the row operation that produced it. */
+  rowNotes?: (string | null)[];
+  /** LaTeX above each column, e.g. the unknowns. */
+  colHeads?: string[];
+  onCellClick?: (row: number, col: number) => void;
+  size?: "m" | "s";
+}
+
+function roleOf(h: MatrixHighlight | undefined, r: number, c: number): HighlightRole | undefined {
+  return (
+    h?.cells?.find((x) => x.row === r && x.col === c)?.role ??
+    h?.rows?.find((x) => x.row === r)?.role ??
+    h?.cols?.find((x) => x.col === c)?.role
+  );
+}
+
+/** The one matrix display: parentheses, optional augmented bar, highlights, row notes. */
+export function MatrixDisplay({ rows, augmented = 0, highlight, rowNotes, colHeads, onCellClick, size = "m" }: MatrixDisplayProps) {
+  const cols = rows[0]?.length ?? 0;
+  const split = augmented > 0 ? cols - augmented : -1;
+  return (
+    <div className={cx(styles.matrixWrap, size === "s" && styles.small)}>
+      <div className={styles.matrixColumn}>
+        {colHeads && (
+          <div className={styles.heads} style={{ "--cols": cols } as React.CSSProperties}>
+            {colHeads.map((head, c) => (
+              <span key={c} className={cx(styles.head, c === split && styles.afterBar)}>
+                <InlineMath latex={head} />
+              </span>
+            ))}
+          </div>
+        )}
+        <div className={styles.matrix} style={{ "--cols": cols } as React.CSSProperties} role="table">
+          {rows.map((row, r) => (
+            <div key={r} role="row" className={styles.matrixRow}>
+              {row.map((cell, c) => {
+                const role = roleOf(highlight, r, c);
+                return (
+                  <span
+                    key={c}
+                    role="cell"
+                    className={cx(styles.cell, c === split && styles.afterBar, onCellClick && styles.clickable)}
+                    data-role={role}
+                    onClick={onCellClick ? () => onCellClick(r, c) : undefined}
+                    dangerouslySetInnerHTML={{ __html: tex(cell) }}
+                  />
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      </div>
+      {rowNotes && (
+        <div className={cx(styles.notes, colHeads && styles.notesWithHeads)}>
+          {rowNotes.map((note, r) => (
+            <span key={r} className={styles.note}>
+              {note && <InlineMath latex={note} />}
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** A system written with a brace, as in exams. `rows` holds the aligned LaTeX pieces of each equation. */
+export function SystemDisplay(props: { rows: string[][]; labels?: (string | null)[] }) {
+  const cols = props.rows[0]?.length ?? 0;
+  const body = props.rows
+    .map((row, r) => [...row, props.labels?.[r] ? `\\qquad ${props.labels[r]}` : ""].join(" & "))
+    .join(" \\\\[0.35em] ");
+  const latex = `\\left\\{\\begin{array}{${"r".repeat(cols)}l} ${body} \\end{array}\\right.`;
+  return <div className={styles.block} dangerouslySetInnerHTML={{ __html: tex(latex, true) }} />;
+}
+
+export interface VariationTableProps {
+  labels: { x: string; derivative: string; func: string };
+  /** Remarkable abscissas, left to right, including the bounds. */
+  points: { x: string; derivative?: "zero" | "undefined" | "none"; value?: string; forbidden?: boolean }[];
+  /** One entry per interval between consecutive points. */
+  intervals: { sign: "+" | "-"; direction: "up" | "down" }[];
+}
+
+/** Tableau de variations: x, sign of the derivative, arrows of the function. */
+export function VariationTable({ labels, points, intervals }: VariationTableProps) {
+  const columns = points.length * 2 - 1;
+  const at = (i: number) => (i % 2 === 0 ? points[i / 2] : undefined);
+  const between = (i: number) => (i % 2 === 1 ? intervals[(i - 1) / 2] : undefined);
+  const indexes = Array.from({ length: columns }, (_, i) => i);
+  return (
+    <div className={styles.variation} style={{ "--cols": columns } as React.CSSProperties} role="table">
+      <div className={styles.vRow} role="row">
+        <span className={styles.vLabel}><InlineMath latex={labels.x} /></span>
+        {indexes.map((i) => (
+          <span key={i} className={styles.vCell}>{at(i) && <InlineMath latex={at(i)!.x} />}</span>
+        ))}
+      </div>
+      <div className={styles.vRow} role="row">
+        <span className={styles.vLabel}><InlineMath latex={labels.derivative} /></span>
+        {indexes.map((i) => {
+          const point = at(i);
+          const interval = between(i);
+          return (
+            <span key={i} className={cx(styles.vCell, point?.forbidden && styles.forbidden)}>
+              {interval ? <InlineMath latex={interval.sign === "+" ? "+" : "-"} /> : point?.derivative === "zero" ? <InlineMath latex="0" /> : null}
+            </span>
+          );
+        })}
+      </div>
+      <div className={cx(styles.vRow, styles.vTall)} role="row">
+        <span className={styles.vLabel}><InlineMath latex={labels.func} /></span>
+        {indexes.map((i) => {
+          const point = at(i);
+          const interval = between(i);
+          if (interval) {
+            const Arrow = interval.direction === "up" ? ArrowUpRight : ArrowDownRight;
+            return (
+              <span key={i} className={cx(styles.vCell, styles.vArrow)}>
+                <Arrow aria-hidden />
+              </span>
+            );
+          }
+          const before = intervals[i / 2 - 1]?.direction;
+          const after = intervals[i / 2]?.direction;
+          const high = before === "up" || (before === undefined && after === "down");
+          return (
+            <span key={i} className={cx(styles.vCell, point?.forbidden && styles.forbidden, high ? styles.vHigh : styles.vLow)}>
+              {point?.value && <InlineMath latex={point.value} />}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export interface DataTableDisplayProps {
+  /** Column headings (LaTeX). */
+  columns: string[];
+  rows: string[][];
+  /** A final row set apart, e.g. totals. */
+  footer?: string[];
+  highlight?: { row: number; col?: number; role: HighlightRole }[];
+}
+
+export function DataTableDisplay({ columns, rows, footer, highlight }: DataTableDisplayProps) {
+  const role = (r: number, c: number) => highlight?.find((h) => h.row === r && (h.col === undefined || h.col === c))?.role;
+  return (
+    <table className={styles.table}>
+      <thead>
+        <tr>{columns.map((column, c) => <th key={c} dangerouslySetInnerHTML={{ __html: tex(column) }} />)}</tr>
+      </thead>
+      <tbody>
+        {rows.map((row, r) => (
+          <tr key={r}>{row.map((cell, c) => <td key={c} data-role={role(r, c)} dangerouslySetInnerHTML={{ __html: tex(cell) }} />)}</tr>
+        ))}
+      </tbody>
+      {footer && (
+        <tfoot>
+          <tr>{footer.map((cell, c) => <td key={c} dangerouslySetInnerHTML={{ __html: tex(cell) }} />)}</tr>
+        </tfoot>
+      )}
+    </table>
+  );
+}
+
+/** A named formula or theorem being applied. */
+export function RuleBox(props: { name: ReactNode; latex: string }) {
+  return (
+    <div className={styles.rule}>
+      <span className={styles.ruleName}>{props.name}</span>
+      <span dangerouslySetInnerHTML={{ __html: tex(props.latex, true) }} />
+    </div>
+  );
+}
+
+const CALLOUT_ICON = { remark: Info, alternative: Shuffle, warning: TriangleAlert, tip: Lightbulb };
+
+/** A side note in an explanation: remark, alternative method, warning, tip. */
+export function Callout(props: { tone: keyof typeof CALLOUT_ICON; children: ReactNode }) {
+  const Icon = CALLOUT_ICON[props.tone];
+  return (
+    <div className={styles.callout} data-tone={props.tone}>
+      <Icon aria-hidden />
+      <div>{props.children}</div>
+    </div>
+  );
+}
+
+/** The conclusion of a derivation. */
+export function ResultBox(props: { children: ReactNode; tone?: "result" | "rejected" }) {
+  return (
+    <div className={styles.result} data-tone={props.tone ?? "result"}>
+      {props.children}
+    </div>
+  );
+}

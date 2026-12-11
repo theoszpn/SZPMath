@@ -1,0 +1,58 @@
+// Local state that survives restarts: settings, favourites, recents, layout.
+// Small and synchronous, so it lives in localStorage; history and practice results
+// (larger, added at milestone 3) go to IndexedDB through platform/storage.
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
+import type { InspectorRect } from "../components/Inspector";
+
+export type Theme = "light" | "dark" | "system";
+export type SystemDisplay = "matrix" | "brace";
+
+interface State {
+  theme: Theme;
+  systemDisplay: SystemDisplay;
+  rounding: { general: number; probability: number };
+  sidebarOpen: boolean;
+  favourites: string[];
+  recents: string[];
+  lastPage: Record<string, string>;
+  inputWidth: Record<string, number>;
+  inspector: InspectorRect;
+  set: (patch: Partial<State>) => void;
+  toggleSidebar: () => void;
+  toggleFavourite: (path: string) => void;
+  visit: (module: string, page: string, path: string) => void;
+  reset: () => void;
+}
+
+const DEFAULTS = {
+  theme: "light" as Theme,
+  systemDisplay: "matrix" as SystemDisplay,
+  rounding: { general: 2, probability: 4 },
+  sidebarOpen: true,
+  favourites: [] as string[],
+  recents: [] as string[],
+  lastPage: {} as Record<string, string>,
+  inputWidth: {} as Record<string, number>,
+  inspector: { x: 100000, y: 16, width: 320, height: 280 } as InspectorRect,
+};
+
+export const useStore = create<State>()(
+  persist(
+    (set) => ({
+      ...DEFAULTS,
+      set: (patch) => set(patch),
+      toggleSidebar: () => set((s) => ({ sidebarOpen: !s.sidebarOpen })),
+      toggleFavourite: (path) => set((s) => ({ favourites: s.favourites.includes(path) ? s.favourites.filter((p) => p !== path) : [...s.favourites, path] })),
+      visit: (module, page, path) => set((s) => ({ lastPage: { ...s.lastPage, [module]: page }, recents: [path, ...s.recents.filter((p) => p !== path)].slice(0, 6) })),
+      reset: () => set({ ...DEFAULTS }),
+    }),
+    { name: "szpmath", version: 1 },
+  ),
+);
+
+/** The theme actually applied, with "system" resolved. */
+export function resolveTheme(theme: Theme): "light" | "dark" {
+  if (theme !== "system") return theme;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}

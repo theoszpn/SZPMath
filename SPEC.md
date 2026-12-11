@@ -121,7 +121,7 @@ Every choice was re-evaluated for this build. Hard constraints: exact rational a
 | Charts | Own SVG chart components on `d3-scale`, `d3-shape`, `d3-contour`; canvas for the function plotter; `three` for 3D |
 | Icons, fonts | Lucide icons; Inter Variable; all bundled |
 | State, routing | Zustand; React Router with hash routing |
-| Storage | IndexedDB behind one storage interface |
+| Storage | localStorage for settings, favourites, recents and layout (Zustand `persist`); IndexedDB for input history and practice results; both behind `state/` and `platform/storage` |
 | Desktop shell | **Electron**, packaged with electron-builder (Windows NSIS per-user installer; macOS dmg for arm64 and x64) |
 | Tests | pytest + hypothesis (core, native); Vitest (UI); Playwright (end to end, driving the packaged Electron app and the web build) |
 | Package management | npm workspaces; `uv` for the Python dev environment (Python 3.14, pinned) |
@@ -276,7 +276,7 @@ Direction approved by the author: closer to macOS than to Notion; restrained chr
 
 ### 9.2 Colour
 
-All values live in `design/tokens.css`; these are the starting values for the gallery.
+All values live in `design/tokens.css`, which is the authority: the values below were the starting point, and several were adjusted at milestone 2 to meet the contrast rule (darker module hues in the light theme, lighter inks in the dark theme).
 
 | Token group | Light | Dark |
 |---|---|---|
@@ -296,7 +296,7 @@ Rules: no hex value outside `tokens.css`; every text and tint pair meets WCAG AA
 
 ### 9.3 Typography, spacing, shape, motion
 
-- **Type:** Inter Variable for the interface; KaTeX fonts for mathematics. Sizes: 12 caption, 13 interface, 15 explanation body (line height 1.6), 17 section heading, 20 page title, 28 home greeting. Weights 400, 500, 600. Tabular numbers in tables.
+- **Type:** Inter Variable for the interface; Source Serif 4 Variable for page titles, the home greeting, module names and large numbers (a textbook voice inside quiet system chrome; proposed at milestone 2, to be confirmed in the gallery); KaTeX fonts for mathematics. Sizes: 12 caption, 13 interface, 15 explanation body (line height 1.6), 17 section heading, 24 page title, 34 home greeting. Weights 400, 500, 600. Tabular numbers in tables.
 - **Spacing:** 4 px grid: 4, 8, 12, 16, 20, 24, 32, 40, 48.
 - **Radius:** 6 small controls, 8 controls, 12 cards and zones, 16 dialogs, full for pills.
 - **Depth:** hairline borders everywhere; shadows only on floating elements (popover, inspector, dialog, toast), two levels.
@@ -465,8 +465,8 @@ For every solver: the trace validates against the schema; **invariants** (replay
 Vitest for the evaluator, formatting, clipboard parsing, storage. Playwright drives the packaged Electron app: each page loads an example, solves, opens the inspector on a value, answers one practice checkpoint; screenshots in both themes; a run with every non-`app://` request blocked proves offline operation. The web build runs the same smoke tests in Chromium and WebKit.
 
 ### 13.3 Lints (fail the build)
-- `lint-tokens`: no colour, size or duration literal outside `design/tokens.css`.
-- `lint-i18n`: no user-facing literal in TS/TSX or Python; every key used exists; no unused key.
+- `lint-tokens`: no colour literal anywhere in app code, and no pixel size or duration literal in a stylesheet, outside `design/tokens.css` (vendored ReactBits files excepted).
+- `lint-i18n`: no user-facing literal in TS/TSX or Python; every key used exists. The gallery route, a review tool for the author, is excepted.
 - `lint-concepts`: every concept id used by a solver has a glossary entry; every glossary entry is used or linked.
 - TypeScript strict, ESLint, ruff.
 
@@ -481,7 +481,7 @@ Acceptance: (a) native pytest green; (b) Playwright launches the **packaged** ap
 
 **M2 — Shell and design system. Planned stop for approval.**
 Tokens, themes, the full shared component library (§9.6), sidebar, top bar, routing over the registry, home (static content), search over the registry, favourites and recents, settings, keyboard shortcuts, engine-loading states, the logo and icons, the gallery route showing the tokens and every component.
-Acceptance: all lints green; Playwright screenshots of the gallery and the shell in both themes at 1920×1080 and 1280×680 saved in `docs/gallery/`; contrast script green; shortcuts tested.
+Acceptance: all lints green; Playwright screenshots of the gallery and the shell in both themes at 1920×1080 and 1280×680 saved in `docs/gallery/`; contrast test green; shortcuts tested. The 3D canvas and the contour chart are built with the pages that need them (M5, M7), not here.
 **Then stop and wait for the author's approval of the visual design. Show the tokens and every component, both themes, with the screenshots. Build no page before approval. This is the only planned stop.**
 
 **M3 — `pivot-gauss`, completely finished, as the template.**

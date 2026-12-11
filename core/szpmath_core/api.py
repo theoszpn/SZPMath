@@ -54,6 +54,11 @@ def handle(request_json: str) -> str:
         kind = request["type"]
         if kind == "solve":
             payload = solve(request["page"], request["input"], request.get("options"))
+        elif kind == "preview":
+            from .parsing import preview
+
+            options = request.get("options") or {}
+            payload = preview(request["kind"], request["text"], request.get("variables"), options.get("locale", "fr"))
         elif kind == "versions":
             payload = versions()
         else:

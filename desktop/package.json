@@ -28,7 +28,8 @@
     },
     "files": [
       "dist/**/*",
-      "package.json"
+      "package.json",
+      "icons/icon.png"
     ],
     "extraResources": [
       {
@@ -70,6 +71,7 @@
     "electronLanguages": [
       "fr",
       "en-US"
-    ]
+    ],
+    "icon": "icons/icon.png"
   }
 }

@@ -1,49 +1,256 @@
-/* Design tokens. The only file where raw colours, sizes and durations may appear.
-   Milestone 1 holds a minimal set; the full system arrives at milestone 2. */
-:root {
-  --color-window: #f5f5f7;
-  --color-surface: #ffffff;
-  --color-border: rgb(0 0 0 / 8%);
-  --color-text: #1d1d1f;
-  --color-text-secondary: #6e6e73;
-  --color-brand: #2563eb;
-  --color-on-brand: #ffffff;
-  --color-danger: #dc2626;
-  --color-success: #16a34a;
-  --color-tint: rgb(37 99 235 / 10%);
+/* SZPMath design tokens.
+   The only file where raw colours, sizes and durations may appear (lint-tokens enforces it).
+   Themes: [data-theme="light" | "dark"] on <html>. Module hue: [data-module="…"] on any ancestor. */
 
+:root {
+  /* ---------- Type ---------- */
+  --font-ui: "Inter Variable", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-title: "Source Serif 4 Variable", "New York", Georgia, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, monospace;
+
+  --text-caption: 12px;
+  --text-ui: 13px;
+  --text-body: 15px;
+  --text-heading: 17px;
+  --text-title: 24px;
+  --text-display: 34px;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --line-tight: 1.2;
+  --line-ui: 1.35;
+  --line-body: 1.6;
+
+  /* ---------- Space (4 px grid) ---------- */
+  --space-0: 2px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
+  --space-5: 20px;
   --space-6: 24px;
   --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
 
-  --radius-control: 8px;
-  --radius-card: 12px;
+  /* ---------- Shape ---------- */
+  --radius-s: 6px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+  --radius-xl: 16px;
+  --radius-full: 999px;
+  --hairline: 1px;
+  --stroke-icon: 1.5px;
 
-  --font-ui: "Inter Variable", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
-  --text-ui: 13px;
-  --text-body: 15px;
-  --text-title: 20px;
-  --line-body: 1.6;
+  /* ---------- Control sizes ---------- */
+  --control-s: 26px;
+  --control-m: 30px;
+  --control-l: 36px;
+  --icon-s: 14px;
+  --icon-m: 16px;
+  --icon-l: 20px;
+  --cell: 44px;
+  --cell-compact: 36px;
 
-  --motion-fast: 120ms;
+  /* ---------- Layout ---------- */
+  --sidebar-width: 240px;
+  --sidebar-rail: 56px;
+  --topbar-height: 52px;
+  --header-height: 56px;
+  --column-max: 960px;
+  --input-min: 280px;
+  --input-default: 360px;
+  --input-wide: 440px;
+  --input-max: 520px;
+  --inspector-width: 320px;
+  --inspector-min-height: 160px;
+  --sheet-width: 400px;
+  --dialog-width: 420px;
+  --popover-min: 200px;
+  --splitter: 9px;
+
+  /* ---------- Motion ---------- */
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 260ms;
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-none: 1ms;
+  --dur-spin: 700ms;
+  --dur-shimmer: 1400ms;
+  --dur-travel: 1200ms;
 
-  --layout-column: 720px;
-  --shadow-float: 0 12px 40px rgb(0 0 0 / 18%);
+  /* ---------- Layers ---------- */
+  --z-content: 1;
+  --z-inspector: 20;
+  --z-sheet: 30;
+  --z-popover: 40;
+  --z-dialog: 50;
+  --z-toast: 60;
+
+  /* ---------- Module hues (light) ---------- */
+  --hue-algebre: #7c3aed;
+  --hue-analyse: #c2410c;
+  --hue-stat-descriptive: #15803d;
+  --hue-probabilites: #c026d3;
+  --hue-stat-inferentielle: #0f766e;
+  --hue-optimisation: #a16207;
+  --hue-modeles-apprentissage: #be185d;
+
+  /* ---------- Neutrals and semantics (light) ---------- */
+  --color-window: #f5f5f7;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-sidebar: #ebebef;
+  --color-fill: rgb(0 0 0 / 5%);
+  --color-fill-hover: rgb(0 0 0 / 8%);
+  --color-fill-active: rgb(0 0 0 / 12%);
+  --color-border: rgb(0 0 0 / 9%);
+  --color-border-strong: rgb(0 0 0 / 18%);
+  --color-text: #1d1d1f;
+  --color-text-secondary: #66666c;
+  --color-text-tertiary: #7c7c82;
+  --color-scrim: rgb(0 0 0 / 28%);
+
+  --color-brand: #2563eb;
+  --color-brand-ink: #1d4fc4;
+  --color-on-brand: #ffffff;
+  --color-success: #15803d;
+  --color-warning: #a16207;
+  --color-danger: #d92d20;
+
+  --logo-from: #38bdf8;
+  --logo-to: #1d4ed8;
+  --logo-cursor: #e0f2fe;
+
+  /* Explanation highlight roles: identical in every module. */
+  --hl-pivot: #d98a04;
+  --hl-target: #2563eb;
+  --hl-changed: #6e6e73;
+  --hl-result: #15803d;
+  --hl-rejected: #d92d20;
+
+  --mix-ink: black;
+  --ink-amount: 22%;
+  --tint-amount: 11%;
+  --tint-strong-amount: 20%;
+  --on-accent: #ffffff;
+
+  --shadow-control: 0 1px 1px rgb(0 0 0 / 6%);
+  --shadow-popover: 0 0 0 1px rgb(0 0 0 / 6%), 0 8px 28px rgb(0 0 0 / 14%);
+  --shadow-float: 0 0 0 1px rgb(0 0 0 / 7%), 0 18px 48px rgb(0 0 0 / 20%);
+
+  color-scheme: light;
 }
 
-* {
-  box-sizing: border-box;
+[data-theme="dark"] {
+  --hue-algebre: #a78bfa;
+  --hue-analyse: #fb923c;
+  --hue-stat-descriptive: #4ade80;
+  --hue-probabilites: #e879f9;
+  --hue-stat-inferentielle: #2dd4bf;
+  --hue-optimisation: #facc15;
+  --hue-modeles-apprentissage: #fb7185;
+
+  --color-window: #1c1c1e;
+  --color-surface: #2a2a2d;
+  --color-surface-raised: #343438;
+  --color-sidebar: #232326;
+  --color-fill: rgb(255 255 255 / 7%);
+  --color-fill-hover: rgb(255 255 255 / 11%);
+  --color-fill-active: rgb(255 255 255 / 16%);
+  --color-border: rgb(255 255 255 / 10%);
+  --color-border-strong: rgb(255 255 255 / 20%);
+  --color-text: #f5f5f7;
+  --color-text-secondary: #a8a8ae;
+  --color-text-tertiary: #86868c;
+  --color-scrim: rgb(0 0 0 / 50%);
+
+  --color-brand: #6ea8fe;
+  --color-brand-ink: #93bdff;
+  --color-on-brand: #10141c;
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-danger: #ff6b5e;
+
+  --hl-pivot: #fbbf24;
+  --hl-target: #6ea8fe;
+  --hl-changed: #a8a8ae;
+  --hl-result: #4ade80;
+  --hl-rejected: #ff6b5e;
+
+  --mix-ink: white;
+  --ink-amount: 36%;
+  --tint-amount: 15%;
+  --tint-strong-amount: 23%;
+  --on-accent: #16161a;
+
+  --shadow-control: 0 1px 1px rgb(0 0 0 / 30%);
+  --shadow-popover: 0 0 0 1px rgb(255 255 255 / 8%), 0 8px 28px rgb(0 0 0 / 45%);
+  --shadow-float: 0 0 0 1px rgb(255 255 255 / 9%), 0 18px 48px rgb(0 0 0 / 55%);
+
+  color-scheme: dark;
 }
 
-body {
-  margin: 0;
-  background: var(--color-window);
-  color: var(--color-text);
-  font-family: var(--font-ui);
-  font-size: var(--text-body);
-  line-height: var(--line-body);
+/* ---------- Accent: the brand outside a module, the module hue inside one ---------- */
+:root,
+[data-accent="brand"] {
+  --accent: var(--color-brand);
+}
+
+[data-module="algebre"] {
+  --accent: var(--hue-algebre);
+}
+
+[data-module="analyse"] {
+  --accent: var(--hue-analyse);
+}
+
+[data-module="stat-descriptive"] {
+  --accent: var(--hue-stat-descriptive);
+}
+
+[data-module="probabilites"] {
+  --accent: var(--hue-probabilites);
+}
+
+[data-module="stat-inferentielle"] {
+  --accent: var(--hue-stat-inferentielle);
+}
+
+[data-module="optimisation"] {
+  --accent: var(--hue-optimisation);
+}
+
+[data-module="modeles-apprentissage"] {
+  --accent: var(--hue-modeles-apprentissage);
+}
+
+/* Derived from --accent wherever it is set, so every scope gets a matching tint and ink. */
+:root,
+[data-theme],
+[data-accent],
+[data-module] {
+  --accent-tint: color-mix(in srgb, var(--accent) var(--tint-amount), transparent);
+  --accent-tint-strong: color-mix(in srgb, var(--accent) var(--tint-strong-amount), transparent);
+  --accent-ink: color-mix(in srgb, var(--accent), var(--mix-ink) var(--ink-amount));
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent) 34%, transparent);
+}
+
+:root,
+[data-theme] {
+  --tint-success: color-mix(in srgb, var(--color-success) var(--tint-amount), transparent);
+  --tint-warning: color-mix(in srgb, var(--color-warning) var(--tint-amount), transparent);
+  --tint-danger: color-mix(in srgb, var(--color-danger) var(--tint-amount), transparent);
+  --ink-success: color-mix(in srgb, var(--color-success), var(--mix-ink) var(--ink-amount));
+  --ink-warning: color-mix(in srgb, var(--color-warning), var(--mix-ink) var(--ink-amount));
+  --ink-danger: color-mix(in srgb, var(--color-danger), var(--mix-ink) var(--ink-amount));
+
+  --hl-pivot-bg: color-mix(in srgb, var(--hl-pivot) 22%, transparent);
+  --hl-target-bg: color-mix(in srgb, var(--hl-target) 16%, transparent);
+  --hl-changed-bg: color-mix(in srgb, var(--hl-changed) 12%, transparent);
+  --hl-result-bg: color-mix(in srgb, var(--hl-result) 16%, transparent);
+  --hl-rejected-bg: color-mix(in srgb, var(--hl-rejected) 14%, transparent);
 }

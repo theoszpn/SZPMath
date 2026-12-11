@@ -1,35 +1,19 @@
-// The milestone 1 scenario, shared by the desktop and web tests.
+// Scenarios shared by the desktop and web tests.
 import { expect, type Page } from "@playwright/test";
 
-export interface Measurements {
-  readyMs: number;
-  solveMs: number;
-  timings: Record<string, number>;
-  versions: Record<string, string | number>;
+/** Waits for the engine and returns its start-up time in milliseconds. */
+export async function engineReady(page: Page): Promise<number> {
+  await expect(page.locator("html")).toHaveAttribute("data-engine", "ready", { timeout: 90_000 });
+  return Number(await page.locator("html").getAttribute("data-engine-ready-ms"));
 }
 
-export async function solveAndInspect(page: Page): Promise<Measurements> {
-  const status = page.getByTestId("engine-status");
-  await expect(status).toHaveAttribute("data-state", "ready", { timeout: 90_000 });
-  const timings = JSON.parse((await status.getAttribute("data-timings")) ?? "{}");
-  const versions = JSON.parse((await status.getAttribute("data-versions")) ?? "{}");
-
-  await page.getByTestId("solve").click();
-  const trace = page.getByTestId("trace");
-  await expect(trace).toBeVisible();
-  // 2x + y - z = 3, x + 3y + 2z = 1, 4x + z = 5  has the exact solution (33/25, 2/25, -7/25).
-  await expect(trace.locator(".katex").first()).toBeVisible();
-  await expect(trace.locator('[data-v="x1"]')).toContainText("33");
-  await expect(trace.locator('[data-v="x1"]')).toContainText("25");
-  await expect(trace.locator('[data-block="result"]')).toContainText("unique solution");
-
-  // Second solve is the warm measurement.
-  await page.getByTestId("solve").click();
-  await expect(trace).toHaveAttribute("data-solve-ms", /\d+/);
-  const solveMs = Number(await trace.getAttribute("data-solve-ms"));
-
-  await trace.locator('[data-v="x1"]').click();
-  await expect(page.getByTestId("provenance")).toHaveAttribute("data-produced-by", "s2");
-
-  return { readyMs: timings.readyMs, solveMs, timings, versions };
+/** Types an expression in the gallery and checks the engine renders it: a full round trip through the worker. */
+export async function previewRoundTrip(page: Page): Promise<void> {
+  await page.evaluate(() => { location.hash = "#/galerie"; });
+  const field = page.getByLabel("Fonction", { exact: true });
+  await field.fill("ln(x) + 1,5");
+  const preview = page.locator('[aria-live="polite"]', { has: page.locator(".katex") }).first();
+  await expect(preview).toContainText("ln");
+  await field.fill("foo(x)");
+  await expect(page.getByText("« foo » n'est pas reconnu.")).toBeVisible();
 }

@@ -1,5 +1,5 @@
 // The only way the interface talks to the mathematical core.
-import type { EngineError, EngineResponse, EngineTimings, EngineVersions, SolveOptions, Trace } from "./protocol";
+import type { EngineError, EngineResponse, EngineTimings, EngineVersions, Preview, PreviewKind, SolveOptions, Trace } from "./protocol";
 
 export type EngineState =
   | { status: "loading" }
@@ -18,7 +18,7 @@ class EngineClient {
   private worker: Worker | undefined;
   private state: EngineState = { status: "loading" };
   private listeners = new Set<Listener>();
-  private pending = new Map<number, { resolve: (trace: Trace) => void; reject: (error: Error) => void }>();
+  private pending = new Map<number, { resolve: (payload: unknown) => void; reject: (error: Error) => void }>();
   private nextId = 1;
 
   /** Starts the engine in the background. Safe to call more than once. */
@@ -40,10 +40,19 @@ class EngineClient {
   }
 
   solve(page: string, input: unknown, options: SolveOptions): Promise<Trace> {
+    return this.request<Trace>({ type: "solve", page, input, options });
+  }
+
+  /** The rendered form of what is being typed, or the reason it is not valid. */
+  preview(kind: PreviewKind, text: string, variables?: string[]): Promise<Preview> {
+    return this.request<Preview>({ type: "preview", kind, text, variables, options: { locale: "fr", rounding: 2 } });
+  }
+
+  private request<T>(message: Record<string, unknown>): Promise<T> {
     const id = this.nextId++;
-    return new Promise((resolve, reject) => {
-      this.pending.set(id, { resolve, reject });
-      this.worker?.postMessage({ type: "solve", id, page, input, options });
+    return new Promise<T>((resolve, reject) => {
+      this.pending.set(id, { resolve: resolve as (payload: unknown) => void, reject });
+      this.worker?.postMessage({ ...message, id });
     });
   }
 

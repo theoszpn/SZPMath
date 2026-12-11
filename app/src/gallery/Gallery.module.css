@@ -1,0 +1,211 @@
+.gallery {
+  position: relative;
+  max-width: calc(var(--column-max) + var(--space-12) * 4);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-8) var(--space-12);
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.controls {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.title,
+.tTitle {
+  font-family: var(--font-title);
+  font-size: var(--text-title);
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-tight);
+}
+
+.tDisplay {
+  font-family: var(--font-title);
+  font-size: var(--text-display);
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-tight);
+  letter-spacing: -0.015em;
+}
+
+.tHeading,
+.sectionTitle {
+  font-size: var(--text-heading);
+  font-weight: var(--weight-semibold);
+}
+
+.tBody {
+  font-size: var(--text-body);
+  line-height: var(--line-body);
+}
+
+.tCaption {
+  font-size: var(--text-caption);
+  color: var(--color-text-secondary);
+}
+
+.note {
+  max-width: 80ch;
+  margin-top: var(--space-1);
+  color: var(--color-text-secondary);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6) 0;
+  border-top: var(--hairline) solid var(--color-border);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.row[data-top] {
+  align-items: flex-start;
+}
+
+.rowLabel {
+  flex: none;
+  width: calc(var(--space-12) * 2.5);
+  font-size: var(--text-caption);
+  color: var(--color-text-tertiary);
+}
+
+.rowBody {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: inherit;
+  gap: var(--space-4);
+  min-width: 0;
+  flex: 1;
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: calc(var(--space-12) * 1.75);
+}
+
+.chip {
+  display: grid;
+  place-items: center;
+  height: var(--space-10);
+  border-radius: var(--radius-m);
+  font-weight: var(--weight-semibold);
+}
+
+.chip[data-border] {
+  box-shadow: inset 0 0 0 var(--hairline) var(--color-border-strong);
+}
+
+.swatchName {
+  font-size: var(--text-caption);
+  color: var(--color-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.moduleSwatch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.radius {
+  display: grid;
+  place-items: center;
+  width: var(--space-12);
+  height: var(--space-12);
+  border: var(--hairline) solid var(--color-border-strong);
+  background: var(--color-surface);
+  font-size: var(--text-caption);
+  color: var(--color-text-secondary);
+}
+
+.space {
+  height: var(--space-6);
+  border-radius: var(--space-0);
+  background: var(--accent);
+}
+
+.shadow {
+  display: grid;
+  place-items: center;
+  width: calc(var(--space-12) * 2);
+  height: var(--space-12);
+  margin: var(--space-2) var(--space-3);
+  border-radius: var(--radius-l);
+  background: var(--color-surface-raised);
+  font-size: var(--text-caption);
+  color: var(--color-text-secondary);
+}
+
+.slider {
+  width: calc(var(--space-12) * 5);
+}
+
+.wide {
+  width: calc(var(--space-12) * 8);
+  max-width: 100%;
+}
+
+.explanation {
+  font-size: var(--text-body);
+  line-height: var(--line-body);
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--space-12) * 7), 1fr));
+  gap: var(--space-4);
+}
+
+.popoverBody {
+  max-width: calc(var(--space-12) * 6);
+  padding: var(--space-2) var(--space-3);
+  line-height: var(--line-body);
+}
+
+.splitDemo {
+  width: 100%;
+  height: calc(var(--space-12) * 3);
+  border: var(--hairline) dashed var(--color-border-strong);
+  border-radius: var(--radius-l);
+}
+
+.zone {
+  height: 100%;
+  padding: var(--space-4);
+  color: var(--color-text-secondary);
+}
+
+.inspectorDemo {
+  position: relative;
+  height: calc(var(--space-12) * 6);
+  padding: var(--space-4);
+  border: var(--hairline) dashed var(--color-border-strong);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+}
+
+.fade {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.stepper {
+  width: calc(var(--space-12) * 11);
+  max-width: 100%;
+}

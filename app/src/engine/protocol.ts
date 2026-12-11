@@ -66,7 +66,15 @@ export interface EngineTimings {
 
 export type EngineRequest =
   | { type: "init"; baseUrl: string }
-  | { type: "solve"; id: number; page: string; input: unknown; options: SolveOptions };
+  | { type: "solve"; id: number; page: string; input: unknown; options: SolveOptions }
+  | { type: "preview"; id: number; kind: PreviewKind; text: string; variables?: string[]; options: SolveOptions };
+
+/** What a field holds: an exact number, a matrix entry (number or parameter), an expression. */
+export type PreviewKind = "number" | "entry" | "expression";
+
+export type Preview =
+  | { ok: true; latex: string }
+  | { ok: false; messageKey: string; params: Record<string, string> };
 
 export interface SolveOptions {
   locale: string;
@@ -80,5 +88,5 @@ export type EngineError =
 export type EngineResponse =
   | { type: "ready"; versions: EngineVersions; timings: EngineTimings }
   | { type: "failed"; detail: string }
-  | { type: "result"; id: number; payload: Trace }
+  | { type: "result"; id: number; payload: unknown }
   | EngineError;

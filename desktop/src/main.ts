@@ -61,6 +61,8 @@ function createWindow(): void {
     minHeight: 640,
     show: false,
     title: "SZPMath",
+    icon: path.join(__dirname, "../icons/icon.png"),
+    backgroundColor: "#f5f5f7",
     webPreferences: {
       preload: path.join(__dirname, "preload.cjs"),
       contextIsolation: true,

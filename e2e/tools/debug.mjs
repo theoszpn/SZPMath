@@ -1,0 +1,11 @@
+import { chromium } from "@playwright/test";
+const [route = "/", waitMs = "2500"] = process.argv.slice(2);
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+page.on("pageerror", (e) => console.log("pageerror:", e.message.slice(0, 600)));
+page.on("console", (m) => m.type() === "error" && console.log("console error:", m.text().slice(0, 600)));
+await page.goto(`http://localhost:4173/#/${route.replace(/^\//, "")}`);
+await page.waitForTimeout(Number(waitMs));
+console.log("h1:", await page.locator("h1").allTextContents());
+console.log("sections:", await page.locator("[data-gallery-section]").count());
+await browser.close();

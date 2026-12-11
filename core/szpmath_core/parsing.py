@@ -1,0 +1,122 @@
+"""Parsing of what students type: exact numbers, matrix entries, expressions.
+
+Input is plain text, written as on paper where possible (`2x^2`, `1,5`, `-2/3`, `ln(x)`).
+Nothing is evaluated before the text has been checked against a whitelist of characters
+and names, because the SymPy parser relies on `eval`.
+"""
+
+from __future__ import annotations
+
+import re
+
+from sympy import Abs, Add, E, Expr, Float, Function, Integer, Mul, Pow, Rational, Symbol, cos, exp, log, oo, pi, sin, sqrt, tan
+from sympy.parsing.sympy_parser import (
+    convert_xor,
+    implicit_multiplication_application,
+    parse_expr,
+    standard_transformations,
+)
+
+from .errors import InvalidInput
+
+_TRANSFORMATIONS = standard_transformations + (implicit_multiplication_application, convert_xor)
+_FUNCTIONS = {
+    "sin": sin,
+    "cos": cos,
+    "tan": tan,
+    "exp": exp,
+    "ln": log,
+    "log": log,
+    "sqrt": sqrt,
+    "racine": sqrt,
+    "abs": Abs,
+}
+_CONSTANTS = {"pi": pi, "e": E, "oo": oo, "inf": oo}
+# The only names the generated code may reach: the constructors the SymPy parser emits.
+_GLOBALS = {"__builtins__": {}, "Integer": Integer, "Float": Float, "Rational": Rational, "Symbol": Symbol, "Function": Function,
+            "Add": Add, "Mul": Mul, "Pow": Pow}
+_REPLACEMENTS = {
+    "×": "*", "·": "*", "÷": "/", "−": "-", "–": "-", "√": "sqrt", "π": "pi", "∞": "oo",
+    "²": "^2", "³": "^3", "≤": "<=", "≥": ">=",
+}
+_ALLOWED_CHARS = re.compile(r"^[0-9a-zA-Z_+\-*/^().,\s]*$")
+_NAME = re.compile(r"[A-Za-z_][A-Za-z_0-9]*")
+_NUMBER = re.compile(r"^\s*([+-]?)\s*(\d+(?:[.,]\d+)?)\s*(?:/\s*(\d+(?:[.,]\d+)?))?\s*$")
+_DECIMAL_COMMA = re.compile(r"(?<=\d),(?=\d)")
+_BARS = re.compile(r"\|([^|]+)\|")
+
+
+def parse_number(text: str, field: str | None = None) -> Rational:
+    """An exact rational: `3`, `-2/3`, `1,5`, `0.25`. Decimals are read exactly, never as floats."""
+    match = _NUMBER.match(text or "")
+    if not match:
+        raise InvalidInput("input.error.not_a_number", field=field)
+    sign, numerator, denominator = match.groups()
+    value = Rational(numerator.replace(",", "."))
+    if denominator is not None:
+        bottom = Rational(denominator.replace(",", "."))
+        if bottom == 0:
+            raise InvalidInput("input.error.division_by_zero", field=field)
+        value /= bottom
+    return -value if sign == "-" else value
+
+
+def parse_expression(text: str, variables: tuple[str, ...] = ("x",), field: str | None = None, evaluate: bool = True) -> Expr:
+    """An exact expression in the given variables, with the functions and constants of the courses.
+
+    With `evaluate=False` the expression keeps the shape the student typed (for previews only).
+    """
+    source = (text or "").strip()
+    if not source:
+        raise InvalidInput("input.error.empty", field=field)
+    for old, new in _REPLACEMENTS.items():
+        source = source.replace(old, new)
+    source = _BARS.sub(r"abs(\1)", source)
+    source = _DECIMAL_COMMA.sub(".", source)
+    if not _ALLOWED_CHARS.match(source):
+        raise InvalidInput("input.error.unknown_symbol", field=field)
+
+    names = {name: Symbol(name, real=True) for name in variables}
+    allowed = {**_FUNCTIONS, **_CONSTANTS, **names}
+    for name in _NAME.findall(source):
+        if name not in allowed and not all(ch in names for ch in name):
+            raise InvalidInput("input.error.unknown_name", field=field, params={"name": name})
+    try:
+        expr = parse_expr(source, local_dict=allowed, global_dict=dict(_GLOBALS), transformations=_TRANSFORMATIONS, evaluate=evaluate)
+    except Exception as exc:  # the SymPy parser raises many kinds of errors
+        raise InvalidInput("input.error.syntax", field=field) from exc
+    if not isinstance(expr, Expr):
+        raise InvalidInput("input.error.syntax", field=field)
+    if not evaluate:
+        return expr
+    # Decimals typed by the student are exact quantities.
+    return expr.xreplace({f: Rational(str(f)) for f in expr.atoms() if f.is_Float})
+
+
+def parse_entry(text: str, field: str | None = None) -> Expr:
+    """A matrix entry: a number, or an expression in single-letter parameters. Empty means 0."""
+    if not (text or "").strip():
+        return Rational(0)
+    try:
+        return parse_number(text, field)
+    except InvalidInput:
+        letters = tuple(sorted({ch for ch in text if ch.isalpha()}))
+        return parse_expression(text, variables=letters, field=field)
+
+
+def preview(kind: str, text: str, variables: list[str] | None = None, locale: str = "fr") -> dict:
+    """What the interface shows while the student types: the rendered form, or why it is not valid."""
+    from .printing import to_latex
+
+    try:
+        if kind == "number":
+            value = parse_number(text)
+        elif kind == "entry":
+            value = parse_entry(text)
+        else:
+            names = tuple(variables or ("x",))
+            parse_expression(text, names)  # validates with the real parser
+            value = parse_expression(text, names, evaluate=False)
+    except InvalidInput as exc:
+        return {"ok": False, "messageKey": exc.message_key, "params": exc.params}
+    return {"ok": True, "latex": to_latex(value, locale)}

@@ -1,0 +1,120 @@
+// The curriculum registry: the single declaration of modules and pages (SPEC §2.2).
+// Navigation, home, search and statistics read only this file.
+// `year` is data only: the interface never filters or groups by year.
+
+export type ModuleId = "algebre" | "analyse" | "stat-descriptive" | "probabilites" | "stat-inferentielle" | "optimisation" | "modeles-apprentissage";
+export type PageType = "solver" | "data" | "visual";
+export type PageLabel = "hors-programme" | "bonus";
+
+export interface PageEntry {
+  id: string;
+  module: ModuleId;
+  type: PageType;
+  year: 1 | 2;
+  labels?: PageLabel[];
+  /** `v2` pages are part of this release; `later` pages are declared but hidden. */
+  scope: "v2" | "later";
+  /** True once the page is built; until then it shows the under-construction state. */
+  ready: boolean;
+}
+
+export interface ModuleEntry {
+  id: ModuleId;
+  icon: "grid" | "wave" | "bars" | "dice" | "flask" | "target" | "network";
+}
+
+export const MODULES: ModuleEntry[] = [
+  { id: "algebre", icon: "grid" },
+  { id: "analyse", icon: "wave" },
+  { id: "stat-descriptive", icon: "bars" },
+  { id: "probabilites", icon: "dice" },
+  { id: "stat-inferentielle", icon: "flask" },
+  { id: "optimisation", icon: "target" },
+  { id: "modeles-apprentissage", icon: "network" },
+];
+
+const page = (module: ModuleId, id: string, extra: Partial<PageEntry> = {}): PageEntry => ({
+  id,
+  module,
+  type: "solver",
+  year: 1,
+  scope: "v2",
+  ready: false,
+  ...extra,
+});
+
+const later = (module: ModuleId, id: string, extra: Partial<PageEntry> = {}): PageEntry => page(module, id, { year: 2, scope: "later", ...extra });
+
+export const PAGES: PageEntry[] = [
+  page("algebre", "calcul-matriciel"),
+  page("algebre", "pivot-gauss"),
+  page("algebre", "determinant"),
+  page("algebre", "inverse"),
+  page("algebre", "cramer"),
+  page("algebre", "sous-espaces"),
+  page("algebre", "familles-vecteurs"),
+  page("algebre", "applications-lineaires", { labels: ["bonus"] }),
+  page("algebre", "diagonalisation"),
+  page("algebre", "transformations", { type: "visual" }),
+
+  page("analyse", "traceur", { type: "visual" }),
+  page("analyse", "derivation"),
+  page("analyse", "etude-fonction"),
+  page("analyse", "convexite"),
+  page("analyse", "limites"),
+  page("analyse", "continuite"),
+  page("analyse", "integrales", { labels: ["hors-programme"] }),
+  page("analyse", "descente-gradient"),
+  page("analyse", "plusieurs-variables"),
+  page("analyse", "points-critiques"),
+
+  page("stat-descriptive", "tableaux-graphiques", { type: "data" }),
+  page("stat-descriptive", "tendance-centrale", { type: "data" }),
+  page("stat-descriptive", "dispersion", { type: "data" }),
+  page("stat-descriptive", "forme", { type: "data" }),
+  page("stat-descriptive", "correlation-regression", { type: "data" }),
+
+  page("probabilites", "denombrement"),
+  page("probabilites", "variable-discrete"),
+  page("probabilites", "lois-discretes"),
+  page("probabilites", "lois-continues"),
+  page("probabilites", "khi2-student-fisher"),
+  page("probabilites", "moyenne-echantillon"),
+
+  page("stat-inferentielle", "estimation", { type: "data" }),
+  page("stat-inferentielle", "tests-conformite", { type: "data" }),
+  page("stat-inferentielle", "deux-echantillons", { type: "data" }),
+  page("stat-inferentielle", "normalite", { type: "data" }),
+  page("stat-inferentielle", "khi2-adequation", { type: "data" }),
+  page("stat-inferentielle", "khi2-independance", { type: "data" }),
+  page("stat-inferentielle", "anova", { type: "data" }),
+
+  later("optimisation", "modelisation"),
+  later("optimisation", "sans-contrainte"),
+  later("optimisation", "descente-gradient-2d"),
+  later("optimisation", "programmation-lineaire"),
+  later("optimisation", "prix-fictifs"),
+  later("optimisation", "lagrange"),
+  later("modeles-apprentissage", "regression-simple", { type: "data" }),
+  later("modeles-apprentissage", "regression-multiple", { type: "data" }),
+  later("modeles-apprentissage", "qualite-modeles", { type: "data" }),
+  later("modeles-apprentissage", "inference-regression", { type: "data", labels: ["bonus"] }),
+  later("modeles-apprentissage", "matrice-confusion", { type: "data" }),
+  later("modeles-apprentissage", "regression-logistique", { type: "data" }),
+  later("modeles-apprentissage", "descente-gradient-logistique", { type: "data" }),
+  later("modeles-apprentissage", "bayes-naif", { type: "data", labels: ["bonus"] }),
+  later("modeles-apprentissage", "arbres-decision", { type: "data", labels: ["bonus"] }),
+];
+
+/** Pages shown in the interface. */
+export const visiblePages = PAGES.filter((p) => p.scope === "v2");
+/** Modules that have at least one visible page. */
+export const visibleModules = MODULES.filter((m) => visiblePages.some((p) => p.module === m.id));
+
+export const pagesOf = (module: ModuleId): PageEntry[] => visiblePages.filter((p) => p.module === module);
+export const findPage = (module: string | undefined, id: string | undefined): PageEntry | undefined => visiblePages.find((p) => p.module === module && p.id === id);
+export const pagePath = (p: Pick<PageEntry, "module" | "id">): string => `/m/${p.module}/${p.id}`;
+export const pageTitleKey = (p: Pick<PageEntry, "module" | "id">): string => `page.${p.module}.${p.id}`;
+export const moduleTitleKey = (id: ModuleId): string => `module.${id}`;
+/** Extra search words for a page live in the locale, under this key. */
+export const pageKeywordsKey = (p: Pick<PageEntry, "module" | "id">): string => `keywords.${p.module}.${p.id}`;

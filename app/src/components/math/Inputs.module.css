@@ -1,0 +1,202 @@
+.matrixInput {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 100%;
+}
+
+.heads {
+  display: grid;
+  gap: var(--space-1);
+  padding: 0 var(--space-0);
+  color: var(--color-text-tertiary);
+  font-size: var(--text-caption);
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-1);
+  overflow-x: auto;
+  padding: var(--space-0);
+}
+
+.cellInput {
+  width: var(--cell);
+  height: var(--control-l);
+  padding: 0 var(--space-1);
+  border: var(--hairline) solid var(--color-border-strong);
+  border-radius: var(--radius-s);
+  background: var(--color-surface);
+  text-align: center;
+  font-size: var(--text-body);
+  font-variant-numeric: tabular-nums;
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.cellInput::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.cellInput:focus-visible,
+.dataInput:focus-visible {
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+
+.cellInput[aria-invalid],
+.dataInput[aria-invalid] {
+  border-color: var(--color-danger);
+  background: var(--tint-danger);
+}
+
+.bar {
+  justify-self: center;
+  width: var(--hairline);
+  background: var(--color-border-strong);
+}
+
+.sizeControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.sizeGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-0);
+  border-radius: var(--radius-m);
+  background: var(--color-fill);
+}
+
+.sizeLabel {
+  min-width: calc(var(--space-12) + var(--space-6));
+  text-align: center;
+  font-size: var(--text-caption);
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Data table ---------- */
+.dataTable {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.dataTable table {
+  border-collapse: separate;
+  border-spacing: var(--space-1);
+}
+
+.dataTable th {
+  padding-bottom: var(--space-1);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.gutter {
+  width: var(--space-6);
+  color: var(--color-text-tertiary);
+  font-size: var(--text-caption);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.dataInput {
+  width: calc(var(--cell) * 2);
+  height: var(--control-m);
+  padding: 0 var(--space-2);
+  border: var(--hairline) solid var(--color-border-strong);
+  border-radius: var(--radius-s);
+  background: var(--color-surface);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Expression ---------- */
+.expression {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.expressionControl {
+  display: flex;
+  align-items: center;
+  gap: var(--space-0);
+  height: var(--control-l);
+  padding: 0 var(--space-1) 0 var(--space-3);
+  border: var(--hairline) solid var(--color-border-strong);
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.expressionControl:focus-within {
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+
+.invalid,
+.invalid:focus-within {
+  border-color: var(--color-danger);
+}
+
+.expressionPrefix {
+  flex: none;
+  margin-right: var(--space-2);
+  color: var(--color-text-secondary);
+}
+
+.expressionInput {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: var(--text-ui);
+}
+
+.expressionInput:focus-visible {
+  box-shadow: none;
+}
+
+.preview {
+  min-height: var(--space-8);
+  padding: var(--space-1) var(--space-3);
+  color: var(--color-text-secondary);
+  overflow-x: auto;
+}
+
+.previewError {
+  font-size: var(--text-caption);
+  color: var(--ink-danger);
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(5, var(--control-l));
+  gap: var(--space-1);
+  padding: var(--space-1);
+}
+
+.paletteKey {
+  display: grid;
+  place-items: center;
+  height: var(--control-l);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: var(--color-fill);
+  font-size: var(--text-caption);
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.paletteKey:hover {
+  background: var(--accent-tint-strong);
+}

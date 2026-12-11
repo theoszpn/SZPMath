@@ -46,15 +46,18 @@ Run from the repository root.
 | `npm run core:test` | Core tests, natively (pytest through uv) |
 | `npm run core:build` | Rebuild `core.zip` after changing Python code (also run by `dev` and `build`) |
 | `npm run typecheck` | TypeScript, app and desktop |
-| `npm run test` | Core tests and type check |
+| `npm run lint` | `lint-tokens` and `lint-i18n` |
+| `npm run test` | Core tests, type check and lints |
 | `npm run dev` | Web app in the browser with hot reload |
 | `npm run build` | Production web build in `app/dist` |
 | `npm run pack -w desktop` | Package the desktop app unpacked (`desktop/release/win-unpacked`); needs a fresh `npm run build` |
 | `npm run dist -w desktop` | Build the installer |
 | `npm run e2e:desktop` | End-to-end tests against the **packaged** app (run `build` and `pack` first) |
-| `npm run e2e:web` | End-to-end tests of the web build in Chromium and WebKit |
+| `npm run e2e:web` | End-to-end tests of the web build in Chromium and WebKit (starts `vite preview` itself) |
+| `npm run gallery` | Re-capture `docs/gallery/` (both themes); needs `npm run preview -w app` running. The gallery is the route `#/galerie` |
+| `node e2e/tools/shot.mjs <dir> name=route[@dark][@rail][@WxH]` | Ad-hoc screenshots for visual review (routes without a leading slash: Git Bash rewrites them otherwise) |
 
-Notes: npm 12 blocks install scripts by default, which is fine for this project. Playwright empties `e2e/test-results` at each run; measurements go to `e2e/measurements`. The desktop shell refuses every request that is not `app://`, and tests assert that none was attempted.
+Notes: after changing Python code, run `npm run build` (not only `-w app`) so `core.zip` is rebuilt. npm 12 blocks install scripts by default, which is fine for this project. Playwright empties `e2e/test-results` at each run; measurements go to `e2e/measurements`. The desktop shell refuses every request that is not `app://`, and tests assert that none was attempted.
 
 ## How to add a page
 

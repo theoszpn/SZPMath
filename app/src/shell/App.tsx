@@ -1,0 +1,147 @@
+// The application shell: sidebar, top bar, content area, global shortcuts (SPEC §9.1, §9.7).
+import { useEffect, useState } from "react";
+import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom";
+import { Button } from "../components/Button";
+import { closeTopOverlay } from "../components/overlay";
+import { Dialog } from "../components/Surface";
+import { findPage, pagePath, pagesOf, type ModuleId } from "../curriculum/registry";
+import { engine } from "../engine/client";
+import { Gallery } from "../gallery/Gallery";
+import { t } from "../i18n";
+import { resolveTheme, useStore } from "../state/store";
+import { Home } from "./Home";
+import { BuildingPage } from "./PageScaffold";
+import { PillBar } from "./PillBar";
+import { Glossary, Settings, Statistics } from "./Settings";
+import { Sidebar } from "./Sidebar";
+import styles from "./Shell.module.css";
+
+function ModulePage() {
+  const { module, page: pageId } = useParams();
+  const visit = useStore((s) => s.visit);
+  const lastPage = useStore((s) => s.lastPage);
+  const page = findPage(module, pageId);
+  useEffect(() => {
+    if (page) visit(page.module, page.id, pagePath(page));
+  }, [page, visit]);
+  if (!page) {
+    const pages = pagesOf(module as ModuleId);
+    const target = pages.find((p) => p.id === lastPage[module ?? ""]) ?? pages[0];
+    return <Navigate to={target ? pagePath(target) : "/"} replace />;
+  }
+  return (
+    <div className={styles.moduleFrame} data-module={page.module}>
+      <div className={styles.topbar}>
+        <PillBar pages={pagesOf(page.module)} current={page} />
+      </div>
+      <div className={styles.content} key={page.id}>
+        <BuildingPage page={page} />
+      </div>
+    </div>
+  );
+}
+
+function Plain(props: { children: React.ReactNode }) {
+  return <div className={styles.plain}>{props.children}</div>;
+}
+
+function Shortcuts() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const toggleSidebar = useStore((s) => s.toggleSidebar);
+  const toggleFavourite = useStore((s) => s.toggleFavourite);
+  const [asking, setAsking] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const mod = event.ctrlKey || event.metaKey;
+      const key = event.key.toLowerCase();
+      if (event.key === "Escape") {
+        if (closeTopOverlay()) return;
+        if (location.pathname !== "/") setAsking(true);
+      } else if (event.key === "Tab" && !mod && !event.altKey && (document.activeElement === document.body || document.activeElement === null)) {
+        // Tab folds the sidebar only when no element has focus; otherwise it moves focus as usual.
+        event.preventDefault();
+        toggleSidebar();
+      } else if (mod && key === "b") {
+        event.preventDefault();
+        toggleSidebar();
+      } else if (mod && key === "k") {
+        event.preventDefault();
+        window.dispatchEvent(new Event("szp:search"));
+      } else if (mod && key === "d" && location.pathname.startsWith("/m/")) {
+        event.preventDefault();
+        toggleFavourite(location.pathname);
+      } else if (mod && event.key === "Enter") {
+        window.dispatchEvent(new Event("szp:run"));
+      } else if (event.altKey && event.key === "ArrowLeft") navigate(-1);
+      else if (event.altKey && event.key === "ArrowRight") navigate(1);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [navigate, location.pathname, toggleSidebar, toggleFavourite]);
+
+  return (
+    <Dialog
+      open={asking}
+      onClose={() => setAsking(false)}
+      title={t("shell.backToMenu.title")}
+      actions={
+        <>
+          <Button onClick={() => setAsking(false)}>{t("shell.cancel")}</Button>
+          <Button variant="primary" data-autofocus onClick={() => { setAsking(false); navigate("/"); }}>{t("shell.backToMenu.confirm")}</Button>
+        </>
+      }
+    >
+      {t("shell.backToMenu.body")}
+    </Dialog>
+  );
+}
+
+export function App() {
+  const theme = useStore((s) => s.theme);
+  const sidebarOpen = useStore((s) => s.sidebarOpen);
+
+  useEffect(() => {
+    const apply = () => { document.documentElement.dataset["theme"] = resolveTheme(theme); };
+    apply();
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    media.addEventListener("change", apply);
+    return () => media.removeEventListener("change", apply);
+  }, [theme]);
+
+  // The engine warms up in the background; the shell never waits for it.
+  // Its state is mirrored on <html> so that styles and tests can see it.
+  useEffect(() => {
+    const mirror = () => {
+      const state = engine.getState();
+      document.documentElement.dataset["engine"] = state.status;
+      if (state.status === "ready") document.documentElement.dataset["engineReadyMs"] = String(state.timings.readyMs);
+    };
+    mirror();
+    const unsubscribe = engine.subscribe(mirror);
+    engine.start();
+    return unsubscribe;
+  }, []);
+
+  return (
+    <HashRouter>
+      <div className={styles.app} data-sidebar={sidebarOpen ? "open" : "rail"}>
+        <Sidebar />
+        <main className={styles.main}>
+          <Routes>
+            <Route path="/" element={<Plain><Home /></Plain>} />
+            <Route path="/m/:module" element={<ModulePage />} />
+            <Route path="/m/:module/:page" element={<ModulePage />} />
+            <Route path="/glossaire" element={<Plain><Glossary /></Plain>} />
+            <Route path="/statistiques" element={<Plain><Statistics /></Plain>} />
+            <Route path="/reglages" element={<Plain><Settings /></Plain>} />
+            <Route path="/galerie" element={<Plain><Gallery /></Plain>} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </main>
+        <Shortcuts />
+      </div>
+    </HashRouter>
+  );
+}
