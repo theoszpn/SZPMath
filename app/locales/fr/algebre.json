@@ -73,5 +73,11 @@
   "gauss.check.not_an_operation": "Écrivez une opération comme L2 <- 2L2 - 3L1 ou L1 <-> L3.",
   "gauss.check.row_out_of_range": "Cette ligne n'existe pas dans le système.",
   "gauss.check.target_lost": "La ligne {{row}} doit apparaître dans sa propre opération, avec un coefficient non nul : sinon une équation est perdue.",
-  "gauss.check.operation_alternative": "C'est une opération valable. La méthode du cours ferait ici {{op}}."
+  "gauss.check.operation_alternative": "C'est une opération valable. La méthode du cours ferait ici {{op}}.",
+  "gauss.input.system": "Système",
+  "gauss.input.method": "Méthode",
+  "gauss.method.gauss": "Pivot de Gauss",
+  "gauss.method.gauss-jordan": "Gauss-Jordan",
+  "gauss.action.solve": "Résoudre pas à pas",
+  "gauss.pivot.last": "Le coefficient {{p}} de {{x}} dans {{row}} est le dernier [[pivot|pivot]] : il n'y a plus de ligne en dessous, donc rien à éliminer."
 }

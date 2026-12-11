@@ -1,5 +1,5 @@
 // The application shell: sidebar, top bar, content area, global shortcuts (SPEC §9.1, §9.7).
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom";
 import { Button } from "../components/Button";
 import { closeTopOverlay } from "../components/overlay";
@@ -8,6 +8,7 @@ import { findPage, pagePath, pagesOf, type ModuleId } from "../curriculum/regist
 import { engine } from "../engine/client";
 import { Gallery } from "../gallery/Gallery";
 import { t } from "../i18n";
+import { PAGE_COMPONENTS } from "../pages";
 import { resolveTheme, useStore } from "../state/store";
 import { Home } from "./Home";
 import { BuildingPage } from "./PageScaffold";
@@ -29,13 +30,20 @@ function ModulePage() {
     const target = pages.find((p) => p.id === lastPage[module ?? ""]) ?? pages[0];
     return <Navigate to={target ? pagePath(target) : "/"} replace />;
   }
+  const Built = PAGE_COMPONENTS[`${page.module}/${page.id}`];
   return (
     <div className={styles.moduleFrame} data-module={page.module}>
       <div className={styles.topbar}>
         <PillBar pages={pagesOf(page.module)} current={page} />
       </div>
       <div className={styles.content} key={page.id}>
-        <BuildingPage page={page} />
+        {Built ? (
+          <Suspense fallback={null}>
+            <Built page={page} />
+          </Suspense>
+        ) : (
+          <BuildingPage page={page} />
+        )}
       </div>
     </div>
   );

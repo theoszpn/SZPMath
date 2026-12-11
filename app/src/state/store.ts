@@ -20,6 +20,9 @@ interface State {
   lastPage: Record<string, string>;
   inputWidth: Record<string, number>;
   inspector: InspectorRect;
+  /** What each page remembers between visits (its input). */
+  pages: Record<string, unknown>;
+  setPage: (pageId: string, state: unknown) => void;
   set: (patch: Partial<State>) => void;
   toggleSidebar: () => void;
   toggleFavourite: (path: string) => void;
@@ -37,7 +40,8 @@ const DEFAULTS = {
   recents: [] as string[],
   lastPage: {} as Record<string, string>,
   inputWidth: {} as Record<string, number>,
-  inspector: { x: 100000, y: 16, width: 320, height: 280 } as InspectorRect,
+  inspector: { x: 100000, y: 16, width: 360, height: 420 } as InspectorRect,
+  pages: {} as Record<string, unknown>,
 };
 
 export const useStore = create<State>()(
@@ -45,6 +49,7 @@ export const useStore = create<State>()(
     (set) => ({
       ...DEFAULTS,
       set: (patch) => set(patch),
+      setPage: (pageId, state) => set((s) => ({ pages: { ...s.pages, [pageId]: state } })),
       toggleSidebar: () => set((s) => ({ sidebarOpen: !s.sidebarOpen })),
       toggleFavourite: (path) => set((s) => ({ favourites: s.favourites.includes(path) ? s.favourites.filter((p) => p !== path) : [...s.favourites, path] })),
       visit: (module, page, path) => set((s) => ({ lastPage: { ...s.lastPage, [module]: page }, recents: [path, ...s.recents.filter((p) => p !== path)].slice(0, 6) })),

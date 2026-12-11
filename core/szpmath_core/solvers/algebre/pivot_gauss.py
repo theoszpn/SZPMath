@@ -278,6 +278,8 @@ def _run(trace: Trace, rows: list[list[Expr]], method: str) -> None:
         choice.data = {"row": row, "rule": rule, "candidates": candidates, "column": k}
         swapped = row != h
         key = f"gauss.pivot.{rule}" + (("_swap" if swapped else "_in_place") if rule in ("smallest", "symbolic") else "")
+        if h == n - 1 and not swapped:
+            key = "gauss.pivot.last"  # nothing below: no choice to explain
         sentence = paragraph(key, x=x, p=val(pivot_id), row=tex(_row(row)), target=tex(_row(h)))
         choice.add(sentence)
         step.add(sentence)
@@ -300,9 +302,10 @@ def _run(trace: Trace, rows: list[list[Expr]], method: str) -> None:
         pivot = system.rows[h][k]
         targets = [i for i in range(h + 1, n) if not _zero(system.rows[i][k])]
         if not targets:
-            step.add(paragraph("gauss.elimination.none", x=x))
-            if not swapped:
-                step.add(system.block({"cells": [{"row": h, "col": k, "role": "pivot"}]}))
+            if h < n - 1:
+                step.add(paragraph("gauss.elimination.none", x=x))
+                if not swapped:
+                    step.add(system.block({"cells": [{"row": h, "col": k, "role": "pivot"}]}))
         else:
             notes = {}
             first_alternative: str | None = None
