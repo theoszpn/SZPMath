@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "d3-array": "^3.2.5",
+    "d3-contour": "^4.0.3",
     "d3-scale": "^4.0.3",
     "d3-shape": "^3.2.1",
     "gsap": "^3.15.1",
@@ -26,6 +27,7 @@
   },
   "devDependencies": {
     "@types/d3-array": "^3.2.2",
+    "@types/d3-contour": "^3.0.6",
     "@types/d3-scale": "^4.0.9",
     "@types/d3-shape": "^3.2.0",
     "@types/katex": "^0.16.7",

@@ -20,7 +20,7 @@ for (const spec of shots) {
   const page = await context.newPage();
   page.on("pageerror", (error) => console.log(`[${name}] page error: ${error.message}`));
   page.on("console", (message) => message.type() === "error" && console.log(`[${name}] console: ${message.text()}`));
-  await page.goto(`http://localhost:4173/#/${route.replace(/^\//, "")}`);
+  await page.goto(`${process.env.SZP_ORIGIN ?? "http://localhost:4173"}/#/${route.replace(/^\//, "")}`);
   await page.waitForTimeout(flags.includes("slow") ? 4000 : 1800);
   await page.screenshot({ path: path.join(outDir, `${name}.png`), fullPage: flags.includes("full") });
   await context.close();

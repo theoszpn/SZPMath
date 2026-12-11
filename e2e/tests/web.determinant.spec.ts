@@ -2,7 +2,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { engineReady } from "./flow";
 
-const ORIGIN = "http://localhost:4173";
+const ORIGIN = (process.env.SZP_ORIGIN ?? "http://localhost:4173");
 const explanation = (page: Page) => page.getByTestId("explanation");
 
 async function example(page: Page, name: string): Promise<void> {

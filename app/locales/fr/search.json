@@ -36,5 +36,11 @@
   "keywords.stat-inferentielle.normalite": "normalité, jarque-bera, lilliefors",
   "keywords.stat-inferentielle.khi2-adequation": "khi-deux, adéquation, ajustement",
   "keywords.stat-inferentielle.khi2-independance": "khi-deux, indépendance, homogénéité, contingence, cramer",
-  "keywords.stat-inferentielle.anova": "anova, analyse de la variance, plusieurs moyennes"
+  "keywords.stat-inferentielle.anova": "anova, analyse de la variance, plusieurs moyennes",
+  "keywords.optimisation.modelisation": "modéliser, variables de décision, fonction objectif, contraintes, programme linéaire",
+  "keywords.optimisation.sans-contrainte": "extremum, point critique, gradient, hessienne, minimum, maximum, point selle",
+  "keywords.optimisation.descente-gradient-2d": "descente de gradient, pas, itération, gradient",
+  "keywords.optimisation.programmation-lineaire": "programme linéaire, pl, méthode des sommets, région admissible, résolution graphique, contraintes saturées",
+  "keywords.optimisation.prix-fictifs": "prix fictif, sensibilité, ressource, coût marginal, shadow price",
+  "keywords.optimisation.lagrange": "lagrangien, multiplicateur de lagrange, contrainte d'égalité, hessienne bordée"
 }

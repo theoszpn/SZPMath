@@ -1,0 +1,94 @@
+[
+  {
+    "id": "crossing",
+    "name": "Maximum à l'intersection de deux contraintes",
+    "input": {
+      "sense": "max",
+      "objective": "5x1 + 4x2",
+      "constraints": [
+        "2x1 + x2 <= 14",
+        "x1 + 2x2 <= 16"
+      ],
+      "nonneg": true
+    }
+  },
+  {
+    "id": "three",
+    "name": "Trois contraintes, une ressource en trop",
+    "input": {
+      "sense": "max",
+      "objective": "3x + 2y",
+      "constraints": [
+        "x + y <= 8",
+        "x <= 5",
+        "y <= 6"
+      ],
+      "nonneg": true
+    }
+  },
+  {
+    "id": "minimum",
+    "name": "Minimum sur une région non bornée",
+    "input": {
+      "sense": "min",
+      "objective": "4x + 3y",
+      "constraints": [
+        "2x + y >= 10",
+        "x + 3y >= 15"
+      ],
+      "nonneg": true
+    }
+  },
+  {
+    "id": "decimal",
+    "name": "Sommet à coordonnées non entières",
+    "input": {
+      "sense": "max",
+      "objective": "2x1 + 3x2",
+      "constraints": [
+        "4x1 + 2x2 <= 17",
+        "x1 + 3x2 <= 12"
+      ],
+      "nonneg": true
+    }
+  },
+  {
+    "id": "segment",
+    "name": "Solution optimale non unique",
+    "input": {
+      "sense": "max",
+      "objective": "2x + 2y",
+      "constraints": [
+        "x + y <= 6",
+        "x <= 4"
+      ],
+      "nonneg": true
+    }
+  },
+  {
+    "id": "unbounded",
+    "name": "Problème non borné",
+    "input": {
+      "sense": "max",
+      "objective": "x + y",
+      "constraints": [
+        "x - y <= 2",
+        "y - 2x <= 3"
+      ],
+      "nonneg": true
+    }
+  },
+  {
+    "id": "infeasible",
+    "name": "Contraintes incompatibles",
+    "input": {
+      "sense": "max",
+      "objective": "x + y",
+      "constraints": [
+        "x + y <= 2",
+        "x + y >= 5"
+      ],
+      "nonneg": true
+    }
+  }
+]

@@ -60,7 +60,7 @@ Run from the repository root.
 | `npm run gallery` | Re-capture `docs/gallery/` (both themes); needs `npm run preview -w app` running. The gallery is the route `#/galerie` |
 | `node e2e/tools/shot.mjs <dir> name=route[@dark][@rail][@WxH]` | Ad-hoc screenshots for visual review (routes without a leading slash: Git Bash rewrites them otherwise) |
 
-Notes: after changing Python code, run `npm run build` (not only `-w app`) so `core.zip` is rebuilt. npm 12 blocks install scripts by default, which is fine for this project. Playwright empties `e2e/test-results` at each run; measurements go to `e2e/measurements`. The desktop shell refuses every request that is not `app://`, and tests assert that none was attempted.
+Notes: in a worktree, or whenever another checkout already serves port 4173, run the web tests and the screenshot tools with `SZP_ORIGIN=http://localhost:4273` (any free port): Playwright otherwise reuses the other server and tests its old build. After changing Python code, run `npm run build` (not only `-w app`) so `core.zip` is rebuilt. npm 12 blocks install scripts by default, which is fine for this project. Playwright empties `e2e/test-results` at each run; measurements go to `e2e/measurements`. The desktop shell refuses every request that is not `app://`, and tests assert that none was attempted.
 
 ## How to add a page
 
@@ -94,3 +94,4 @@ What went wrong the first time, so it does not again:
 - Titles of question steps need `<prompt key>.short`; roles need `role.<name>` (see `algebre.shared.json`).
 - A wide matrix entry needs no CSS: `MatrixDisplay` sizes its columns from the entries.
 - A new block type is not a page change: it touches the schema, `protocol.ts` and `BlockView`, and SPEC §6.3.
+- Tables and drawings of the plane exist as blocks: `trace/figures.py` (`table`, `plot`). A constraint typed by the student is read with `parse_relation` and typed in an `ExpressionField` with `kind="relation"`. The model page of the Optimisation module is `programmation-lineaire`.

@@ -1,9 +1,10 @@
 // The main renderer of a trace: the whole derivation, top to bottom (SPEC §8.1).
 // It maps blocks to shared components and contains no mathematics.
-import { Callout, MatrixDisplay, ResultBox, RuleBox, SystemDisplay } from "../components/math/Display";
+import { PlaneChart } from "../components/charts/Plane";
+import { Callout, DataTableDisplay, MatrixDisplay, ResultBox, RuleBox, SystemDisplay } from "../components/math/Display";
 import { InlineMath, MathBlock } from "../components/math/tex";
 import { Tag } from "../components/Surface";
-import type { Block, Step, Trace } from "../engine/protocol";
+import type { Block, Step, TableCell, Trace } from "../engine/protocol";
 import { t } from "../i18n";
 import FadeContent from "../vendor/react-bits/FadeContent";
 import { useTrace } from "./context";
@@ -67,6 +68,25 @@ export function BlockView({ block }: { block: Block }) {
             ),
           )}
         </div>
+      );
+    case "table": {
+      const cell = (content: TableCell) => ("latex" in content ? <InlineMath latex={content.latex} onValueClick={onValue ? (id) => onValue(id) : undefined} /> : <RichText text={content.text} />);
+      return <DataTableDisplay align="start" columns={block.head.map(cell)} rows={block.rows.map((row) => row.map(cell))} highlight={block.highlight} />;
+    }
+    case "plot":
+      return (
+        <PlaneChart
+          title={t(block.titleKey)}
+          window={block.window}
+          xLabel={block.xLabel}
+          yLabel={block.yLabel}
+          region={block.region}
+          lines={block.lines}
+          contours={block.contours}
+          arrows={block.arrows}
+          points={block.points}
+          onPointClick={onValue}
+        />
       );
     case "system":
       if (display === "brace") return <SystemDisplay rows={block.brace.rows} labels={block.brace.labels} />;

@@ -53,6 +53,41 @@ export interface MatricesBlock {
   items: (MatrixItem | { kind: "latex"; latex: string })[];
 }
 
+/** A cell of a `table` block: notation (values inside are clickable), or words from the locale. */
+export type TableCell = { latex: string } | { text: TextRef };
+
+/** A table with a heading row; `highlight` marks whole rows. */
+export interface TableBlock {
+  type: "table";
+  head: TableCell[];
+  rows: TableCell[][];
+  highlight?: { row: number; role: HighlightRole }[];
+}
+
+/** Values of a function on a grid of the window, row by row from the bottom; null where it is not defined. */
+export interface PlotGrid {
+  nx: number;
+  ny: number;
+  values: (number | null)[];
+}
+
+/** A drawing of the plane. Positions are screen geometry, never results. */
+export interface PlotBlock {
+  type: "plot";
+  titleKey: string;
+  window: { x: [number, number]; y: [number, number] };
+  xLabel: string;
+  yLabel: string;
+  /** The shaded polygon, already limited to the window. */
+  region?: [number, number][];
+  /** The line `a x + b y = c`; `label` is drawn next to it, `latex` is its entry in the legend. */
+  lines: { a: number; b: number; c: number; role: "constraint" | "level"; label?: string; latex?: string }[];
+  contours: { grid: PlotGrid; levels: number[]; role: "constraint" | "level" }[];
+  arrows: { from: [number, number]; to: [number, number]; role: "gradient" | "path" }[];
+  /** `value` is the id of the value the inspector opens when the point is clicked. */
+  points: { x: number; y: number; role: "vertex" | "optimum" | "point"; label?: string; value?: string }[];
+}
+
 export type Block =
   | { type: "paragraph"; text: TextRef }
   | { type: "math"; latex: string; valueRefs: string[] }
@@ -60,7 +95,9 @@ export type Block =
   | { type: "result"; tone: "result" | "rejected"; text: TextRef }
   | { type: "rule"; nameKey: string; latex: string }
   | MatricesBlock
-  | SystemBlock;
+  | SystemBlock
+  | TableBlock
+  | PlotBlock;
 
 export interface Value {
   id: string;
@@ -151,8 +188,8 @@ export type EngineRequest =
   | { type: "check"; id: number; page: string; kind: string; answer: unknown; context: unknown }
   | { type: "generate"; id: number; page: string; level: number; seed: number };
 
-/** What a field holds: an exact number, a matrix entry (number or parameter), an expression, an equation between two expressions. */
-export type PreviewKind = "number" | "entry" | "expression" | "equation";
+/** What a field holds: an exact number, a matrix entry (number or parameter), an expression, an equation between two expressions, a constraint (`≤`, `≥` or `=`). */
+export type PreviewKind = "number" | "entry" | "expression" | "equation" | "relation";
 
 export type Preview =
   | { ok: true; latex: string }

@@ -20,7 +20,7 @@ for (const theme of ["light", "dark"]) {
   const page = await context.newPage();
   page.on("pageerror", (error) => console.log(`[${theme}] page error: ${error.message.slice(0, 200)}`));
 
-  await page.goto("http://localhost:4173/#/galerie");
+  await page.goto((process.env.SZP_ORIGIN ?? "http://localhost:4173") + "/#/galerie");
   await page.locator('select[aria-label="Module"]').selectOption(module);
   await page.waitForFunction(() => document.fonts.status === "loaded");
   await page.waitForTimeout(2500);
@@ -37,7 +37,7 @@ for (const theme of ["light", "dark"]) {
   for (const [name, route] of shell) {
     for (const [w, h] of [[1920, 1080], [1280, 680]]) {
       await page.setViewportSize({ width: w, height: h });
-      await page.goto(`http://localhost:4173/#${route}`);
+      await page.goto(`${process.env.SZP_ORIGIN ?? "http://localhost:4173"}/#${route}`);
       await page.waitForTimeout(1600);
       await page.screenshot({ path: path.join(dir, `shell-${name}-${w}x${h}.png`) });
     }

@@ -8,7 +8,7 @@ await context.addInitScript((value) => localStorage.setItem("szpmath", value), J
 const page = await context.newPage();
 page.on("pageerror", (e) => console.log("pageerror:", e.message.slice(0, 400)));
 page.on("console", (m) => m.type() === "error" && console.log("console:", m.text().slice(0, 400)));
-await page.goto(`http://localhost:4173/#/m/${route}`);
+await page.goto(`${process.env.SZP_ORIGIN ?? "http://localhost:4173"}/#/m/${route}`);
 await page.locator('html[data-engine="ready"]').waitFor({ timeout: 60000 });
 await page.getByRole("button", { name: "Exemples" }).click();
 await page.getByRole("button", { name: example, exact: true }).click();

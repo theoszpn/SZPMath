@@ -1,0 +1,91 @@
+{
+  "title": "Formulaire de programmation linéaire",
+  "sections": [
+    {
+      "title": "Écriture d'un programme linéaire",
+      "rows": [
+        {
+          "label": "[[Fonction objectif|fonction-objectif]]",
+          "formula": "\\max\\ z = c_1 x_1 + c_2 x_2 \\quad \\text{ou} \\quad \\min\\ z = c_1 x_1 + c_2 x_2"
+        },
+        {
+          "label": "[[Contrainte|contrainte]] de ressource",
+          "formula": "a_1 x_1 + a_2 x_2 \\le b"
+        },
+        {
+          "label": "Contrainte de besoin",
+          "formula": "a_1 x_1 + a_2 x_2 \\ge b"
+        },
+        {
+          "label": "[[Contraintes de signe|contraintes-de-signe]]",
+          "formula": "x_1 \\ge 0,\\quad x_2 \\ge 0"
+        }
+      ],
+      "note": "Les variables se notent $x_1$, $x_2$ avec un objectif $z$, ou $x$, $y$ avec un objectif $f(x, y)$."
+    },
+    {
+      "title": "Méthode des sommets",
+      "rows": [
+        {
+          "label": "1. Tracer",
+          "text": "La droite de chaque contrainte (deux points suffisent), puis le côté à garder en testant l'origine"
+        },
+        {
+          "label": "2. Sommets",
+          "text": "Les intersections de deux droites frontières qui vérifient toutes les contraintes"
+        },
+        {
+          "label": "3. Tableau",
+          "text": "La valeur de la fonction objectif en chaque sommet"
+        },
+        {
+          "label": "4. Conclure",
+          "text": "La plus grande valeur pour un maximum, la plus petite pour un minimum"
+        }
+      ],
+      "note": "Quand il existe une solution optimale, elle est atteinte en un [[sommet|sommet-region]] de la [[région admissible|region-admissible]]."
+    },
+    {
+      "title": "Outils",
+      "rows": [
+        {
+          "label": "Points d'une droite $a x + b y = c$ sur les axes",
+          "formula": "\\left(\\tfrac{c}{a} \\,;\\, 0\\right) \\quad \\text{et} \\quad \\left(0 \\,;\\, \\tfrac{c}{b}\\right)"
+        },
+        {
+          "label": "Intersection de deux droites",
+          "text": "Résoudre le système des deux équations : éliminer une variable par combinaison, puis remplacer"
+        },
+        {
+          "label": "[[Droite de niveau|droite-de-niveau]] $k$",
+          "formula": "c_1 x_1 + c_2 x_2 = k"
+        },
+        {
+          "label": "[[Contrainte saturée|contrainte-saturee]]",
+          "formula": "a_1 x_1 + a_2 x_2 = b \\ \\text{au point optimal}"
+        },
+        {
+          "label": "Marge d'une contrainte $\\le$",
+          "formula": "b - (a_1 x_1 + a_2 x_2)"
+        }
+      ]
+    },
+    {
+      "title": "Cas particuliers",
+      "rows": [
+        {
+          "label": "Deux sommets donnent la même valeur optimale",
+          "text": "Tous les points du côté qui les joint sont optimaux"
+        },
+        {
+          "label": "Région vide",
+          "text": "Pas de solution : les contraintes sont incompatibles"
+        },
+        {
+          "label": "Région non bornée",
+          "text": "Vérifier que l'objectif ne s'améliore pas sans limite ; sinon le problème n'est pas borné"
+        }
+      ]
+    }
+  ]
+}

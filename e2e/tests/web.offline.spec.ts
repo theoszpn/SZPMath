@@ -3,7 +3,7 @@
 import { expect, test } from "@playwright/test";
 import { engineReady, previewRoundTrip } from "./flow";
 
-const ORIGIN = "http://localhost:4173";
+const ORIGIN = (process.env.SZP_ORIGIN ?? "http://localhost:4173");
 
 test("web build works with no request outside its origin", async ({ page }) => {
   const external: string[] = [];

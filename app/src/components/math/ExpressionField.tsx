@@ -70,8 +70,8 @@ export interface ExpressionFieldProps {
   label: string;
   /** Extra buttons at the end of the field (history, copy, paste). */
   actions?: ReactNode;
-  /** What is typed: an expression (default) or an equation `left = right`. */
-  kind?: "expression" | "equation";
+  /** What is typed: an expression (default), an equation `left = right`, or a constraint `left <= right`. */
+  kind?: "expression" | "equation" | "relation";
 }
 
 export function ExpressionField({ value, onChange, prefix, variables, placeholder, symbols = EXPRESSION_SYMBOLS, label, actions, kind = "expression" }: ExpressionFieldProps) {

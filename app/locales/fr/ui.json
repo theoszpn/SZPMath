@@ -78,5 +78,7 @@
   "practice.guide.done": "Le système est échelonné. Vous pouvez passer à la question suivante.",
   "practice.answer.matrix": "Votre matrice",
   "practice.answer.value": "Valeur de {{name}}",
-  "practice.answer.single": "Votre réponse"
+  "practice.answer.single": "Votre réponse",
+  "input.error.relation": "Écrivez une seule contrainte, avec une expression de chaque côté du signe ≤, ≥ ou =.",
+  "input.error.strict": "Utilisez ≤ ou ≥ (tapez <= ou >=) : une inégalité stricte n'est pas acceptée."
 }

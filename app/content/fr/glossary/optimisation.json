@@ -1,0 +1,172 @@
+{
+  "programme-lineaire": {
+    "term": "Programme linéaire",
+    "module": "optimisation",
+    "short": "Un problème d'optimisation où la fonction objectif et toutes les contraintes sont linéaires.",
+    "detail": "Un programme linéaire demande de rendre maximale ou minimale une [[fonction objectif|fonction-objectif]] du type $z = c_1 x_1 + c_2 x_2$, les [[variables de décision|variables-de-decision]] devant respecter des [[contraintes|contrainte]] du type $a_1 x_1 + a_2 x_2 \\le b$ ou $\\ge b$, et le plus souvent des [[contraintes de signe|contraintes-de-signe]].\n\nLinéaire veut dire que chaque variable apparaît seule, multipliée par un nombre : pas de produit de variables, pas de carré. Avec deux variables, on peut dessiner la [[région admissible|region-admissible]] et résoudre le programme par la [[méthode des sommets|methode-des-sommets]]. On abrège souvent programme linéaire en PL.",
+    "example": "Maximiser $z = 5x_1 + 4x_2$ sous $2x_1 + x_2 \\le 14$, $x_1 + 2x_2 \\le 16$, $x_1 \\ge 0$, $x_2 \\ge 0$ est un programme linéaire. Son maximum vaut $44$, atteint en $(4 \\,;\\, 6)$.",
+    "related": [
+      "fonction-objectif",
+      "contrainte",
+      "region-admissible",
+      "methode-des-sommets"
+    ]
+  },
+  "fonction-objectif": {
+    "term": "Fonction objectif",
+    "module": "optimisation",
+    "short": "La quantité que l'on veut rendre la plus grande ou la plus petite possible.",
+    "detail": "Dans un problème d'optimisation, la fonction objectif exprime ce que l'on cherche à optimiser (un bénéfice, un coût, une durée) en fonction des [[variables de décision|variables-de-decision]]. On la note souvent $z$ quand les variables s'appellent $x_1$ et $x_2$, et $f(x, y)$ quand elles s'appellent $x$ et $y$.\n\nDans un [[programme linéaire|programme-lineaire]], chaque terme est un gain ou un coût par unité multiplié par un nombre d'unités. Les points où elle prend une même valeur forment une [[droite de niveau|droite-de-niveau]].",
+    "example": "Si un article rapporte 5 euros et un autre 4 euros, le bénéfice tiré de $x_1$ articles du premier type et $x_2$ du second est $z = 5x_1 + 4x_2$.",
+    "related": [
+      "variables-de-decision",
+      "programme-lineaire",
+      "droite-de-niveau"
+    ]
+  },
+  "variables-de-decision": {
+    "term": "Variables de décision",
+    "module": "optimisation",
+    "short": "Les quantités que l'on peut choisir, et dont dépendent l'objectif et les contraintes.",
+    "detail": "Modéliser un problème commence par nommer ce que l'on décide : chaque variable de décision est une quantité à fixer, avec son unité et sa période (un nombre de pièces par semaine, un nombre d'heures par jour). La [[fonction objectif|fonction-objectif]] et les [[contraintes|contrainte]] s'écrivent ensuite avec ces variables.\n\nUne solution du problème est un choix de valeurs pour toutes les variables. Elle est admissible si elle respecte toutes les contraintes.",
+    "example": "Un atelier fabrique des tables et des chaises : $x_1$ est le nombre de tables fabriquées par semaine, $x_2$ le nombre de chaises fabriquées par semaine.",
+    "related": [
+      "fonction-objectif",
+      "contrainte",
+      "contraintes-de-signe"
+    ]
+  },
+  "contrainte": {
+    "term": "Contrainte",
+    "module": "optimisation",
+    "short": "Une condition que les variables de décision doivent respecter.",
+    "detail": "Une contrainte traduit une limite du problème : une ressource disponible en quantité limitée, un besoin minimal à couvrir. On l'écrit d'abord en mots, puis sous forme d'inégalité ou d'égalité entre les [[variables de décision|variables-de-decision]].\n\nAvec deux variables, une contrainte d'inégalité linéaire garde un [[demi-plan|demi-plan]], dont la frontière est une droite. L'ensemble des points qui respectent toutes les contraintes est la [[région admissible|region-admissible]]. Une contrainte vérifiée avec égalité en un point y est [[saturée|contrainte-saturee]].",
+    "example": "Une table demande 2 heures de travail, une chaise 1 heure, et l'atelier dispose de 14 heures : $2x_1 + x_2 \\le 14$.",
+    "related": [
+      "contraintes-de-signe",
+      "demi-plan",
+      "region-admissible",
+      "contrainte-saturee"
+    ]
+  },
+  "contraintes-de-signe": {
+    "term": "Contraintes de signe",
+    "module": "optimisation",
+    "short": "Les contraintes qui imposent aux variables d'être positives ou nulles.",
+    "detail": "Quand les [[variables de décision|variables-de-decision]] comptent des quantités produites, achetées ou consommées, elles ne peuvent pas être négatives. On ajoute alors les contraintes $x_1 \\ge 0$ et $x_2 \\ge 0$, écrites en dernier.\n\nIl ne faut pas les oublier : sans elles, la [[région admissible|region-admissible]] s'étend aux coordonnées négatives et le problème change. Sur le dessin, elles limitent la région au quart de plan situé au-dessus de l'axe horizontal et à droite de l'axe vertical, et les deux axes deviennent des frontières de la région.",
+    "example": "Dans « maximiser $z = 5x_1 + 4x_2$ sous $2x_1 + x_2 \\le 14$, $x_1 \\ge 0$, $x_2 \\ge 0$ », les deux dernières contraintes sont les contraintes de signe.",
+    "related": [
+      "contrainte",
+      "variables-de-decision",
+      "region-admissible"
+    ]
+  },
+  "demi-plan": {
+    "term": "Demi-plan",
+    "module": "optimisation",
+    "short": "L'un des deux côtés d'une droite du plan, droite comprise.",
+    "detail": "Une droite d'équation $a x + b y = c$ partage le plan en deux côtés. Les points qui vérifient $a x + b y \\le c$ sont tous du même côté, et forment un demi-plan ; les points qui vérifient $a x + b y \\ge c$ forment l'autre. La droite elle-même appartient aux deux.\n\nPour savoir quel côté garder, on teste un point qui n'est pas sur la droite, le plus souvent l'origine : s'il vérifie l'inégalité, on garde son côté ; sinon, on garde l'autre.",
+    "example": "Pour $2x + y \\le 14$ : l'origine donne $2 \\times 0 + 0 = 0 \\le 14$, donc le demi-plan gardé est celui qui contient l'origine.",
+    "related": [
+      "contrainte",
+      "region-admissible"
+    ]
+  },
+  "region-admissible": {
+    "term": "Région admissible",
+    "module": "optimisation",
+    "short": "L'ensemble des points qui respectent toutes les contraintes à la fois.",
+    "detail": "Avec deux variables, chaque [[contrainte|contrainte]] d'inégalité garde un [[demi-plan|demi-plan]]. La région admissible est la partie du plan commune à tous ces demi-plans. On l'appelle aussi région réalisable ou domaine admissible : ces trois noms désignent le même ensemble.\n\nC'est un polygone quand elle est bornée ; elle peut aussi se prolonger indéfiniment dans une direction, ou être vide quand les contraintes sont incompatibles. Ses coins sont ses [[sommets|sommet-region]]. Un point de cette région est une solution admissible ; la solution optimale est celle qui donne la meilleure valeur de la [[fonction objectif|fonction-objectif]].",
+    "example": "Sous $x + y \\le 8$, $x \\ge 0$, $y \\ge 0$, la région admissible est le triangle de sommets $(0 \\,;\\, 0)$, $(8 \\,;\\, 0)$ et $(0 \\,;\\, 8)$.",
+    "related": [
+      "contrainte",
+      "demi-plan",
+      "sommet-region",
+      "methode-des-sommets"
+    ]
+  },
+  "sommet-region": {
+    "term": "Sommet de la région admissible",
+    "module": "optimisation",
+    "short": "Un coin de la région admissible : un point de la région où deux droites frontières se coupent.",
+    "detail": "Chaque sommet est l'intersection de deux droites frontières, les axes étant des frontières quand il y a des [[contraintes de signe|contraintes-de-signe]]. On obtient ses coordonnées en résolvant le système formé par les équations des deux droites.\n\nAttention : toutes les intersections ne sont pas des sommets. Un point d'intersection qui ne respecte pas une autre contrainte est en dehors de la [[région admissible|region-admissible]]. On parle aussi de point de coin.",
+    "example": "Sous $2x + y \\le 14$, $x + 2y \\le 16$, $x \\ge 0$, $y \\ge 0$ : le point $(4 \\,;\\, 6)$ est un sommet. Le point $(16 \\,;\\, 0)$, où la deuxième droite coupe l'axe horizontal, n'en est pas un, car $2 \\times 16 + 0 = 32 > 14$.",
+    "related": [
+      "region-admissible",
+      "methode-des-sommets",
+      "contrainte-saturee"
+    ]
+  },
+  "methode-des-sommets": {
+    "term": "Méthode des sommets",
+    "module": "optimisation",
+    "short": "Résoudre un programme linéaire à deux variables en comparant les valeurs de l'objectif aux sommets de la région admissible.",
+    "detail": "Quand un [[programme linéaire|programme-lineaire]] a une solution optimale, elle est atteinte en un [[sommet|sommet-region]] de la [[région admissible|region-admissible]]. La méthode tient en quatre temps :\n\n1. tracer la droite de chaque contrainte et repérer la région admissible ;\n2. calculer les coordonnées de tous ses sommets ;\n3. calculer la [[fonction objectif|fonction-objectif]] en chaque sommet, dans un tableau ;\n4. garder la plus grande valeur pour un maximum, la plus petite pour un minimum.\n\nSi la région n'est pas bornée, il faut vérifier que l'objectif ne peut pas s'améliorer indéfiniment. La méthode de la [[droite de niveau|droite-de-niveau]] que l'on fait glisser donne le même résultat.",
+    "example": "Pour maximiser $z = 5x_1 + 4x_2$ sur la région de sommets $(0 \\,;\\, 0)$, $(7 \\,;\\, 0)$, $(4 \\,;\\, 6)$, $(0 \\,;\\, 8)$ : les valeurs sont $0$, $35$, $44$ et $32$. Le maximum est $44$, en $(4 \\,;\\, 6)$.",
+    "related": [
+      "programme-lineaire",
+      "sommet-region",
+      "region-admissible",
+      "droite-de-niveau"
+    ]
+  },
+  "contrainte-saturee": {
+    "term": "Contrainte saturée",
+    "module": "optimisation",
+    "short": "Une contrainte vérifiée avec égalité au point considéré.",
+    "detail": "Au point optimal, une [[contrainte|contrainte]] $a_1 x_1 + a_2 x_2 \\le b$ est saturée si $a_1 x_1 + a_2 x_2 = b$ : la ressource est entièrement utilisée, et c'est elle qui empêche d'améliorer encore l'objectif. Sinon, l'écart $b - (a_1 x_1 + a_2 x_2)$ est la marge : la quantité de ressource qui reste.\n\nUn [[sommet|sommet-region]] sature toujours au moins deux contraintes, celles dont les droites s'y coupent. On dit aussi qu'une contrainte saturée est active.",
+    "example": "En $(4 \\,;\\, 6)$, la contrainte $2x_1 + x_2 \\le 14$ est saturée car $2 \\times 4 + 6 = 14$. La contrainte $x_1 \\le 9$ ne l'est pas : sa marge vaut $9 - 4 = 5$.",
+    "related": [
+      "contrainte",
+      "sommet-region",
+      "region-admissible"
+    ]
+  },
+  "droite-de-niveau": {
+    "term": "Droite de niveau",
+    "module": "optimisation",
+    "short": "L'ensemble des points où la fonction objectif prend une valeur donnée.",
+    "detail": "Pour une [[fonction objectif|fonction-objectif]] linéaire $z = c_1 x_1 + c_2 x_2$ et une valeur $k$, les points tels que $c_1 x_1 + c_2 x_2 = k$ forment une droite. Quand $k$ change, on obtient des droites toutes parallèles entre elles.\n\nPour résoudre un [[programme linéaire|programme-lineaire]] sur le dessin, on trace une de ces droites puis on la fait glisser parallèlement à elle-même, dans le sens où $z$ augmente pour un maximum. Le dernier point de la [[région admissible|region-admissible]] qu'elle touche est la solution optimale. Pour une fonction qui n'est pas linéaire, les lignes de niveau sont des courbes.",
+    "example": "Pour $z = 5x_1 + 4x_2$, la droite de niveau $z = 20$ passe par $(4 \\,;\\, 0)$ et $(0 \\,;\\, 5)$ ; la droite de niveau $z = 40$ lui est parallèle et passe par $(8 \\,;\\, 0)$ et $(0 \\,;\\, 10)$.",
+    "related": [
+      "fonction-objectif",
+      "methode-des-sommets",
+      "gradient"
+    ]
+  },
+  "derivee-partielle": {
+    "term": "Dérivée partielle",
+    "module": "optimisation",
+    "short": "La dérivée d'une fonction de plusieurs variables par rapport à une seule, les autres étant traitées comme des constantes.",
+    "detail": "Pour une fonction $f(x, y)$, la dérivée partielle par rapport à $x$, notée $\\dfrac{\\partial f}{\\partial x}$, mesure comment $f$ varie quand seul $x$ change. On la calcule avec les règles de dérivation habituelles, en considérant $y$ comme un nombre fixé. On fait de même pour $\\dfrac{\\partial f}{\\partial y}$.\n\nEn dérivant une seconde fois, on obtient les dérivées partielles secondes, que l'on range dans la [[matrice hessienne|matrice-hessienne]]. Les dérivées partielles premières forment le [[gradient|gradient]].",
+    "example": "Pour $f(x, y) = x^2 + 3xy$ : $\\dfrac{\\partial f}{\\partial x}(x, y) = 2x + 3y$ et $\\dfrac{\\partial f}{\\partial y}(x, y) = 3x$.",
+    "related": [
+      "gradient",
+      "matrice-hessienne"
+    ]
+  },
+  "gradient": {
+    "term": "Gradient",
+    "module": "optimisation",
+    "short": "Le vecteur formé par les dérivées partielles premières d'une fonction.",
+    "detail": "Le gradient de $f(x, y)$ est le vecteur $\\nabla f(x, y) = \\left(\\dfrac{\\partial f}{\\partial x} \\,;\\, \\dfrac{\\partial f}{\\partial y}\\right)$. En un point, il indique la direction dans laquelle $f$ augmente le plus vite ; il est perpendiculaire à la ligne de niveau qui passe par ce point.\n\nUn point où le gradient est nul est un point critique : c'est là que l'on cherche les extremums d'une fonction sans contrainte. La descente de gradient se déplace au contraire dans la direction opposée au gradient pour faire diminuer $f$.",
+    "example": "Pour $f(x, y) = x^2 + 3xy$ : $\\nabla f(x, y) = (2x + 3y \\,;\\, 3x)$, donc $\\nabla f(1, 2) = (8 \\,;\\, 3)$.",
+    "related": [
+      "derivee-partielle",
+      "matrice-hessienne",
+      "droite-de-niveau"
+    ]
+  },
+  "matrice-hessienne": {
+    "term": "Matrice hessienne",
+    "module": "optimisation",
+    "short": "Le tableau carré des dérivées partielles secondes d'une fonction.",
+    "detail": "Pour une fonction $f(x, y)$, la matrice hessienne est $H = \\begin{pmatrix} r & s \\\\ s & t \\end{pmatrix}$ avec $r = \\dfrac{\\partial^2 f}{\\partial x^2}$, $s = \\dfrac{\\partial^2 f}{\\partial x\\,\\partial y}$ et $t = \\dfrac{\\partial^2 f}{\\partial y^2}$. Elle est symétrique, car l'ordre dans lequel on dérive ne change pas le résultat.\n\nEn un point critique, son déterminant $rt - s^2$ et sa trace $r + t$ donnent la nature du point : déterminant positif et trace positive pour un minimum local, déterminant positif et trace négative pour un maximum local, déterminant négatif pour un point selle. Si le déterminant est nul, on ne peut pas conclure ainsi.",
+    "example": "Pour $f(x, y) = x^2 + 3xy$ : $H = \\begin{pmatrix} 2 & 3 \\\\ 3 & 0 \\end{pmatrix}$, de déterminant $2 \\times 0 - 3^2 = -9 < 0$.",
+    "related": [
+      "derivee-partielle",
+      "gradient",
+      "determinant"
+    ]
+  }
+}

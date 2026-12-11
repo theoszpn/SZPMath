@@ -5,6 +5,7 @@ import { Calculator, Inbox, Play, Plus, Trash2 } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
 import { Button, IconButton } from "../components/Button";
 import { BarChart, BoxPlot, DensityChart, Histogram, LineChart, ScatterChart } from "../components/charts/Charts";
+import { PlaneChart } from "../components/charts/Plane";
 import { Checkbox, RadioGroup, Segmented, Switch } from "../components/Choice";
 import { EmptyState, ErrorState, Kbd, Progress, Skeleton, StatTile } from "../components/Feedback";
 import { Field, NumberField, Select, Slider, TextField } from "../components/Field";
@@ -70,6 +71,8 @@ const FORMULAS: [string, string][] = [
   ["Khi-deux d'indépendance", "d^2=\\sum_{i,j}\\frac{(n_{ij}-e_{ij})^2}{e_{ij}}\\qquad e_{ij}=\\frac{n_{i\\cdot}\\times n_{\\cdot j}}{n}"],
 ];
 
+// (x - 2)² + (y - 2)² on a 33 × 33 grid of the window [-1 ; 7]², for the level curves of the plane.
+const BOWL = { nx: 33, ny: 33, values: Array.from({ length: 33 * 33 }, (_, k) => ((k % 33) / 4 - 3) ** 2 + (Math.floor(k / 33) / 4 - 3) ** 2) };
 const NORMAL = Array.from({ length: 81 }, (_, i) => {
   const x = -4 + i * 0.1;
   return [x, Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI)] as [number, number];
@@ -235,6 +238,23 @@ export function Gallery() {
           <Card><LineChart title="Fréquences cumulées" xLabel="x" yLabel="F" points={[[150, 0], [160, 0.08], [170, 0.29], [175, 0.46], [185, 0.84], [200, 1]]} reference={{ y: 0.5 }} /></Card>
           <Card><ScatterChart title="Nuage de points" xLabel="x" yLabel="y" points={[[1, 2.1], [2, 2.9], [3, 4.2], [4, 4.8], [5, 6.3], [6, 6.6], [7, 8.1]]} fit={{ a: 0.99, b: 1.04 }} /></Card>
           <Card><BoxPlot title="Boîte à moustaches" min={4} q1={9} median={12} q3={14} max={19} outliers={[1, 24]} /></Card>
+          <Card>
+            <PlaneChart
+              title="Plan : région, droites, lignes de niveau"
+              window={{ x: [-1, 7], y: [-1, 7] }}
+              xLabel="x_1"
+              yLabel="x_2"
+              region={[[0, 0], [5, 0], [3, 4], [0, 5]]}
+              lines={[
+                { a: 2, b: 1, c: 10, role: "constraint", label: "D_1", latex: "D_1 :\\ 2x_1 + x_2 = 10" },
+                { a: 1, b: 3, c: 15, role: "constraint", label: "D_2", latex: "D_2 :\\ x_1 + 3x_2 = 15" },
+                { a: 1, b: 1, c: 7, role: "level", latex: "z = 7" },
+              ]}
+              contours={[{ grid: BOWL, levels: [1, 4, 9], role: "level" }]}
+              arrows={[{ from: [1, 1], to: [2, 2.5], role: "gradient" }, { from: [5, 5], to: [4, 3.6], role: "path" }]}
+              points={[{ x: 3, y: 4, role: "optimum", label: "A" }, { x: 5, y: 0, role: "vertex", label: "B" }, { x: 2, y: 2, role: "point", label: "M_1" }]}
+            />
+          </Card>
         </div>
       </Section>
 

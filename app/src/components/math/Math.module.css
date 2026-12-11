@@ -286,6 +286,11 @@
   white-space: nowrap;
 }
 
+.table[data-align="start"] th,
+.table[data-align="start"] td {
+  text-align: left;
+}
+
 .table th {
   background: var(--color-fill);
   font-weight: var(--weight-medium);

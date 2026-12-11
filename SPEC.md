@@ -23,6 +23,8 @@ Non-goals for v2.0: accounts, sync, telemetry, monetisation, English content (th
 
 Thirty-eight pages in five modules: every v1 page rebuilt to the new standard, plus the ten first-year pages v1 lacked. Around them: the shell, the trace engine, the three renderers (explanation, inspector, practice), glossary, formula sheets, search, favourites and recents, input history, typed copy and paste, export to PNG and PDF, practice statistics, settings, Windows and macOS installers.
 
+Since 2026-12-11 the two second-year modules are in scope too and are built first (§14): `optimisation` (six pages, specified in §12.6) and `modeles-apprentissage` (nine pages, specified when that module is designed).
+
 ### 2.2 Curriculum registry
 
 One data file (`app/src/curriculum/registry.ts`) declares every module and page: id, module, title key, year (1 or 2), labels (`hors-programme`, `bonus`), status (`built` or `planned`), search keywords. Navigation, home, search and statistics read only this file. The year is data only: **the interface never filters or groups by year**. Modules with no built page are hidden.
@@ -92,8 +94,18 @@ Sources: `ALG`, `CALC`, `S1`, `S2`, `OPT`, `ML` are the digests in `reference/di
 | `khi2-independance` | Khi-deux d'indépendance et d'homogénéité | `test_independance.py`, `test_homogeneite.py` | S2 §2.6 |
 | `anova` | ANOVA à un facteur | new | S2 §2.7 |
 
-**Planned, not built in v2.0** (status `planned`; listed so the architecture is exercised against them):
-- Module `optimisation` (hue amber, OPT): modélisation, optimisation sans contrainte, descente de gradient à deux variables, programmation linéaire graphique, prix fictifs et sensibilité, multiplicateurs de Lagrange.
+**Module `optimisation` — Optimisation** (hue amber, year 2)
+
+| Page id | Title | v1 source | Digest |
+|---|---|---|---|
+| `modelisation` | Modélisation | new | OPT §2 (M1), §4 (M9) |
+| `programmation-lineaire` | Programmation linéaire | new | OPT §2 (M2), §4 (M9), §5 (M13), §7 |
+| `prix-fictifs` | Prix fictifs et sensibilité | new | OPT §4 (M10, M11), §5 (M13) |
+| `sans-contrainte` | Optimisation sans contrainte | new | OPT §3 (M5, M6), §7 |
+| `descente-gradient-2d` | Descente de gradient à deux variables | new | OPT §7 (M19) |
+| `lagrange` | Multiplicateurs de Lagrange | new | OPT §3 (M7), §4 (M12), §5 (M14), §7 |
+
+**Declared, not built yet** (hidden until their module is designed):
 - Module `modeles-apprentissage` (hue rose, ML): régression linéaire simple, régression multiple matricielle, qualité et comparaison de modèles, inférence en régression ◆, matrice de confusion et métriques, régression logistique, descente de gradient logistique, classification bayésienne naïve ◆, arbres de décision ◆.
 
 ## 3. The central architectural principle
@@ -204,7 +216,7 @@ Question{ id, kind, stepId (the step that corrects it), answerType, prompt: Text
 
 A step's content is an ordered list of typed blocks. Renderers map block types to shared components; adding a block type is a deliberate change to this section, to the schema and to `protocol.ts`.
 
-Blocks built so far: `paragraph {text}`, `math {latex, valueRefs}`, `system {matrix, brace}` (a linear system at one moment in both writings, with highlights, row notes and the value behind each entry), `matrices {items}` (a line of matrices and notation such as `A × B = C` or `det(A) = |…|`; each matrix has parentheses or determinant bars, highlights and the value behind each entry), `callout {tone, text}` (remark, alternative method, warning, tip, hors-programme note), `result {tone, text}`, `rule {nameKey, latex}` (a named formula or theorem being applied). To come with the pages that need them: `table`, `variation-table`, `figure`.
+Blocks built so far: `paragraph {text}`, `math {latex, valueRefs}`, `system {matrix, brace}` (a linear system at one moment in both writings, with highlights, row notes and the value behind each entry), `matrices {items}` (a line of matrices and notation such as `A × B = C` or `det(A) = |…|`; each matrix has parentheses or determinant bars, highlights and the value behind each entry), `callout {tone, text}` (remark, alternative method, warning, tip, hors-programme note), `result {tone, text}`, `rule {nameKey, latex}` (a named formula or theorem being applied). `table {head, rows, highlight}` (cells are notation, with clickable values, or words of the locale; whole rows can be highlighted), `plot {titleKey, window, xLabel, yLabel, region, lines, contours, arrows, points}` (a drawing of the plane: a shaded polygon, lines `a x + b y = c` with a short name and a legend entry, level curves of a function sampled on a grid, arrows, named points that open the inspector on a value). Positions in a `plot` are screen geometry: decimal numbers computed from the exact values, never read back as results. To come with the pages that need them: `variation-table`, `figure`.
 
 A sentence (`Text`) is `{key, params}`. The key names a French template in `app/locales/fr/`; each parameter is typed: `{latex}` (notation), `{value}` (the id of a value: rendered as a clickable chip that opens the inspector) or `{plain}` (a word or a count). The template decides the words and their order:
 
@@ -408,9 +420,16 @@ Decisions taken with the author. Where the course and v1 disagree and nothing is
 - **Khi-deux tests:** expected counts must be at least 5; otherwise the trace merges classes and says so.
 - Content beyond the course is kept and labelled: Lilliefors, khi-deux d'homogénéité, loi géométrique, arrangements, intervals for the median, skewness and kurtosis, Gauss-Jordan, intégrales, croissances comparées.
 
-### 11.6 Second year (for later pages)
-- Lagrangian `L = f + λ(g − c)` by default, with a callout that the minus convention works the same.
-- Other conventions are fixed when those pages are specified.
+### 11.6 Optimisation (second year)
+Decided with the author on 2026-12-11, from the course and its real test. The test decides where the decks disagree.
+- **Writing.** A programme is written `max` or `min` of the objective next to a brace of constraints, sign constraints last. Variables are `x, y` (and `z`) with an objective `f`, or `x_1, x_2` with an objective `z`; the page follows what the student types. Points and vectors use semicolons: `(4 ; 3)`. Function arguments use commas: `f(x, y)`.
+- **Numbers.** Computations stay in exact fractions. A final result that is not an integer also gets its decimal writing: `28/5 = 5,6` when it is finite, `≈` at the rounding setting otherwise (`printing.decimal_latex`). A remark says when an optimum is not a whole number of units; the continuous optimum is the answer given.
+- **Vocabulary.** « région admissible » (the glossary lists « région réalisable » and « domaine admissible »), « sommet », « contrainte saturée », « contraintes de signe », « droite de niveau », « pas » `η`, « matrice hessienne », « Lagrangien ».
+- **Linear programme, two variables.** The vertex method is the decision rule. Boundary lines are named `D_1, D_2, …` in the order typed; the side kept is found by testing the origin (another point when the line goes through it). Vertices are the intersections of two boundaries that satisfy every constraint, named `O` (the origin), then `A, B, …` counter-clockwise; an intersection that is not a vertex is listed with the constraint it breaks. Two general lines are intersected by elimination on equations numbered (1) and (2), then substitution. The objective is evaluated at every vertex in a table (Sommet, Obtenu par, value) with the best row marked. The level line through the optimum is drawn dashed and the sliding level line is mentioned as the accepted alternative. Special cases are results: empty region, objective without bound, two optimal vertices (the whole side is optimal), region without vertex.
+- **Sensitivity.** By re-solving with the changed right-hand side, as the course does; the prix fictif of a constraint is the change of the optimal value per unit, zero for a constraint that is not saturated.
+- **Unconstrained, two variables.** The teacher's table: `det(H) = rt − s²`, then `Tr(H) = r + t` (`det > 0` and `Tr > 0` minimum local; `det > 0` and `Tr < 0` maximum local; `det < 0` point selle; `det = 0` no conclusion). This replaces the sign of `r` used in §11.3 for the first-year page; both agree when `det > 0`.
+- **Gradient descent, two variables.** `(x_{k+1} ; y_{k+1}) = (x_k ; y_k) − η ∇f(x_k, y_k)`, one iteration by default, with `f` compared before and after.
+- **Lagrange.** `L = f + λ(g − c)` by default, with a switch to `L = f − λ(g − c)` and a callout giving the multiplier in the other convention; practice accepts either sign of `λ`. The meaning of `λ` is given in its positive reading (change of the optimal value for one more unit of the constraint). The nature of the point is an optional folded step, outside the checkpoints: with two variables and one constraint, the determinant of the Hessienne bordée (`> 0` maximum, `< 0` minimum, the reverse of the unconstrained rule), with `Q(h, k)` mentioned in a note; with three variables, nothing, as in the test.
 
 ## 12. Page specifications
 
@@ -487,6 +506,17 @@ Vitest (`app/tests/`) for the pure helpers: strings, formatting, clipboard parsi
 - `lint-concepts`: every concept link in a French string or a content file, every concept a solver attaches to a step and every `related` id names a glossary entry; every entry is complete and belongs to a known module.
 - TypeScript strict; ruff on the core. ESLint is not used: the type checker and the three lints above cover what this project needs from it.
 
+### 12.6 Optimisation
+
+Variables are typed by name (`x`, `y`, `z` or `x1`, `x2`, `x3`); constraints are typed as relations (`<=`, `>=`, `=`). Conventions: §11.6. The exam's four exercises are the reference for what each page explains.
+
+- **`programmation-lineaire`** — The model page of the module. A sense (maximiser, minimiser), a linear objective, one to five inequality constraints in two variables, and a switch for the sign constraints. Step kinds: `lines` (each boundary, two points, the side kept, the drawing of the region), `vertices` with one `vertex` child each and a `rejected` child (intersections outside the region), `evaluate` (the table), `optimum` (the drawing with the vertices and the optimal level line), `saturation` (each constraint at the optimum with its margin). Dead ends: empty region, objective without bound, no vertex. Checkpoints: which intersections are vertices; the vertex where two constraints meet; the optimal point and value; the saturated constraints.
+- **`modelisation`** — A word problem as a small data table: two products (their names, what one unit counts), a gain or a cost per unit (optionally a selling price and unit costs, from which the margin is computed), and one to four resources or needs (use per unit of each product, amount available or required). Explains the method in three steps: decision variables with unit and period, objective, each constraint in words then as an inequality, sign constraints; then the assembled programme, which can be sent to `programmation-lineaire`. Built-in and generated exercises carry an original statement. Checkpoints: the objective; each constraint; the sign constraints.
+- **`prix-fictifs`** — A programme as on `programmation-lineaire`, the constraint whose right-hand side changes and by how much (default: one more unit). Solves the programme, re-solves it with the new right-hand side (new vertex by elimination, new table), and reads the change of the optimal value; gives the prix fictif of every constraint (zero when it is not saturated), says when the change moves the optimum to other constraints, and checks `∇f = λ_1 ∇g_1 + λ_2 ∇g_2`. A second task treats a programme with a single constraint by comparing the ratios gain per unit of resource (two or three variables). Checkpoints: the new vertex; the new optimal value; the prix fictif; for the ratio task, the ratios and the optimum.
+- **`sans-contrainte`** — A function of two variables. Gradient, the system `∇f = 0` and its critical points `M_1, M_2, …`, the Hessian, then at each point `det(H)`, `Tr(H)` and the nature of the point, the value of `f`, and a drawing of the level curves with the points. A second task treats a function of one variable (`f'`, then `f''`, then the sign change of `f'` when `f''` is zero). Checkpoints: the gradient; the critical points; `det(H)` and `Tr(H)`; the nature; the optimal value.
+- **`descente-gradient-2d`** — A function of two variables, a starting point, a pas `η` and a number of iterations (one by default, ten at most). Gradient, then for each iteration the gradient at the point, the new point, the two values of `f` and whether `f` decreased; a table of the iterates, their path on the level curves, and a warning when the pas makes `f` increase. Checkpoints: the gradient at the starting point; the new point; the new value of `f`; whether it decreased.
+- **`lagrange`** — A function of two or three variables, one equality constraint `g = c`, the convention for `L`, and whether the variables are positive. The Lagrangien, its partial derivatives and the system `∇L = 0`, the resolution (each variable from `λ` when the equations are linear in the variables; elimination of `λ` between two equations otherwise, as in the symmetric case of the test), the point, the value, `λ` and its meaning with a numerical check on one more unit; the optional second-order step of §11.6; with two variables, a drawing of the level curves, the constraint and the point. Several critical points are compared by their values. Checkpoints: the equations of `∇L = 0`; the point; the optimal value; `λ`; the effect of one more unit.
+
 ## 14. Milestones
 
 Each milestone ends with: all checks green, `PROGRESS.md` updated, a commit, a push to `origin v2`.
@@ -522,7 +552,7 @@ Acceptance: full end-to-end suite green on the packaged Windows app, offline; CI
 
 ## 15. Build process
 
-- **Resumability.** `PROGRESS.md` at the root records: current milestone and next action, a status table of the 38 pages, measurements, open problems, deviations and decisions. It is updated at every commit. A session always starts by reading `CLAUDE.md` and `PROGRESS.md`, then only the sections of this spec it needs.
+- **Resumability.** `PROGRESS.md` at the root records: current milestone and next action, a status table of the pages, measurements, open problems, deviations and decisions. It is updated at every commit. A session always starts by reading `CLAUDE.md` and `PROGRESS.md`, then only the sections of this spec it needs.
 - **Models and effort.** Never above Fable 5.2 at high effort. The main session does the architecture, the shell, the Gauss template and all reviews. Pages of M4–M10 may be built by subagents on a cheaper model, one batch at a time, each given: the page contract, the template page as the example, the page's entry in §12, the relevant §11 conventions, and the digest sections named in §2.2. Every subagent result is reviewed and its tests run before it is committed.
 - **Token economy.** Read digest sections, never whole digests; never re-read `reference/courses/` unless a digest is missing something; prefer text assertions to screenshots, and view screenshots only when a visual judgment is needed; do not re-read files just written.
 - **Git.** Work on `v2`. Commit at each milestone and at stable points inside one; push at each milestone. Never commit `reference/courses/`, `reference/digests/` or `reference/fixtures/`.

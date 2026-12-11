@@ -1,7 +1,7 @@
 // Milestone 2: navigation, shortcuts, themes and colour contrast of the shell.
 import { expect, test, type Page } from "@playwright/test";
 
-const ORIGIN = "http://localhost:4173";
+const ORIGIN = (process.env.SZP_ORIGIN ?? "http://localhost:4173");
 const app = (page: Page) => page.locator("[data-sidebar]");
 
 test.beforeEach(async ({ page }) => {
@@ -9,9 +9,9 @@ test.beforeEach(async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
-test("home lists the five modules and opens one", async ({ page }) => {
+test("home lists the six modules and opens one", async ({ page }) => {
   const cards = page.getByTestId("module-card");
-  await expect(cards).toHaveCount(5);
+  await expect(cards).toHaveCount(6);
   await cards.first().click();
   await expect(page).toHaveURL(/#\/m\/algebre\/calcul-matriciel$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Calcul matriciel");

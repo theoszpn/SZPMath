@@ -44,6 +44,9 @@ _NAME = re.compile(r"[A-Za-z_][A-Za-z_0-9]*")
 _NUMBER = re.compile(r"^\s*([+-]?)\s*(\d+(?:[.,]\d+)?)\s*(?:/\s*(\d+(?:[.,]\d+)?))?\s*$")
 _DECIMAL_COMMA = re.compile(r"(?<=\d),(?=\d)")
 _BARS = re.compile(r"\|([^|]+)\|")
+_RELATION = re.compile(r"(<=|>=|=<|=>|<|>|=)")
+# Names a student may give to decision variables in the optimisation pages: x, y, z or x1, x2, x3.
+DECISION_NAMES = ("x", "y", "z", "x1", "x2", "x3")
 
 
 def parse_number(text: str, field: str | None = None) -> Rational:
@@ -110,6 +113,25 @@ def parse_equation(text: str, variables: tuple[str, ...] = ("x",), field: str | 
     return left, right
 
 
+def parse_relation(text: str, variables: tuple[str, ...] = ("x",), field: str | None = None, evaluate: bool = True) -> tuple[Expr, str, Expr]:
+    """A constraint `left <= right`, `left >= right` or `left = right`, as its two sides and its sign.
+
+    Strict inequalities are refused: the courses only use constraints that include their boundary.
+    """
+    source = (text or "").strip()
+    if not source:
+        raise InvalidInput("input.error.empty", field=field)
+    for old, new in _REPLACEMENTS.items():
+        source = source.replace(old, new)
+    parts = _RELATION.split(source)
+    if len(parts) != 3 or not parts[0].strip() or not parts[2].strip():
+        raise InvalidInput("input.error.relation", field=field)
+    sign = {"=<": "<=", "=>": ">="}.get(parts[1], parts[1])
+    if sign in ("<", ">"):
+        raise InvalidInput("input.error.strict", field=field)
+    return parse_expression(parts[0], variables, field, evaluate), sign, parse_expression(parts[2], variables, field, evaluate)
+
+
 def parse_entry(text: str, field: str | None = None) -> Expr:
     """A matrix entry: a number, or an expression in single-letter parameters. Empty means 0."""
     if not (text or "").strip():
@@ -119,6 +141,9 @@ def parse_entry(text: str, field: str | None = None) -> Expr:
     except InvalidInput:
         letters = tuple(sorted({ch for ch in text if ch.isalpha()}))
         return parse_expression(text, variables=letters, field=field)
+
+
+RELATION_LATEX = {"<=": r"\le", ">=": r"\ge", "=": "="}
 
 
 def preview(kind: str, text: str, variables: list[str] | None = None, locale: str = "fr") -> dict:
@@ -135,6 +160,11 @@ def preview(kind: str, text: str, variables: list[str] | None = None, locale: st
             parse_equation(text, names)  # validates with the real parser
             left, right = parse_equation(text, names, evaluate=False)
             return {"ok": True, "latex": f"{to_latex(left, locale)} = {to_latex(right, locale)}"}
+        elif kind == "relation":
+            names = tuple(variables or ("x",))
+            parse_relation(text, names)  # validates with the real parser
+            left, sign, right = parse_relation(text, names, evaluate=False)
+            return {"ok": True, "latex": f"{to_latex(left, locale)} {RELATION_LATEX[sign]} {to_latex(right, locale)}"}
         else:
             names = tuple(variables or ("x",))
             parse_expression(text, names)  # validates with the real parser

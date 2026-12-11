@@ -129,5 +129,12 @@
   "statistics.success": "Réussite",
   "statistics.byPage": "Par page",
   "statistics.page": "Page",
-  "statistics.kind": "Question"
+  "statistics.kind": "Question",
+  "module.optimisation.summary": "Programmation linéaire, optimisation sans contrainte, multiplicateurs de Lagrange",
+  "page.optimisation.modelisation": "Modélisation",
+  "page.optimisation.sans-contrainte": "Optimisation sans contrainte",
+  "page.optimisation.descente-gradient-2d": "Descente de gradient à deux variables",
+  "page.optimisation.programmation-lineaire": "Programmation linéaire",
+  "page.optimisation.prix-fictifs": "Prix fictifs et sensibilité",
+  "page.optimisation.lagrange": "Multiplicateurs de Lagrange"
 }

@@ -11,7 +11,7 @@ await context.addInitScript((value) => localStorage.setItem("szpmath", value), J
 const page = await context.newPage();
 page.on("pageerror", (e) => console.log("pageerror:", e.message.slice(0, 400)));
 page.on("console", (m) => m.type() === "error" && console.log("console:", m.text().slice(0, 400)));
-for (let i = 0; i < 20; i++) { try { await page.goto("http://localhost:4173/#/m/algebre/pivot-gauss"); break; } catch { await page.waitForTimeout(500); } }
+for (let i = 0; i < 20; i++) { try { await page.goto((process.env.SZP_ORIGIN ?? "http://localhost:4173") + "/#/m/algebre/pivot-gauss"); break; } catch { await page.waitForTimeout(500); } }
 await page.locator('html[data-engine="ready"]').waitFor({ timeout: 60000 });
 await page.getByRole("button", { name: "Exemples" }).click();
 await page.locator("button", { hasText: /solution|pivot/ }).nth(Number(index)).click();

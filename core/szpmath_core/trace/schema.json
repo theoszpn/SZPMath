@@ -424,6 +424,239 @@
      "required": [
       "items"
      ]
+    },
+    {
+     "properties": {
+      "type": {
+       "const": "table"
+      },
+      "head": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/cell"
+       }
+      },
+      "rows": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/cell"
+        }
+       }
+      },
+      "highlight": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "row",
+         "role"
+        ]
+       }
+      }
+     },
+     "required": [
+      "head",
+      "rows"
+     ]
+    },
+    {
+     "properties": {
+      "type": {
+       "const": "plot"
+      },
+      "titleKey": {
+       "type": "string"
+      },
+      "window": {
+       "type": "object",
+       "required": [
+        "x",
+        "y"
+       ],
+       "properties": {
+        "x": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "y": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        }
+       }
+      },
+      "xLabel": {
+       "type": "string"
+      },
+      "yLabel": {
+       "type": "string"
+      },
+      "region": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      },
+      "lines": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "a",
+         "b",
+         "c",
+         "role"
+        ],
+        "properties": {
+         "a": {
+          "type": "number"
+         },
+         "b": {
+          "type": "number"
+         },
+         "c": {
+          "type": "number"
+         },
+         "role": {
+          "enum": [
+           "constraint",
+           "level"
+          ]
+         },
+         "label": {
+          "type": "string"
+         },
+         "latex": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "contours": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "grid",
+         "levels",
+         "role"
+        ],
+        "properties": {
+         "grid": {
+          "type": "object",
+          "required": [
+           "nx",
+           "ny",
+           "values"
+          ]
+         },
+         "levels": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         },
+         "role": {
+          "enum": [
+           "constraint",
+           "level"
+          ]
+         }
+        }
+       }
+      },
+      "arrows": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "from",
+         "to",
+         "role"
+        ],
+        "properties": {
+         "from": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         },
+         "to": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         },
+         "role": {
+          "enum": [
+           "gradient",
+           "path"
+          ]
+         }
+        }
+       }
+      },
+      "points": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "x",
+         "y",
+         "role"
+        ],
+        "properties": {
+         "x": {
+          "type": "number"
+         },
+         "y": {
+          "type": "number"
+         },
+         "role": {
+          "enum": [
+           "vertex",
+           "optimum",
+           "point"
+          ]
+         },
+         "label": {
+          "type": "string"
+         },
+         "value": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "required": [
+      "titleKey",
+      "window",
+      "xLabel",
+      "yLabel",
+      "lines",
+      "contours",
+      "arrows",
+      "points"
+     ]
     }
    ]
   },
@@ -602,6 +835,34 @@
      }
     }
    }
+  },
+  "cell": {
+   "oneOf": [
+    {
+     "type": "object",
+     "required": [
+      "latex"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "latex": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "text"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "text": {
+       "$ref": "#/$defs/text"
+      }
+     }
+    }
+   ]
   }
  }
 }

@@ -172,24 +172,29 @@ export function VariationTable({ labels, points, intervals }: VariationTableProp
 }
 
 export interface DataTableDisplayProps {
-  /** Column headings (LaTeX). */
-  columns: string[];
-  rows: string[][];
+  /** Column headings: LaTeX, or ready content. */
+  columns: (string | ReactNode)[];
+  /** Cells: LaTeX, or ready content. */
+  rows: (string | ReactNode)[][];
   /** A final row set apart, e.g. totals. */
   footer?: string[];
   highlight?: { row: number; col?: number; role: HighlightRole }[];
+  /** Numbers are aligned to the right (default); a table of notation and words reads better from the left. */
+  align?: "end" | "start";
 }
 
-export function DataTableDisplay({ columns, rows, footer, highlight }: DataTableDisplayProps) {
+export function DataTableDisplay({ columns, rows, footer, highlight, align = "end" }: DataTableDisplayProps) {
   const role = (r: number, c: number) => highlight?.find((h) => h.row === r && (h.col === undefined || h.col === c))?.role;
   return (
-    <table className={styles.table}>
+    <table className={styles.table} data-align={align}>
       <thead>
-        <tr>{columns.map((column, c) => <th key={c} dangerouslySetInnerHTML={{ __html: tex(column) }} />)}</tr>
+        <tr>{columns.map((column, c) => (typeof column === "string" ? <th key={c} dangerouslySetInnerHTML={{ __html: tex(column) }} /> : <th key={c}>{column}</th>))}</tr>
       </thead>
       <tbody>
         {rows.map((row, r) => (
-          <tr key={r}>{row.map((cell, c) => <td key={c} data-role={role(r, c)} dangerouslySetInnerHTML={{ __html: tex(cell) }} />)}</tr>
+          <tr key={r}>
+            {row.map((cell, c) => (typeof cell === "string" ? <td key={c} data-role={role(r, c)} dangerouslySetInnerHTML={{ __html: tex(cell) }} /> : <td key={c} data-role={role(r, c)}>{cell}</td>))}
+          </tr>
         ))}
       </tbody>
       {footer && (

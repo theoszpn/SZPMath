@@ -118,3 +118,126 @@
   stroke: var(--hl-rejected);
   stroke-width: var(--stroke-icon);
 }
+
+/* ---------- The plane: region, lines, level curves, points ---------- */
+.figure {
+  max-width: var(--figure-width);
+  margin: var(--space-3) 0;
+}
+
+.region {
+  fill: var(--accent-tint-strong);
+  stroke: none;
+}
+
+.planeLine,
+.contour {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: var(--stroke-icon);
+  stroke-linecap: round;
+}
+
+.planeLine[data-role="level"],
+.contour[data-role="level"] {
+  stroke: var(--hl-pivot);
+}
+
+.planeLine[data-role="level"] {
+  stroke-dasharray: 6 4;
+}
+
+.contour[data-role="level"] {
+  stroke-width: var(--hairline);
+}
+
+.lineLabel {
+  fill: var(--accent-ink);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+}
+
+.sub {
+  font-size: 0.8em;
+}
+
+.arrow {
+  fill: none;
+  stroke: var(--hl-target);
+  stroke-width: var(--stroke-icon);
+}
+
+.arrow[data-role="gradient"] {
+  stroke: var(--hl-rejected);
+}
+
+.arrowHead {
+  fill: var(--hl-target);
+}
+
+.arrowHead[data-role="gradient"] {
+  fill: var(--hl-rejected);
+}
+
+.vertex {
+  fill: var(--color-surface);
+  stroke: var(--color-text);
+  stroke-width: var(--stroke-icon);
+}
+
+.vertex[data-role="optimum"] {
+  fill: var(--hl-result);
+  stroke: var(--hl-result);
+}
+
+.vertex[data-role="point"] {
+  fill: var(--color-text);
+}
+
+.pointLabel {
+  fill: var(--color-text);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+}
+
+.pointButton {
+  cursor: pointer;
+  outline: none;
+}
+
+/* A larger target than the dot itself. */
+.hit {
+  fill: transparent;
+}
+
+.pointButton:hover .vertex,
+.pointButton:focus-visible .vertex {
+  stroke-width: var(--space-0);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-secondary);
+  font-size: var(--text-ui);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.swatch {
+  width: var(--space-5);
+  border-top: var(--stroke-icon) solid var(--accent);
+}
+
+.swatch[data-role="level"] {
+  border-top-style: dashed;
+  border-top-color: var(--hl-pivot);
+}

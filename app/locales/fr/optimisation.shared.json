@@ -1,0 +1,13 @@
+{
+  "role.coordinate": "Coordonnée d'un sommet",
+  "role.objective_value": "Valeur de la fonction objectif",
+  "role.slack": "Marge d'une contrainte",
+  "role.partial": "Dérivée partielle",
+  "role.partial_at": "Dérivée partielle en un point",
+  "role.second_partial": "Dérivée partielle seconde",
+  "role.second_partial_at": "Dérivée partielle seconde en un point",
+  "deriv.partials": "On calcule les [[dérivées partielles|derivee-partielle]] de {{name}} : pour dériver par rapport à une variable, on traite les autres variables comme des constantes.",
+  "deriv.gradient": "Le [[gradient|gradient]] de {{name}} rassemble ces dérivées partielles :",
+  "deriv.hessian": "On dérive une seconde fois chaque dérivée partielle de {{name}}, par rapport à chaque variable :",
+  "deriv.schwarz": "L'ordre dans lequel on dérive ne change pas le résultat : la [[matrice hessienne|matrice-hessienne]] est symétrique."
+}

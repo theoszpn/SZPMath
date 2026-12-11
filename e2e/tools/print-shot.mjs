@@ -6,7 +6,7 @@ const browser = await chromium.launch();
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 await context.addInitScript((value) => localStorage.setItem("szpmath", value), JSON.stringify({ state: { theme }, version: 1 }));
 const page = await context.newPage();
-await page.goto("http://localhost:4173/#/m/algebre/pivot-gauss");
+await page.goto((process.env.SZP_ORIGIN ?? "http://localhost:4173") + "/#/m/algebre/pivot-gauss");
 await page.locator('html[data-engine="ready"]').waitFor({ timeout: 60000 });
 await page.getByRole("button", { name: "Exemples" }).click();
 await page.getByRole("button", { name: "Une unique solution", exact: true }).click();
