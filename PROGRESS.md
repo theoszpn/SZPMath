@@ -4,9 +4,19 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 
 ## Now
 
-- **Current milestone:** M2 — shell and design system: built, **waiting for the author's approval of the visual design** (the planned stop).
-- **Next action after approval:** apply the author's changes to tokens and components, then start M3 (`pivot-gauss` as the template page). Do not build any page before the approval.
-- **Waiting on the author:** approval of the gallery (`docs/gallery/`, route `#/galerie`) after the first round of changes (log below, 2026-12-11 review).
+- **Current milestone:** M3 — `pivot-gauss`, completely finished, as the template page (in progress).
+- **Next action:** see the M3 checklist below; work top to bottom.
+- **Waiting on the author:** nothing. The visual design was approved on 2026-12-11 after two rounds of changes (log at the bottom).
+
+### M3 checklist
+
+- [ ] Core: trace model (`core/szpmath_core/trace/model.py`), schema, Gauss solver (`solvers/algebre/pivot_gauss.py`)
+- [ ] Core tests: invariants, cross-checks with SymPy, every branch of the pivot rule
+- [ ] UI: explanation renderer (`app/src/trace/`), the Gauss page (`app/src/pages/algebre/pivot-gauss/`), both displays
+- [ ] Inspector with navigation stack; glossary content and page
+- [ ] Practice mode: checkpoints, decomposition, valid alternatives, generator
+- [ ] Input history (IndexedDB), typed copy and paste, export PNG/PDF, statistics recording
+- [ ] End-to-end test of the page; "How to add a page" in CLAUDE.md; SPEC kept in step
 
 ## Milestones
 
@@ -14,8 +24,8 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 |---|---|---|
 | M0 Planning | done 2026-12-11 | Digests written, curriculum map and UI direction approved, SPEC.md and CLAUDE.md written |
 | M1 Risk spike (hard stop if it fails) | done 2026-12-11 | All acceptance criteria met; see Measurements |
-| M2 Shell and design system (planned stop for approval) | built 2026-12-11, awaiting approval | Tokens, 50 shared components, shell, gallery, lints, 18 web tests, desktop offline test |
-| M3 `pivot-gauss` template | not started | |
+| M2 Shell and design system (planned stop for approval) | done 2026-12-11, design approved by the author | Tokens, 50 shared components, shell, gallery, lints, 18 web tests, desktop offline test |
+| M3 `pivot-gauss` template | in progress | |
 | M4 Algèbre A | not started | |
 | M5 Algèbre B | not started | |
 | M6 Analyse A | not started | |
