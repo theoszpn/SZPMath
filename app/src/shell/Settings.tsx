@@ -1,8 +1,6 @@
-import { BookOpen, ChartNoAxesColumn } from "lucide-react";
 import { useState } from "react";
 import { Button } from "../components/Button";
 import { Segmented, Switch } from "../components/Choice";
-import { EmptyState } from "../components/Feedback";
 import { Select } from "../components/Field";
 import { Card, Dialog } from "../components/Surface";
 import { engine } from "../engine/client";
@@ -88,28 +86,6 @@ export function Settings() {
       >
         {t("settings.reset.confirm.body")}
       </Dialog>
-    </div>
-  );
-}
-
-export function Glossary() {
-  return (
-    <div className={styles.column}>
-      <h1 className={styles.pageTitle}>{t("glossary.title")}</h1>
-      <Card>
-        <EmptyState icon={<BookOpen />} title={t("glossary.empty.title")}>{t("glossary.empty.body")}</EmptyState>
-      </Card>
-    </div>
-  );
-}
-
-export function Statistics() {
-  return (
-    <div className={styles.column}>
-      <h1 className={styles.pageTitle}>{t("statistics.title")}</h1>
-      <Card>
-        <EmptyState icon={<ChartNoAxesColumn />} title={t("statistics.empty.title")}>{t("statistics.empty.body")}</EmptyState>
-      </Card>
     </div>
   );
 }

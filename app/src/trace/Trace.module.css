@@ -158,3 +158,62 @@
   gap: var(--space-4);
   max-width: 60ch;
 }
+
+/* ---------- Formula sheet ---------- */
+.formulas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  font-size: var(--text-ui);
+  line-height: var(--line-body);
+}
+
+.formulas p {
+  margin: 0;
+}
+
+.formulaSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.formulaTitle {
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+}
+
+.formulaRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-bottom: var(--space-3);
+  border-bottom: var(--hairline) solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.formulaRow > :not(:first-child) {
+  color: var(--color-text);
+}
+
+.formulaText {
+  font-weight: var(--weight-semibold);
+}
+
+.formulaNote {
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Export ---------- */
+.exported {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.printTitle {
+  margin: 0;
+  font-size: var(--text-title);
+  font-weight: var(--weight-semibold);
+}

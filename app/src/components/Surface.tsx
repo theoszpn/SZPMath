@@ -114,11 +114,12 @@ export function SplitPane({ left, right, size, onSizeChange, min, max, label }: 
     window.addEventListener("pointerup", stop);
   };
   return (
-    <div className={styles.split} style={{ "--left": `${clamp(size)}px` } as CSSProperties}>
-      <div className={styles.splitLeft}>{left}</div>
+    <div className={styles.split} data-print="flow" style={{ "--left": `${clamp(size)}px` } as CSSProperties}>
+      <div className={styles.splitLeft} data-print="hide">{left}</div>
       <div
         className={styles.splitter}
         role="separator"
+        data-print="hide"
         aria-orientation="vertical"
         aria-label={label}
         aria-valuenow={Math.round(size)}
@@ -133,7 +134,7 @@ export function SplitPane({ left, right, size, onSizeChange, min, max, label }: 
       >
         <span />
       </div>
-      <div className={styles.splitRight}>{right}</div>
+      <div className={styles.splitRight} data-print="flow">{right}</div>
     </div>
   );
 }

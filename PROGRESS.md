@@ -4,24 +4,9 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 
 ## Now
 
-- **Current milestone:** M3 — `pivot-gauss`, completely finished, as the template page (in progress).
-- **Next action:** see the M3 checklist below; work top to bottom.
-- **Waiting on the author:** nothing. The visual design was approved on 2026-12-11 after two rounds of changes (log at the bottom).
-
-### M3 checklist
-
-- [x] Core: trace model (`core/szpmath_core/trace/model.py`), schema, Gauss solver with `check` and `generate` (`solvers/algebre/pivot_gauss.py`). Committed.
-- [x] Core tests: 58 passing (invariants, random systems cross-checked with SymPy, every pivot rule, practice checks, generator).
-- [ ] **In progress (work saved in a WIP commit, 2026-12-11):** UI for the page. Done so far: protocol types for the new trace (`app/src/engine/protocol.ts`), `engine.check` / `engine.generate`, `template()` in `app/src/i18n/index.ts`, French strings (`app/locales/fr/algebre.json`), glossary entries (`app/content/fr/glossary/algebre.json`, loader `app/src/content/glossary.ts`), examples (`app/content/fr/examples/pivot-gauss.json`).
-  Still to write, in this order:
-  1. `app/src/trace/RichText.tsx`: renders a `TextRef` (placeholders `{{name}}` from params; `[[shown text|concept-id]]` as a `ConceptLink`; `count` param selects the `.one` form).
-  2. `app/src/trace/Explanation.tsx`: intro, phases, top-level steps (numbered, with titles), blocks mapped to shared components; `system` blocks shown as `MatrixDisplay` or `SystemDisplay` according to the display setting; cells and values open the inspector.
-  3. `app/src/trace/InspectorHost.tsx`: stack of views (value: its derivation and the step that produced it; concept: the glossary entry), back button, uses `components/Inspector`.
-  4. `app/src/pages/algebre/pivot-gauss/index.tsx` and a page registry so `ModulePage` (in `shell/App.tsx`) renders built pages; set `ready: true` in the curriculum registry.
-  5. Glossary page listing the entries; `scripts/lint-concepts.mjs`.
-- [ ] Practice mode UI: checkpoints from `trace.questions`, decomposition into row operations through `engine.check("gauss.row_operation")` continuing from `nextState`, `Nouvel exercice` through `engine.generate`.
-- [ ] Input history (IndexedDB), typed copy and paste, export PNG/PDF, statistics recording.
-- [ ] End-to-end test of the page; "How to add a page" in CLAUDE.md; SPEC §6.3 updated (sentences are keys with typed parameters and concept links in the locale, not token lists).
+- **Current milestone:** M4 — Algèbre A (`calcul-matriciel`, `determinant`, `inverse`, `cramer`). Not started.
+- **Next action:** build the four M4 pages from the template, following "How to add a page" in `CLAUDE.md`. They share matrix inputs and several concepts (déterminant, matrice inversible): write the shared glossary entries and any missing block type (`matrix`, see SPEC §6.3) in the main session first, then the pages.
+- **Waiting on the author:** nothing.
 
 ## Milestones
 
@@ -30,7 +15,7 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 | M0 Planning | done 2026-12-11 | Digests written, curriculum map and UI direction approved, SPEC.md and CLAUDE.md written |
 | M1 Risk spike (hard stop if it fails) | done 2026-12-11 | All acceptance criteria met; see Measurements |
 | M2 Shell and design system (planned stop for approval) | done 2026-12-11, design approved by the author | Tokens, 50 shared components, shell, gallery, lints, 18 web tests, desktop offline test |
-| M3 `pivot-gauss` template | in progress | |
+| M3 `pivot-gauss` template | done 2026-12-11 | Page complete with practice, inspector, glossary, formula sheet, history, export; 58 core tests, 10 unit tests, 12 web tests per browser, packaged-app test with export |
 | M4 Algèbre A | not started | |
 | M5 Algèbre B | not started | |
 | M6 Analyse A | not started | |
@@ -47,7 +32,7 @@ Status: `—` not started, `core` solver done, `ui` page done, `done` contract a
 | Module | Page | Status |
 |---|---|---|
 | algebre | calcul-matriciel | — |
-| algebre | pivot-gauss | — |
+| algebre | pivot-gauss | done |
 | algebre | determinant | — |
 | algebre | inverse | — |
 | algebre | cramer | — |
@@ -100,6 +85,7 @@ Milestone 1, on the build machine (Windows 11), all with every external request 
 - Limits from SPEC M1: ready ≤ 10 s (target 6), warm solve ≤ 500 ms. Both met with margin.
 - CI (GitHub Actions) passed for M1 on windows-latest and macos-latest: the packaged Mac app starts the engine offline and the WebKit run is green.
 - M2, packaged app with the full shell: engine ready 4.2 s, launch to ready 6.8 s.
+- M3, packaged app: engine ready 3.4 s, launch to ready 5.6 s; a 3×3 system solved and fully rendered 0.35 s after the click (first solve of the session). The exported PDF of that explanation is 3 pages, 120 kB; the PNG is 1548×5024.
 
 ## Environment (build machine, 2026-12-11)
 
@@ -114,14 +100,30 @@ Windows 11; Node 24.20, npm 12; uv 0.12; Python 3.14 (matches Pyodide 314, pinne
 - The engine answers `preview` requests (`core/szpmath_core/parsing.py`): the safe parser for numbers, matrix entries and expressions.
 - Vendored ReactBits components carry `// @ts-nocheck`; they take real colours through props or `--pn-*` variables (see `PillBar.tsx`, `PracticeStepper.tsx`, `useToken.ts`).
 
+## What M3 built (for whoever resumes)
+
+- **Trace pipeline.** `core/szpmath_core/trace/model.py` builds traces; `app/src/trace/RichText.tsx` renders sentences (key + typed parameters, `[[text|concept]]` links); `Explanation.tsx` maps blocks to shared components; `InspectorHost.tsx` holds the inspector's navigation stack (value provenance, glossary entries); `FormulaSheet.tsx` shows `content/fr/formulas/<page>.json` in a side sheet; `practice/Practice.tsx` runs the checkpoints of a trace, with a page-provided guide for questions that decompose.
+- **Page plumbing.** `app/src/pages/usePageState.ts` (input remembered per page), `useSolve.ts` (engine call and its states). Pages, locale files, glossary files, formula sheets and solvers are all discovered from their folders (`import.meta.glob`, `pkgutil.walk_packages`): adding a page edits no shared file except its registry line.
+- **Local records.** `app/src/platform/storage.ts` (IndexedDB: input history per field type, practice attempts with their concepts), `state/records.ts` (hooks). The typed clipboard lives in the store and is not persisted. `platform/export.ts` exports PNG (html-to-image) and PDF (print stylesheet in `design/base.css`, driven by `data-print` attributes; always light theme); the desktop shell saves both through native dialogs (`desktop/src/main.ts`).
+- **Pages outside modules.** `shell/Glossary.tsx` (searchable, entries link to each other) and `shell/Statistics.tsx` (totals and a table per page; the full view of SPEC §8.10 is M11).
+- **Checks added.** `scripts/lint-concepts.mjs`, ruff (`npm run core:lint`), Vitest unit tests (`app/tests/`, `npm run unit`), `e2e/tests/web.gauss.spec.ts`, and the packaged-app test now solves a page and exports both formats. Review tools: `e2e/tools/gauss-shot.mjs`, `e2e/tools/print-shot.mjs`.
+
 ## Open problems
 
 - `reference/exam_2025.pdf`, cited by the earlier spec, is lost. The four real tests recorded in the digests replace it.
 - macOS packages can only be built and smoke-tested through GitHub Actions; nothing can be checked visually on a Mac from this machine.
+- PDF export cannot be opened for visual review on this machine (no PDF renderer installed); it is checked by its header, size and page count, and the same print layout is reviewed as a screenshot.
+- The Formulaire and glossary contents are not yet in the search index (SPEC §8.8); planned with the complete index in M11.
 - The ReactBits licence (MIT + Commons Clause) allows use inside an application but forbids redistributing the components themselves; the author chose to use them with their notice kept next to the copied files.
 
 ## Deviations and decisions log
 
+- 2026-12-11 (M3): sentences are an i18n key with typed parameters, and the French template carries the placeholders and the glossary links (`[[text|concept]]`). This replaces the token lists first described in SPEC §6.3 and keeps word order in the locale. SPEC §6 was rewritten to match what is built (no `detail` request: traces are computed whole).
+- 2026-12-11 (M3): a question that decomposes is worked through with a guide the page provides (for Gauss: one row operation at a time, any valid operation accepted, with a note when the course method would do otherwise), instead of a generic list of sub-questions.
+- 2026-12-11 (M3): the last pivot gets its own short sentence ("dernier pivot, rien à éliminer") instead of the general pivot-choice explanation, which read oddly when no choice was left.
+- 2026-12-11 (M3): the Gauss page has a small formula sheet (elementary operations, elimination formulas, reading the echelon form) so that the mechanism exists and is tested from the template on.
+- 2026-12-11 (M3): ESLint is not set up; TypeScript strict, ruff and the three project lints are the static checks (SPEC §13.3 updated). An unreadable practice answer is reported inline and not counted as an attempt.
+- 2026-12-11 (M3): matrix displays size their columns from the longest entry; the inspector opens larger by default (360×420).
 - 2026-12-11 (M2 review, second round): module cards grow by a couple of pixels on hover again; the matrix size is set from one small button opening a grid to click plus fields to type (the author chose this over always-visible steppers).
 - 2026-12-11 (M2 review, author's requests, all applied): Arial everywhere (serif titles and Inter dropped); home shows the static logo and name, no typed greeting; no label on the Reprendre card and a neutral button; no glow on module cards; Menu is an ordinary sidebar item with a blue house icon; pills only outline on hover and glide on click; pointer cursor on every clickable element; value highlights without underline and a little taller; result boxes without side border; darker augmented bar; variation-table arrows long, thin, in the text colour; matrix and vector inputs between parentheses with flat cells; data table input as a ruled table; charts with two solid axes, a grid setting and a hover readout; main buttons use a muted accent; ReactBits Stepper replaced by our own `PracticeStepper`. ReactBits list is now Pill Nav, Text Type, Fade Content, Count Up.
 - 2026-12-11 (M2): titles use a serif face (Source Serif 4) and module hues were darkened in the light theme for contrast: both to be confirmed by the author at the gallery stop.

@@ -1,7 +1,7 @@
 // SZPMath desktop shell. Serves the web build over app:// (never file://), with
 // context isolation, no node integration, and every external request refused.
-import { app, BrowserWindow, protocol, session } from "electron";
-import { readFile } from "node:fs/promises";
+import { app, BrowserWindow, dialog, ipcMain, protocol, session } from "electron";
+import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const APP_ROOT = app.isPackaged
@@ -77,6 +77,32 @@ function createWindow(): void {
   });
   void window.loadURL(`${ORIGIN}/index.html`);
 }
+
+// Export (SPEC §8.9). The page asks; the user always chooses where the file goes.
+async function saveAs(window: BrowserWindow, name: string, data: Buffer, extension: "pdf" | "png"): Promise<boolean> {
+  const safe = path.basename(String(name)).replace(/[<>:"/\\|?*]/g, "");
+  const target = await dialog.showSaveDialog(window, {
+    defaultPath: path.join(app.getPath("documents"), safe.endsWith(`.${extension}`) ? safe : `${safe}.${extension}`),
+    filters: [{ name: extension.toUpperCase(), extensions: [extension] }],
+  });
+  if (target.canceled || !target.filePath) return false;
+  await writeFile(target.filePath, data);
+  return true;
+}
+
+ipcMain.handle("export:pdf", async (event, name: string) => {
+  const window = BrowserWindow.fromWebContents(event.sender);
+  if (!window) return false;
+  const data = await event.sender.printToPDF({ printBackground: true, pageSize: "A4", margins: { top: 0.6, bottom: 0.6, left: 0.6, right: 0.6 } });
+  return saveAs(window, name, data, "pdf");
+});
+
+ipcMain.handle("export:file", async (event, name: string, dataUrl: string) => {
+  const window = BrowserWindow.fromWebContents(event.sender);
+  const prefix = "data:image/png;base64,";
+  if (!window || typeof dataUrl !== "string" || !dataUrl.startsWith(prefix)) return false;
+  return saveAs(window, name, Buffer.from(dataUrl.slice(prefix.length), "base64"), "png");
+});
 
 void app.whenReady().then(() => {
   protocol.handle("app", serve);

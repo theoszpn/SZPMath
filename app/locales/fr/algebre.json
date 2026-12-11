@@ -79,5 +79,10 @@
   "gauss.method.gauss": "Pivot de Gauss",
   "gauss.method.gauss-jordan": "Gauss-Jordan",
   "gauss.action.solve": "Résoudre pas à pas",
-  "gauss.pivot.last": "Le coefficient {{p}} de {{x}} dans {{row}} est le dernier [[pivot|pivot]] : il n'y a plus de ligne en dessous, donc rien à éliminer."
+  "gauss.pivot.last": "Le coefficient {{p}} de {{x}} dans {{row}} est le dernier [[pivot|pivot]] : il n'y a plus de ligne en dessous, donc rien à éliminer.",
+  "gauss.q.echelon.short": "Forme échelonnée",
+  "gauss.q.principal.short": "Inconnues principales",
+  "gauss.q.nature.short": "Nombre de solutions",
+  "gauss.q.solution.short": "Solution",
+  "gauss.q.solution.infinite.short": "Solutions"
 }

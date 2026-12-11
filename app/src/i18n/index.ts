@@ -1,11 +1,7 @@
 // Every user-facing string is resolved here from a key. No French text lives in code.
-import algebre from "../../locales/fr/algebre.json";
-import common from "../../locales/fr/common.json";
-import nav from "../../locales/fr/nav.json";
-import searchWords from "../../locales/fr/search.json";
-import ui from "../../locales/fr/ui.json";
-
-const strings: Record<string, string> = { ...common, ...nav, ...searchWords, ...ui, ...algebre };
+// Every file of locales/fr is loaded: adding a module's strings never edits this file.
+const files = import.meta.glob<Record<string, string>>("../../locales/fr/*.json", { eager: true, import: "default" });
+const strings: Record<string, string> = Object.assign({}, ...Object.values(files));
 
 export function t(key: string, params: Record<string, string | number> = {}): string {
   const count = params["count"];

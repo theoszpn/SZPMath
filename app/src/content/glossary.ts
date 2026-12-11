@@ -1,5 +1,4 @@
 // The glossary: every key word of an explanation has an entry (SPEC §8.4). Entries are data.
-import algebre from "../../content/fr/glossary/algebre.json";
 
 export interface GlossaryEntry {
   id: string;
@@ -11,7 +10,9 @@ export interface GlossaryEntry {
   related: string[];
 }
 
-const raw: Record<string, Omit<GlossaryEntry, "id">> = { ...algebre };
+// Every file of content/fr/glossary is loaded: adding entries never edits this file.
+const files = import.meta.glob<Record<string, Omit<GlossaryEntry, "id">>>("../../content/fr/glossary/*.json", { eager: true, import: "default" });
+const raw: Record<string, Omit<GlossaryEntry, "id">> = Object.assign({}, ...Object.values(files));
 
 export const glossary: GlossaryEntry[] = Object.entries(raw)
   .map(([id, entry]) => ({ id, ...entry }))

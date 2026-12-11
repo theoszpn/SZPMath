@@ -136,7 +136,7 @@ export function Sidebar() {
   const currentModule = location.pathname.startsWith("/m/") ? location.pathname.split("/")[2] : undefined;
 
   return (
-    <nav className={styles.sidebar} data-open={open || undefined} data-accent="brand" aria-label={t("shell.menu")}>
+    <nav className={styles.sidebar} data-print="hide" data-open={open || undefined} data-accent="brand" aria-label={t("shell.menu")}>
       <div className={styles.brandRow}>
         <Logo size={28} />
         <span className={styles.brandName}>{t("app.name")}</span>

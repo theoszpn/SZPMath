@@ -11,7 +11,7 @@ export interface PracticeStep {
   content: ReactNode;
 }
 
-export function PracticeStepper(props: { steps: PracticeStep[]; onDone?: () => void; step?: number; onStepChange?: (step: number) => void }) {
+export function PracticeStepper(props: { steps: PracticeStep[]; onDone?: () => void; step?: number; onStepChange?: (step: number) => void; nextDisabled?: boolean; reached?: number }) {
   const [own, setOwn] = useState(0);
   const current = props.step ?? own;
   const go = (next: number) => {
@@ -24,7 +24,7 @@ export function PracticeStepper(props: { steps: PracticeStep[]; onDone?: () => v
       <ol className={styles.track}>
         {props.steps.map((step, i) => (
           <li key={step.title} className={styles.step} data-state={i < current ? "done" : i === current ? "current" : "todo"} aria-current={i === current ? "step" : undefined}>
-            <button type="button" className={styles.marker} disabled={i > current} onClick={() => go(i)} aria-label={step.title}>
+            <button type="button" className={styles.marker} disabled={i > (props.reached ?? current)} onClick={() => go(i)} aria-label={step.title}>
               {i < current ? <Check aria-hidden /> : i + 1}
             </button>
             <span className={styles.title}>{step.title}</span>
@@ -38,7 +38,7 @@ export function PracticeStepper(props: { steps: PracticeStep[]; onDone?: () => v
         <Button variant="ghost" disabled={current === 0} onClick={() => go(current - 1)}>
           {t("ui.stepper.back")}
         </Button>
-        <Button variant="primary" onClick={() => (last ? props.onDone?.() : go(current + 1))}>
+        <Button variant="primary" disabled={props.nextDisabled} onClick={() => (last ? props.onDone?.() : go(current + 1))}>
           {t(last ? "ui.stepper.done" : "ui.stepper.next")}
         </Button>
       </div>

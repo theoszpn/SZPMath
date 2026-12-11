@@ -1,0 +1,33 @@
+{
+  "title": "Formulaire du pivot de Gauss",
+  "sections": [
+    {
+      "title": "Opérations élémentaires",
+      "rows": [
+        { "label": "Échanger deux lignes", "formula": "L_i \\leftrightarrow L_j" },
+        { "label": "Multiplier une ligne par un nombre non nul", "formula": "L_i \\leftarrow a\\,L_i \\quad (a \\neq 0)" },
+        { "label": "Ajouter à une ligne un multiple d'une autre", "formula": "L_i \\leftarrow L_i + b\\,L_j \\quad (j \\neq i)" },
+        { "label": "Les deux à la fois", "formula": "L_i \\leftarrow a\\,L_i + b\\,L_j \\quad (a \\neq 0,\\ j \\neq i)" }
+      ],
+      "note": "Chacune de ces [[opérations élémentaires|operation-elementaire]] donne un [[système équivalent|systemes-equivalents]] : les solutions ne changent pas."
+    },
+    {
+      "title": "Éliminer sous un pivot",
+      "rows": [
+        { "label": "Le pivot vaut 1", "formula": "L_i \\leftarrow L_i - t\\,L_h" },
+        { "label": "Pivot quelconque, avec une fraction", "formula": "L_i \\leftarrow L_i - \\tfrac{t}{p}\\,L_h" },
+        { "label": "Pivot quelconque, sans fraction", "formula": "L_i \\leftarrow p\\,L_i - t\\,L_h" }
+      ],
+      "note": "Ici $p$ est le [[pivot|pivot]], placé dans la ligne $L_h$, et $t$ est le coefficient à annuler dans la ligne $L_i$."
+    },
+    {
+      "title": "Lire le système échelonné",
+      "rows": [
+        { "label": "Une ligne s'écrit $0 = b$ avec $b \\neq 0$", "text": "Aucune solution" },
+        { "label": "Sinon, autant de pivots que d'inconnues", "text": "Une unique solution" },
+        { "label": "Sinon, moins de pivots que d'inconnues", "text": "Une infinité de solutions : chaque [[inconnue secondaire|inconnue-secondaire]] prend une valeur libre" }
+      ],
+      "note": "On compte les pivots du [[système échelonné|systeme-echelonne]], puis on calcule les inconnues en [[remontant|remontee]] de la dernière ligne à la première."
+    }
+  ]
+}

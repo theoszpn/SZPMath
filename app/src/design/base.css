@@ -73,6 +73,48 @@ a {
   font-size: 1.12em;
 }
 
+/* Printing (and PDF export) keeps only the explanation, laid out as a document. */
+[data-print="only"] {
+  display: none;
+}
+
+[data-exporting] [data-print="only"] {
+  display: block;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    height: auto;
+    overflow: visible;
+    background: var(--color-surface);
+  }
+
+  [data-print="hide"],
+  aside {
+    display: none !important;
+  }
+
+  [data-print="flow"] {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  [data-print="only"] {
+    display: block;
+  }
+
+  section,
+  table {
+    break-inside: avoid;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

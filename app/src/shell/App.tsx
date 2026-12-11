@@ -13,7 +13,9 @@ import { resolveTheme, useStore } from "../state/store";
 import { Home } from "./Home";
 import { BuildingPage } from "./PageScaffold";
 import { PillBar } from "./PillBar";
-import { Glossary, Settings, Statistics } from "./Settings";
+import { Glossary } from "./Glossary";
+import { Settings } from "./Settings";
+import { Statistics } from "./Statistics";
 import { Sidebar } from "./Sidebar";
 import styles from "./Shell.module.css";
 
@@ -32,11 +34,11 @@ function ModulePage() {
   }
   const Built = PAGE_COMPONENTS[`${page.module}/${page.id}`];
   return (
-    <div className={styles.moduleFrame} data-module={page.module}>
-      <div className={styles.topbar}>
+    <div className={styles.moduleFrame} data-print="flow" data-module={page.module}>
+      <div className={styles.topbar} data-print="hide">
         <PillBar pages={pagesOf(page.module)} current={page} />
       </div>
-      <div className={styles.content} key={page.id}>
+      <div className={styles.content} data-print="flow" key={page.id}>
         {Built ? (
           <Suspense fallback={null}>
             <Built page={page} />
@@ -134,9 +136,9 @@ export function App() {
 
   return (
     <HashRouter>
-      <div className={styles.app} data-sidebar={sidebarOpen ? "open" : "rail"}>
+      <div className={styles.app} data-print="flow" data-sidebar={sidebarOpen ? "open" : "rail"}>
         <Sidebar />
-        <main className={styles.main}>
+        <main className={styles.main} data-print="flow">
           <Routes>
             <Route path="/" element={<Plain><Home /></Plain>} />
             <Route path="/m/:module" element={<ModulePage />} />

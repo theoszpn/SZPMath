@@ -1,0 +1,214 @@
+// Practice mode (SPEC §8.3): the checkpoints of a trace asked as questions, marked by the
+// engine. A wrong answer can be retried, corrected, or taken step by step with the page's guide.
+import { useState, type ReactNode } from "react";
+import { Button } from "../../components/Button";
+import { cx } from "../../components/cx";
+import { MatrixInput } from "../../components/math/MatrixInput";
+import { InlineMath } from "../../components/math/tex";
+import { PracticeStepper } from "../../components/PracticeStepper";
+import { Tag } from "../../components/Surface";
+import { TextField } from "../../components/Field";
+import { engine, EngineRequestError } from "../../engine/client";
+import type { Question, Trace, Verdict } from "../../engine/protocol";
+import { t } from "../../i18n";
+import { addAttempt } from "../../platform/storage";
+import { StepView } from "../Explanation";
+import { NoteText, RichText } from "../RichText";
+import styles from "./Practice.module.css";
+
+export interface GuideProps {
+  question: Question;
+  /** Called when the guided work reaches the answer. */
+  onSolved: () => void;
+}
+
+export interface PracticeProps {
+  /** Engine page id, and "module/page" for the statistics. */
+  page: string;
+  pageKey: string;
+  trace: Trace;
+  /** The state the answers apply to, passed to the engine's `check`. */
+  context: unknown;
+  statement: ReactNode;
+  /** Shape of a matrix answer. */
+  matrixShape?: { rows: number; cols: number; augmented: number; colHeads: string[] };
+  /** Step-by-step help for a question that `decomposes`. */
+  guide?: (props: GuideProps) => ReactNode;
+  onShowExplanation: () => void;
+  footer?: ReactNode;
+}
+
+type Answer = { matrix?: string[][]; selected?: string[]; choice?: string; values?: Record<string, string> };
+interface Progress {
+  answer: Answer;
+  verdict?: Verdict;
+  checking?: boolean;
+  attempts: number;
+  helped?: boolean;
+  correction?: boolean;
+  guided?: boolean;
+  solved?: boolean;
+  firstTry?: boolean;
+}
+
+const TONE = { correct: "success", "valid-alternative": "success", incorrect: "danger" } as const;
+
+function AnswerInput({ question, answer, onChange, shape, wrong }: { question: Question; answer: Answer; onChange: (answer: Answer) => void; shape: PracticeProps["matrixShape"]; wrong: string[] }) {
+  if (question.answerType === "matrix" && shape) {
+    const value = answer.matrix ?? Array.from({ length: shape.rows }, () => Array.from({ length: shape.cols }, () => ""));
+    return <MatrixInput label={t("practice.answer.matrix")} value={value} onChange={(matrix) => onChange({ matrix })} augmented={shape.augmented} colHeads={shape.colHeads} resizable={false} />;
+  }
+  if (question.answerType === "choices") {
+    const selected = answer.selected ?? [];
+    return (
+      <div className={styles.options} role="group">
+        {question.options?.map((option) => {
+          const on = selected.includes(option.id);
+          return (
+            <button key={option.id} type="button" data-option={option.id} className={cx(styles.option, on && styles.optionOn)} aria-pressed={on} onClick={() => onChange({ selected: on ? selected.filter((id) => id !== option.id) : [...selected, option.id] })}>
+              {option.latex ? <InlineMath latex={option.latex} /> : t(option.key ?? "")}
+            </button>
+          );
+        })}
+      </div>
+    );
+  }
+  if (question.answerType === "choice") {
+    return (
+      <div className={styles.options} role="radiogroup">
+        {question.options?.map((option) => (
+          <button key={option.id} type="button" role="radio" data-option={option.id} aria-checked={answer.choice === option.id} className={cx(styles.option, answer.choice === option.id && styles.optionOn)} onClick={() => onChange({ choice: option.id })}>
+            {option.latex ? <InlineMath latex={option.latex} /> : t(option.key ?? "")}
+          </button>
+        ))}
+      </div>
+    );
+  }
+  if (question.answerType === "expressions") {
+    const values = answer.values ?? {};
+    return (
+      <div className={styles.fields}>
+        {question.options?.map((option) => (
+          <label key={option.id} className={styles.fieldRow}>
+            <InlineMath latex={`${option.latex ?? ""} =`} />
+            <TextField mono value={values[option.id] ?? ""} invalid={wrong.includes(option.id)} aria-label={t("practice.answer.value", { name: (option.latex ?? option.id).replace(/[\\_{}]/g, "") })} onChange={(text) => onChange({ values: { ...values, [option.id]: text } })} />
+          </label>
+        ))}
+      </div>
+    );
+  }
+  return null;
+}
+
+export function Practice({ page, pageKey, trace, context, statement, matrixShape, guide, onShowExplanation, footer }: PracticeProps) {
+  const questions = trace.questions;
+  const [step, setStep] = useState(0);
+  const [reached, setReached] = useState(0);
+  const [done, setDone] = useState(false);
+  const [progress, setProgress] = useState<Record<string, Progress>>({});
+  const state = (id: string): Progress => progress[id] ?? { answer: {}, attempts: 0 };
+  const update = (id: string, patch: Partial<Progress>) => setProgress((current) => ({ ...current, [id]: { ...(current[id] ?? { answer: {}, attempts: 0 }), ...patch } }));
+
+  const validate = async (question: Question) => {
+    const current = state(question.id);
+    update(question.id, { checking: true });
+    let verdict: Verdict;
+    try {
+      verdict = await engine.check(page, question.kind, current.answer, context);
+    } catch (error) {
+      // An answer the engine cannot read is not an attempt: say what is wrong and let the student fix it.
+      const unreadable = error instanceof EngineRequestError && error.error.kind === "invalid-input";
+      update(question.id, { checking: false, verdict: { verdict: "incorrect", noteKey: unreadable ? error.error.messageKey : "page.error.title", params: unreadable ? error.error.params : {} } });
+      return;
+    }
+    const solved = verdict.verdict !== "incorrect";
+    update(question.id, { checking: false, verdict, attempts: current.attempts + 1, solved: current.solved || solved, firstTry: current.attempts === 0 ? solved : current.firstTry });
+    const concepts = trace.steps.find((s) => s.id === question.stepId)?.concepts ?? [];
+    void addAttempt({ page: pageKey, kind: question.kind, concepts, verdict: verdict.verdict, helped: Boolean(current.helped) });
+  };
+
+  if (done) {
+    const first = questions.filter((q) => progress[q.id]?.firstTry).length;
+    return (
+      <div className={styles.practice} data-testid="practice-done">
+        <h2 className={styles.heading}>{t("practice.done.title")}</h2>
+        <p>{t("practice.done.score", { count: first, total: questions.length })}</p>
+        <div className={styles.actions}>
+          <Button onClick={onShowExplanation}>{t("practice.done.explanation")}</Button>
+        </div>
+        {footer}
+      </div>
+    );
+  }
+
+  const steps = questions.map((question) => {
+    const current = state(question.id);
+    const correctionStep = question.stepId ? trace.steps.find((s) => s.id === question.stepId) : undefined;
+    const wrong = (current.verdict?.["wrong"] as string[] | undefined) ?? [];
+    return {
+      title: t(`${question.prompt.key}.short`),
+      content: (
+        <div className={styles.question} data-question={question.id}>
+          <p className={styles.prompt}>
+            <RichText text={question.prompt} />
+          </p>
+          {current.guided && guide ? (
+            guide({ question, onSolved: () => update(question.id, { solved: true }) })
+          ) : (
+            <>
+              <AnswerInput question={question} answer={current.answer} shape={matrixShape} wrong={wrong} onChange={(answer) => update(question.id, { answer })} />
+              <div className={styles.actions}>
+                <Button variant="primary" loading={current.checking} onClick={() => void validate(question)} data-testid="validate">
+                  {t("practice.validate")}
+                </Button>
+                {current.verdict?.verdict === "incorrect" && question.decomposes && guide && (
+                  <Button onClick={() => update(question.id, { guided: true, helped: true })}>{t("practice.guide")}</Button>
+                )}
+                {current.verdict?.verdict === "incorrect" && correctionStep && (
+                  <Button variant="ghost" onClick={() => update(question.id, { correction: true, helped: true, solved: true })}>
+                    {t("practice.correction")}
+                  </Button>
+                )}
+              </div>
+            </>
+          )}
+          {current.verdict && !current.guided && (
+            <div className={styles.feedback} data-verdict={current.verdict.verdict} role="status">
+              <Tag tone={TONE[current.verdict.verdict]}>{t(`practice.verdict.${current.verdict.verdict}`)}</Tag>
+              {current.verdict.noteKey && (
+                <span>
+                  <NoteText noteKey={current.verdict.noteKey} params={current.verdict.params} />
+                </span>
+              )}
+            </div>
+          )}
+          {current.correction && correctionStep && (
+            <div className={styles.correction}>
+              <span className={styles.correctionTitle}>{t("practice.correction.title")}</span>
+              <StepView step={correctionStep} />
+            </div>
+          )}
+        </div>
+      ),
+    };
+  });
+
+  const active = questions[step];
+  return (
+    <div className={styles.practice} data-testid="practice">
+      <div className={styles.statement}>
+        <span className={styles.label}>{t("practice.statement")}</span>
+        {statement}
+      </div>
+      <PracticeStepper
+        steps={steps}
+        step={step}
+        reached={reached}
+        onStepChange={(next) => { setStep(next); setReached((r) => Math.max(r, next)); }}
+        nextDisabled={!active || !state(active.id).solved}
+        onDone={() => setDone(true)}
+      />
+      {footer}
+    </div>
+  );
+}

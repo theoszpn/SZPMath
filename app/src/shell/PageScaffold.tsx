@@ -1,11 +1,11 @@
 // The frame every module page shares: header (title, labels, favourite, mode, formulas, export)
 // above an input zone and an output zone separated by a limited, draggable divider (SPEC §9.4).
 import { Download, Hammer, SquareFunction, Star } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Button, IconButton } from "../components/Button";
 import { Segmented } from "../components/Choice";
 import { EmptyState } from "../components/Feedback";
-import { SplitPane, Tag } from "../components/Surface";
+import { Popover, SplitPane, Tag } from "../components/Surface";
 import { pagePath, pageTitleKey, type PageEntry } from "../curriculum/registry";
 import { t } from "../i18n";
 import { useStore } from "../state/store";
@@ -15,12 +15,14 @@ export type PageMode = "explanation" | "practice";
 
 const LIMITS = { min: 280, max: 520, solver: 360, data: 440 };
 
-export function PageHeader(props: { page: PageEntry; mode: PageMode; onModeChange: (mode: PageMode) => void; onFormulas?: () => void; onExport?: () => void }) {
+export function PageHeader(props: { page: PageEntry; mode: PageMode; onModeChange: (mode: PageMode) => void; onFormulas?: () => void; onExport?: (format: "pdf" | "png") => void }) {
+  const [exporting, setExporting] = useState(false);
+  const exportButton = useRef<HTMLSpanElement>(null);
   const path = pagePath(props.page);
   const favourite = useStore((s) => s.favourites.includes(path));
   const toggleFavourite = useStore((s) => s.toggleFavourite);
   return (
-    <header className={styles.pageHeader}>
+    <header className={styles.pageHeader} data-print="hide">
       <h1 className={styles.pageTitle}>{t(pageTitleKey(props.page))}</h1>
       {props.page.labels?.map((label) => <Tag key={label} tone="note">{t(`label.${label}`)}</Tag>)}
       <IconButton label={t(favourite ? "page.header.favourite.remove" : "page.header.favourite.add")} active={favourite} onClick={() => toggleFavourite(path)}>
@@ -41,9 +43,18 @@ export function PageHeader(props: { page: PageEntry; mode: PageMode; onModeChang
       <Button variant="ghost" icon={<SquareFunction />} disabled={!props.onFormulas} onClick={props.onFormulas}>
         {t("page.header.formulas")}
       </Button>
-      <Button variant="ghost" icon={<Download />} disabled={!props.onExport} onClick={props.onExport}>
-        {t("page.header.export")}
-      </Button>
+      <span ref={exportButton}>
+        <Button variant="ghost" icon={<Download />} disabled={!props.onExport} onClick={() => setExporting(!exporting)}>
+          {t("page.header.export")}
+        </Button>
+      </span>
+      <Popover open={exporting} onClose={() => setExporting(false)} anchor={exportButton.current} align="end" label={t("page.header.export")}>
+        {(["pdf", "png"] as const).map((format) => (
+          <button key={format} type="button" className={styles.menuItem} onClick={() => { setExporting(false); props.onExport?.(format); }}>
+            {t(`page.header.export.${format}`)}
+          </button>
+        ))}
+      </Popover>
     </header>
   );
 }
@@ -55,7 +66,7 @@ export function PageBody(props: { page: PageEntry; input: ReactNode; output: Rea
   const inputWidth = useStore((s) => s.inputWidth);
   const size = stored ?? (props.page.type === "data" ? LIMITS.data : LIMITS.solver);
   return (
-    <div className={styles.pageBody}>
+    <div className={styles.pageBody} data-print="flow">
       <SplitPane
         size={size}
         min={LIMITS.min}
@@ -63,7 +74,7 @@ export function PageBody(props: { page: PageEntry; input: ReactNode; output: Rea
         label={t("page.divider")}
         onSizeChange={(next) => set({ inputWidth: { ...inputWidth, [props.page.type]: next } })}
         left={<div className={styles.zoneInput}>{props.input}</div>}
-        right={<div className={styles.zoneOutput}>{props.output}</div>}
+        right={<div className={styles.zoneOutput} data-print="flow" data-output>{props.output}</div>}
       />
       {props.overlay}
     </div>

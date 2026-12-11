@@ -17,3 +17,14 @@ export async function previewRoundTrip(page: Page): Promise<void> {
   await field.fill("foo(x)");
   await expect(page.getByText("« foo » n'est pas reconnu.")).toBeVisible();
 }
+
+/** Opens the Gauss page, solves a built-in example and returns how long the solve took, in milliseconds. */
+export async function solveGaussExample(page: Page): Promise<number> {
+  await page.evaluate(() => { location.hash = "#/m/algebre/pivot-gauss"; });
+  await page.getByRole("button", { name: "Exemples" }).click();
+  const started = Date.now();
+  await page.getByRole("button", { name: "Une unique solution", exact: true }).click();
+  await expect(page.getByTestId("explanation")).toBeVisible();
+  await expect(page.locator("[data-step]")).toHaveCount(7);
+  return Date.now() - started;
+}

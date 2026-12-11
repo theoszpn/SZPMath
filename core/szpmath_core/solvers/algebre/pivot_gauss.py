@@ -16,7 +16,7 @@ from __future__ import annotations
 import random
 import re
 
-from sympy import Expr, Integer, Matrix, Rational, Symbol, cancel, expand, fraction, srepr, sympify
+from sympy import Expr, Integer, Matrix, Symbol, cancel, expand, fraction, srepr, sympify
 
 from ...api import register, register_check, register_generate
 from ...errors import InvalidInput
@@ -189,7 +189,7 @@ def choose_pivot(rows: list[list[Expr]], h: int, k: int, candidates: list[int]) 
     """Which row provides the pivot of column k, and by which rule."""
     numeric = [i for i in candidates if rows[i][k].is_number]
     pool = numeric or candidates
-    entry = lambda i: rows[i][k]  # noqa: E731
+    entry = lambda i: rows[i][k]
     if h in pool and abs(entry(h)) == 1:
         return h, "unit_in_place"
     units = [i for i in pool if entry(i) == 1] + [i for i in pool if entry(i) == -1]
@@ -364,7 +364,7 @@ def _run(trace: Trace, rows: list[list[Expr]], method: str) -> None:
     pivot_columns = [c for _, c in pivots]
     principal = [unknowns[c] for c in pivot_columns]
     secondary = [u for j, u in enumerate(unknowns) if j not in pivot_columns]
-    names = lambda symbols: tex(r",\ ".join(to_latex(s) for s in symbols))  # noqa: E731
+    names = lambda symbols: tex(r",\ ".join(to_latex(s) for s in symbols))
 
     classification = trace.step("gauss.classification", phase)
     classification.title = text("gauss.step.classification.title")
@@ -483,13 +483,14 @@ def _run(trace: Trace, rows: list[list[Expr]], method: str) -> None:
 
 def _checkpoints(trace: Trace, summary: dict, nature: str, unknowns: list[Symbol], pivot_columns: list[int]) -> list[dict]:
     names = [to_latex(u) for u in unknowns]
+    step_of = lambda kind: next((s.id for s in trace.steps if s.kind == kind), None)
     questions = [
-        {"id": "echelon", "kind": "gauss.echelon", "stepId": None, "answerType": "matrix", "prompt": text("gauss.q.echelon"), "decomposes": True},
-        {"id": "principal", "kind": "gauss.principal", "stepId": None, "answerType": "choices", "prompt": text("gauss.q.principal"), "options": [{"id": str(j), "latex": name} for j, name in enumerate(names)], "decomposes": False},
+        {"id": "echelon", "kind": "gauss.echelon", "stepId": step_of("gauss.echelon"), "answerType": "matrix", "prompt": text("gauss.q.echelon"), "decomposes": True},
+        {"id": "principal", "kind": "gauss.principal", "stepId": step_of("gauss.classification"), "answerType": "choices", "prompt": text("gauss.q.principal"), "options": [{"id": str(j), "latex": name} for j, name in enumerate(names)], "decomposes": False},
         {
             "id": "nature",
             "kind": "gauss.nature",
-            "stepId": None,
+            "stepId": step_of("gauss.compatibility"),
             "answerType": "choice",
             "prompt": text("gauss.q.nature"),
             "options": [{"id": option, "key": f"gauss.nature.{option}"} for option in ("unique", "infinite", "none")],
@@ -501,7 +502,7 @@ def _checkpoints(trace: Trace, summary: dict, nature: str, unknowns: list[Symbol
             {
                 "id": "solution",
                 "kind": "gauss.solution",
-                "stepId": None,
+                "stepId": step_of("gauss.back_substitution"),
                 "answerType": "expressions",
                 "prompt": text("gauss.q.solution.infinite" if nature == "infinite" else "gauss.q.solution"),
                 "options": [{"id": str(c), "latex": names[c]} for c in pivot_columns],
@@ -664,6 +665,7 @@ def check(kind: str, answer: dict, context: dict) -> dict:
                 break
         out = verdict("correct") if conforms else verdict("valid-alternative", "gauss.check.operation_alternative", op=first_latex or "")
         out["nextState"] = _state(after)
+        out["nextStateLatex"] = [[to_latex(c) for c in row] for row in after]
         out["echelon"] = is_echelon(after)
         out["operation"] = (
             rf"{_row(operation['rows'][0])} \leftrightarrow {_row(operation['rows'][1])}"
@@ -691,7 +693,7 @@ def _terms_latex(terms: dict[int, Expr], target: int) -> str:
 def generate(level: int, seed: int) -> dict:
     """An exercise at the level of the real tests: small integers, answers reachable by hand."""
     rng = random.Random(seed)
-    small = lambda lo=-3, hi=4: Integer(rng.randint(lo, hi))  # noqa: E731
+    small = lambda lo=-3, hi=4: Integer(rng.randint(lo, hi))
 
     def invertible(n: int, need_unit: bool) -> Matrix:
         while True:

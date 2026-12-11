@@ -22,6 +22,8 @@ interface State {
   inspector: InspectorRect;
   /** What each page remembers between visits (its input). */
   pages: Record<string, unknown>;
+  /** Typed clipboard shared by the pages: a matrix copied here can be pasted there. */
+  clipboard: { type: "matrix" | "vector" | "table" | "expression"; value: unknown } | null;
   setPage: (pageId: string, state: unknown) => void;
   set: (patch: Partial<State>) => void;
   toggleSidebar: () => void;
@@ -42,6 +44,7 @@ const DEFAULTS = {
   inputWidth: {} as Record<string, number>,
   inspector: { x: 100000, y: 16, width: 360, height: 420 } as InspectorRect,
   pages: {} as Record<string, unknown>,
+  clipboard: null as State["clipboard"],
 };
 
 export const useStore = create<State>()(
@@ -55,7 +58,7 @@ export const useStore = create<State>()(
       visit: (module, page, path) => set((s) => ({ lastPage: { ...s.lastPage, [module]: page }, recents: [path, ...s.recents.filter((p) => p !== path)].slice(0, 6) })),
       reset: () => set({ ...DEFAULTS }),
     }),
-    { name: "szpmath", version: 1 },
+    { name: "szpmath", version: 1, partialize: ({ clipboard: _clipboard, ...rest }) => rest },
   ),
 );
 

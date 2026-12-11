@@ -154,20 +154,22 @@ app/                      Vite + React + TypeScript
   src/shell/              sidebar, top bar, routes, home, search
   src/curriculum/         registry.ts
   src/engine/             worker, client, protocol types
-  src/trace/              explanation renderer, inspector, practice renderer, block components
-  src/pages/<module>/<page>/   page definition (§7)
+  src/trace/              sentence renderer, explanation renderer, inspector host, formula sheets, practice/
+  src/pages/<module>/<page>/   page definition (§7), found from the folder; usePageState, useSolve
+  src/state/              settings store (localStorage), hooks over the local records
+  tests/                  unit tests of the pure UI helpers (Vitest)
   src/platform/           storage, export, clipboard, updates: web and desktop implementations
   src/i18n/               key resolution, number and notation formatting
-  locales/fr/             all French strings, one file per module plus shared files
-  content/fr/             glossary entries, formula sheets, built-in examples
+  locales/fr/             all French strings, one file per module plus shared files; every file is loaded
+  content/fr/             glossary/ (every file is loaded), formulas/<page>.json, examples/<page>.json
 core/                     Python package szpmath_core + tests
   szpmath_core/trace/     data model, builders, schema
-  szpmath_core/solvers/<module>/<page>.py
+  szpmath_core/solvers/<module>/<page>.py   found and registered from the folder
   szpmath_core/numeric/   distributions, rounding
   szpmath_core/printing/  LaTeX printer, expression tree serialiser
 desktop/                  Electron main, preload, builder config, icons
 e2e/                      Playwright tests and helpers
-scripts/                  setup, fetch-python-deps, lint-i18n, lint-tokens, build-core
+scripts/                  fetch-python-deps, build_engine_assets, build-icon, lint-tokens, lint-i18n, lint-concepts
 docs/                     gallery and page screenshots produced by milestones
 reference/                v1 archive and earlier spec (committed); courses, digests, fixtures (git-ignored)
 ```
@@ -176,37 +178,48 @@ reference/                v1 archive and earlier spec (committed); courses, dige
 
 ### 6.1 Protocol (version 1)
 
-Requests from UI to worker, each with an `id`: `init`, `solve {page, input, options}`, `generate {page, level, seed}`, `check {page, question, answer, context}`, `detail {page, input, options, stepId}`. Responses: `ready {versions}`, `result {id, payload}`, `error {id, kind, messageKey, params}`. `options` always carries `locale` and `rounding`. Errors are of two kinds: `invalid-input` (a field-level problem, with the field path) and `internal` (a bug: logged, shown as a generic error state).
+Defined once in `app/src/engine/protocol.ts` and mirrored by `core/szpmath_core/api.py`. Requests from UI to worker, each with an `id`: `init`, `solve {page, input, options}`, `preview {kind, text, variables}` (live rendering of a field as it is typed), `check {page, kind, answer, context}`, `generate {page, level, seed}`. Responses: `ready {versions, timings}`, `result {id, payload}`, `error {id, kind, messageKey, field?, params}`. `options` always carries `locale` and `rounding`. Errors are of two kinds: `invalid-input` (a field-level problem, with the field path such as `matrix.2.3`) and `internal` (a bug: shown as a generic error state, the input kept).
+
+Traces are computed whole: a 4×5 system solves in a few milliseconds, so steps are never fetched lazily. If a later page needs it, lazy children are a deliberate addition to this section.
 
 A mathematical dead end is never an error. A non-invertible matrix, an incompatible system or an inapplicable test is a result, and its trace explains why.
 
 ### 6.2 Trace
 
 ```
-Trace   { page, input (echo), blocks[], steps[], values{}, conclusion, questions[], figures{}, concepts[] }
-Step    { id, kind, phase?, parentId?, children[], blocks[], values[], concepts[], question?, lazy? }
-Value   { id, latex, exact (serialised), approx?, role, producedBy (step id | null for input), concepts[] }
-Question{ id, stepId, answerType, promptKey, params, expected, acceptsAlternatives, decomposesTo[] }
+Trace   { page, input (echo), phases[{id, titleKey}], intro: Block[], steps[], values{}, conclusion: Block[],
+          summary{} (machine-readable result, used by check and tests), questions[], concepts[] }
+Step    { id, kind, phase, parentId, children[], title?: Text, blocks[], values[], concepts[], data? }
+Value   { id, latex, exact (serialised), approx?, derivation? (LaTeX of the computation), role,
+          producedBy (step id | null for input), concepts[] }
+Question{ id, kind, stepId (the step that corrects it), answerType, prompt: Text, options?, decomposes }
 ```
 
-- `kind` is namespaced by solver (`gauss.pivot_choice`). `role` is a small shared vocabulary (`pivot`, `coefficient`, `multiplier`, `rhs`, `determinant`, `result`, `parameter`, `statistic`, `critical-value`, `p-value`, …).
+- `kind` is namespaced by solver (`gauss.pivot_choice`). `role` is a small shared vocabulary (`pivot`, `coefficient`, `multiplier`, `rhs`, `determinant`, `result`, `parameter`, `statistic`, `critical-value`, `p-value`, …); each role has a label `role.<name>` in the locale.
 - Exact values are never floats. `approx` is produced by the core's rounding layer, never by the UI.
-- Children are eager by default. A step may set `lazy: true`; its children are then fetched with `detail`, which recomputes them purely from the same input.
+- Top-level steps are numbered and titled; children are the detail of a step and render inside it.
+- The schema is `core/szpmath_core/trace/schema.json`; every core test validates its traces against it.
 
-### 6.3 Blocks and narration tokens
+### 6.3 Blocks and sentences
 
-A step's content is an ordered list of typed blocks. Renderers map block types to components; adding a block type is a deliberate change to this section.
+A step's content is an ordered list of typed blocks. Renderers map block types to shared components; adding a block type is a deliberate change to this section, to the schema and to `protocol.ts`.
 
-Blocks: `paragraph {tokens}`, `math {latex, valueRefs}`, `matrix {ref, highlight}`, `system {ref, rowLabels}` (brace form), `table {columns, rows, highlight}`, `variation-table {…}`, `figure {figureId}`, `callout {tone, tokens}` (remark, alternative method, warning, hors-programme note), `result {tokens}`, `rule {nameKey, latex}` (a named formula or theorem being applied).
+Blocks built so far: `paragraph {text}`, `math {latex, valueRefs}`, `system {matrix, brace}` (a linear system at one moment in both writings, with highlights, row notes and the value behind each entry), `callout {tone, text}` (remark, alternative method, warning, tip, hors-programme note), `result {tone, text}`, `rule {nameKey, latex}` (a named formula or theorem being applied). To come with the pages that need them: `matrix`, `table`, `variation-table`, `figure`.
 
-Tokens inside `paragraph`, `callout`, `result`: `text {key, params}`, `value {valueId}`, `concept {conceptId, key?}`, `math {latex}`. Inside block-level LaTeX, a value is wrapped so the renderer can make it clickable (`\htmlData{v=<id>}{…}` with KaTeX `trust` limited to that command).
+A sentence (`Text`) is `{key, params}`. The key names a French template in `app/locales/fr/`; each parameter is typed: `{latex}` (notation), `{value}` (the id of a value: rendered as a clickable chip that opens the inspector) or `{plain}` (a word or a count). The template decides the words and their order:
 
-No token and no block ever contains French text or HTML.
+- `{{name}}` is replaced by the parameter of that name;
+- `[[shown text|concept-id]]` makes the shown text a link to a glossary entry;
+- a `count` parameter below two selects the template `<key>.one` when it exists.
+
+Content files (glossary entries, formula sheets) use the same link syntax, plus `$…$` for inline mathematics. Inside block-level LaTeX, a value is wrapped so the renderer can make it clickable (`\htmlData{v=<id>}{…}` with KaTeX `trust` limited to that command).
+
+No parameter and no block ever contains French text or HTML.
 
 ### 6.4 Practice interface
 
-- `questions` on a trace are the **checkpoints** of that page (three or four, matching how exam work is assessed). Each carries `decomposesTo`: the step-level questions asked when the checkpoint is answered wrongly.
-- `check` returns `{verdict: correct | valid-alternative | incorrect, noteKey?, params, expected, nextState?}`. Answers are parsed to SymPy objects and compared mathematically, never as strings. For a valid alternative, `nextState` lets the UI request a new trace from the student's state.
+- `questions` on a trace are the **checkpoints** of that page (three or four, matching how exam work is assessed), each pointing at the step that corrects it. A question with `decomposes: true` can be taken step by step: the page provides a guide that asks for one elementary action at a time through `check`.
+- `check(kind, answer, context)` returns `{verdict: correct | valid-alternative | incorrect, noteKey?, params?}` plus fields specific to the kind (for a row operation: `nextState`, its LaTeX, the operation as written, and whether the system is now echelonné). `context` is the state the answer applies to, so a valid alternative continues from the student's own state. Answers are parsed to SymPy objects and compared mathematically, never as strings. An answer that cannot be read is an `invalid-input` error, shown inline and not counted as an attempt.
 - `generate` returns an input for the page at a given level (`1` direct application, `2` exam level, `3` harder), reproducible from `seed`. Generators produce the sizes and coefficient ranges seen in the real tests, and aim for answers a student can reach by hand.
 
 ### 6.5 Printing and formatting
@@ -215,14 +228,16 @@ The core owns mathematical notation: one LaTeX printer with French conventions (
 
 ## 7. Page contract
 
-A page is added by providing exactly these, and nothing else in shared code changes:
+A page is added by providing exactly these. Solvers, pages, strings, glossary files and formula sheets are found from their folders, so no shared file is edited except the one registry line:
 
-1. **Solver** `core/szpmath_core/solvers/<module>/<page>.py` exposing `solve`, and where applicable `generate` and `check`, registered under the page id.
-2. **Page definition** `app/src/pages/<module>/<page>/index.tsx`: the input form built from shared input components, the list of modes (if the page has several tasks), and optional figure components for its `figures`.
-3. **Strings** in `app/locales/fr/<module>.json` for every key the solver emits and every label the page shows.
-4. **Content**: glossary entries for its concepts, a formula sheet if the page has one, two or three original built-in examples.
-5. **Registry entry.**
-6. **Tests**: core tests (§13.1) and one end-to-end test.
+1. **Solver** `core/szpmath_core/solvers/<module>/<page>.py`: `solve` registered with `@register`, and where applicable `check` (`@register_check`) and `generate` (`@register_generate`), under the page id.
+2. **Page definition** `app/src/pages/<module>/<page>/index.tsx` (default export): the input form built from shared input components, wired to `usePageState`, `useSolve`, `useInspector`, `Explanation`, `Practice`, `PageHeader` and `PageBody`; the list of modes if the page has several tasks; a guide component if a question decomposes; optional figure components.
+3. **Strings** in `app/locales/fr/` for every key the solver emits and every label the page shows.
+4. **Content**: glossary entries for its concepts (`content/fr/glossary/`), two to four original built-in examples (`content/fr/examples/<page>.json`), a formula sheet if the page has one (`content/fr/formulas/<page>.json`).
+5. **Registry entry**: `ready: true` on the page's line in `app/src/curriculum/registry.ts`.
+6. **Tests**: core tests (§13.1) and one end-to-end test file `e2e/tests/web.<page>.spec.ts`.
+
+The step-by-step checklist is in `CLAUDE.md` ("How to add a page").
 
 Page types (layout in §9.4): `solver` (most pages), `visual` (`traceur`, `transformations`), `data` (statistics pages whose input is a data table; same layout as `solver` with a wider default input zone).
 
@@ -235,7 +250,7 @@ The full derivation renders at once and scrolls; it is not step-gated. Phase hea
 A floating panel, draggable and resizable, **confined to the content area** (it never covers the sidebar or the top bar, and stays in bounds when the window resizes). It opens when a value or a concept is clicked. For a value: the step that produced it, its inputs and the relevant concepts. For a concept: the glossary entry. Content inside is itself interactive: clicking replaces the content and pushes onto a navigation stack with a back button. Position and size persist for the session.
 
 ### 8.3 Practice mode
-A switch in the page header (`Explication` / `Entraînement`). In practice mode the output zone shows questions with inline answer fields and inline corrections; there is no separate screen. Structure: checkpoint questions first; a wrong answer decomposes into its steps, asked one at a time, until the student is back on track (ReactBits Stepper shows progress). Marking: any mathematically valid row operation, pivot choice or method step is correct; when it differs from the reference, the correction adds a note naming what the course method would do and why. Final values (determinant, solution, statistic, decision) must be equal. A `Nouvel exercice` button generates a problem at the chosen level. Every `solver` and `data` page has practice mode; `visual` pages do not.
+A switch in the page header (`Explication` / `Entraînement`). In practice mode the output zone shows questions with inline answer fields and inline corrections; there is no separate screen. Structure: checkpoint questions first; a wrong answer decomposes into its steps, asked one at a time, until the student is back on track (the practice stepper shows progress; the next question unlocks once the current one is answered, corrected or worked through). Marking: any mathematically valid row operation, pivot choice or method step is correct; when it differs from the reference, the correction adds a note naming what the course method would do and why. Final values (determinant, solution, statistic, decision) must be equal. A `Nouvel exercice` button generates a problem at the chosen level. Every `solver` and `data` page has practice mode; `visual` pages do not.
 
 Answer widgets: matrix grid, row-operation field (accepts `L2 <- 2L2 - 3L1`, `L₂ ← 2L₂ − 3L₁` and close variants), expression field, number field, choice buttons, cell selection in a displayed matrix or table.
 
@@ -255,7 +270,7 @@ Expression fields accept plain text (`x^2/exp(x)`, `sqrt`, `ln`, `pi`, comma or 
 The sidebar search box (`Ctrl+K` focuses it) searches pages, modules, glossary terms and formula sheets from a local index built from the registry and the content files. Results are grouped by kind. A star in the page header adds the page to `Favoris`. `Récents` lists the last visited pages.
 
 ### 8.9 Export
-The explanation exports to PNG or PDF: the full derivation, not the visible viewport, on a white background with the page title and the input. Desktop uses Electron's print-to-PDF and capture; the web build uses the browser's print path. Practice sessions are not exported.
+The explanation exports to PNG or PDF: the full derivation, not the visible viewport, always in the light theme, with the page title and the input (the system as given opens every explanation). The same print stylesheet serves `Ctrl+P`. Desktop uses Electron's print-to-PDF and saves through a native dialog; the web build uses the browser's print path and a download for the image. Practice sessions are not exported.
 
 ### 8.10 Practice statistics
 Stored locally per attempt: page, question kind, concepts, verdict, whether it needed decomposition, date. The Statistiques page shows: success rate per module and per page, first-try rate, weakest concepts (with links to their glossary entries and pages), activity over the last weeks, recent sessions. Numbers animate once with Count Up. No streaks, no goals.
@@ -464,13 +479,13 @@ Inputs accept raw data or summary statistics.
 For every solver: the trace validates against the schema; **invariants** (replaying each recorded operation reproduces the next state; the solution satisfies the original problem; values' `producedBy` links resolve); **cross-checks** against SymPy's direct result (`linsolve`, `det`, `inv`, `diff`, `limit`, `integrate`) on generated inputs with hypothesis; **golden traces** (sequence of step kinds) for a handful of original examples; every `text` key emitted exists in the French locale; `generate` outputs are solvable and `check` accepts the reference answer. Distribution functions are cross-checked against SciPy to 1e-9. When `reference/fixtures/` exists, course-derived fixtures run too.
 
 ### 13.2 UI and end-to-end tests
-Vitest for the evaluator, formatting, clipboard parsing, storage. Playwright drives the packaged Electron app: each page loads an example, solves, opens the inspector on a value, answers one practice checkpoint; screenshots in both themes; a run with every non-`app://` request blocked proves offline operation. The web build runs the same smoke tests in Chromium and WebKit.
+Vitest (`app/tests/`) for the pure helpers: strings, formatting, clipboard parsing, the row-operation preview, the practice summary. Playwright covers each page in the web build, in Chromium and WebKit: load an example, solve, open the inspector on a value, answer practice checkpoints, export. The packaged Electron app is driven with every non-`app://` request refused, which proves offline operation: it starts the engine, solves a page and exports a PDF and a PNG. Screenshots of each page in both themes go to `docs/pages/`.
 
 ### 13.3 Lints (fail the build)
 - `lint-tokens`: no colour literal anywhere in app code, and no pixel size or duration literal in a stylesheet, outside `design/tokens.css` (vendored ReactBits files excepted).
 - `lint-i18n`: no user-facing literal in TS/TSX or Python; every key used exists. The gallery route, a review tool for the author, is excepted.
-- `lint-concepts`: every concept id used by a solver has a glossary entry; every glossary entry is used or linked.
-- TypeScript strict, ESLint, ruff.
+- `lint-concepts`: every concept link in a French string or a content file, every concept a solver attaches to a step and every `related` id names a glossary entry; every entry is complete and belongs to a known module.
+- TypeScript strict; ruff on the core. ESLint is not used: the type checker and the three lints above cover what this project needs from it.
 
 ## 14. Milestones
 

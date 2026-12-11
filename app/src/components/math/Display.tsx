@@ -37,11 +37,20 @@ function roleOf(h: MatrixHighlight | undefined, r: number, c: number): Highlight
 }
 
 /** The one matrix display: parentheses, optional augmented bar, highlights, row notes. */
+/** Roughly how many characters wide an entry is once typeset, so that columns fit long entries. */
+function visualLength(latex: string): number {
+  return latex
+    .replace(/\\htmlData\{[^}]*\}/g, "")
+    .replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, (_, top: string, bottom: string) => (top.length >= bottom.length ? top : bottom))
+    .replace(/\\[a-zA-Z]+|[{}\s]/g, "").length;
+}
+
 export function MatrixDisplay({ rows, augmented = 0, highlight, rowNotes, colHeads, onCellClick, size = "m" }: MatrixDisplayProps) {
   const cols = rows[0]?.length ?? 0;
   const split = augmented > 0 ? cols - augmented : -1;
+  const chars = Math.max(1, ...rows.flatMap((row) => row.map(visualLength)));
   return (
-    <div className={cx(styles.matrixWrap, size === "s" && styles.small)}>
+    <div className={cx(styles.matrixWrap, size === "s" && styles.small)} style={{ "--chars": chars } as React.CSSProperties}>
       <div className={styles.matrixColumn}>
         {colHeads && (
           <div className={styles.heads} style={{ "--cols": cols } as React.CSSProperties}>

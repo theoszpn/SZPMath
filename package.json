@@ -20,9 +20,11 @@
     "desktop:dist": "npm run build && npm run dist -w desktop",
     "e2e:desktop": "npm run test:desktop -w e2e",
     "e2e:web": "npm run test:web -w e2e",
-    "test": "npm run core:test && npm run typecheck && npm run lint",
+    "test": "npm run core:test && npm run core:lint && npm run typecheck && npm run lint && npm run unit",
     "e2e": "npm run e2e:desktop && npm run e2e:web",
-    "lint": "node scripts/lint-tokens.mjs && node scripts/lint-i18n.mjs",
-    "gallery": "node e2e/tools/gallery.mjs"
+    "lint": "node scripts/lint-tokens.mjs && node scripts/lint-i18n.mjs && node scripts/lint-concepts.mjs",
+    "gallery": "node e2e/tools/gallery.mjs",
+    "unit": "npm run test -w app",
+    "core:lint": "uv run --project core ruff check core"
   }
 }

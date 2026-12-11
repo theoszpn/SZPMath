@@ -59,7 +59,7 @@ def rule(name_key: str, latex: str) -> dict:
 
 
 class Step:
-    def __init__(self, trace: "Trace", step_id: str, kind: str, phase: str | None, parent: "Step | None"):
+    def __init__(self, trace: Trace, step_id: str, kind: str, phase: str | None, parent: Step | None):
         self.trace = trace
         self.id = step_id
         self.kind = kind
@@ -72,7 +72,7 @@ class Step:
         self.title: dict | None = None
         self.data: dict = {}
 
-    def add(self, *blocks: dict) -> "Step":
+    def add(self, *blocks: dict) -> Step:
         self.blocks.extend(blocks)
         return self
 
@@ -80,7 +80,7 @@ class Step:
         """A value produced by this step. `derivation` is the LaTeX of its own computation."""
         return self.trace.value(expr, role, produced_by=self.id, derivation=derivation, concepts=concepts)
 
-    def child(self, kind: str) -> "Step":
+    def child(self, kind: str) -> Step:
         return self.trace.step(kind, phase=self.phase, parent=self)
 
     def to_dict(self) -> dict:

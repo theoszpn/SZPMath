@@ -61,6 +61,8 @@
 /* ---------- Matrix ---------- */
 .matrixWrap {
   --m-cell: var(--cell);
+  /* Columns widen for long entries; `--chars` is set by the component. */
+  --m-width: max(var(--m-cell), calc(var(--chars, 1) * 1.25ch + var(--space-3)));
   display: inline-flex;
   align-items: flex-end;
   gap: var(--space-4);
@@ -80,7 +82,7 @@
 
 .heads {
   display: grid;
-  grid-template-columns: repeat(var(--cols), var(--m-cell));
+  grid-template-columns: repeat(var(--cols), var(--m-width));
   padding: 0 var(--space-2);
   color: var(--color-text-tertiary);
   font-size: var(--text-caption);
@@ -122,7 +124,7 @@
 
 .matrixRow {
   display: grid;
-  grid-template-columns: repeat(var(--cols), var(--m-cell));
+  grid-template-columns: repeat(var(--cols), var(--m-width));
 }
 
 .cell {

@@ -113,7 +113,7 @@ def handle(request_json: str) -> str:
                 "params": exc.params,
             }
         )
-    except Exception:  # a bug: reported, never shown raw to the student
+    except Exception:  # noqa: BLE001 - a bug: reported, never shown raw to the student
         return json.dumps(
             {
                 "type": "error",
