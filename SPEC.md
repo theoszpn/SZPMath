@@ -1,0 +1,525 @@
+# SZPMath v2 — Specification
+
+**Status:** approved plan for the v2.0 build (planning closed 2026-12-11).
+**Audience:** Claude Code, building autonomously in this repository. The author will not read the code.
+**Author of the product:** Théo Szappanyos.
+**Predecessors:** v1 (PySide6, archived in `reference/v1/`, tag `v1.0-alpha`) and the earlier planning spec `reference/SPEC-v1-planning.md`. No v1 code is reused. v1 is the reference for mathematics and pedagogy; the earlier spec is the origin of the trace model, the inspector and practice mode, which this document keeps and generalises.
+
+How to use this document: read §1–§7 once, then work from `PROGRESS.md` and the milestone in §14 you are on. §12 (page specifications) and §11 (mathematical conventions) are reference sections: read only the entries you are building. When an instruction here conflicts with what seems easier, the document wins or the document is changed in the same commit. It is never quietly ignored.
+
+---
+
+## 1. Product
+
+SZPMath is a free, open-source, offline desktop application that helps students of an AI & Data Science programme learn the mathematics of their courses. Primary users are the author's class (second year); first-year students use it too. The interface is in French.
+
+It is not a calculator that shows its work. It makes a derivation **inspectable** and **practisable**: every number in an explanation knows where it came from, every key word opens its explanation, and every step can be turned into a question. Explanations follow the methods the teachers teach, because that is what is expected in exams.
+
+Non-goals for v2.0: accounts, sync, telemetry, monetisation, English content (the mechanism exists, only French is written), a published web version (the web build must work, but is not deployed), second-year pages (declared in the curriculum registry, built later).
+
+## 2. Scope and curriculum
+
+### 2.1 Scope of v2.0
+
+Thirty-eight pages in five modules: every v1 page rebuilt to the new standard, plus the ten first-year pages v1 lacked. Around them: the shell, the trace engine, the three renderers (explanation, inspector, practice), glossary, formula sheets, search, favourites and recents, input history, typed copy and paste, export to PNG and PDF, practice statistics, settings, Windows and macOS installers.
+
+### 2.2 Curriculum registry
+
+One data file (`app/src/curriculum/registry.ts`) declares every module and page: id, module, title key, year (1 or 2), labels (`hors-programme`, `bonus`), status (`built` or `planned`), search keywords. Navigation, home, search and statistics read only this file. The year is data only: **the interface never filters or groups by year**. Modules with no built page are hidden.
+
+Sources: `ALG`, `CALC`, `S1`, `S2`, `OPT`, `ML` are the digests in `reference/digests/` (local, git-ignored). † = content outside the course (label "Hors programme"). ◆ = bonus chapter (label "Bonus").
+
+**Module `algebre` — Algèbre linéaire** (hue violet)
+
+| Page id | Title | v1 source | Digest |
+|---|---|---|---|
+| `calcul-matriciel` | Calcul matriciel | `algebra/matrix_calc.py` | ALG §2 |
+| `pivot-gauss` | Systèmes linéaires : pivot de Gauss | `algebra/system_gauss.py` | ALG §3 |
+| `determinant` | Déterminant | `algebra/cramer_solver.py` | ALG §4 |
+| `inverse` | Inverse d'une matrice | `algebra/cramer_solver.py` | ALG §3 (M2.3), §4 |
+| `cramer` | Formules de Cramer | `algebra/cramer_solver.py` | ALG §4 |
+| `sous-espaces` | Sous-espaces vectoriels | `algebra/vector_spaces.py` | ALG §5 |
+| `familles-vecteurs` | Familles de vecteurs | `algebra/vector_spaces.py` | ALG §5 |
+| `applications-lineaires` ◆ | Applications linéaires | new | ALG §6 |
+| `diagonalisation` | Diagonalisation | `algebra/diagonalisation.py` | ALG §7 |
+| `transformations` | Transformations linéaires 2D / 3D | `algebra/visualisation_2d.py`, `_3d.py` | — |
+
+**Module `analyse` — Analyse** (hue orange)
+
+| Page id | Title | v1 source | Digest |
+|---|---|---|---|
+| `traceur` | Traceur de courbes | `calculus/function_plotter.py` | — |
+| `derivation` | Dérivation | `calculus/derivatives.py` | CALC §2 |
+| `etude-fonction` | Étude de fonction | `calculus/derivatives.py` | CALC §2 (M6, M7) |
+| `convexite` | Convexité | `calculus/derivatives.py` | CALC §4 |
+| `limites` | Limites | `calculus/limits_continuity.py` | CALC §5 |
+| `continuite` | Continuité | `calculus/limits_continuity.py` | CALC §6 |
+| `integrales` † | Intégrales | `calculus/integrals.py` | CALC §7 |
+| `descente-gradient` | Descente de gradient et méthode de Newton | new | CALC §2 (M8, M9), §3 (M21) |
+| `plusieurs-variables` | Fonctions de plusieurs variables | new | CALC §3 |
+| `points-critiques` | Points critiques et hessienne | new | CALC §3 (M13–M15, M18, M20), §4 |
+
+**Module `stat-descriptive` — Statistique descriptive** (hue green)
+
+| Page id | Title | v1 source | Digest |
+|---|---|---|---|
+| `tableaux-graphiques` | Tableaux et graphiques | `statisitcs/descriptives.py` | S1 §3 |
+| `tendance-centrale` | Tendance centrale | `statisitcs/descriptives.py` | S1 §3, §4, §6 |
+| `dispersion` | Dispersion | `statisitcs/descriptives.py` | S1 §3, §4 |
+| `forme` | Forme | `statisitcs/descriptives.py` | S1 §4, S2 §2.4 |
+| `correlation-regression` | Corrélation et régression linéaire | `statisitcs/test_correlation.py` | S2 §2.5 |
+
+**Module `probabilites` — Probabilités** (hue fuchsia)
+
+| Page id | Title | v1 source | Digest |
+|---|---|---|---|
+| `denombrement` | Dénombrement | `probas/anal_combinaison.py` | S1 §5 |
+| `variable-discrete` | Variable aléatoire discrète | new | S1 §5 (M5.1, M5.2) |
+| `lois-discretes` | Lois discrètes | `probas/discrete_laws.py` | S1 §5 |
+| `lois-continues` | Lois continues | `probas/continuous_laws.py` | S1 §5, S2 §2.11 |
+| `khi2-student-fisher` | Lois du khi-deux, de Student et de Fisher | new | S2 §2.1, §2.8 |
+| `moyenne-echantillon` | Moyenne d'échantillon et TLC | new | S2 §2.2 (M-04.1) |
+
+**Module `stat-inferentielle` — Statistique inférentielle** (hue teal)
+
+| Page id | Title | v1 source | Digest |
+|---|---|---|---|
+| `estimation` | Estimation et intervalles de confiance | `statisitcs/estimations.py` | S2 §2.2, §2.8 |
+| `tests-conformite` | Tests de conformité | new | S2 §2.3 |
+| `deux-echantillons` | Comparaison de deux échantillons | new | S2 §2.3, §2.7, §2.9 |
+| `normalite` | Tests de normalité | `statisitcs/testnormalite.py` | S2 §2.4 |
+| `khi2-adequation` | Khi-deux d'adéquation | `statisitcs/test_adequation.py` | S2 §2.6 |
+| `khi2-independance` | Khi-deux d'indépendance et d'homogénéité | `test_independance.py`, `test_homogeneite.py` | S2 §2.6 |
+| `anova` | ANOVA à un facteur | new | S2 §2.7 |
+
+**Planned, not built in v2.0** (status `planned`; listed so the architecture is exercised against them):
+- Module `optimisation` (hue amber, OPT): modélisation, optimisation sans contrainte, descente de gradient à deux variables, programmation linéaire graphique, prix fictifs et sensibilité, multiplicateurs de Lagrange.
+- Module `modeles-apprentissage` (hue rose, ML): régression linéaire simple, régression multiple matricielle, qualité et comparaison de modèles, inférence en régression ◆, matrice de confusion et métriques, régression logistique, descente de gradient logistique, classification bayésienne naïve ◆, arbres de décision ◆.
+
+## 3. The central architectural principle
+
+**Solving produces data, never text.** A solver returns a `Trace`. Renderers turn a `Trace` into a scrollable explanation, an inspector panel, or a sequence of practice questions. No renderer contains mathematical logic. No solver contains presentation logic or user-facing strings.
+
+Consequences that hold from the first commit:
+
+- **Solvers are pure functions.** `solve(page, input, options)` depends on nothing else. Practice mode accepts valid answers that differ from the reference method and continues from the student's state, so a trace must be generatable from any valid state.
+- **Provenance is recursive.** Every displayed value references the step that produced it, down to raw arithmetic. The inspector and practice mode both walk this structure.
+- **Narration is tokens, not markup.** This is what makes clickable provenance and translation possible.
+- **The UI cannot reach into the solver.** The engine runs in a Web Worker and exchanges only versioned JSON messages.
+
+## 4. Technical stack
+
+Every choice was re-evaluated for this build. Hard constraints: exact rational and symbolic mathematics, fully offline, desktop first, easy to install, a web version later from the same code.
+
+| Layer | Choice |
+|---|---|
+| Mathematical core | Python 3.13 + SymPy (with mpmath), package `szpmath_core`, running under **Pyodide** in a **Web Worker** |
+| Interface | **React 19 + TypeScript (strict) + Vite** |
+| Styling | CSS Modules over design tokens (CSS custom properties) |
+| Math rendering | KaTeX, fonts bundled |
+| Animation | ReactBits components (TS + CSS variants) with their dependencies (`gsap`, `motion`) |
+| Charts | Own SVG chart components on `d3-scale`, `d3-shape`, `d3-contour`; canvas for the function plotter; `three` for 3D |
+| Icons, fonts | Lucide icons; Inter Variable; all bundled |
+| State, routing | Zustand; React Router with hash routing |
+| Storage | IndexedDB behind one storage interface |
+| Desktop shell | **Electron**, packaged with electron-builder (Windows NSIS per-user installer; macOS dmg for arm64 and x64) |
+| Tests | pytest + hypothesis (core, native); Vitest (UI); Playwright (end to end, driving the packaged Electron app and the web build) |
+| Package management | npm workspaces; `uv` for the Python dev environment |
+
+Why:
+
+- **SymPy must run in the shipped product**, and the web version must reuse it. Pyodide gives one runtime for desktop and web, with no second process to build, ship and supervise. The worker boundary enforces §3 structurally.
+- **No SciPy.** Normal, Student, khi-deux and Fisher distribution functions and quantiles are implemented in the core on mpmath special functions. SciPy under Pyodide would add tens of megabytes and seconds of load time. SciPy is a dev-only dependency used to cross-check these functions in native tests.
+- **TypeScript** because nobody will read the code: the compiler is the reviewer, especially for the engine protocol and the trace types.
+- **Electron instead of Tauri** (a change from the earlier spec). Classmates use Windows and Mac; the build machine is Windows and nothing can be checked visually on a Mac. Electron renders with the same Chromium on both, Playwright can drive the real packaged app for acceptance checks, and no extra toolchain is needed. The cost is a larger download (roughly 100–130 MB).
+- **Function plotting in the UI, not the worker.** The core serialises expressions as a JSON tree; a small TypeScript evaluator samples them. No `eval`, and sliders stay smooth.
+
+Binding requirements:
+
+- **Everything is bundled.** Pyodide runtime, the SymPy and mpmath wheels (pinned versions, fetched once by `scripts/fetch-python-deps` at setup and vendored into the app assets), `szpmath_core`, fonts. At run time the app makes no network request except the optional update check (§8.11).
+- **The app is served from a custom `app://` protocol in Electron**, not `file://`, so WebAssembly streaming, module workers and fetch behave as on the web.
+- **The shell never waits for the engine.** Navigation renders immediately; the engine warms up in the background; pages show an engine-loading state until it is ready.
+- **Electron security defaults:** context isolation on, node integration off, a strict Content Security Policy, a minimal preload API (`platform` functions only).
+- **The engine protocol is versioned** and its message types are defined once in TypeScript and mirrored by a JSON Schema that the Python tests validate against.
+
+## 5. Repository layout
+
+```
+SPEC.md  CLAUDE.md  PROGRESS.md  README.md  README.fr.md  LICENSE
+app/                      Vite + React + TypeScript
+  src/design/             tokens.css (the only place raw values live), themes
+  src/components/         shared component library (§9.6)
+  src/vendor/react-bits/  copied ReactBits components + their LICENSE
+  src/shell/              sidebar, top bar, routes, home, search
+  src/curriculum/         registry.ts
+  src/engine/             worker, client, protocol types
+  src/trace/              explanation renderer, inspector, practice renderer, block components
+  src/pages/<module>/<page>/   page definition (§7)
+  src/platform/           storage, export, clipboard, updates: web and desktop implementations
+  src/i18n/               key resolution, number and notation formatting
+  locales/fr/             all French strings, one file per module plus shared files
+  content/fr/             glossary entries, formula sheets, built-in examples
+core/                     Python package szpmath_core + tests
+  szpmath_core/trace/     data model, builders, schema
+  szpmath_core/solvers/<module>/<page>.py
+  szpmath_core/numeric/   distributions, rounding
+  szpmath_core/printing/  LaTeX printer, expression tree serialiser
+desktop/                  Electron main, preload, builder config, icons
+e2e/                      Playwright tests and helpers
+scripts/                  setup, fetch-python-deps, lint-i18n, lint-tokens, build-core
+docs/                     gallery and page screenshots produced by milestones
+reference/                v1 archive and earlier spec (committed); courses, digests, fixtures (git-ignored)
+```
+
+## 6. Engine
+
+### 6.1 Protocol (version 1)
+
+Requests from UI to worker, each with an `id`: `init`, `solve {page, input, options}`, `generate {page, level, seed}`, `check {page, question, answer, context}`, `detail {page, input, options, stepId}`. Responses: `ready {versions}`, `result {id, payload}`, `error {id, kind, messageKey, params}`. `options` always carries `locale` and `rounding`. Errors are of two kinds: `invalid-input` (a field-level problem, with the field path) and `internal` (a bug: logged, shown as a generic error state).
+
+A mathematical dead end is never an error. A non-invertible matrix, an incompatible system or an inapplicable test is a result, and its trace explains why.
+
+### 6.2 Trace
+
+```
+Trace   { page, input (echo), blocks[], steps[], values{}, conclusion, questions[], figures{}, concepts[] }
+Step    { id, kind, phase?, parentId?, children[], blocks[], values[], concepts[], question?, lazy? }
+Value   { id, latex, exact (serialised), approx?, role, producedBy (step id | null for input), concepts[] }
+Question{ id, stepId, answerType, promptKey, params, expected, acceptsAlternatives, decomposesTo[] }
+```
+
+- `kind` is namespaced by solver (`gauss.pivot_choice`). `role` is a small shared vocabulary (`pivot`, `coefficient`, `multiplier`, `rhs`, `determinant`, `result`, `parameter`, `statistic`, `critical-value`, `p-value`, …).
+- Exact values are never floats. `approx` is produced by the core's rounding layer, never by the UI.
+- Children are eager by default. A step may set `lazy: true`; its children are then fetched with `detail`, which recomputes them purely from the same input.
+
+### 6.3 Blocks and narration tokens
+
+A step's content is an ordered list of typed blocks. Renderers map block types to components; adding a block type is a deliberate change to this section.
+
+Blocks: `paragraph {tokens}`, `math {latex, valueRefs}`, `matrix {ref, highlight}`, `system {ref, rowLabels}` (brace form), `table {columns, rows, highlight}`, `variation-table {…}`, `figure {figureId}`, `callout {tone, tokens}` (remark, alternative method, warning, hors-programme note), `result {tokens}`, `rule {nameKey, latex}` (a named formula or theorem being applied).
+
+Tokens inside `paragraph`, `callout`, `result`: `text {key, params}`, `value {valueId}`, `concept {conceptId, key?}`, `math {latex}`. Inside block-level LaTeX, a value is wrapped so the renderer can make it clickable (`\htmlData{v=<id>}{…}` with KaTeX `trust` limited to that command).
+
+No token and no block ever contains French text or HTML.
+
+### 6.4 Practice interface
+
+- `questions` on a trace are the **checkpoints** of that page (three or four, matching how exam work is assessed). Each carries `decomposesTo`: the step-level questions asked when the checkpoint is answered wrongly.
+- `check` returns `{verdict: correct | valid-alternative | incorrect, noteKey?, params, expected, nextState?}`. Answers are parsed to SymPy objects and compared mathematically, never as strings. For a valid alternative, `nextState` lets the UI request a new trace from the student's state.
+- `generate` returns an input for the page at a given level (`1` direct application, `2` exam level, `3` harder), reproducible from `seed`. Generators produce the sizes and coefficient ranges seen in the real tests, and aim for answers a student can reach by hand.
+
+### 6.5 Printing and formatting
+
+The core owns mathematical notation: one LaTeX printer with French conventions (decimal comma, intervals `]a ; b[`, `\ln`, transpose notation, row operations `L_2 \leftarrow L_2 - 2L_1`). The UI owns only plain numbers in non-mathematical places (statistics page), through `i18n/format`.
+
+## 7. Page contract
+
+A page is added by providing exactly these, and nothing else in shared code changes:
+
+1. **Solver** `core/szpmath_core/solvers/<module>/<page>.py` exposing `solve`, and where applicable `generate` and `check`, registered under the page id.
+2. **Page definition** `app/src/pages/<module>/<page>/index.tsx`: the input form built from shared input components, the list of modes (if the page has several tasks), and optional figure components for its `figures`.
+3. **Strings** in `app/locales/fr/<module>.json` for every key the solver emits and every label the page shows.
+4. **Content**: glossary entries for its concepts, a formula sheet if the page has one, two or three original built-in examples.
+5. **Registry entry.**
+6. **Tests**: core tests (§13.1) and one end-to-end test.
+
+Page types (layout in §9.4): `solver` (most pages), `visual` (`traceur`, `transformations`), `data` (statistics pages whose input is a data table; same layout as `solver` with a wider default input zone).
+
+## 8. Features around the trace
+
+### 8.1 Explanation renderer
+The full derivation renders at once and scrolls; it is not step-gated. Phase headings and step separators give the structure. Values and concepts are marked as interactive with one consistent treatment (underline plus the module tint). Highlight colours inside explanations are fixed roles (§9.2), identical in every module. Each explanation states the method it uses and, where the teacher accepts another, mentions it in a `callout`.
+
+### 8.2 Inspector
+A floating panel, draggable and resizable, **confined to the content area** (it never covers the sidebar or the top bar, and stays in bounds when the window resizes). It opens when a value or a concept is clicked. For a value: the step that produced it, its inputs and the relevant concepts. For a concept: the glossary entry. Content inside is itself interactive: clicking replaces the content and pushes onto a navigation stack with a back button. Position and size persist for the session.
+
+### 8.3 Practice mode
+A switch in the page header (`Explication` / `Entraînement`). In practice mode the output zone shows questions with inline answer fields and inline corrections; there is no separate screen. Structure: checkpoint questions first; a wrong answer decomposes into its steps, asked one at a time, until the student is back on track (ReactBits Stepper shows progress). Marking: any mathematically valid row operation, pivot choice or method step is correct; when it differs from the reference, the correction adds a note naming what the course method would do and why. Final values (determinant, solution, statistic, decision) must be equal. A `Nouvel exercice` button generates a problem at the chosen level. Every `solver` and `data` page has practice mode; `visual` pages do not.
+
+Answer widgets: matrix grid, row-operation field (accepts `L2 <- 2L2 - 3L1`, `L₂ ← 2L₂ − 3L₁` and close variants), expression field, number field, choice buttons, cell selection in a displayed matrix or table.
+
+### 8.4 Glossary
+Entries are data (`content/fr/glossary/*.json`): id, term, module, short definition, detailed explanation with a worked example, related concepts, pages that use it. Reachable from every `concept` token, from search, and from the Glossaire page. **Every key word used in an explanation must be a concept with an entry**: this is the author's main requirement and is checked by a lint (§13.3). Entries are written from the digests in original wording.
+
+### 8.5 Formula sheets
+Pages with reference tables (dérivées usuelles, primitives, lois, tables of quantiles) expose them behind a `Formulaire` button in the page header, opening a side sheet. They are not always visible. Formula sheets are data and are searchable.
+
+### 8.6 Inputs: history, copy, paste
+Next to every input: `Historique` (a popover listing past entries of that field type across all pages, each showing the page it came from), `Copier`, `Coller`. The clipboard is typed: matrix, vector, data table, expression. Copy also writes a plain-text form to the system clipboard (tab-separated for matrices and tables), and paste accepts that form, so tables paste from and to Excel. System inputs also carry the display switch `Matrice` / `Accolade` (§11.1).
+
+### 8.7 Symbol palette
+Expression fields accept plain text (`x^2/exp(x)`, `sqrt`, `ln`, `pi`, comma or point as decimal separator, implicit multiplication `2x`) and show a live rendered preview. A small palette lists every accepted symbol and inserts its plain-text form (power, root, fraction, π, e, ln, exp, trigonometric functions, absolute value, ∞, comparison signs where relevant). Invalid input is flagged inline as it is typed, never on submit.
+
+### 8.8 Search, favourites, recents
+The sidebar search box (`Ctrl+K` focuses it) searches pages, modules, glossary terms and formula sheets from a local index built from the registry and the content files. Results are grouped by kind. A star in the page header adds the page to `Favoris`. `Récents` lists the last visited pages.
+
+### 8.9 Export
+The explanation exports to PNG or PDF: the full derivation, not the visible viewport, on a white background with the page title and the input. Desktop uses Electron's print-to-PDF and capture; the web build uses the browser's print path. Practice sessions are not exported.
+
+### 8.10 Practice statistics
+Stored locally per attempt: page, question kind, concepts, verdict, whether it needed decomposition, date. The Statistiques page shows: success rate per module and per page, first-try rate, weakest concepts (with links to their glossary entries and pages), activity over the last weeks, recent sessions. Numbers animate once with Count Up. No streaks, no goals.
+
+### 8.11 Updates
+When online, the desktop app asks the GitHub Releases API for the latest version at most once a day and shows a discreet notice with a link if a newer one exists. Never blocking, never automatic, silent when offline.
+
+## 9. UI specification
+
+Direction approved by the author: closer to macOS than to Notion; restrained chrome; light theme by default with a dark theme; one subtle hue per module; ReactBits used sparingly. The exact visual result is approved in the component gallery (milestone 2).
+
+### 9.1 Navigation
+
+- **Sidebar**, foldable to an icon rail (56 px; 240 px open). Top to bottom: logo and name; `Menu` button (brand blue) leading to the home screen; search box; `Favoris`; `Récents`; the modules, each with its colour dot; then, at the bottom, `Glossaire`, `Statistiques`, `Réglages`. Choosing a module opens the page last used there, or its first page.
+- **Top bar**, always visible inside a module: the module's pages as a pill bar (ReactBits Pill Nav restyled with tokens, active pill in the module tint). Pages that do not fit collapse into a final `Plus` pill opening a menu. Labels `Hors programme` and `Bonus` appear as a small tag on the pill and in the page header.
+- **Home (`Menu`)**: greeting line (Text Type, once), `Reprendre` card (last page and its last input), module cards (Spotlight Card, module hue), recent pages, a practice summary, links to Glossaire, Statistiques and Réglages.
+- There is no intermediate module screen and no year filter.
+
+### 9.2 Colour
+
+All values live in `design/tokens.css`; these are the starting values for the gallery.
+
+| Token group | Light | Dark |
+|---|---|---|
+| Window background | `#F5F5F7` | `#1C1C1E` |
+| Surface (cards, zones) | `#FFFFFF` | `#2C2C2E` |
+| Sidebar | `#ECECF0` | `#232325` |
+| Border (hairline) | black at 8 % | white at 10 % |
+| Text primary / secondary / tertiary | `#1D1D1F` / `#6E6E73` / `#8E8E93` | `#F5F5F7` / `#A1A1A6` / `#8E8E93` |
+| Brand blue | `#2563EB` | `#60A5FA` |
+| Success / warning / danger | `#16A34A` / `#D97706` / `#DC2626` | `#4ADE80` / `#FBBF24` / `#F87171` |
+
+Module hues (solid, used with a 10–14 % tint and a darker text shade derived in tokens): algèbre violet `#7C3AED`, analyse orange `#EA580C`, statistique descriptive green `#16A34A`, probabilités fuchsia `#C026D3`, statistique inférentielle teal `#0D9488`, optimisation amber `#CA8A04`, modèles d'apprentissage rose `#E0457B`. The module hue colours the active pill, the page's main button, step numbers, interactive tokens and the module card. Nothing else.
+
+Explanation highlight roles, fixed across modules: `pivot` (amber), `target` (blue, the entry or column being eliminated or computed), `changed` (neutral tint, the row or cell just modified), `result` (green), `rejected` (red, a rejection region or an impossible row).
+
+Rules: no hex value outside `tokens.css`; every text and tint pair meets WCAG AA contrast in both themes (checked by a script); semantic colours never replace module hues and vice versa.
+
+### 9.3 Typography, spacing, shape, motion
+
+- **Type:** Inter Variable for the interface; KaTeX fonts for mathematics. Sizes: 12 caption, 13 interface, 15 explanation body (line height 1.6), 17 section heading, 20 page title, 28 home greeting. Weights 400, 500, 600. Tabular numbers in tables.
+- **Spacing:** 4 px grid: 4, 8, 12, 16, 20, 24, 32, 40, 48.
+- **Radius:** 6 small controls, 8 controls, 12 cards and zones, 16 dialogs, full for pills.
+- **Depth:** hairline borders everywhere; shadows only on floating elements (popover, inspector, dialog, toast), two levels.
+- **Icons:** Lucide, 1.5 px stroke, 16 px in controls and 20 px in the sidebar.
+- **Motion:** durations 120 / 180 / 260 ms, one ease-out curve; page change is a 150 ms cross-fade; explanation steps fade in once when computed (Fade Content, staggered, total under 400 ms); nothing ever makes the user wait for an animation; with the system's reduced-motion setting, all motion collapses to instant.
+- **ReactBits, the complete list:** Pill Nav (top bar), Text Type (home greeting and empty-state hints only), Fade Content or Animated Content (step reveal), Stepper (practice), Count Up (statistics), Spotlight Card (module cards). Adding another requires changing this line. Their sources live in `app/src/vendor/react-bits/` with the ReactBits licence notice (MIT + Commons Clause) and are restyled only through tokens.
+- **Logo:** option C2: a white Σ with a pale typing cursor on a rounded square, background gradient sky blue `#38BDF8` to deep blue `#1D4ED8`. Master SVG in `desktop/icons/`, exported to `.ico` and `.icns`.
+
+### 9.4 Page layouts
+
+- **`solver` and `data` pages:** page header (title, labels, favourite star, `Explication` / `Entraînement` switch, `Formulaire` when available, export). Below: input zone on the left, output zone on the right, separated by a draggable divider limited to 280–520 px for the input zone (360 default; 440 default on `data` pages). When the page has a figure, it sits **above the explanation** in the output zone. The inspector floats over the content area only.
+- **`visual` pages:** controls on the left (same limits), canvas on the right at full height, optional readout below the canvas.
+- **Home, Glossaire, Statistiques, Réglages:** a single centred column, 960 px maximum.
+- **Réglages:** theme (clair, sombre, système), default system display (matrice, accolade), rounding (decimals for approximate values: 2 by default, 4 for probabilities), reset local data (with confirmation).
+
+### 9.5 States
+
+- **Engine loading:** the shell is usable; the output zone shows a skeleton with a progress line and one sentence; the main button is in a loading state. Target: ready in under 6 s on a cold start.
+- **Empty:** a short hint (Text Type, once) and a `Charger un exemple` button.
+- **Computing:** if a solve takes more than 300 ms, a progress indicator replaces the output; never before.
+- **Invalid input:** inline on the field, with the reason.
+- **Internal error:** an error state with `Réessayer`; the input is kept.
+
+### 9.6 Shared component library
+
+A first-class deliverable, shown in the gallery route in both themes. Every page is assembled only from it. Controls: Button (primary, secondary, ghost, danger), IconButton, Segmented, Switch, Checkbox, Radio, Select, TextField, NumberField, ExpressionField (with palette and preview), Slider. Mathematical inputs: MatrixInput, VectorInput, DataTableInput (raw series, value–count table, class table, paired data, contingency table), RowOperationField. Mathematical display: InlineMath, MathBlock, MatrixDisplay, SystemDisplay, VariationTable, DataTableDisplay, RuleBox, Callout, ResultBox. Charts: axes, bars, histogram, line, shaded area, box plot, scatter with line, contour, 3D canvas. Navigation and surfaces: Sidebar items, PillNav, SearchBox with results, Card, ModuleCard, Tag, Tooltip, Popover, Dialog, Toast, SideSheet, Inspector, SplitPane, Stepper. Feedback: Skeleton, EmptyState, ErrorState, Progress, Kbd, HistoryPopover, StatTile.
+
+One matrix input and one matrix display exist, used everywhere (v1 had five copies of each).
+
+### 9.7 Window and keyboard
+
+- Designed for 1920×1080. Fully usable at a 1280×680 viewport (a 1080p laptop at 150 % scaling). Minimum window 1100×640.
+- `Esc` closes the topmost open element (popover, palette, inspector, dialog, side sheet). If nothing is open, it asks `Retour au menu ?`; confirming goes home.
+- `Tab` moves between fields as usual. When no field has focus, `Tab` folds or unfolds the sidebar. `Ctrl+B` does so everywhere.
+- `Ctrl+K` search, `Ctrl+Entrée` run the page's main action, `Ctrl+D` favourite, `Alt+←` / `Alt+→` back and forward. On macOS, `Cmd` replaces `Ctrl`.
+- Everything is reachable by keyboard, with visible focus.
+
+## 10. Internationalisation and content rules
+
+- No user-facing string in code, Python or TypeScript. All strings live in `app/locales/fr/`, referenced by key, including every word of every narration token. Enforced by lint (§13.3).
+- Mathematical notation is produced by the core printer (§6.5), locale-aware from the start.
+- The French is written for students: direct, second person plural avoided in favour of « on », sentence case, no exclamation marks.
+- **Course material never enters the repository or the app.** `reference/courses/` and `reference/digests/` are git-ignored. App texts, glossary entries and built-in examples are original wording and original data. Fixtures derived from course examples or real tests live in the git-ignored `reference/fixtures/` and are used by local tests only; committed tests use original examples.
+
+## 11. Mathematical conventions
+
+Decisions taken with the author. Where the course and v1 disagree and nothing is said here, follow the course digest and say so in `PROGRESS.md`.
+
+### 11.1 Linear systems (Gauss)
+- **Display:** augmented matrix `[A|B]` by default, because matrices must be copyable between pages; a switch near the input shows the same derivation in brace form with rows labelled `L1, L2, …`, as written in exams. Both are renderings of the same trace.
+- **Unknowns** are `x1 … xp`. Free unknowns keep their own names (« inconnues secondaires »); there is no renaming to parameters. Pivot unknowns are « inconnues principales ».
+- **Pivot and elimination rule** (the teacher uses both methods; apply the one that suits the matrix and mention the other in a callout):
+  1. If the pivot position holds ±1, keep it.
+  2. Otherwise, if a row below holds ±1 in that column, swap it up (« coefficient plus maniable »), preferring 1 over −1, then the first such row.
+  3. Otherwise, if every entry below is an integer multiple of the pivot, keep it and use `Li ← Li − m·Lh`.
+  4. Otherwise use the fraction-free combination `Li ← p'·Li − t'·Lh`, where `p'` and `t'` are the pivot and the target divided by their gcd, choosing as pivot the non-zero entry of smallest absolute value.
+  With `p = ±1` the narration says simply that a multiple of `Lh` is subtracted or added.
+- **Symbolic entries:** prefer numeric pivots; a symbolic pivot is used only when no numeric candidate exists, with a callout stating it is assumed non-zero.
+- A column with no usable pivot produces an explicit step: it is where rank deficiency becomes visible.
+- Rows `0 = 0` are reported as redundant and removed; a row `0 = b`, `b ≠ 0`, ends the trace: « le système n'est pas compatible ».
+- Conclusion wording follows the course: unique solution found « en remontant »; infinitely many solutions with principal unknowns expressed from the secondary ones; no solution.
+- **Gauss-Jordan** † is offered as a second method: same pivot rule, then normalisation and elimination above the pivots.
+
+### 11.2 Other linear algebra
+- **Determinant:** order 2 by the diagonal rule; otherwise expansion along the row or column with the most zeros (ties: first column, then first row), sign written `(-1)^{i+j}`; when one row operation `Li ← Li + βLj` creates a line with all but one zero, do it first and say that it does not change the determinant; triangular matrices by the product of the diagonal. Every minor is a child step (never a bare number).
+- **Inverse:** by the comatrix (`A^{-1} = \frac{1}{\det A}\,{}^t\mathrm{com}(A)`), or by solving `AX = B` with a literal second member; Gauss-Jordan on `(A|I)` †. Transpose is written `{}^tA`.
+- **Cramer:** `D`, then `D_i` with the column replaced; if `D = 0` the system is not de Cramer and the page points to Gauss.
+- **Sub-spaces:** the three conditions are really verified. When one fails, the trace exhibits a concrete counter-example. Bases come from parametrising with the free coordinates and factoring them out.
+- **Diagonalisation:** `P_A(λ) = det(A − λI)` kept factorised; eigenvalues in increasing order; eigenvectors read off by factoring the free unknown, not normalised; `D` and `P` in the same order; `A^n = PD^nP^{-1}`.
+
+### 11.3 Analysis
+- **Derivatives:** the structure is identified (somme, produit, quotient, composée, puissance) and the rule applied recursively, each sub-derivative being a child step, with `u`, `v` named as in the course tables. The tables include the trigonometric and `ln u` lines the exercises need.
+- **Extrema in one variable:** by the sign change of `f'` in the tableau de variations. No second-derivative test.
+- **Limits:** technique chosen in the course's order: substitution directe, factorisation, conjugué, changement de variable, règle de l'Hôpital, degree rule for rational functions at infinity; one-sided limits for piecewise functions. Croissances comparées †. When no taught technique applies, the result is given with a callout saying it is computed directly.
+- **Critical points, two variables:** `det H > 0` and `∂²f/∂x² > 0` minimum; `det H > 0` and `∂²f/∂x² < 0` maximum; `det H < 0` point selle; `det H = 0` inconclusive. Three variables: signs of the eigenvalues of the Hessian.
+- **Gradient descent:** `a_{k+1} = a_k − δ f'(a_k)`, step called « le pas », fixed number of iterations, table `k | a_k | f'(a_k) | f(a_k)`. Newton: `x_{n+1} = x_n − f(x_n)/f'(x_n)`.
+
+### 11.4 Descriptive statistics
+- **Median** of a series: middle value for odd `n`, mean of the two middle values for even `n`. Value–count tables are treated as the expanded series. Classes: linear interpolation.
+- **Quartiles:** « médiane des moitiés »; for odd `n` the median belongs to neither half. The inspector entry mentions that other definitions exist.
+- **Variance:** `V_x` with divisor `n` (definition and Koenig), with the corrected `V'_x` (divisor `n − 1`) shown alongside and explained.
+- **Coefficient interquartile relatif:** `(Q_3 − Q_1)/M_e`.
+- **Skewness and kurtosis:** v1's formulas. On `forme`: moments and standard deviation with divisor `n`, kurtosis with `− 3`. On `normalite` (Jarque-Bera): centred moments with divisor `n` over powers of the corrected variance, `JB = \frac{n-k}{6}\left(S^2 + \frac{(K-3)^2}{4}\right)`. Interpretation thresholds from the course: ±0,5 and ±1 for skewness, ±2 for kurtosis.
+- **Outliers:** outside `[Q_1 − 1{,}5\,IQR ; Q_3 + 1{,}5\,IQR]`.
+- **Correlation and regression:** `C_{xy} = \overline{xy} − \bar x\bar y`, `R = C_{xy}/(σ_xσ_y)` with divisor `n`, `y = ax + b`, `a = C_{xy}/σ_x^2`, `b = \bar y − a\bar x`.
+
+### 11.5 Probability and inference
+- **Notation:** `N(m, σ²)` (second parameter the variance), `E(λ)` for the exponential law, `B(n, p)`, `P(λ)`.
+- **Tests** follow the course's déroulement (hypothèses, risque, statistique et loi sous `H_0`, décision, conclusion en contexte) and show both decision styles: critical value and p-value.
+- **Quantile notation and tables** as in the course: `t_β` (two-sided normal by confidence level), `t_α` (two-sided by risk), `t_{α,k}` (upper-tail khi-deux). Embedded tables use these conventions.
+- **Estimation:** normal-approximation intervals with `V_x` as in the slides for large `n`; Student and khi-deux intervals with the corrected variance. The explanation states which is used and why. Thresholds: `n > 30`; `n_1 + n_2 ≥ 50`.
+- **Khi-deux tests:** expected counts must be at least 5; otherwise the trace merges classes and says so.
+- Content beyond the course is kept and labelled: Lilliefors, khi-deux d'homogénéité, loi géométrique, arrangements, intervals for the median, skewness and kurtosis, Gauss-Jordan, intégrales, croissances comparées.
+
+### 11.6 Second year (for later pages)
+- Lagrangian `L = f + λ(g − c)` by default, with a callout that the minus convention works the same.
+- Other conventions are fixed when those pages are specified.
+
+## 12. Page specifications
+
+Each entry: what the student gives, what the page explains, its practice checkpoints, and v1 defects to fix. Inputs accept exact rationals and, where meaningful, symbols. Sizes are limits, not targets: 3×3 and 4×4 must feel instant.
+
+### 12.1 Algèbre linéaire
+
+- **`calcul-matriciel`** — Two matrices (up to 6×6) and a scalar. Operations: sum, difference, scalar multiple, product, transpose, power. Explains size conditions (and why an operation is impossible), and the product cell by cell with the row and column highlighted. Checkpoints: is the operation possible and what size is the result; the result. v1 gave results only.
+- **`pivot-gauss`** — The template page. System `n × p` (up to 6×7), method Gauss or Gauss-Jordan †. Step kinds: `pivot_choice`, `row_swap`, `elimination`, `column_skip`, `normalization` (Gauss-Jordan), `classification` (inconnues principales et secondaires, number of pivots), `compatibility`, `back_substitution`, conclusion. Checkpoints: the échelonné form; principal and secondary unknowns; the solution set. v1 defects: silent column skip, swap justification reading the pivot after the swap, `abs()` on symbolic entries.
+- **`determinant`** — Square matrix up to 5×5. Methods of §11.2 with every minor expandable. Checkpoints: which line to expand along; the cofactors; the value. v1 printed sub-determinants as bare numbers.
+- **`inverse`** — Square matrix up to 4×4. Methods: comatrice; system with literal second member; Gauss-Jordan †. Shows the check `A A^{-1} = I`. Checkpoints: determinant and invertibility; comatrix; inverse.
+- **`cramer`** — Square system up to 4×4. Checkpoints: `D` and whether the system is de Cramer; each `D_i`; the solution.
+- **`sous-espaces`** — A subset of `ℝ^n` (`n ≤ 4`) given by one to three equations in the coordinates. Tasks: is it a sous-espace vectoriel (three conditions, or a counter-example); basis and dimension. Checkpoints: each condition; a basis; the dimension. v1 declared any set containing the zero vector a sub-space.
+- **`familles-vecteurs`** — Up to five vectors of `ℝ^n` (`n ≤ 5`). Tasks: libre or liée (with the dependency relation), génératrice, base, rang, is a given vector a combination of the family. The underlying system is solved with the Gauss trace as children. Checkpoints: the system; its solutions; the conclusion.
+- **`applications-lineaires`** ◆ — A linear map by its matrix. Tasks: image of a vector, noyau and image with bases, rang and théorème du rang, injective / surjective / bijective, change of basis (`P`, `P^{-1}AP`). Checkpoints: a basis of the kernel; the rank; the conclusion.
+- **`diagonalisation`** — Square matrix 2×2 to 4×4. Characteristic polynomial, eigenvalues with multiplicities, each eigenspace in the course's layout, diagonalisability, `D`, `P`, `P^{-1}`, `A^n`. A button sends the matrix to `transformations`. Checkpoints: `P_A(λ)` factorised; eigenvalues; a basis of each eigenspace; diagonalisable or not; `D` and `P`.
+- **`transformations`** — `visual`. Switch 2D / 3D. A matrix transforms the unit square or cube and the grid, animated; eigenvectors overlay; determinant shown as area or volume factor; in 3D, a mode for linear combinations of vectors.
+
+### 12.2 Analyse
+
+- **`traceur`** — `visual`. Several functions, pan and zoom, window settings, readout of roots, extrema and intersections.
+- **`derivation`** — A function of `x`. Derivative by the rules (§11.3), simplified in developed and factorised forms; nombre dérivé from the definition for simple functions; tangent at a point with a plot and a slider. Checkpoints: the structure and rule; `u'` and `v'`; `f'(x)`; the tangent.
+- **`etude-fonction`** — Domain, `f'`, sign, tableau de variations with limits at the bounds, extrema (local or global), plot. Checkpoints: zeros of `f'`; the sign table; the extrema and their nature.
+- **`convexite`** — `f''`, its sign, convex and concave intervals, points d'inflexion, plot.
+- **`limites`** — Function, point (finite, `±∞`, left or right). Names the indeterminate form, applies the taught technique step by step, concludes on asymptotes. Checkpoints: the form; the technique; the limit. v1 gave only the result.
+- **`continuite`** — Piecewise functions (two or three pieces): continuity at a junction, the constant that makes a function continuous, repairable discontinuity; domain of continuity of an expression; théorème des valeurs intermédiaires on an interval. Checkpoints: left and right limits; the conclusion.
+- **`integrales`** † — Primitive by recognised forms and by parts, definite integral with the bracket notation, area plot, valeur moyenne. Checkpoints: the form; a primitive; the value. v1's plot window was fixed and often missed the function.
+- **`descente-gradient`** — Modes: descente de gradient in one variable (table, plot of the iterates, comparison with the analytic minimum, effect of the step), Newton (iterates and tangents), one or more descent steps in two variables for a cost function. Checkpoints: the update formula; `x_1`, `x_2`; the comment on convergence.
+- **`plusieurs-variables`** — `f(x, y)` or `f(x, y, z)`. Domain, partial derivatives, gradient at a point, level curve through a point, tangent plane and linear approximation; surface and contour plots. Checkpoints: each partial derivative; the gradient at the point; the tangent plane.
+- **`points-critiques`** — First-order system and its solutions, Hessian, nature of each critical point (§11.3), value and whether the extremum is global for a quadratic; convexity through the eigenvalues; extrema on a rectangle. Checkpoints: the critical points; the Hessian; the nature.
+
+### 12.3 Statistique descriptive
+
+All pages share one data input: raw series, value–count table, or classes with counts. Data persists across the module's pages.
+
+- **`tableaux-graphiques`** — Type of variable; table with effectifs, fréquences, fréquences cumulées, densités for unequal classes; diagramme en bâtons, histogramme, diagramme circulaire (angles), courbe des fréquences cumulées. Checkpoints: a frequency; a density; which chart suits the variable.
+- **`tendance-centrale`** — Mode or classe modale, médiane (with graphical reading for classes), moyenne (pondérée, class centres), moyenne tronquée, géométrique, harmonique.
+- **`dispersion`** — Étendue, quartiles, écart interquartile, écarts absolus, variance and écart-type (both divisors), coefficients of relative dispersion, boîte à moustaches with outliers, winsorisation.
+- **`forme`** — Skewness and kurtosis with interpretation and comparison to the normal curve.
+- **`correlation-regression`** — Paired data. Scatter plot, covariance, `R`, `R²`, significance test, regression line and forecast; exponential, power and logarithmic models by change of variable, chosen by the largest `|R|`. Checkpoints: `C_{xy}`; `R`; the line; a forecast.
+
+### 12.4 Probabilités
+
+- **`denombrement`** — Factorielle, combinaisons, arrangements †, with the expanded computation and a short guide to choosing (order, repetition).
+- **`variable-discrete`** — A law given as a table. Checks that it is a law; `E(X)`, `E(X²)`, `V(X)`, `σ`; probabilities of events; bar chart.
+- **`lois-discretes`** — Bernoulli, binomiale, Poisson, géométrique †. `P(X = k)`, `≤`, `>`, between; expectation and variance; conditions for recognising a binomial law; chart with the event highlighted.
+- **`lois-continues`** — Uniforme, exponentielle, normale. Probabilities by the distribution function; for the normal law, centring and reducing then reading the table; inverse reading (quantile); density with the area shaded.
+- **`khi2-student-fisher`** — The three laws: definition from the normal law, degrees of freedom, distribution function and quantiles with table reading in the course's conventions, density plots.
+- **`moyenne-echantillon`** — Law of the sample mean, probabilities on it through the TLC (condition `n > 30`), with an illustration of the loi des grands nombres.
+
+### 12.5 Statistique inférentielle
+
+Inputs accept raw data or summary statistics.
+
+- **`estimation`** — Point estimates; confidence intervals for a mean (normal; Student), a proportion, a variance (normal approximation; khi-deux), the parameter of a Poisson law and of an exponential law; median, skewness, kurtosis †. Checkpoints: the estimator; the quantile; the interval.
+- **`tests-conformite`** — Mean, proportion, Poisson intensity against a reference value; two-sided and one-sided. Checkpoints: hypotheses; statistic; decision.
+- **`deux-echantillons`** — Two independent means (normal; Student), paired samples, two proportions, two variances (Fisher).
+- **`normalite`** — Jarque-Bera from data or from `n`, `S`, `K`; Lilliefors † with its table.
+- **`khi2-adequation`** — Observed counts against a law: uniform, given proportions, binomial, Poisson. Merges classes when needed. v1's binomial and Poisson options were mis-specified (implicit `n`, silent renormalisation).
+- **`khi2-independance`** — Contingency table. Expected counts, distance, degrees of freedom, decision, V de Cramer. A switch gives the homogénéité † wording.
+- **`anova`** — Several groups. Decomposition of the sums of squares (SCE totale, inter, intra, with the other deck's names as aliases in the glossary), ANOVA table, `F`, `R²`, decision.
+
+## 13. Quality
+
+### 13.1 Core tests (pytest, native)
+For every solver: the trace validates against the schema; **invariants** (replaying each recorded operation reproduces the next state; the solution satisfies the original problem; values' `producedBy` links resolve); **cross-checks** against SymPy's direct result (`linsolve`, `det`, `inv`, `diff`, `limit`, `integrate`) on generated inputs with hypothesis; **golden traces** (sequence of step kinds) for a handful of original examples; every `text` key emitted exists in the French locale; `generate` outputs are solvable and `check` accepts the reference answer. Distribution functions are cross-checked against SciPy to 1e-9. When `reference/fixtures/` exists, course-derived fixtures run too.
+
+### 13.2 UI and end-to-end tests
+Vitest for the evaluator, formatting, clipboard parsing, storage. Playwright drives the packaged Electron app: each page loads an example, solves, opens the inspector on a value, answers one practice checkpoint; screenshots in both themes; a run with every non-`app://` request blocked proves offline operation. The web build runs the same smoke tests in Chromium and WebKit.
+
+### 13.3 Lints (fail the build)
+- `lint-tokens`: no colour, size or duration literal outside `design/tokens.css`.
+- `lint-i18n`: no user-facing literal in TS/TSX or Python; every key used exists; no unused key.
+- `lint-concepts`: every concept id used by a solver has a glossary entry; every glossary entry is used or linked.
+- TypeScript strict, ESLint, ruff.
+
+## 14. Milestones
+
+Each milestone ends with: all checks green, `PROGRESS.md` updated, a commit, a push to `origin v2`.
+
+**M1 — Risk spike: the engine, offline, in the packaged app. Hard stop if it fails.**
+Build the thinnest vertical slice: Electron shell serving the Vite build over `app://`; Pyodide, SymPy and a minimal `szpmath_core` loaded in a worker from bundled assets; one `solve` returning a small valid trace; KaTeX rendering it with one clickable value.
+Acceptance: (a) native pytest green; (b) Playwright launches the **packaged** app with all external requests blocked, solves a 3×3 system, and finds the rendered result; (c) zero external requests attempted; (d) measured on this machine: engine ready ≤ 10 s cold (target 6), warm 3×3 solve ≤ 500 ms, numbers recorded in `PROGRESS.md`; (e) the web build passes the same test in Chromium and WebKit from a local static server; (f) installer size recorded.
+**Hard stop:** if the engine cannot load offline in the packaged app, or is not ready within 20 s, or fails in WebKit for a reason not fixable within the milestone, stop and report with measurements and alternatives (native Python sidecar is the fallback to evaluate). Do not build on a broken foundation.
+
+**M2 — Shell and design system. Planned stop for approval.**
+Tokens, themes, the full shared component library (§9.6), sidebar, top bar, routing over the registry, home (static content), search over the registry, favourites and recents, settings, keyboard shortcuts, engine-loading states, the logo and icons, the gallery route showing the tokens and every component.
+Acceptance: all lints green; Playwright screenshots of the gallery and the shell in both themes at 1920×1080 and 1280×680 saved in `docs/gallery/`; contrast script green; shortcuts tested.
+**Then stop and wait for the author's approval of the visual design. Show the tokens and every component, both themes, with the screenshots. Build no page before approval. This is the only planned stop.**
+
+**M3 — `pivot-gauss`, completely finished, as the template.**
+Trace model and schema, Gauss solver with every step kind, explanation renderer, both displays, inspector with navigation stack, practice mode with decomposition and alternative-answer handling, generator, glossary entries, formula sheet mechanism, history, typed copy and paste, export, statistics recording.
+Acceptance: §13 complete for the page; original test systems covering unique solution, one and two free unknowns, incompatible, column skip, symbolic entry, each branch of the pivot rule; practice accepts a valid non-reference row operation and continues from the student's matrix; export produces a full-derivation PDF and PNG; a written "how to add a page" checklist in `CLAUDE.md` refined from the experience.
+
+**M4 — Algèbre A:** `calcul-matriciel`, `determinant`, `inverse`, `cramer`.
+**M5 — Algèbre B:** `sous-espaces`, `familles-vecteurs`, `applications-lineaires`, `diagonalisation`, `transformations`.
+**M6 — Analyse A:** `traceur`, `derivation`, `etude-fonction`, `convexite`, `integrales`.
+**M7 — Analyse B:** `limites`, `continuite`, `descente-gradient`, `plusieurs-variables`, `points-critiques`.
+**M8 — Statistique descriptive:** its five pages and the shared data input.
+**M9 — Probabilités:** its six pages and the distribution functions.
+**M10 — Statistique inférentielle:** its seven pages.
+Acceptance for each of M4–M10: every page meets the page contract (§7) and §13; screenshots of each page in both themes in `docs/pages/`; no shared component was forked; `PROGRESS.md` lists any deviation from the digests.
+
+**M11 — Finish.**
+Home with live data, Glossaire page, Statistiques page, complete search index, update notice, Windows installer, GitHub Actions workflow building and smoke-testing the macOS and Windows packages, both READMEs rewritten with new screenshots and install notes (including the unsigned-app steps on Windows and macOS), `LICENSE`, version 2.0.0.
+Acceptance: full end-to-end suite green on the packaged Windows app, offline; CI green on macOS; web build green in Chromium and WebKit; a final pass over every page at 1280×680.
+
+## 15. Build process
+
+- **Resumability.** `PROGRESS.md` at the root records: current milestone and next action, a status table of the 38 pages, measurements, open problems, deviations and decisions. It is updated at every commit. A session always starts by reading `CLAUDE.md` and `PROGRESS.md`, then only the sections of this spec it needs.
+- **Models and effort.** Never above Fable 5.2 at high effort. The main session does the architecture, the shell, the Gauss template and all reviews. Pages of M4–M10 may be built by subagents on a cheaper model, one batch at a time, each given: the page contract, the template page as the example, the page's entry in §12, the relevant §11 conventions, and the digest sections named in §2.2. Every subagent result is reviewed and its tests run before it is committed.
+- **Token economy.** Read digest sections, never whole digests; never re-read `reference/courses/` unless a digest is missing something; prefer text assertions to screenshots, and view screenshots only when a visual judgment is needed; do not re-read files just written.
+- **Git.** Work on `v2`. Commit at each milestone and at stable points inside one; push at each milestone. Never commit `reference/courses/`, `reference/digests/` or `reference/fixtures/`.
+- **Installing tools.** npm packages may be installed freely. Ask the author once before installing any toolchain beyond Node and uv-managed Python.
+
+## 16. v1 defects that must not come back
+
+- Computation and narration in one pass, with HTML strings (192 of them) and inline colours (190 stylesheet calls).
+- Five copies of the matrix input and four of the matrix renderer.
+- Silent column skip; swap justification read after the swap; `abs()` on symbolic entries.
+- Sub-determinants shown as bare numbers.
+- The sub-space check asserting stability without verifying it.
+- Explanations that give only a result (limits, matrix calculator).
+- Mis-specified laws in the khi-deux d'adéquation page.
+- A misspelled package name (`statisitcs`) propagated through imports.
+
+## 17. Departures from the earlier spec
+
+Kept: the trace model, tokenised narration, recursive provenance, the floating inspector, adaptive practice with validity-plus-conformity marking, the glossary, input history, export, internationalisation rules, Pyodide.
+Changed: scope (38 pages, not one); TypeScript instead of JavaScript; Electron instead of Tauri; no SciPy; a pill bar of pages and no module submenu; one hue per module instead of no accent colours; systems switchable between augmented matrix and brace form; free unknowns keep their names; the Gauss pivot rule of §11.1; practice mode with a problem generator on every solver page.

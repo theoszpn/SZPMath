@@ -24,3 +24,14 @@ Thumbs.db
 
 # --- COURSE MATERIAL (teachers' documents: never commit, repo is public) ---
 reference/courses/
+
+# --- COURSE DIGESTS (derived from course material and real tests: keep local) ---
+reference/digests/
+
+# --- COURSE-DERIVED TEST FIXTURES (local only) ---
+reference/fixtures/
+
+# --- NODE / BUILD ---
+node_modules/
+release/
+.vite/
