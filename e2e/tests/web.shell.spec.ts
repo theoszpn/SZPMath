@@ -130,3 +130,17 @@ test("text colours meet WCAG AA contrast in both themes and every module", async
   });
   expect(failures).toEqual([]);
 });
+
+test("the size of a matrix is set from the grid or by typing", async ({ page }) => {
+  await page.goto(`${ORIGIN}/#/galerie`);
+  const system = page.getByRole("grid", { name: "Système" });
+  await expect(system.locator("input")).toHaveCount(12);
+  await page.getByRole("button", { name: "Taille de la matrice" }).first().click();
+  await page.getByRole("button", { name: "2 × 4", exact: true }).click();
+  await expect(system.locator("input")).toHaveCount(10);
+  await page.getByRole("button", { name: "Taille de la matrice" }).first().click();
+  await page.getByRole("dialog", { name: "Taille de la matrice" }).getByRole("textbox", { name: "Lignes", exact: true }).fill("5");
+  await expect(system.locator("input")).toHaveCount(25);
+  // The right-hand side column is kept when the size changes.
+  await expect(system.locator('[data-cell="0,4"]')).toHaveValue("3");
+});

@@ -1,8 +1,9 @@
 // The one matrix input (also used for vectors and contingency tables).
-import { Minus, Plus } from "lucide-react";
-import { useRef, type ClipboardEvent, type KeyboardEvent } from "react";
+import { Grid2x2 } from "lucide-react";
+import { useEffect, useRef, useState, type ClipboardEvent, type KeyboardEvent } from "react";
 import { t } from "../../i18n";
-import { IconButton } from "../Button";
+import { cx } from "../cx";
+import { Popover } from "../Surface";
 import { InlineMath } from "./tex";
 import styles from "./Inputs.module.css";
 
@@ -39,6 +40,81 @@ export interface MatrixInputProps {
   /** "row,col" keys of entries the engine refused. */
   invalid?: Set<string>;
   label: string;
+}
+
+/** A small field for one dimension: type a number, or use the arrow keys. */
+function SizeField(props: { label: string; value: number; limits: [number, number]; onChange: (value: number) => void }) {
+  const [text, setText] = useState(String(props.value));
+  useEffect(() => setText(String(props.value)), [props.value]);
+  const apply = (raw: string) => {
+    const parsed = Number.parseInt(raw, 10);
+    if (Number.isNaN(parsed)) return;
+    const next = Math.min(props.limits[1], Math.max(props.limits[0], parsed));
+    if (next !== props.value) props.onChange(next);
+  };
+  return (
+    <label className={styles.sizeField}>
+      {props.label}
+      <input
+        value={text}
+        inputMode="numeric"
+        aria-label={props.label}
+        onFocus={(event) => event.currentTarget.select()}
+        onChange={(event) => { setText(event.target.value); apply(event.target.value); }}
+        onBlur={() => setText(String(props.value))}
+        onKeyDown={(event) => {
+          const step = event.key === "ArrowUp" ? 1 : event.key === "ArrowDown" ? -1 : 0;
+          if (step) { event.preventDefault(); apply(String(props.value + step)); }
+        }}
+      />
+    </label>
+  );
+}
+
+/** The size of a matrix: a small button showing it, opening a grid to click and fields to type. */
+function SizePicker(props: { rows: number; cols: number; rowLimits: [number, number]; colLimits?: [number, number] | undefined; onChange: (rows: number, cols: number) => void }) {
+  const [open, setOpen] = useState(false);
+  const [hover, setHover] = useState<[number, number]>();
+  const anchor = useRef<HTMLButtonElement>(null);
+  const maxRows = props.rowLimits[1];
+  const maxCols = props.colLimits?.[1] ?? 1;
+  const [shownRows, shownCols] = hover ?? [props.rows, props.cols];
+  const text = props.colLimits ? t("ui.matrix.size", { rows: props.rows, cols: props.cols }) : String(props.rows);
+  return (
+    <>
+      <button ref={anchor} type="button" className={cx(styles.sizeButton, open && styles.sizeButtonOpen)} aria-label={t("ui.matrix.resize")} title={t("ui.matrix.resize")} onClick={() => setOpen(!open)}>
+        <Grid2x2 aria-hidden />
+        {text}
+      </button>
+      <Popover open={open} onClose={() => setOpen(false)} anchor={anchor.current} label={t("ui.matrix.resize")}>
+        <div className={styles.sizePopover}>
+          <div className={styles.sizeGrid} style={{ gridTemplateColumns: `repeat(${maxCols}, var(--space-4))` }} onMouseLeave={() => setHover(undefined)}>
+            {Array.from({ length: maxRows * maxCols }, (_, i) => {
+              const r = Math.floor(i / maxCols) + 1;
+              const c = (i % maxCols) + 1;
+              const allowed = r >= props.rowLimits[0] && c >= (props.colLimits?.[0] ?? 1);
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  className={styles.sizeCell}
+                  data-on={(r <= shownRows && c <= shownCols) || undefined}
+                  disabled={!allowed}
+                  aria-label={t("ui.matrix.size", { rows: r, cols: c })}
+                  onMouseEnter={() => setHover([r, c])}
+                  onClick={() => { props.onChange(r, c); setOpen(false); }}
+                />
+              );
+            })}
+          </div>
+          <div className={styles.sizeFields}>
+            <SizeField label={t("ui.matrix.rows")} value={props.rows} limits={props.rowLimits} onChange={(next) => props.onChange(next, props.cols)} />
+            {props.colLimits && <SizeField label={t("ui.matrix.cols")} value={props.cols} limits={props.colLimits} onChange={(next) => props.onChange(props.rows, next)} />}
+          </div>
+        </div>
+      </Popover>
+    </>
+  );
 }
 
 function resize(value: string[][], rows: number, cols: number): string[][] {
@@ -122,20 +198,22 @@ export function MatrixInput({ value, onChange, augmented = 0, colHeads, resizabl
       </div>
       </div>
       {resizable && (
-        <div className={styles.sizeControls}>
-          <span className={styles.sizeGroup}>
-            {t("ui.matrix.rows")}
-            <IconButton size="s" label={t("ui.matrix.removeRow")} disabled={rows <= minRows} onClick={() => onChange(resize(value, rows - 1, cols))}><Minus /></IconButton>
-            <span className={styles.sizeCount}>{rows}</span>
-            <IconButton size="s" label={t("ui.matrix.addRow")} disabled={rows >= maxRows} onClick={() => onChange(resize(value, rows + 1, cols))}><Plus /></IconButton>
-          </span>
-          {!fixedCols && <span className={styles.sizeGroup}>
-            {t("ui.matrix.cols")}
-            <IconButton size="s" label={t("ui.matrix.removeCol")} disabled={cols <= minCols + augmented} onClick={() => onChange(value.map((row) => row.filter((_, c) => c !== cols - augmented - 1)))}><Minus /></IconButton>
-            <span className={styles.sizeCount}>{cols - augmented}</span>
-            <IconButton size="s" label={t("ui.matrix.addCol")} disabled={cols >= maxCols} onClick={() => onChange(value.map((row) => [...row.slice(0, cols - augmented), "", ...row.slice(cols - augmented)]))}><Plus /></IconButton>
-          </span>}
-        </div>
+        <SizePicker
+          rows={rows}
+          cols={cols - augmented}
+          rowLimits={[minRows, maxRows]}
+          colLimits={fixedCols ? undefined : [minCols, maxCols - augmented]}
+          onChange={(nextRows, nextCols) => {
+            // Coefficient columns are added or removed before the right-hand sides.
+            const body = cols - augmented;
+            onChange(
+              Array.from({ length: nextRows }, (_, r) => [
+                ...Array.from({ length: nextCols }, (_, c) => (c < body ? (value[r]?.[c] ?? "") : "")),
+                ...Array.from({ length: augmented }, (_, k) => value[r]?.[body + k] ?? ""),
+              ]),
+            );
+          }}
+        />
       )}
     </div>
   );

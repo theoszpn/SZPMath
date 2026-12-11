@@ -2,10 +2,6 @@
   "ui.matrix.cell": "Ligne {{row}}, colonne {{col}}",
   "ui.matrix.rows": "Lignes",
   "ui.matrix.cols": "Colonnes",
-  "ui.matrix.addRow": "Ajouter une ligne",
-  "ui.matrix.removeRow": "Retirer une ligne",
-  "ui.matrix.addCol": "Ajouter une colonne",
-  "ui.matrix.removeCol": "Retirer une colonne",
   "ui.table.addRow": "Ajouter une ligne",
   "ui.table.removeRow": "Retirer cette ligne",
   "ui.expression.symbols": "Symboles",
@@ -28,5 +24,7 @@
   "input.error.unknown_symbol": "Un caractère de cette expression n'est pas reconnu.",
   "input.error.unknown_name": "« {{name}} » n'est pas reconnu.",
   "input.error.division_by_zero": "Division par zéro.",
-  "ui.chart.grid": "Grille"
+  "ui.chart.grid": "Grille",
+  "ui.matrix.size": "{{rows}} × {{cols}}",
+  "ui.matrix.resize": "Taille de la matrice"
 }
