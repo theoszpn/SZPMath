@@ -1,6 +1,6 @@
 {
   "name": "@szpmath/desktop",
-  "version": "2.0.0-dev",
+  "version": "2.0.0-beta.1",
   "private": true,
   "description": "SZPMath desktop shell",
   "author": "Théo Szappanyos",
@@ -50,7 +50,8 @@
             "x64"
           ]
         }
-      ]
+      ],
+      "artifactName": "SZPMath-${version}-windows-x64.${ext}"
     },
     "nsis": {
       "oneClick": true,
@@ -61,12 +62,13 @@
         {
           "target": "dmg",
           "arch": [
-            "arm64",
-            "x64"
+            "arm64"
           ]
         }
       ],
-      "category": "public.app-category.education"
+      "category": "public.app-category.education",
+      "artifactName": "SZPMath-${version}-mac-arm64.${ext}",
+      "identity": "-"
     },
     "electronLanguages": [
       "fr",

@@ -1,0 +1,61 @@
+name: Release
+
+# Pushing a tag `v2…` builds the Windows installer and the macOS disk image and publishes
+# them as a GitHub release. A tag with a suffix (`v2.0.0-beta.1`) is published as a pre-release.
+# The notes are read from docs/releases/<tag>.md.
+on:
+  push:
+    tags: ["v2*"]
+
+jobs:
+  build:
+    strategy:
+      fail-fast: true
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: astral-sh/setup-uv@v6
+      - run: npm ci
+      - run: npm run setup
+      - run: npm run build
+      - run: npm run dist -w desktop -- --publish never
+      # The packaged app must start, load the engine offline and solve a page.
+      - run: npx playwright install chromium
+        working-directory: e2e
+      - run: npm run e2e:desktop
+      - if: runner.os == 'macOS'
+        run: codesign --verify --deep --strict --verbose=2 desktop/release/mac-arm64/SZPMath.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-${{ matrix.os }}
+          if-no-files-found: error
+          path: |
+            desktop/release/SZPMath-*.exe
+            desktop/release/SZPMath-*.dmg
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: installer-*
+          merge-multiple: true
+          path: installers
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: SZPMath ${{ github.ref_name }}
+          body_path: docs/releases/${{ github.ref_name }}.md
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          fail_on_unmatched_files: true
+          files: |
+            installers/SZPMath-*.exe
+            installers/SZPMath-*.dmg
