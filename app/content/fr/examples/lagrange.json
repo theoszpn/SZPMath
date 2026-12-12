@@ -1,0 +1,22 @@
+[
+  {
+    "id": "squares",
+    "name": "Somme de carrés sous une contrainte linéaire",
+    "input": { "f": "x^2 + y^2", "constraint": "3x + 4y = 25", "convention": "plus", "positive": false }
+  },
+  {
+    "id": "budget",
+    "name": "Produit maximal avec un budget",
+    "input": { "f": "x*y", "constraint": "2x + 5y = 40", "convention": "plus", "positive": true }
+  },
+  {
+    "id": "box",
+    "name": "Boîte sans couvercle de volume imposé",
+    "input": { "f": "x*y + 2x*z + 2y*z", "constraint": "x*y*z = 32", "convention": "plus", "positive": true }
+  },
+  {
+    "id": "circle",
+    "name": "Deux points critiques sur un cercle",
+    "input": { "f": "3x + 4y", "constraint": "x^2 + y^2 = 25", "convention": "minus", "positive": false }
+  }
+]

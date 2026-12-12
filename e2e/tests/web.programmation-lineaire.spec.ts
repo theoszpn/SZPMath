@@ -129,8 +129,8 @@ test("a new exercise, the formula sheet, and the module in the shell", async ({ 
   await page.getByRole("button", { name: "Formulaire" }).click();
   await expect(page.getByTestId("formula-sheet")).toContainText("Méthode des sommets");
   await page.keyboard.press("Escape");
-  await page.goto(`${ORIGIN}/#/m/optimisation/lagrange`);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Multiplicateurs de Lagrange");
+  await page.goto(`${ORIGIN}/#/m/analyse/traceur`);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Traceur de courbes");
   await expect(page.getByText("Cette page est en construction")).toBeVisible();
 });
 

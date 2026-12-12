@@ -1,0 +1,40 @@
+{
+  "title": "Formulaire de la descente de gradient",
+  "sections": [
+    {
+      "title": "La règle",
+      "rows": [
+        {
+          "label": "[[Gradient|gradient]]",
+          "formula": "\\nabla f(x, y) = \\left(\\dfrac{\\partial f}{\\partial x} \\,;\\, \\dfrac{\\partial f}{\\partial y}\\right)"
+        },
+        {
+          "label": "Une [[itération|iteration-descente]]",
+          "formula": "(x_{k+1} \\,;\\, y_{k+1}) = (x_k \\,;\\, y_k) - \\eta\\, \\nabla f(x_k, y_k)"
+        },
+        {
+          "label": "Coordonnée par coordonnée",
+          "formula": "x_{k+1} = x_k - \\eta\\, \\dfrac{\\partial f}{\\partial x}(x_k, y_k) \\qquad y_{k+1} = y_k - \\eta\\, \\dfrac{\\partial f}{\\partial y}(x_k, y_k)"
+        }
+      ],
+      "note": "Le nombre $\\eta > 0$ est le [[pas|pas-descente]]."
+    },
+    {
+      "title": "Méthode",
+      "rows": [
+        { "label": "1. Dériver", "text": "Calculer les deux dérivées partielles" },
+        { "label": "2. Évaluer", "text": "Remplacer par les coordonnées du point courant" },
+        { "label": "3. Avancer", "text": "Retrancher au point le pas multiplié par le gradient" },
+        { "label": "4. Vérifier", "text": "Comparer la valeur de la fonction avant et après" }
+      ]
+    },
+    {
+      "title": "Lire le résultat",
+      "rows": [
+        { "label": "La fonction diminue", "text": "Le déplacement est bon ; on peut recommencer depuis le nouveau point" },
+        { "label": "La fonction augmente", "text": "Le pas est trop grand : recommencer avec un pas plus petit" },
+        { "label": "Le gradient est nul", "text": "Le point ne bouge plus : c'est un point critique" }
+      ]
+    }
+  ]
+}

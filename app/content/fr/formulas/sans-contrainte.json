@@ -1,0 +1,33 @@
+{
+  "title": "Formulaire d'optimisation sans contrainte",
+  "sections": [
+    {
+      "title": "Deux variables : la méthode",
+      "rows": [
+        { "label": "1. [[Gradient|gradient]]", "formula": "\\nabla f(x, y) = \\left(\\dfrac{\\partial f}{\\partial x} \\,;\\, \\dfrac{\\partial f}{\\partial y}\\right)" },
+        { "label": "2. [[Points critiques|point-critique]]", "formula": "\\begin{cases} \\dfrac{\\partial f}{\\partial x} = 0 \\\\ \\dfrac{\\partial f}{\\partial y} = 0 \\end{cases}" },
+        { "label": "3. [[Matrice hessienne|matrice-hessienne]]", "formula": "H = \\begin{pmatrix} r & s \\\\ s & t \\end{pmatrix}" },
+        { "label": "4. En chaque point", "formula": "\\det(H) = rt - s^2, \\qquad \\mathrm{Tr}(H) = r + t" }
+      ]
+    },
+    {
+      "title": "Nature d'un point critique",
+      "rows": [
+        { "label": "[[Minimum local|extremum-local]]", "formula": "\\det(H) > 0 \\ \\text{et} \\ \\mathrm{Tr}(H) > 0" },
+        { "label": "Maximum local", "formula": "\\det(H) > 0 \\ \\text{et} \\ \\mathrm{Tr}(H) < 0" },
+        { "label": "[[Point selle|point-selle]]", "formula": "\\det(H) < 0" },
+        { "label": "Pas de conclusion", "formula": "\\det(H) = 0" }
+      ],
+      "note": "Le déterminant dit s'il y a un extremum, la trace dit lequel."
+    },
+    {
+      "title": "Une variable",
+      "rows": [
+        { "label": "Points critiques", "formula": "f'(x) = 0" },
+        { "label": "Minimum local", "formula": "f''(x_0) > 0" },
+        { "label": "Maximum local", "formula": "f''(x_0) < 0" },
+        { "label": "Si $f''(x_0) = 0$", "text": "Étudier le signe de $f'$ de chaque côté : il n'y a un extremum que si ce signe change" }
+      ]
+    }
+  ]
+}

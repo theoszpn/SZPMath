@@ -1,0 +1,18 @@
+{
+  "modelisation": {
+    "term": "Modélisation",
+    "module": "optimisation",
+    "short": "La traduction d'un problème écrit avec des mots en variables, objectif et contraintes.",
+    "detail": "Modéliser, c'est passer d'une situation concrète à un énoncé mathématique que l'on sait résoudre.\n\nOn procède en trois temps : choisir les [[variables de décision|variables-de-decision]] et dire ce qu'elles comptent, écrire la [[fonction objectif|fonction-objectif]], puis traduire chaque limite en une [[contrainte|contrainte]], sans oublier les [[contraintes de signe|contraintes-de-signe]].",
+    "example": "Un atelier gagne $4$ € par bol et $6$ € par vase, avec $12$ kg d'argile ; un bol en prend $1$ kg et un vase $2$ kg. Avec $x_1$ bols et $x_2$ vases, on maximise $z = 4x_1 + 6x_2$ sous $x_1 + 2x_2 \\le 12$, $x_1 \\ge 0$, $x_2 \\ge 0$.",
+    "related": ["variables-de-decision", "fonction-objectif", "contrainte", "programme-lineaire"]
+  },
+  "marge-unitaire": {
+    "term": "Marge unitaire",
+    "module": "optimisation",
+    "short": "Ce que rapporte une unité vendue une fois ses coûts retirés.",
+    "detail": "La marge unitaire est le prix de vente d'une unité moins les coûts qu'elle entraîne, comme les matières et l'emballage.\n\nQuand on veut le plus grand bénéfice, ce sont les marges, et non les prix de vente, qui sont les coefficients de la [[fonction objectif|fonction-objectif]].",
+    "example": "Un bol vendu $11$ € demande $3$ € de matières et $1$ € d'emballage : sa marge est $11 - 3 - 1 = 7$ €.",
+    "related": ["fonction-objectif", "modelisation"]
+  }
+}

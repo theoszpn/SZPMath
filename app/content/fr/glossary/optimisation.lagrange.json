@@ -1,0 +1,26 @@
+{
+  "lagrangien": {
+    "term": "Lagrangien",
+    "module": "optimisation",
+    "short": "La fonction qui réunit ce qu'on optimise et la contrainte, à l'aide d'un multiplicateur λ.",
+    "detail": "Pour optimiser $f(x, y)$ sous la [[contrainte|contrainte]] $g(x, y) = c$, on pose $\\mathcal{L}(x, y, \\lambda) = f(x, y) + \\lambda\\,(g(x, y) - c)$. Certains cours écrivent $\\mathcal{L} = f - \\lambda\\,(g - c)$ : le point trouvé est le même et $\\lambda$ change de signe.\n\nAux points cherchés, toutes les dérivées partielles du lagrangien sont nulles, y compris celle par rapport à $\\lambda$, qui redonne la contrainte. Cela suppose que le [[gradient|gradient]] de $g$ n'y soit pas nul.",
+    "example": "Pour $f = x^2 + y^2$ sous $x + y = 2$ : $\\mathcal{L} = x^2 + y^2 + \\lambda\\,(x + y - 2)$. Les équations $2x + \\lambda = 0$, $2y + \\lambda = 0$ et $x + y = 2$ donnent $(1 \\,;\\, 1)$ et $\\lambda = -2$.",
+    "related": ["multiplicateur-de-lagrange", "hessienne-bordee", "gradient"]
+  },
+  "multiplicateur-de-lagrange": {
+    "term": "Multiplicateur de Lagrange",
+    "module": "optimisation",
+    "short": "Le nombre λ du lagrangien : il mesure la sensibilité de la valeur optimale à la contrainte.",
+    "detail": "Au point optimal, $\\lambda$ dit de combien change la valeur optimale quand la constante $c$ de la [[contrainte|contrainte]] augmente d'une unité. La valeur absolue $|\\lambda|$ est la taille de cette variation ; le signe de $\\lambda$ dépend de la convention choisie pour le [[lagrangien|lagrangien]].\n\nC'est une approximation pour une unité entière : la variation exacte s'obtient en résolvant à nouveau le problème avec $c + 1$.",
+    "example": "Le minimum de $x^2 + y^2$ sous $x + y = 2$ vaut $2$, avec $|\\lambda| = 2$. Avec $x + y = 3$, il vaut $4{,}5$ : il augmente de $2{,}5$, proche de $2$.",
+    "related": ["lagrangien"]
+  },
+  "hessienne-bordee": {
+    "term": "Hessienne bordée",
+    "module": "optimisation",
+    "short": "Une matrice qui permet de dire si un point critique sous contrainte est un maximum ou un minimum.",
+    "detail": "Avec deux variables et une [[contrainte|contrainte]], on borde la matrice des dérivées secondes du [[lagrangien|lagrangien]] par les dérivées de $g$ : $H = \\begin{pmatrix} 0 & a & b \\\\ a & r & s \\\\ b & s & t \\end{pmatrix}$.\n\nAu point critique, $\\det(H) > 0$ signale un maximum, $\\det(H) < 0$ un minimum ; $\\det(H) = 0$ ne permet pas de conclure. Cette règle est l'inverse de celle sans contrainte.",
+    "example": "Pour $f = x^2 + y^2$ sous $x + y = 2$, $H = \\begin{pmatrix} 0 & 1 & 1 \\\\ 1 & 2 & 0 \\\\ 1 & 0 & 2 \\end{pmatrix}$ et $\\det(H) = -4 < 0$ : c'est un minimum.",
+    "related": ["lagrangien", "matrice-hessienne", "determinant"]
+  }
+}

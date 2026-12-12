@@ -43,7 +43,7 @@ def gradient(step: Step, f: Expr, variables: tuple[Symbol, ...], name: str = "f"
     args = arguments(variables)
     exprs, ids = [], []
     for v in variables:
-        d = expand(diff(f, v))
+        d = expand(diff(f, v), power_exp=False)
         value = step.value(d, "partial", derivation=rf"{partial_latex(name, v)}{args} = {to_latex(d)}")
         step.add(math(rf"{partial_latex(name, v)}{args} = {step.trace.ref(value)}", [value]))
         exprs.append(d)
@@ -66,7 +66,7 @@ def hessian(step: Step, f: Expr, variables: tuple[Symbol, ...], name: str = "f")
     step.add(paragraph("deriv.hessian", name=tex(name)))
     args = arguments(variables)
     n = len(variables)
-    rows = [[expand(diff(f, variables[i], variables[j])) for j in range(n)] for i in range(n)]
+    rows = [[expand(diff(f, variables[i], variables[j]), power_exp=False) for j in range(n)] for i in range(n)]
     derivations = [[rf"{partial_latex(name, variables[i], variables[j])}{args} = {to_latex(rows[i][j])}" for j in range(n)] for i in range(n)]
     grid = Grid.produced(step, rows, "second_partial", derivations)
     for i in range(n):

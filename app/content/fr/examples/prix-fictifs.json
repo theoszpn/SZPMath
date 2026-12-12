@@ -1,0 +1,32 @@
+[
+  {
+    "id": "one-more",
+    "name": "Une unité de plus sur une ressource saturée",
+    "input": { "task": "resolve", "sense": "max", "objective": "5x + 4y", "constraints": ["3x + y <= 18", "x + 2y <= 16"], "nonneg": true, "constraint": 2, "change": "1" }
+  },
+  {
+    "id": "unused",
+    "name": "Contrainte non saturée : prix fictif nul",
+    "input": { "task": "resolve", "sense": "max", "objective": "3x + 2y", "constraints": ["x + y <= 8", "x <= 5", "y <= 6"], "nonneg": true, "constraint": 3, "change": "2" }
+  },
+  {
+    "id": "far",
+    "name": "Grande variation : l'optimum change de contraintes",
+    "input": { "task": "resolve", "sense": "max", "objective": "5x + 4y", "constraints": ["3x + y <= 18", "x + 2y <= 16"], "nonneg": true, "constraint": 2, "change": "30" }
+  },
+  {
+    "id": "need",
+    "name": "Coût minimal : un besoin qui augmente",
+    "input": { "task": "resolve", "sense": "min", "objective": "4x1 + 3x2", "constraints": ["2x1 + x2 >= 10", "x1 + 3x2 >= 15"], "nonneg": true, "constraint": 1, "change": "1" }
+  },
+  {
+    "id": "ratios",
+    "name": "Une contrainte, trois variables",
+    "input": { "task": "ratios", "sense": "max", "objective": "9x1 + 8x2 + 5x3", "constraints": ["3x1 + 2x2 + x3 <= 30"], "nonneg": true, "constraint": 1, "change": "1" }
+  },
+  {
+    "id": "ratios-min",
+    "name": "Coût par unité de besoin",
+    "input": { "task": "ratios", "sense": "min", "objective": "6x + 5y", "constraints": ["2x + y >= 12"], "nonneg": true, "constraint": 1, "change": "1" }
+  }
+]

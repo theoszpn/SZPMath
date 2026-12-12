@@ -1,0 +1,18 @@
+{
+  "prix-fictif": {
+    "term": "Prix fictif",
+    "module": "optimisation",
+    "short": "Ce que change la valeur optimale, par unité, quand le second membre d'une contrainte augmente.",
+    "detail": "Le prix fictif d'une [[contrainte|contrainte]] mesure ce que vaut une unité de plus de la ressource qu'elle limite. On le calcule en résolvant à nouveau le programme avec le second membre augmenté, puis en faisant la différence des deux valeurs optimales, rapportée à la variation.\n\nUne contrainte qui n'est pas [[saturée|contrainte-saturee]] a un prix fictif nul. Le prix fictif n'est valable que pour de petites variations : si la variation est grande, l'optimum peut passer sur d'autres contraintes. On l'appelle aussi valeur duale.",
+    "example": "Si une heure de travail de plus fait passer le maximum de $44$ à $45{,}4$ milliers d'euros, le prix fictif d'une heure vaut $1{,}4$ millier d'euros.",
+    "related": ["contrainte", "contrainte-saturee", "methode-des-sommets"]
+  },
+  "rapport-par-unite": {
+    "term": "Rapport par unité de ressource",
+    "module": "optimisation",
+    "short": "Le gain (ou le coût) d'une variable divisé par la quantité de ressource qu'elle consomme.",
+    "detail": "Quand un [[programme linéaire|programme-lineaire]] n'a qu'une [[contrainte|contrainte]] de ressource, on compare les rapports $c_i / a_i$ des variables. Pour un maximum, toute la ressource va à la variable au plus grand rapport ; pour un minimum avec un besoin à couvrir, on choisit le plus petit coût par unité. Des rapports égaux donnent plusieurs solutions optimales.",
+    "example": "Pour $\\max\\ 6x + 5y$ sous $2x + y \\le 10$, les rapports valent $3$ et $5$ : on prend $y = 10$ et $x = 0$, le maximum vaut $50$.",
+    "related": ["contrainte", "fonction-objectif", "prix-fictif"]
+  }
+}

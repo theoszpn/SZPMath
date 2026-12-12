@@ -1,0 +1,31 @@
+{
+  "title": "Formulaire des multiplicateurs de Lagrange",
+  "sections": [
+    {
+      "title": "La méthode",
+      "rows": [
+        { "label": "[[Lagrangien|lagrangien]]", "formula": "\\mathcal{L} = f + \\lambda\\,(g - c)" },
+        { "label": "Autre convention acceptée", "formula": "\\mathcal{L} = f - \\lambda\\,(g - c)" },
+        { "label": "Hypothèse", "formula": "\\nabla g \\ne 0" },
+        { "label": "Système", "formula": "\\dfrac{\\partial \\mathcal{L}}{\\partial x} = 0,\\quad \\dfrac{\\partial \\mathcal{L}}{\\partial y} = 0,\\quad \\dfrac{\\partial \\mathcal{L}}{\\partial \\lambda} = 0" }
+      ],
+      "note": "Les deux conventions donnent le même point ; seul le signe de λ change."
+    },
+    {
+      "title": "Résoudre",
+      "rows": [
+        { "label": "Équations du premier degré", "text": "Exprimer chaque variable en fonction de λ, puis remplacer dans la contrainte" },
+        { "label": "Sinon", "text": "Isoler λ dans deux équations, les égaler, puis utiliser la contrainte" },
+        { "label": "Plusieurs points", "text": "Comparer les valeurs de la fonction" }
+      ]
+    },
+    {
+      "title": "Sens de λ et nature du point",
+      "rows": [
+        { "label": "[[Multiplicateur|multiplicateur-de-lagrange]]", "text": "La valeur optimale change d'environ la valeur absolue de λ quand c augmente d'une unité" },
+        { "label": "[[Hessienne bordée|hessienne-bordee]]", "formula": "H = \\begin{pmatrix} 0 & g'_x & g'_y \\\\ g'_x & \\mathcal{L}''_{xx} & \\mathcal{L}''_{xy} \\\\ g'_y & \\mathcal{L}''_{xy} & \\mathcal{L}''_{yy} \\end{pmatrix}" },
+        { "label": "Règle", "formula": "\\det H > 0 : \\text{maximum} \\qquad \\det H < 0 : \\text{minimum}" }
+      ]
+    }
+  ]
+}

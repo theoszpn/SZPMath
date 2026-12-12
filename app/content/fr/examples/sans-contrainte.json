@@ -1,0 +1,6 @@
+[
+  { "id": "minimum", "name": "Minimum d'un polynôme du second degré", "input": { "task": "two", "f": "2x^2 + 2x*y + y^2 - 8x - 6y + 15" } },
+  { "id": "cubic", "name": "Deux points critiques, dont un point selle", "input": { "task": "two", "f": "x^3 - 3x*y + y^3" } },
+  { "id": "exponential", "name": "Maximum avec une exponentielle", "input": { "task": "two", "f": "x*exp(-x) - y^2 + 2y" } },
+  { "id": "one", "name": "Une variable : la dérivée seconde s'annule", "input": { "task": "one", "f": "x^4 - 4x^3 + 10" } }
+]

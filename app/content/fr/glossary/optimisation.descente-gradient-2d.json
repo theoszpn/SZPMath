@@ -1,0 +1,26 @@
+{
+  "descente-gradient": {
+    "term": "Descente de gradient",
+    "module": "optimisation",
+    "short": "Une méthode qui diminue une fonction pas à pas, en avançant à l'opposé de son gradient.",
+    "detail": "On part d'un point, puis on répète la même règle : $M_{k+1} = M_k - \\eta\\, \\nabla f(M_k)$. Le [[gradient|gradient]] donne la direction de plus forte augmentation ; en allant à l'opposé avec un [[pas|pas-descente]] assez petit, la valeur de la fonction baisse. Chaque répétition est une [[itération|iteration-descente]].",
+    "example": "Pour $f(x, y) = x^2 + y^2$, depuis $(1 \\,;\\, 1)$ avec $\\eta = 0{,}1$, le gradient vaut $(2 \\,;\\, 2)$ et le point suivant est $(0{,}8 \\,;\\, 0{,}8)$.",
+    "related": ["gradient", "pas-descente", "iteration-descente"]
+  },
+  "pas-descente": {
+    "term": "Pas",
+    "module": "optimisation",
+    "short": "Le nombre positif qui règle la longueur de chaque déplacement d'une descente de gradient.",
+    "detail": "Le pas se note $\\eta$. Trop petit, il fait avancer très lentement. Trop grand, il fait sauter de l'autre côté du creux, et la fonction peut augmenter au lieu de diminuer.",
+    "example": "Pour $f(x, y) = x^2 + y^2$ depuis $(1 \\,;\\, 1)$, le pas $\\eta = 2$ mène en $(-3 \\,;\\, -3)$ : la fonction passe de 2 à 18.",
+    "related": ["descente-gradient"]
+  },
+  "iteration-descente": {
+    "term": "Itération",
+    "module": "optimisation",
+    "short": "Une application de la règle d'une méthode, qui mène d'un point au suivant.",
+    "detail": "Une méthode itérative part d'une estimation, calcule à partir d'elle une nouvelle estimation, puis recommence. L'indice $k$ compte les itérations : $M_0$ est le point de départ, $M_1$ le point obtenu après une itération.",
+    "example": "Faire deux itérations depuis $M_0$, c'est calculer $M_1$ puis $M_2$.",
+    "related": ["descente-gradient"]
+  }
+}

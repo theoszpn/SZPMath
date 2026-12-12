@@ -1,0 +1,44 @@
+{
+  "title": "Formulaire de modélisation",
+  "sections": [
+    {
+      "title": "Les trois temps",
+      "rows": [
+        {
+          "label": "1. [[Variables de décision|variables-de-decision]]",
+          "text": "Ce que l'on peut choisir, avec son unité et sa période"
+        },
+        {
+          "label": "2. [[Fonction objectif|fonction-objectif]]",
+          "formula": "z = c_1 x_1 + c_2 x_2"
+        },
+        {
+          "label": "3. [[Contraintes|contrainte]]",
+          "text": "Chacune d'abord en mots, puis en inégalité ; ne pas oublier les contraintes de signe"
+        }
+      ],
+      "note": "La [[modélisation|modelisation]] se termine par le programme complet, objectif et contraintes réunis."
+    },
+    {
+      "title": "Traduire",
+      "rows": [
+        {
+          "label": "Ressource : ne pas dépasser $b$",
+          "formula": "a_1 x_1 + a_2 x_2 \\le b"
+        },
+        {
+          "label": "Besoin : au moins $b$",
+          "formula": "a_1 x_1 + a_2 x_2 \\ge b"
+        },
+        {
+          "label": "[[Marge unitaire|marge-unitaire]]",
+          "formula": "\\text{prix de vente} - \\text{coûts d'une unité}"
+        },
+        {
+          "label": "[[Contraintes de signe|contraintes-de-signe]]",
+          "formula": "x_1 \\ge 0,\\quad x_2 \\ge 0"
+        }
+      ]
+    }
+  ]
+}

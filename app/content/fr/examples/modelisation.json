@@ -1,0 +1,69 @@
+[
+  {
+    "id": "pottery",
+    "name": "Atelier de poterie : gain maximal",
+    "input": {
+      "statement": "Une potière fabrique des bols et des vases. Un bol demande 1 kg d'argile, 2 heures de travail et lui rapporte 7 €. Un vase demande 3 kg d'argile, 2 heures de travail et lui rapporte 12 €. Chaque semaine, elle dispose de 45 kg d'argile et de 38 heures de travail. Modélisez ce problème pour obtenir le gain total le plus grand.",
+      "sense": "max",
+      "margin": false,
+      "period": "par semaine",
+      "products": [
+        { "name": "Bol", "unit": "bols fabriqués" },
+        { "name": "Vase", "unit": "vases fabriqués" }
+      ],
+      "gain": ["7", "12"],
+      "price": ["", ""],
+      "material": ["", ""],
+      "other": ["", ""],
+      "resources": [
+        { "name": "Argile (kg)", "use": ["1", "3"], "sign": "<=", "amount": "45" },
+        { "name": "Heures de travail", "use": ["2", "2"], "sign": "<=", "amount": "38" }
+      ]
+    }
+  },
+  {
+    "id": "candles",
+    "name": "Bougies : marge à partir du prix de vente",
+    "input": {
+      "statement": "Une boutique coule des bougies parfumées et des bougies de table. Une bougie parfumée est vendue 14 €, avec 5 € de matières et 2 € d'emballage. Une bougie de table est vendue 9 €, avec 4 € de matières et 1 € d'emballage. Il faut respectivement 3 et 2 blocs de cire par bougie, pour un stock de 120 blocs par mois, et 20 et 5 minutes de préparation, pour 600 minutes par mois. La boutique ne peut pas vendre plus de 25 bougies parfumées par mois. Modélisez ce problème pour obtenir la marge totale la plus grande.",
+      "sense": "max",
+      "margin": true,
+      "period": "par mois",
+      "products": [
+        { "name": "Bougie parfumée", "unit": "bougies parfumées vendues" },
+        { "name": "Bougie de table", "unit": "bougies de table vendues" }
+      ],
+      "gain": ["", ""],
+      "price": ["14", "9"],
+      "material": ["5", "4"],
+      "other": ["2", "1"],
+      "resources": [
+        { "name": "Blocs de cire", "use": ["3", "2"], "sign": "<=", "amount": "120" },
+        { "name": "Minutes de préparation", "use": ["20", "5"], "sign": "<=", "amount": "600" },
+        { "name": "Ventes de bougies parfumées", "use": ["1", "0"], "sign": "<=", "amount": "25" }
+      ]
+    }
+  },
+  {
+    "id": "fertiliser",
+    "name": "Jardinerie : coût minimal",
+    "input": {
+      "statement": "Une jardinière nourrit ses massifs avec deux engrais, un compost et un terreau enrichi. Un sac de compost coûte 6 € et apporte 4 doses d'azote et 1 dose de potassium. Un sac de terreau coûte 9 € et apporte 2 doses d'azote et 3 doses de potassium. Pour la saison, il faut au moins 32 doses d'azote et 18 doses de potassium. Modélisez ce problème pour obtenir le coût total le plus petit.",
+      "sense": "min",
+      "margin": false,
+      "period": "pour la saison",
+      "products": [
+        { "name": "Compost", "unit": "sacs de compost" },
+        { "name": "Terreau enrichi", "unit": "sacs de terreau" }
+      ],
+      "gain": ["6", "9"],
+      "price": ["", ""],
+      "material": ["", ""],
+      "other": ["", ""],
+      "resources": [
+        { "name": "Azote (doses)", "use": ["4", "2"], "sign": ">=", "amount": "32" },
+        { "name": "Potassium (doses)", "use": ["1", "3"], "sign": ">=", "amount": "18" }
+      ]
+    }
+  }
+]

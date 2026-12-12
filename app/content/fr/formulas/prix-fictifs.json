@@ -1,0 +1,32 @@
+{
+  "title": "Formulaire des prix fictifs",
+  "sections": [
+    {
+      "title": "Prix fictif",
+      "rows": [
+        { "label": "Définition", "formula": "\\lambda_i = \\frac{\\Delta f^{*}}{\\Delta b_i}" },
+        { "label": "Contrainte non [[saturée|contrainte-saturee]]", "formula": "\\lambda_i = 0" },
+        { "label": "Au sommet de deux contraintes saturées", "formula": "\\nabla f = \\lambda_1 \\nabla g_1 + \\lambda_2 \\nabla g_2" }
+      ],
+      "note": "Le [[prix fictif|prix-fictif]] vaut pour de petites variations du second membre $b_i$."
+    },
+    {
+      "title": "Résoudre à nouveau",
+      "rows": [
+        { "label": "1. Départ", "text": "Résoudre le programme et repérer les contraintes saturées" },
+        { "label": "2. Modifier", "text": "Changer le second membre et refaire l'intersection des mêmes droites" },
+        { "label": "3. Vérifier", "text": "Le point doit vérifier toutes les contraintes ; sinon comparer les nouveaux sommets" },
+        { "label": "4. Conclure", "text": "Faire la différence des deux valeurs optimales" }
+      ]
+    },
+    {
+      "title": "Une seule contrainte",
+      "rows": [
+        { "label": "[[Rapport|rapport-par-unite]] de chaque variable", "formula": "\\frac{c_i}{a_i}" },
+        { "label": "Maximum sous $\\sum a_i x_i \\le b$", "formula": "b \\times \\max_i \\frac{c_i}{a_i}" },
+        { "label": "Minimum sous $\\sum a_i x_i \\ge b$", "formula": "b \\times \\min_i \\frac{c_i}{a_i}" },
+        { "label": "Rapports égaux", "text": "La solution optimale n'est pas unique" }
+      ]
+    }
+  ]
+}
