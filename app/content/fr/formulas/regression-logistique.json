@@ -1,0 +1,60 @@
+{
+ "title": "Formulaire de régression logistique",
+ "sections": [
+  {
+   "title": "Le modèle",
+   "rows": [
+    {
+     "label": "[[Score linéaire|score-lineaire]]",
+     "formula": "z_i = \\beta_0 + \\beta_1 x_{i1} + \\dots + \\beta_p x_{ip}"
+    },
+    {
+     "label": "[[Sigmoïde|sigmoide]]",
+     "formula": "p_i = \\sigma(z_i) = \\frac{1}{1 + e^{-z_i}}"
+    },
+    {
+     "label": "Classe prédite au [[seuil|seuil-de-decision]] $s$",
+     "formula": "\\hat y_i = 1 \\iff p_i \\geq s"
+    }
+   ]
+  },
+  {
+   "title": "Évaluation",
+   "rows": [
+    {
+     "label": "[[Exactitude|exactitude]]",
+     "formula": "\\frac{VP + VN}{n}"
+    },
+    {
+     "label": "[[Précision|precision-classification]]",
+     "formula": "\\frac{VP}{VP + FP}"
+    },
+    {
+     "label": "[[Rappel|rappel]] et [[spécificité|specificite]]",
+     "formula": "\\frac{VP}{VP + FN}, \\qquad \\frac{VN}{VN + FP}"
+    },
+    {
+     "label": "[[Log-loss|log-loss]]",
+     "formula": "J = -\\frac{1}{n}\\sum \\left[ y_i \\ln p_i + (1 - y_i) \\ln(1 - p_i) \\right]"
+    }
+   ]
+  },
+  {
+   "title": "Interprétation",
+   "rows": [
+    {
+     "label": "[[Cote|cote]]",
+     "formula": "\\frac{p}{1 - p} = e^{z}"
+    },
+    {
+     "label": "[[Rapport de cotes|rapport-de-cotes]] de $x_j$",
+     "formula": "e^{\\beta_j}, \\qquad \\left(e^{\\beta_j} - 1\\right) \\times 100 \\ \\%"
+    },
+    {
+     "label": "[[Frontière de décision|frontiere-de-decision]]",
+     "formula": "z = \\ln\\left(\\frac{s}{1 - s}\\right)"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "regression-logistique": {
+  "term": "Régression logistique",
+  "module": "modeles-apprentissage",
+  "short": "Un modèle qui donne la probabilité d'appartenir à la classe 1.",
+  "detail": "On calcule un [[score linéaire|score-lineaire]] puis on le transforme par la [[sigmoïde|sigmoide]], ce qui donne toujours un nombre entre 0 et 1. Le modèle sert à classer, contrairement à la régression linéaire qui prévoit une quantité.",
+  "example": "Prévoir si un colis arrivera en retard (classe 1) à partir de la distance à parcourir.",
+  "related": [
+   "score-lineaire",
+   "sigmoide"
+  ]
+ },
+ "seuil-de-decision": {
+  "term": "Seuil de décision",
+  "module": "modeles-apprentissage",
+  "short": "La probabilité à partir de laquelle on prédit la classe 1.",
+  "detail": "On prédit 1 lorsque $p \\geq s$. Le seuil usuel est $0{,}5$. L'abaisser augmente le [[rappel|rappel]] et diminue la [[spécificité|specificite]] : on le choisit selon le coût des deux erreurs.",
+  "example": "Avec $s = 0{,}3$, une probabilité de $0{,}4$ donne la classe 1.",
+  "related": [
+   "rappel",
+   "specificite",
+   "frontiere-de-decision"
+  ]
+ },
+ "frontiere-de-decision": {
+  "term": "Frontière de décision",
+  "module": "modeles-apprentissage",
+  "short": "La limite entre les points classés 0 et les points classés 1.",
+  "detail": "C'est l'ensemble des points où la probabilité est égale au [[seuil|seuil-de-decision]]. Au seuil $0{,}5$, c'est là où le score est nul : une valeur avec une variable, une droite avec deux.",
+  "example": "Pour $z = -6 + 2x$, la frontière est $x^* = 3$.",
+  "related": [
+   "seuil-de-decision",
+   "score-lineaire"
+  ]
+ },
+ "cote": {
+  "term": "Cote",
+  "module": "modeles-apprentissage",
+  "short": "Le rapport p / (1 − p) des chances pour et contre.",
+  "detail": "La cote compare la probabilité de la classe 1 à celle de la classe 0. Dans la régression logistique, $\\frac{p}{1 - p} = e^{z}$, donc son logarithme est le [[score linéaire|score-lineaire]].",
+  "example": "Pour $p = 0{,}8$, la cote vaut $4$ : quatre chances pour une contre.",
+  "related": [
+   "rapport-de-cotes",
+   "score-lineaire"
+  ]
+ },
+ "rapport-de-cotes": {
+  "term": "Rapport de cotes (odds ratio)",
+  "module": "modeles-apprentissage",
+  "short": "Le facteur par lequel la cote est multipliée quand une variable augmente d'une unité.",
+  "detail": "Pour la variable $x_j$ il vaut $e^{\\beta_j}$, les autres variables restant fixes. Il dépasse 1 si $\\beta_j > 0$. Il multiplie la [[cote|cote]], pas la probabilité.",
+  "example": "Pour $\\beta_1 = 0{,}4$ : $e^{0{,}4} \\approx 1{,}49$, la cote augmente d'environ 49 %.",
+  "related": [
+   "cote",
+   "toutes-choses-egales"
+  ]
+ }
+}

@@ -138,7 +138,7 @@ test("a new exercise, the formula sheet, and the module in the shell", async ({ 
   await page.getByRole("button", { name: "Formulaire" }).click();
   await expect(page.getByTestId("formula-sheet")).toContainText("Équations normales");
   await page.keyboard.press("Escape");
-  await page.goto(`${ORIGIN}/#/m/modeles-apprentissage/regression-logistique`);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Régression logistique");
+  await page.goto(`${ORIGIN}/#/m/modeles-apprentissage/arbres-decision`);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Arbres de décision/);
   await expect(page.getByText("Cette page est en construction")).toBeVisible();
 });
