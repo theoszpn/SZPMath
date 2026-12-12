@@ -1,0 +1,53 @@
+{
+ "title": "Formulaire des métriques de classification",
+ "sections": [
+  {
+   "title": "La matrice",
+   "rows": [
+    {
+     "label": "[[Matrice de confusion|matrice-de-confusion]] : lignes réelles, colonnes prédites",
+     "formula": "\\begin{pmatrix} VN & FP \\\\ FN & VP \\end{pmatrix}"
+    }
+   ]
+  },
+  {
+   "title": "Sur tout le tableau",
+   "rows": [
+    {
+     "label": "[[Exactitude|exactitude]] et taux d'erreur",
+     "formula": "\\frac{VP + VN}{n}, \\qquad \\frac{FP + FN}{n}"
+    },
+    {
+     "label": "[[Score $F_1$|score-f1]]",
+     "formula": "F_1 = \\frac{2\\,VP}{2\\,VP + FP + FN}"
+    }
+   ]
+  },
+  {
+   "title": "Par classe réelle",
+   "rows": [
+    {
+     "label": "[[Rappel|rappel]] et taux de faux négatifs",
+     "formula": "\\frac{VP}{VP + FN}, \\qquad \\frac{FN}{FN + VP}"
+    },
+    {
+     "label": "[[Spécificité|specificite]] et taux de faux positifs",
+     "formula": "\\frac{VN}{VN + FP}, \\qquad \\frac{FP}{FP + VN}"
+    }
+   ]
+  },
+  {
+   "title": "Par classe prédite",
+   "rows": [
+    {
+     "label": "[[Précision|precision-classification]]",
+     "formula": "\\frac{VP}{VP + FP}"
+    },
+    {
+     "label": "Taux de fausses omissions",
+     "formula": "\\frac{FN}{FN + VN}"
+    }
+   ]
+  }
+ ]
+}

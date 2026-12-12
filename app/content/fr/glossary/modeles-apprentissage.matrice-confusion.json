@@ -1,0 +1,24 @@
+{
+ "classe-positive": {
+  "term": "Classe positive",
+  "module": "modeles-apprentissage",
+  "short": "La classe que l'on cherche à détecter, notée 1.",
+  "detail": "Les mots « positif » et « négatif » ne jugent rien : ils disent si l'observation est prédite dans la classe étudiée. Un faux positif est une fausse alerte, un faux négatif un cas manqué.",
+  "example": "Pour un filtre de courrier indésirable, la classe positive est « indésirable ».",
+  "related": [
+   "matrice-de-confusion",
+   "rappel"
+  ]
+ },
+ "modele-naif": {
+  "term": "Modèle naïf",
+  "module": "modeles-apprentissage",
+  "short": "Un modèle qui répond toujours la classe la plus fréquente.",
+  "detail": "Il sert de point de comparaison : son [[exactitude|exactitude]] est la proportion de la classe la plus fréquente. Un modèle utile doit faire mieux.",
+  "example": "Avec 95 observations de classe 0 et 5 de classe 1, répondre toujours 0 donne une exactitude de $0{,}95$ et ne détecte aucun cas.",
+  "related": [
+   "exactitude",
+   "rappel"
+  ]
+ }
+}
