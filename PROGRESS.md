@@ -7,7 +7,7 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 **Order changed by the author on 2026-12-11:** the year-2 modules come before the rest of year 1, because the class has exams on them. Optimisation first, then Modèles d'apprentissage, then M6 to M10. Token budget is tight: follow the "Sessions and tokens" rules in `CLAUDE.md`.
 
 - **Current milestone:** MA — Modèles d'apprentissage (year 2). **Session A is done** (2026-12-12): conventions (SPEC §11.7), the nine page entries (SPEC §12.7), the shared layer and the model page `regression-multiple`.
-- **Next:** MA session B, one page per turn in one session, without subagents, stopping after each page for the author to check usage. Done: `regression-logistique`, `matrice-confusion`, `qualite-modeles`, `regression-simple`. Then `descente-gradient-logistique`, `inference-regression`, `bayes-naif`, `arbres-decision`. Run the full suites once after the last one.
+- **Next:** MA session B, one page per turn in one session, without subagents, stopping after each page for the author to check usage. Done: `regression-logistique`, `matrice-confusion`, `qualite-modeles`, `regression-simple`, `descente-gradient-logistique`. Then `inference-regression`, `bayes-naif`, `arbres-decision`. Run the full suites once after the last one.
 - **Later, in this order:** M6 to M10 (year 1), M11. Backlog after the exams: restyle `transformations` (dark canvas in both themes, faint original grid under a bright transformed grid, one fixed colour per basis vector shared with the matrix columns, the unit square filled with its area written inside, autoplay when the matrix changes; then dragging the basis vectors; a real 3D engine only if the restyled 3D still disappoints).
 - **Released:** `v2.0.0-beta.1` (pre-release, 2026-12-12). To release again: bump the version (`npm version <v> --workspaces --include-workspace-root --no-git-tag-version`), write `docs/releases/v<v>.md`, commit, push, then push the tag `v<v>`.
 - **Waiting on the author:** four convention questions of MA were asked on 2026-12-12 and the work went on with the defaults (see the log below, "MA, defaults"). An answer that differs changes `methods/decimales.py` or one page, not the structure.
@@ -23,7 +23,7 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 | M4 Algèbre A | done 2026-12-11 | Four pages; shared matrix layer, determinant method, `SolverPage`; 195 core tests, 20 new web tests per browser |
 | M5 Algèbre B | done 2026-12-11 | Five pages (one visual, with the 2D/3D scene); Gauss reuse; 405 core tests, about 45 new web tests per browser |
 | MO Optimisation (year 2) | done 2026-12-12 | Six pages; shared layer for relations, tables, plane drawings and derivatives; 601 core tests; 256 web runs (both browsers) |
-| MA Modèles d'apprentissage (year 2) | session A done 2026-12-12 | Conventions, page specifications, shared layer (decimal writing, data table, statistics, least squares, quality of a model, classification), model page `regression-multiple`, then `regression-logistique`, `matrice-confusion`, `qualite-modeles` and `regression-simple`; four pages left |
+| MA Modèles d'apprentissage (year 2) | session A done 2026-12-12 | Conventions, page specifications, shared layer (decimal writing, data table, statistics, least squares, quality of a model, classification), model page `regression-multiple`, then `regression-logistique`, `matrice-confusion`, `qualite-modeles`, `regression-simple` and `descente-gradient-logistique`; the three bonus pages left |
 | M6 Analyse A | not started | after the year-2 modules |
 | M7 Analyse B | not started | |
 | M8 Statistique descriptive | not started | |
@@ -59,7 +59,7 @@ Status: `—` not started, `core` solver done, `ui` page done, `done` contract a
 | modeles-apprentissage | inference-regression | — |
 | modeles-apprentissage | matrice-confusion | done |
 | modeles-apprentissage | regression-logistique | done |
-| modeles-apprentissage | descente-gradient-logistique | — |
+| modeles-apprentissage | descente-gradient-logistique | done |
 | modeles-apprentissage | bayes-naif | — |
 | modeles-apprentissage | arbres-decision | — |
 | analyse | traceur | — |
@@ -173,7 +173,8 @@ Order suggested by the test: `regression-logistique`, `qualite-modeles`, `descen
 
 ## Open problems
 
-- `regression-simple` (2026-12-12): same checks as the other pages of MA session B; the dark screenshot was not looked at. The power and logarithmic curves take 4 to 5 s in the browser (the power example) and give a trace of several hundred kB. Nested logarithms first took 31 s natively: the class `Kept` in the solver wraps each shared quantity so that it is evaluated and serialised once, and brings it to about 1 s. `descente-gradient-logistique` nests exponentials the same way and should reuse it (move it to `methods/` then).
+- `descente-gradient-logistique` (2026-12-12): same checks as the other pages of MA session B; the dark screenshot was not looked at. Data are limited to 10 rows: three iterations with two variables on 10 rows give a 1,4 MB trace and take 4,6 s natively (more in the browser); a usual case is far below.
+- `regression-simple` (2026-12-12): same checks as the other pages of MA session B; the dark screenshot was not looked at. The power and logarithmic curves take 4 to 5 s in the browser (the power example) and give a trace of several hundred kB. Nested logarithms first took 31 s natively: the class `Kept` in the solver wraps each shared quantity so that it is evaluated and serialised once, and brings it to about 1 s. `Kept` now lives in `methods/kept.py`, shared with `descente-gradient-logistique`.
 - `qualite-modeles` (2026-12-12): same checks as `regression-logistique`; the dark screenshot was not looked at. A second model given by its SSE takes its number of variables (the data's by default) for the adjusted `R²`. A glossary link cannot contain a formula (`[[$R^2$ ajusté|…]]` showed its dollar signs): such texts now write `R²`; lint does not catch it.
 - `matrice-confusion` (2026-12-12): same checks as `regression-logistique` (own tests and spec, shell spec, lints, type check, build); the dark screenshot was not looked at. When the four counts are given, they are not asked in practice (three questions instead of four).
 - `regression-logistique` (2026-12-12): checked with its core tests, lints, type check, build, its own end-to-end spec and the shell spec in both browsers; the full suites wait for the end of MA. The dark screenshot was not looked at. Its refusal of a score beyond 40 in absolute value is a choice of the app (SPEC is silent).

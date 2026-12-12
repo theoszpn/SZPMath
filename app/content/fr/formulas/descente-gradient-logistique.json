@@ -1,0 +1,40 @@
+{
+ "title": "Formulaire de la descente de gradient logistique",
+ "sections": [
+  {
+   "title": "Le modèle et son coût",
+   "rows": [
+    {
+     "label": "[[Sigmoïde|sigmoide]]",
+     "formula": "p_i = \\frac{1}{1 + e^{-z_i}}, \\quad z_i = \\beta_0 + \\beta_1 x_i"
+    },
+    {
+     "label": "[[Log-loss|log-loss]]",
+     "formula": "J = -\\frac{1}{n}\\sum \\left[ y_i \\ln p_i + (1 - y_i)\\ln(1 - p_i) \\right]"
+    }
+   ]
+  },
+  {
+   "title": "Une itération",
+   "rows": [
+    {
+     "label": "[[Dérivées partielles|derivee-partielle]]",
+     "formula": "\\frac{\\partial J}{\\partial \\beta_0} = \\frac{1}{n}\\sum (p_i - y_i), \\quad \\frac{\\partial J}{\\partial \\beta_1} = \\frac{1}{n}\\sum (p_i - y_i) x_i"
+    },
+    {
+     "label": "Mise à jour avec le [[taux d'apprentissage|taux-apprentissage]]",
+     "formula": "\\beta_j \\leftarrow \\beta_j - \\alpha \\frac{\\partial J}{\\partial \\beta_j}"
+    }
+   ]
+  },
+  {
+   "title": "Comparaison",
+   "rows": [
+    {
+     "label": "[[Coût des moindres carrés|cout-moindres-carres]]",
+     "formula": "J_{MC} = \\frac{1}{2n}\\sum (p_i - y_i)^2"
+    }
+   ]
+  }
+ ]
+}

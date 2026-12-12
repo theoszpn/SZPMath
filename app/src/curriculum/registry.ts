@@ -100,7 +100,7 @@ export const PAGES: PageEntry[] = [
   page("modeles-apprentissage", "inference-regression", { year: 2, type: "data", labels: ["bonus"] }),
   page("modeles-apprentissage", "matrice-confusion", { year: 2, type: "data", ready: true }),
   page("modeles-apprentissage", "regression-logistique", { year: 2, type: "data", ready: true }),
-  page("modeles-apprentissage", "descente-gradient-logistique", { year: 2, type: "data" }),
+  page("modeles-apprentissage", "descente-gradient-logistique", { year: 2, type: "data", ready: true }),
   page("modeles-apprentissage", "bayes-naif", { year: 2, type: "data", labels: ["bonus"] }),
   page("modeles-apprentissage", "arbres-decision", { year: 2, type: "data", labels: ["bonus"] }),
 ];

@@ -11,16 +11,16 @@ from __future__ import annotations
 
 import random
 from dataclasses import dataclass
-from functools import lru_cache
 
-from sympy import Abs, Expr, Function, Integer, N, Rational, Symbol, exp, log, sqrt, srepr
-from sympy.core.evalf import prec_to_dps
+from sympy import Abs, Expr, Integer, N, Rational, Symbol, exp, log, sqrt
 
 from ...api import register, register_check, register_generate
 from ...errors import InvalidInput
 from ...methods import descriptive, qualite
 from ...methods.decimales import Decimals, grade
 from ...methods.descriptive import TIMES, Series, Stat, indexed, mean_name, number, total
+from ...methods.kept import Kept
+from ...methods.kept import plain as _plain
 from ...parsing import parse_number, parse_table
 from ...trace.figures import cell, plot, sample, table, words
 from ...trace.model import Step, Trace, callout, math, paragraph, plain, result, tex, text, val
@@ -32,41 +32,6 @@ MODELS = ("exponentiel", "puissance", "logarithmique")
 MAX_ROWS = 15
 MAX_EXPONENT = 40  # beyond this an exponential is no longer a number one can read
 STRONG, MODERATE = Rational(8, 10), Rational(5, 10)
-
-
-@lru_cache(maxsize=4096)
-def _number(expr: Expr, digits: int) -> Expr:
-    return N(expr, digits)
-
-
-@lru_cache(maxsize=4096)
-def _serialised(expr: Expr) -> str:
-    return srepr(expr)
-
-
-class Kept(Function):
-    """The identity, around a quantity that many others are built on.
-
-    A fit on logarithms nests the means inside the variances, those inside the coefficients and
-    those inside every fitted value. The expression stays exact; wrapped, each quantity is
-    evaluated and serialised once instead of every time something that contains it is.
-    """
-
-    nargs = 1
-
-    @classmethod
-    def eval(cls, x: Expr) -> Expr | None:
-        return x if x.is_Rational else None
-
-    def _eval_evalf(self, prec: int) -> Expr:
-        # evalf asks for many nearby precisions: computing at the next multiple of 50 digits lets them share one result.
-        return _number(self.args[0], (prec_to_dps(prec) // 50 + 1) * 50)
-
-    def _eval_is_extended_real(self) -> bool:
-        return True
-
-    def _sympyrepr(self, printer) -> str:
-        return f"Kept({_serialised(self.args[0])})"
 
 
 def _kept(stat: Stat) -> Stat:
@@ -144,10 +109,6 @@ def _line(problem: Problem) -> dict:
     out["b"] = Kept(my - out["a"] * mx)
     out["r"] = None if constant_y else cov / sqrt(vx * vy)
     return out
-
-
-def _plain(expr: Expr) -> str:
-    return str(expr.replace(Kept, lambda inner: inner))
 
 
 def _predicted(problem: Problem, a: Expr, b: Expr, x: Expr) -> Expr:

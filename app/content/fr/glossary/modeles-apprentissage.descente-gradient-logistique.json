@@ -1,0 +1,35 @@
+{
+ "taux-apprentissage": {
+  "term": "Taux d'apprentissage",
+  "module": "modeles-apprentissage",
+  "short": "La longueur du pas de la descente de gradient, notée α.",
+  "detail": "Chaque coefficient se déplace de $\\alpha$ fois sa dérivée partielle. Trop grand, le pas dépasse le minimum et le coût peut augmenter ; trop petit, la descente est très lente.",
+  "example": "Avec $\\alpha = 0{,}1$ et une dérivée de $-0{,}5$, le coefficient augmente de $0{,}05$.",
+  "related": [
+   "descente-gradient",
+   "gradient"
+  ]
+ },
+ "donnees-separables": {
+  "term": "Données séparables",
+  "module": "modeles-apprentissage",
+  "short": "Des données dont les deux classes se séparent parfaitement par une limite droite.",
+  "detail": "La régression logistique n'a alors pas de meilleurs coefficients : les rendre plus grands rapproche toujours les probabilités de 0 et de 1.",
+  "example": "Avec une variable, tous les 0 ont $x < 4$ et tous les 1 ont $x > 4$.",
+  "related": [
+   "frontiere-de-decision",
+   "log-loss"
+  ]
+ },
+ "cout-moindres-carres": {
+  "term": "Coût des moindres carrés",
+  "module": "modeles-apprentissage",
+  "short": "La moitié de la moyenne des carrés des écarts entre probabilités et classes.",
+  "detail": "$J_{MC} = \\frac{1}{2n}\\sum (p_i - y_i)^2$. Il mesure aussi l'erreur d'un classement, mais la descente de gradient avance mal avec lui : on utilise la [[log-loss|log-loss]].",
+  "example": "Pour $p = 0{,}8$ et $y = 1$, l'observation compte pour $0{,}04$ dans la somme.",
+  "related": [
+   "log-loss",
+   "moindres-carres"
+  ]
+ }
+}
