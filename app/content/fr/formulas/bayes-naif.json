@@ -1,0 +1,31 @@
+{
+ "title": "Formulaire de classification bayésienne",
+ "sections": [
+  {
+   "title": "Principe",
+   "rows": [
+    {
+     "label": "[[Classification bayésienne|classification-bayesienne]]",
+     "formula": "P(Y = k \\mid X) \\propto P(Y = k) \\prod_i P(X_i \\mid Y = k)"
+    },
+    {
+     "label": "[[Probabilité a priori|probabilite-a-priori]]",
+     "formula": "P(Y = k) = \\frac{n_k}{n}"
+    }
+   ]
+  },
+  {
+   "title": "Variables",
+   "rows": [
+    {
+     "label": "En mots : [[probabilité conditionnelle|probabilite-conditionnelle]]",
+     "formula": "P(X_i = a \\mid Y = k) = \\frac{n_{k,a}}{n_k}"
+    },
+    {
+     "label": "En nombres : [[densité normale|densite-normale]]",
+     "formula": "f(x) = \\frac{1}{\\sqrt{2\\pi v_k}} e^{-\\frac{(x - m_k)^2}{2 v_k}}"
+    }
+   ]
+  }
+ ]
+}

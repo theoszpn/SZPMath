@@ -1,0 +1,54 @@
+{
+ "classification-bayesienne": {
+  "term": "Classification bayésienne naïve",
+  "module": "modeles-apprentissage",
+  "short": "Classer une observation en comparant, pour chaque classe, un produit de probabilités.",
+  "detail": "La formule de Bayes donne $P(Y = k \\mid X) \\propto P(Y = k)\\,P(X \\mid Y = k)$. « Naïve » : on suppose les variables indépendantes dans chaque classe.",
+  "example": "Un filtre de courrier indésirable compare le produit pour « indésirable » et pour « normal ».",
+  "related": [
+   "probabilite-a-priori",
+   "independance-naive"
+  ]
+ },
+ "probabilite-a-priori": {
+  "term": "Probabilité a priori",
+  "module": "modeles-apprentissage",
+  "short": "La probabilité d'une classe avant de regarder les variables.",
+  "detail": "On l'estime par la proportion de la classe dans les données d'apprentissage.",
+  "example": "Avec 6 observations de classe A sur 10, $P(Y = A) = 0{,}6$.",
+  "related": [
+   "classification-bayesienne"
+  ]
+ },
+ "probabilite-conditionnelle": {
+  "term": "Probabilité conditionnelle",
+  "module": "modeles-apprentissage",
+  "short": "La probabilité d'un événement sachant qu'un autre est réalisé.",
+  "detail": "$P(X = a \\mid Y = k)$ se calcule en ne regardant que les observations de la classe $k$.",
+  "example": "Parmi 5 jours de pluie, le bus est plein 4 fois : $P = 0{,}8$.",
+  "related": [
+   "classification-bayesienne"
+  ]
+ },
+ "densite-normale": {
+  "term": "Densité de la loi normale",
+  "module": "modeles-apprentissage",
+  "short": "La courbe en cloche, évaluée en une valeur.",
+  "detail": "$f(x) = \\frac{1}{\\sqrt{2\\pi v}} e^{-\\frac{(x - m)^2}{2v}}$. Ce n'est pas une probabilité : elle peut dépasser 1. Elle sert à comparer les classes.",
+  "example": "Pour $m = 0$ et $v = 1$, $f(0) \\approx 0{,}399$.",
+  "related": [
+   "variance",
+   "classification-bayesienne"
+  ]
+ },
+ "independance-naive": {
+  "term": "Indépendance conditionnelle",
+  "module": "modeles-apprentissage",
+  "short": "L'hypothèse que les variables n'influent pas les unes sur les autres à l'intérieur d'une classe.",
+  "detail": "Elle permet de multiplier les probabilités variable par variable. C'est une simplification, rarement exacte.",
+  "example": "Le modèle multiplie la probabilité de la pluie et celle du vent, comme s'ils n'étaient pas liés.",
+  "related": [
+   "classification-bayesienne"
+  ]
+ }
+}

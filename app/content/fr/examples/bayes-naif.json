@@ -1,0 +1,236 @@
+[
+ {
+  "id": "words",
+  "name": "Deux variables en mots",
+  "input": {
+   "columns": [
+    {
+     "name": "Météo",
+     "kind": "qualitative"
+    },
+    {
+     "name": "Jour",
+     "kind": "qualitative"
+    }
+   ],
+   "data": [
+    [
+     "Pluie",
+     "Semaine",
+     "Bus"
+    ],
+    [
+     "Pluie",
+     "Semaine",
+     "Bus"
+    ],
+    [
+     "Soleil",
+     "Semaine",
+     "Vélo"
+    ],
+    [
+     "Soleil",
+     "Weekend",
+     "Vélo"
+    ],
+    [
+     "Pluie",
+     "Weekend",
+     "Bus"
+    ],
+    [
+     "Soleil",
+     "Semaine",
+     "Vélo"
+    ],
+    [
+     "Soleil",
+     "Semaine",
+     "Bus"
+    ],
+    [
+     "Pluie",
+     "Semaine",
+     "Vélo"
+    ],
+    [
+     "Soleil",
+     "Weekend",
+     "Vélo"
+    ],
+    [
+     "Pluie",
+     "Weekend",
+     "Bus"
+    ]
+   ],
+   "observation": [
+    "Pluie",
+    "Semaine"
+   ],
+   "divisor": "n-1"
+  }
+ },
+ {
+  "id": "numbers",
+  "name": "Une variable numérique",
+  "input": {
+   "columns": [
+    {
+     "name": "Poids",
+     "kind": "quantitative"
+    }
+   ],
+   "data": [
+    [
+     "4",
+     "Chaton"
+    ],
+    [
+     "5",
+     "Chaton"
+    ],
+    [
+     "3",
+     "Chaton"
+    ],
+    [
+     "4",
+     "Chaton"
+    ],
+    [
+     "28",
+     "Adulte"
+    ],
+    [
+     "32",
+     "Adulte"
+    ],
+    [
+     "30",
+     "Adulte"
+    ],
+    [
+     "26",
+     "Adulte"
+    ]
+   ],
+   "observation": [
+    "9"
+   ],
+   "divisor": "n-1"
+  }
+ },
+ {
+  "id": "mixed",
+  "name": "Mots et nombres",
+  "input": {
+   "columns": [
+    {
+     "name": "Stage",
+     "kind": "qualitative"
+    },
+    {
+     "name": "Note",
+     "kind": "quantitative"
+    }
+   ],
+   "data": [
+    [
+     "Oui",
+     "12",
+     "Accepté"
+    ],
+    [
+     "Oui",
+     "15",
+     "Accepté"
+    ],
+    [
+     "Oui",
+     "14",
+     "Accepté"
+    ],
+    [
+     "Non",
+     "16",
+     "Accepté"
+    ],
+    [
+     "Non",
+     "9",
+     "Refusé"
+    ],
+    [
+     "Non",
+     "11",
+     "Refusé"
+    ],
+    [
+     "Oui",
+     "10",
+     "Refusé"
+    ],
+    [
+     "Non",
+     "8",
+     "Refusé"
+    ]
+   ],
+   "observation": [
+    "Oui",
+    "12"
+   ],
+   "divisor": "n-1"
+  }
+ },
+ {
+  "id": "zero",
+  "name": "Une fréquence nulle",
+  "input": {
+   "columns": [
+    {
+     "name": "Météo",
+     "kind": "qualitative"
+    },
+    {
+     "name": "Jour",
+     "kind": "qualitative"
+    }
+   ],
+   "data": [
+    [
+     "Pluie",
+     "Semaine",
+     "Bus"
+    ],
+    [
+     "Pluie",
+     "Weekend",
+     "Bus"
+    ],
+    [
+     "Soleil",
+     "Semaine",
+     "Vélo"
+    ],
+    [
+     "Soleil",
+     "Weekend",
+     "Vélo"
+    ],
+    [
+     "Soleil",
+     "Semaine",
+     "Bus"
+    ]
+   ],
+   "observation": [
+    "Pluie",
+    "Weekend"
+   ],
+   "divisor": "n-1"
+  }
+ }
+]
