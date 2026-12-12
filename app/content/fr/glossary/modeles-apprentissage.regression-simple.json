@@ -1,0 +1,23 @@
+{
+ "droite-de-regression": {
+  "term": "Droite de régression",
+  "module": "modeles-apprentissage",
+  "short": "La droite qui passe au plus près du nuage au sens des moindres carrés.",
+  "detail": "Elle s'écrit $\\hat y = \\hat a x + \\hat b$, avec $\\hat a = \\frac{\\operatorname{cov}(x, y)}{V(x)}$ et $\\hat b = \\bar y - \\hat a \\bar x$. Elle passe par le point moyen $(\\bar x ; \\bar y)$.",
+  "example": "Avec $\\bar x = 3$, $\\bar y = 10$ et une pente de $2$, la droite est $\\hat y = 2x + 4$.",
+  "related": [
+   "moindres-carres",
+   "covariance"
+  ]
+ },
+ "changement-de-variable": {
+  "term": "Changement de variable",
+  "module": "modeles-apprentissage",
+  "short": "Remplacer x ou y par son logarithme pour obtenir une droite.",
+  "detail": "Il permet d'ajuster une courbe avec la méthode de la droite : on travaille sur les variables transformées, puis on revient aux variables d'origine.",
+  "example": "$y = 3\\,e^{0{,}5x}$ devient $\\ln y = 0{,}5x + \\ln 3$, une droite en $x$.",
+  "related": [
+   "droite-de-regression"
+  ]
+ }
+}

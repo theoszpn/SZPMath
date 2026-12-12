@@ -1,0 +1,166 @@
+[
+ {
+  "id": "line",
+  "name": "Une droite",
+  "input": {
+   "task": "droite",
+   "model": "exponentiel",
+   "data": [
+    [
+     "2",
+     "11"
+    ],
+    [
+     "4",
+     "14"
+    ],
+    [
+     "5",
+     "18"
+    ],
+    [
+     "7",
+     "21"
+    ],
+    [
+     "9",
+     "24"
+    ],
+    [
+     "12",
+     "32"
+    ]
+   ],
+   "divisor": "n",
+   "predict": "10"
+  }
+ },
+ {
+  "id": "down",
+  "name": "Une liaison décroissante",
+  "input": {
+   "task": "droite",
+   "model": "exponentiel",
+   "data": [
+    [
+     "1",
+     "40"
+    ],
+    [
+     "2",
+     "36"
+    ],
+    [
+     "3",
+     "35"
+    ],
+    [
+     "5",
+     "27"
+    ],
+    [
+     "8",
+     "18"
+    ]
+   ],
+   "divisor": "n-1",
+   "predict": "15"
+  }
+ },
+ {
+  "id": "exponential",
+  "name": "Un modèle exponentiel",
+  "input": {
+   "task": "linearisable",
+   "model": "exponentiel",
+   "data": [
+    [
+     "1",
+     "5"
+    ],
+    [
+     "2",
+     "8"
+    ],
+    [
+     "3",
+     "12"
+    ],
+    [
+     "4",
+     "20"
+    ],
+    [
+     "5",
+     "31"
+    ]
+   ],
+   "divisor": "n",
+   "predict": "6"
+  }
+ },
+ {
+  "id": "power",
+  "name": "Un modèle puissance",
+  "input": {
+   "task": "linearisable",
+   "model": "puissance",
+   "data": [
+    [
+     "1",
+     "3"
+    ],
+    [
+     "2",
+     "8"
+    ],
+    [
+     "4",
+     "24"
+    ],
+    [
+     "6",
+     "43"
+    ],
+    [
+     "9",
+     "80"
+    ]
+   ],
+   "divisor": "n",
+   "predict": "5"
+  }
+ },
+ {
+  "id": "log",
+  "name": "Un modèle logarithmique",
+  "input": {
+   "task": "linearisable",
+   "model": "logarithmique",
+   "data": [
+    [
+     "1",
+     "4"
+    ],
+    [
+     "2",
+     "9"
+    ],
+    [
+     "4",
+     "13"
+    ],
+    [
+     "8",
+     "19"
+    ],
+    [
+     "16",
+     "23"
+    ]
+   ],
+   "divisor": "n",
+   "predict": "10"
+  }
+ }
+]

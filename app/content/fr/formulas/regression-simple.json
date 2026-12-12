@@ -1,0 +1,48 @@
+{
+ "title": "Formulaire de régression simple",
+ "sections": [
+  {
+   "title": "Statistiques",
+   "rows": [
+    {
+     "label": "[[Covariance|covariance]]",
+     "formula": "\\operatorname{cov}(x, y) = \\frac{1}{n}\\sum (x_i - \\bar x)(y_i - \\bar y)"
+    },
+    {
+     "label": "[[Coefficient de corrélation|coefficient-de-correlation]]",
+     "formula": "r_{xy} = \\frac{\\operatorname{cov}(x, y)}{\\sigma_x\\,\\sigma_y}"
+    }
+   ]
+  },
+  {
+   "title": "La droite",
+   "rows": [
+    {
+     "label": "[[Droite de régression|droite-de-regression]]",
+     "formula": "\\hat y = \\hat a x + \\hat b, \\quad \\hat a = \\frac{\\operatorname{cov}(x, y)}{V(x)}, \\quad \\hat b = \\bar y - \\hat a \\bar x"
+    },
+    {
+     "label": "[[Coefficient de détermination|coefficient-de-determination]]",
+     "formula": "R^2 = 1 - \\frac{SSE}{SST} = r_{xy}^2"
+    }
+   ]
+  },
+  {
+   "title": "Modèles linéarisables",
+   "rows": [
+    {
+     "label": "Exponentiel",
+     "formula": "y = k\\,e^{\\alpha x} \\iff \\ln y = \\alpha x + \\ln k"
+    },
+    {
+     "label": "Puissance",
+     "formula": "y = k\\,x^{\\alpha} \\iff \\ln y = \\alpha \\ln x + \\ln k"
+    },
+    {
+     "label": "Logarithmique",
+     "formula": "y = \\alpha \\ln x + \\beta"
+    }
+   ]
+  }
+ ]
+}

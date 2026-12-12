@@ -94,7 +94,7 @@ export const PAGES: PageEntry[] = [
   page("optimisation", "descente-gradient-2d", { year: 2, ready: true }),
   page("optimisation", "lagrange", { year: 2, ready: true }),
 
-  page("modeles-apprentissage", "regression-simple", { year: 2, type: "data" }),
+  page("modeles-apprentissage", "regression-simple", { year: 2, type: "data", ready: true }),
   page("modeles-apprentissage", "regression-multiple", { year: 2, type: "data", ready: true }),
   page("modeles-apprentissage", "qualite-modeles", { year: 2, type: "data", ready: true }),
   page("modeles-apprentissage", "inference-regression", { year: 2, type: "data", labels: ["bonus"] }),
