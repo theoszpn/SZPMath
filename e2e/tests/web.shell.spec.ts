@@ -144,3 +144,64 @@ test("the size of a matrix is set from the grid or by typing", async ({ page }) 
   // The right-hand side column is kept when the size changes.
   await expect(system.locator('[data-cell="0,4"]')).toHaveValue("3");
 });
+
+/** Contrast between an element's text and its own background, which must be opaque. */
+const contrast = (element: Element) => {
+  const parse = (value: string) => value.match(/[\d.]+/g)!.map(Number);
+  const style = getComputedStyle(element);
+  const [text, background] = [parse(style.color), parse(style.backgroundColor)];
+  if ((background[3] ?? 1) < 1) return 0;
+  const luminance = (c: number[]) => {
+    const [r, g, b] = c.slice(0, 3).map((v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; });
+    return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+  };
+  const [high, low] = [luminance(text), luminance(background)].sort((x, y) => y - x);
+  return (high! + 0.05) / (low! + 0.05);
+};
+
+test("dropdowns stay readable in the dark theme", async ({ page }) => {
+  await page.goto(`${ORIGIN}/#/reglages`);
+  await page.getByRole("radio", { name: "Sombre" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  for (const list of [page.locator("select").first(), page.locator("option").first()]) {
+    expect(await list.evaluate(contrast)).toBeGreaterThanOrEqual(4.5);
+  }
+  await page.goto(`${ORIGIN}/#/galerie`);
+  await page.getByRole("button", { name: "Popover" }).click();
+  expect(await page.getByRole("dialog", { name: "Exemple" }).evaluate(contrast)).toBeGreaterThanOrEqual(4.5);
+});
+
+const MODULES = {
+  algebre: "calcul-matriciel",
+  analyse: "traceur",
+  "stat-descriptive": "tableaux-graphiques",
+  probabilites: "denombrement",
+  "stat-inferentielle": "estimation",
+  optimisation: "modelisation",
+  "modeles-apprentissage": "regression-simple",
+};
+
+test("every page of every module is in the top bar at common widths", async ({ page }) => {
+  for (const width of [1280, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const [module, id] of Object.entries(MODULES)) {
+      await page.goto(`${ORIGIN}/#/m/${module}/${id}`);
+      await expect(app(page)).toHaveAttribute("data-sidebar", "open");
+      await expect(page.locator(".pill-nav")).toBeVisible();
+      await expect(page.getByRole("button", { name: /autres? pages? du module/ }), `${module} at ${width}`).toHaveCount(0);
+      const spare = await page.locator(".pill-nav").evaluate((nav) => nav.parentElement!.clientWidth - nav.scrollWidth);
+      expect(spare, `${module} at ${width}`).toBeGreaterThanOrEqual(0);
+    }
+  }
+});
+
+test("in a narrow window the other pages are announced with their count", async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 800 });
+  await page.goto(`${ORIGIN}/#/m/algebre/calcul-matriciel`);
+  const more = page.getByRole("button", { name: /^\+ \d+ pages : autres pages du module$/ });
+  await expect(more).toHaveText(/^\+ \d+ pages$/);
+  await more.click();
+  await page.getByRole("dialog", { name: "Autres pages du module" }).getByRole("button", { name: "Diagonalisation" }).click();
+  await expect(page).toHaveURL(/#\/m\/algebre\/diagonalisation$/);
+  await expect(page.locator(".pill-nav").getByRole("link", { name: "Diagonalisation" })).toBeVisible();
+});

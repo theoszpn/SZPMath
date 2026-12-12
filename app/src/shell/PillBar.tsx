@@ -1,12 +1,12 @@
 // The top bar of a module: its pages as a pill bar (ReactBits Pill Nav, restyled with tokens).
-// Pages that do not fit are reached through a final "Plus" pill.
+// Pills use short titles; pages that still do not fit are reached through a final "+ N pages" pill.
 import { ChevronDown } from "lucide-react";
 import { useLayoutEffect, useRef, useState, type ComponentProps } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { cx } from "../components/cx";
 import { Popover, Tag } from "../components/Surface";
 import { pagePath, pageTitleKey, type PageEntry } from "../curriculum/registry";
-import { t } from "../i18n";
+import { hasKey, t } from "../i18n";
 import { resolveTheme, useStore } from "../state/store";
 import PillNav from "../vendor/react-bits/PillNav";
 import styles from "./Shell.module.css";
@@ -31,8 +31,27 @@ const PILL_STYLE = {
   "--pn-row-hover": "var(--color-fill-hover)",
 } as React.CSSProperties;
 
-/** Rough width of a pill for a label, used to decide how many fit. */
-const pillWidth = (label: string) => 30 + label.length * 7.1;
+/** The label of a page's pill: its short title when the locale gives one. */
+const pillLabel = (page: PageEntry) => {
+  const key = pageTitleKey(page);
+  return t(hasKey(`${key}.short`) ? `${key}.short` : key);
+};
+
+// Pill Nav's own spacing at size "sm": the padding inside a pill and the gap to the next one.
+const PILL_EXTRA = 27;
+const NAV_PADDING = 6;
+/** Room kept for the "+ N pages" pill. */
+const MORE_WIDTH = 120;
+
+const canvas = document.createElement("canvas").getContext("2d");
+
+/** The width of a pill, from its label measured in the font of the app. */
+function pillWidth(label: string): number {
+  if (!canvas) return PILL_EXTRA + label.length * 7;
+  const { fontSize, fontFamily } = getComputedStyle(document.body);
+  canvas.font = `${fontSize} ${fontFamily}`;
+  return Math.ceil(canvas.measureText(label).width) + PILL_EXTRA;
+}
 
 export function PillBar(props: { pages: PageEntry[]; current: PageEntry }) {
   const theme = useStore((s) => resolveTheme(s.theme));
@@ -51,26 +70,27 @@ export function PillBar(props: { pages: PageEntry[]; current: PageEntry }) {
     return () => observer.disconnect();
   }, []);
 
-  // Keep as many pills as fit, always including the current page.
-  const moreWidth = 96;
-  let used = 0;
-  const shown: PageEntry[] = [];
-  const total = props.pages.reduce((sum, p) => sum + pillWidth(t(pageTitleKey(p))), 0);
-  for (const page of props.pages) {
-    const width = pillWidth(t(pageTitleKey(page)));
-    if (total <= available || used + width <= available - moreWidth) {
-      shown.push(page);
-      used += width;
-    }
+  // Keep as many pills as fit, in the module's order, always including the current page.
+  const widths = new Map(props.pages.map((p) => [p.id, pillWidth(pillLabel(p))]));
+  const room = available - NAV_PADDING;
+  let shown = props.pages;
+  if (props.pages.reduce((sum, p) => sum + widths.get(p.id)!, 0) > room) {
+    let used = MORE_WIDTH + widths.get(props.current.id)!;
+    let full = false;
+    shown = props.pages.filter((p) => {
+      if (p.id === props.current.id) return true;
+      full ||= used + widths.get(p.id)! > room;
+      if (!full) used += widths.get(p.id)!;
+      return !full;
+    });
   }
-  if (!shown.includes(props.current)) shown[shown.length - 1] = props.current;
   const hidden = props.pages.filter((p) => !shown.includes(p));
 
   return (
     <div ref={host} className={styles.pillHost}>
       <PillNav
         key={`${theme}-${props.current.module}-${shown.map((p) => p.id).join()}`}
-        items={shown.map((p) => ({ label: t(pageTitleKey(p)), href: pagePath(p) }))}
+        items={shown.map((p) => ({ label: pillLabel(p), href: pagePath(p) }))}
         activeHref={pagePath(props.current)}
         linkComponent={RouterLink}
         theme={theme}
@@ -88,11 +108,11 @@ export function PillBar(props: { pages: PageEntry[]; current: PageEntry }) {
       />
       {hidden.length > 0 && (
         <>
-          <button ref={more} type="button" className={cx(styles.morePill, open && styles.morePillOpen)} onClick={() => setOpen(!open)}>
-            {t("shell.more")}
+          <button ref={more} type="button" className={cx(styles.morePill, open && styles.morePillOpen)} onClick={() => setOpen(!open)} aria-haspopup="dialog" aria-expanded={open} aria-label={t("shell.more.label", { count: hidden.length })}>
+            {t("shell.more", { count: hidden.length })}
             <ChevronDown aria-hidden />
           </button>
-          <Popover open={open} onClose={() => setOpen(false)} anchor={more.current} align="end" label={t("shell.more")}>
+          <Popover open={open} onClose={() => setOpen(false)} anchor={more.current} align="end" label={t("shell.more.title")}>
             {hidden.map((page) => (
               <button key={page.id} type="button" className={styles.menuItem} onClick={() => { navigate(pagePath(page)); setOpen(false); }}>
                 {t(pageTitleKey(page))}

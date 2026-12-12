@@ -88,6 +88,8 @@
 
 .select .input {
   appearance: none;
+  border-radius: inherit;
+  background-color: var(--color-surface);
   padding-right: var(--space-6);
 }
 

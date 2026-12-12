@@ -323,6 +323,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
+  flex: none;
+  white-space: nowrap;
   height: var(--control-m);
   padding: 0 var(--space-3);
   border: 0;

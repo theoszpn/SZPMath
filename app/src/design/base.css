@@ -47,6 +47,14 @@ input[type="radio"] {
   cursor: pointer;
 }
 
+/* The list of a native select is drawn by the system from these colours: without them Windows keeps a
+   white background under the dark theme's light text. */
+select option,
+select optgroup {
+  background-color: var(--color-surface-raised);
+  color: var(--color-text);
+}
+
 a {
   color: inherit;
   text-decoration: none;
