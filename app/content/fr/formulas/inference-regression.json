@@ -1,0 +1,39 @@
+{
+ "title": "Formulaire d'inférence sur la régression",
+ "sections": [
+  {
+   "title": "Variances",
+   "rows": [
+    {
+     "label": "Variance des erreurs",
+     "formula": "\\hat\\sigma^2 = \\frac{SSE}{n - p - 1}"
+    },
+    {
+     "label": "[[Erreur standard|erreur-standard]]",
+     "formula": "s(\\hat\\beta_j) = \\sqrt{\\hat\\sigma^2 \\left[(X^TX)^{-1}\\right]_{jj}}"
+    }
+   ]
+  },
+  {
+   "title": "Tests",
+   "rows": [
+    {
+     "label": "[[Test de Student|test-de-student]]",
+     "formula": "t_j = \\frac{\\hat\\beta_j}{s(\\hat\\beta_j)}, \\quad |t_j| > t_{0{,}975}(n - p - 1)"
+    },
+    {
+     "label": "[[Test de Fisher|test-de-fisher]]",
+     "formula": "F = \\frac{SSR / p}{SSE / (n - p - 1)} > F_{0{,}95}(p ; n - p - 1)"
+    },
+    {
+     "label": "Corrélation",
+     "formula": "t_r = \\frac{r\\sqrt{n - 2}}{\\sqrt{1 - r^2}}"
+    },
+    {
+     "label": "[[Jarque-Bera|jarque-bera]]",
+     "formula": "JB = \\frac{n}{6}\\left(S^2 + \\frac{(K - 3)^2}{4}\\right) > 5{,}99"
+    }
+   ]
+  }
+ ]
+}

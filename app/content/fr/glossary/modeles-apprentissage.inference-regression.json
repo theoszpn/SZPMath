@@ -1,0 +1,55 @@
+{
+ "erreur-standard": {
+  "term": "Erreur standard",
+  "module": "modeles-apprentissage",
+  "short": "L'écart-type estimé d'un coefficient.",
+  "detail": "Elle mesure l'incertitude sur un coefficient : $s(\\hat\\beta_j) = \\sqrt{\\hat\\sigma^2 c_{jj}}$, avec $c_{jj}$ sur la diagonale de $(X^TX)^{-1}$.",
+  "example": "Un coefficient de 4 avec une erreur standard de 0,5 est connu bien plus précisément qu'avec une erreur de 3.",
+  "related": [
+   "test-de-student"
+  ]
+ },
+ "test-de-student": {
+  "term": "Test de Student",
+  "module": "modeles-apprentissage",
+  "short": "Le test qui dit si un coefficient est significativement différent de 0.",
+  "detail": "On calcule $t_j = \\hat\\beta_j / s(\\hat\\beta_j)$ et on rejette $H_0 : \\beta_j = 0$ quand $|t_j|$ dépasse $t_{0{,}975}(n - p - 1)$.",
+  "example": "Avec 10 degrés de liberté, on rejette si $|t| > 2{,}228$.",
+  "related": [
+   "erreur-standard",
+   "hypothese-nulle"
+  ]
+ },
+ "test-de-fisher": {
+  "term": "Test de Fisher",
+  "module": "modeles-apprentissage",
+  "short": "Le test global : les variables expliquent-elles quelque chose ?",
+  "detail": "$F = \\frac{SSR / p}{SSE / (n - p - 1)}$. On rejette l'hypothèse que tous les coefficients des variables sont nuls quand $F$ dépasse $F_{0{,}95}(p ; n - p - 1)$.",
+  "example": "Un grand $F$ signifie que la part expliquée est grande devant le bruit.",
+  "related": [
+   "hypothese-nulle",
+   "test-de-student"
+  ]
+ },
+ "hypothese-nulle": {
+  "term": "Hypothèse nulle",
+  "module": "modeles-apprentissage",
+  "short": "L'hypothèse que l'on cherche à rejeter, notée H0.",
+  "detail": "Un test ne la rejette que si les données seraient très surprenantes si elle était vraie (ici moins d'une fois sur vingt). Ne pas la rejeter ne la prouve pas.",
+  "example": "$H_0 : \\beta_1 = 0$, la variable n'apporte rien.",
+  "related": [
+   "test-de-student",
+   "test-de-fisher"
+  ]
+ },
+ "jarque-bera": {
+  "term": "Test de Jarque-Bera",
+  "module": "modeles-apprentissage",
+  "short": "Un test de normalité fondé sur l'asymétrie et l'aplatissement.",
+  "detail": "$JB = \\frac{n}{6}\\left(S^2 + \\frac{(K - 3)^2}{4}\\right)$. On rejette la normalité quand $JB$ dépasse 5,99.",
+  "example": "Des résidus symétriques avec $K$ proche de 3 donnent un $JB$ proche de 0.",
+  "related": [
+   "residu"
+  ]
+ }
+}
