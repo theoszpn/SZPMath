@@ -9,9 +9,9 @@ test.beforeEach(async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
-test("home lists the six modules and opens one", async ({ page }) => {
+test("home lists the seven modules and opens one", async ({ page }) => {
   const cards = page.getByTestId("module-card");
-  await expect(cards).toHaveCount(6);
+  await expect(cards).toHaveCount(7);
   await cards.first().click();
   await expect(page).toHaveURL(/#\/m\/algebre\/calcul-matriciel$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Calcul matriciel");

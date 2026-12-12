@@ -143,6 +143,31 @@ def parse_entry(text: str, field: str | None = None) -> Expr:
         return parse_expression(text, variables=letters, field=field)
 
 
+def parse_table(value: object, width: int, field: str = "data", *, min_rows: int = 2, max_rows: int = 200) -> list[list[Rational]]:
+    """A data table typed in the interface: one row per observation, `width` exact numbers per row.
+
+    Rows left entirely empty are ignored. A bad cell names its position (`data.2.1`, counted as typed).
+    """
+    if not isinstance(value, list) or not all(isinstance(row, list) for row in value):
+        raise InvalidInput("table.error.shape", field=field)
+    rows: list[list[Rational]] = []
+    for r, row in enumerate(value):
+        cells = [str(cell if cell is not None else "").strip() for cell in row]
+        if not any(cells):
+            continue
+        if len(cells) != width:
+            raise InvalidInput("table.error.shape", field=field)
+        for c, cell in enumerate(cells):
+            if not cell:
+                raise InvalidInput("table.error.empty_cell", field=f"{field}.{r}.{c}")
+        rows.append([parse_number(cell, field=f"{field}.{r}.{c}") for c, cell in enumerate(cells)])
+    if len(rows) < min_rows:
+        raise InvalidInput("table.error.too_few", field=field, params={"min": str(min_rows)})
+    if len(rows) > max_rows:
+        raise InvalidInput("table.error.too_many", field=field, params={"max": str(max_rows)})
+    return rows
+
+
 RELATION_LATEX = {"<=": r"\le", ">=": r"\ge", "=": "="}
 
 

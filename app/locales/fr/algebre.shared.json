@@ -20,5 +20,15 @@
   "det.expand.most_zeros.row.one": "On [[développe|developpement-determinant]] suivant la ligne {{line}} : avec un zéro, c'est la rangée qui demande le moins de calculs.",
   "det.expand.default": "Aucune ligne ni aucune colonne ne contient de zéro : on [[développe|developpement-determinant]] suivant la première colonne. N'importe quelle autre rangée donnerait le même résultat.",
   "det.minors.below": "Chaque [[mineur|mineur]] $\\Delta_{i,j}$ est le déterminant qui reste quand on supprime la ligne $i$ et la colonne $j$. Son calcul est détaillé ci-dessous.",
-  "det.minor.title": "Mineur {{delta}}, sans la ligne {{row}} ni la colonne {{col}} : {{value}}"
+  "det.minor.title": "Mineur {{delta}}, sans la ligne {{row}} ni la colonne {{col}} : {{value}}",
+  "role.inverse_entry": "Coefficient de la matrice inverse",
+  "inv.det.title": "Déterminant : {{name}} = {{value}}",
+  "inv.det.zero": "Ce [[déterminant|determinant]] est nul : la matrice {{name}} n'est pas [[inversible|matrice-inversible]].",
+  "inv.det.nonzero": "Ce [[déterminant|determinant]] n'est pas nul : la matrice {{name}} est [[inversible|matrice-inversible]].",
+  "inv.comatrix.title": "Comatrice {{name}}",
+  "inv.comatrix.order2": "À l'ordre 2, la [[comatrice|comatrice]] s'obtient sans calcul : on échange les deux coefficients de la diagonale et on change le signe des deux autres, chacun changeant aussi de place.",
+  "inv.comatrix.order3": "Chaque coefficient de la [[comatrice|comatrice]] est un [[cofacteur|cofacteur]] : le déterminant d'ordre 2 qui reste quand on supprime la ligne $i$ et la colonne $j$, multiplié par $(-1)^{i+j}$.",
+  "inv.comatrix.inspect": "Cliquez sur un coefficient pour voir son calcul.",
+  "inv.divide.title": "Inverse {{name}}",
+  "inv.divide.intro": "On [[transpose|transposee]] la comatrice (ses lignes deviennent ses colonnes), puis on divise chaque coefficient par le déterminant."
 }

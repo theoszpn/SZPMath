@@ -42,5 +42,14 @@
   "keywords.optimisation.descente-gradient-2d": "descente de gradient, pas, itération, gradient",
   "keywords.optimisation.programmation-lineaire": "programme linéaire, pl, méthode des sommets, région admissible, résolution graphique, contraintes saturées",
   "keywords.optimisation.prix-fictifs": "prix fictif, sensibilité, ressource, coût marginal, shadow price",
-  "keywords.optimisation.lagrange": "lagrangien, multiplicateur de lagrange, contrainte d'égalité, hessienne bordée"
+  "keywords.optimisation.lagrange": "lagrangien, multiplicateur de lagrange, contrainte d'égalité, hessienne bordée",
+  "keywords.modeles-apprentissage.regression-simple": "droite de régression, moindres carrés, covariance, corrélation, nuage de points",
+  "keywords.modeles-apprentissage.regression-multiple": "régression multiple, forme matricielle, équations normales, moindres carrés, bêta, XTX",
+  "keywords.modeles-apprentissage.qualite-modeles": "résidus, SST, SSR, SSE, R2, R2 ajusté, MAE, MSE, RMSE, comparer deux modèles",
+  "keywords.modeles-apprentissage.inference-regression": "Student, Fisher, erreur standard, significativité, Jarque-Bera",
+  "keywords.modeles-apprentissage.matrice-confusion": "vrais positifs, faux positifs, exactitude, précision, rappel, spécificité, F1",
+  "keywords.modeles-apprentissage.regression-logistique": "sigmoïde, score, probabilité, seuil, log-loss, frontière de décision, odds ratio, cote",
+  "keywords.modeles-apprentissage.descente-gradient-logistique": "descente de gradient, taux d'apprentissage, log-loss, itération",
+  "keywords.modeles-apprentissage.bayes-naif": "Bayes, classification bayésienne naïve, probabilité conditionnelle",
+  "keywords.modeles-apprentissage.arbres-decision": "arbre de décision, CART, Gini, entropie, impureté"
 }

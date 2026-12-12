@@ -20,9 +20,13 @@ export interface DataTableInputProps {
   minRows?: number;
   maxRows?: number;
   label: string;
+  /** Cells the engine refused, as `row,column`. */
+  invalid?: Set<string>;
+  /** Cells hold words as well as numbers (a class, a modality): nothing is flagged while typing. */
+  free?: boolean;
 }
 
-export function DataTableInput({ columns, rows, onChange, minRows = 1, maxRows = 200, label }: DataTableInputProps) {
+export function DataTableInput({ columns, rows, onChange, minRows = 1, maxRows = 200, label, invalid, free }: DataTableInputProps) {
   const body = useRef<HTMLTableSectionElement>(null);
   const width = columns.length;
   const blank = () => Array.from({ length: width }, () => "");
@@ -76,8 +80,8 @@ export function DataTableInput({ columns, rows, onChange, minRows = 1, maxRows =
                     value={cell}
                     spellCheck={false}
                     autoComplete="off"
-                    aria-label={t("ui.matrix.cell", { row: r + 1, col: c + 1 })}
-                    aria-invalid={!looksLikeEntry(cell) || undefined}
+                    aria-label={t("ui.table.cell", { row: r + 1, col: c + 1 })}
+                    aria-invalid={invalid?.has(`${r},${c}`) || (!free && !looksLikeEntry(cell)) || undefined}
                     onChange={(event) => setCell(r, c, event.target.value)}
                     onKeyDown={(event) => onKeyDown(event, r, c)}
                     onPaste={(event) => onPaste(event, r, c)}

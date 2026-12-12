@@ -198,6 +198,8 @@ export type Preview =
 export interface SolveOptions {
   locale: string;
   rounding: number;
+  /** Decimals of intermediate values and probabilities (SPEC §11.7). */
+  precision?: number;
 }
 
 export type EngineError =

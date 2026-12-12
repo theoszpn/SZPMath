@@ -1,0 +1,72 @@
+{
+  "title": "Formulaire de régression multiple",
+  "sections": [
+    {
+      "title": "Statistiques descriptives",
+      "rows": [
+        {
+          "label": "[[Moyenne|moyenne]]",
+          "formula": "\\bar x = \\frac{1}{n}\\sum x_i"
+        },
+        {
+          "label": "[[Variance|variance]]",
+          "formula": "V(x) = \\frac{1}{n}\\sum (x_i - \\bar x)^2 = \\frac{1}{n}\\sum x_i^2 - \\bar x^2"
+        },
+        {
+          "label": "[[Covariance|covariance]]",
+          "formula": "\\operatorname{cov}(x, y) = \\frac{1}{n}\\sum (x_i - \\bar x)(y_i - \\bar y)"
+        },
+        {
+          "label": "[[Coefficient de corrélation|coefficient-de-correlation]]",
+          "formula": "r_{xy} = \\frac{\\operatorname{cov}(x, y)}{\\sigma_x\\,\\sigma_y}"
+        }
+      ]
+    },
+    {
+      "title": "Estimation par les moindres carrés",
+      "rows": [
+        {
+          "label": "[[Forme matricielle|forme-matricielle]]",
+          "formula": "Y = X\\beta + \\varepsilon, \\quad X : (n,\\ p + 1)"
+        },
+        {
+          "label": "[[Équations normales|equations-normales]]",
+          "formula": "\\hat\\beta = \\left(X^TX\\right)^{-1} X^TY"
+        },
+        {
+          "label": "Inverse par la [[comatrice|comatrice]]",
+          "formula": "A^{-1} = \\frac{1}{\\det A}\\,\\operatorname{com}(A)^T"
+        },
+        {
+          "label": "[[Valeur prédite|valeur-predite]] et [[résidu|residu]]",
+          "formula": "\\hat y_i = \\hat\\beta_0 + \\hat\\beta_1 x_{i1} + \\dots + \\hat\\beta_p x_{ip}, \\quad e_i = y_i - \\hat y_i"
+        }
+      ]
+    },
+    {
+      "title": "Qualité du modèle",
+      "rows": [
+        {
+          "label": "[[Sommes des carrés|somme-des-carres]]",
+          "formula": "SST = \\sum (y_i - \\bar y)^2, \\quad SSR = \\sum (\\hat y_i - \\bar y)^2, \\quad SSE = \\sum e_i^2"
+        },
+        {
+          "label": "Analyse de la variance",
+          "formula": "SST = SSR + SSE"
+        },
+        {
+          "label": "[[Coefficient de détermination|coefficient-de-determination]]",
+          "formula": "R^2 = \\frac{SSR}{SST} = 1 - \\frac{SSE}{SST}"
+        },
+        {
+          "label": "[[R² ajusté|r2-ajuste]]",
+          "formula": "R^2_{\\text{aj}} = 1 - \\frac{(1 - R^2)(n - 1)}{n - p - 1}"
+        },
+        {
+          "label": "Métriques d'erreur",
+          "formula": "MAE = \\frac{1}{n}\\sum |e_i|, \\quad MSE = \\frac{1}{n}\\sum e_i^2, \\quad RMSE = \\sqrt{MSE}"
+        }
+      ]
+    }
+  ]
+}

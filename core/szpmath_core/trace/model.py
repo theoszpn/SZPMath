@@ -78,9 +78,9 @@ class Step:
         self.blocks.extend(blocks)
         return self
 
-    def value(self, expr: Any, role: str, derivation: str | None = None, concepts: tuple[str, ...] = ()) -> str:
+    def value(self, expr: Any, role: str, derivation: str | None = None, concepts: tuple[str, ...] = (), latex: str | None = None, approx: str | None = None) -> str:
         """A value produced by this step. `derivation` is the LaTeX of its own computation."""
-        return self.trace.value(expr, role, produced_by=self.id, derivation=derivation, concepts=concepts)
+        return self.trace.value(expr, role, produced_by=self.id, derivation=derivation, concepts=concepts, latex=latex, approx=approx)
 
     def concept(self, *concept_ids: str) -> Step:
         """Attaches glossary concepts to this step, once each (checked by lint-concepts)."""
@@ -121,6 +121,8 @@ class Trace:
         self.intro: list[dict] = []
         self.steps: list[Step] = []
         self.values: dict[str, dict] = {}
+        # Ids of the values given their own writing (a decimal) instead of the printer's.
+        self.written: set[str] = set()
         self.conclusion: list[dict] = []
         self.summary: dict = {}
         self.questions: list[dict] = []
@@ -129,11 +131,13 @@ class Trace:
         self.phases.append({"id": phase_id, "titleKey": title_key})
         return phase_id
 
-    def value(self, expr: Any, role: str, produced_by: str | None = None, derivation: str | None = None, concepts: tuple[str, ...] = ()) -> str:
+    def value(self, expr: Any, role: str, produced_by: str | None = None, derivation: str | None = None, concepts: tuple[str, ...] = (),
+              latex: str | None = None, approx: str | None = None) -> str:
+        """`latex` replaces the exact writing where the value is shown (a decimal writing); `approx` is set when that writing is rounded."""
         value_id = f"v{len(self.values) + 1}"
         entry = {
             "id": value_id,
-            "latex": to_latex(expr, self.locale),
+            "latex": latex if latex is not None else to_latex(expr, self.locale),
             "exact": srepr(expr),
             "role": role,
             "producedBy": produced_by,
@@ -141,6 +145,10 @@ class Trace:
         }
         if derivation:
             entry["derivation"] = derivation
+        if approx:
+            entry["approx"] = approx
+        if latex is not None:
+            self.written.add(value_id)
         self.values[value_id] = entry
         if produced_by:
             next(step for step in self.steps if step.id == produced_by).values.append(value_id)

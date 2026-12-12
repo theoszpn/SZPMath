@@ -43,8 +43,6 @@ const page = (module: ModuleId, id: string, extra: Partial<PageEntry> = {}): Pag
   ...extra,
 });
 
-const later = (module: ModuleId, id: string, extra: Partial<PageEntry> = {}): PageEntry => page(module, id, { year: 2, scope: "later", ...extra });
-
 export const PAGES: PageEntry[] = [
   page("algebre", "calcul-matriciel", { ready: true }),
   page("algebre", "pivot-gauss", { ready: true }),
@@ -95,15 +93,16 @@ export const PAGES: PageEntry[] = [
   page("optimisation", "sans-contrainte", { year: 2, ready: true }),
   page("optimisation", "descente-gradient-2d", { year: 2, ready: true }),
   page("optimisation", "lagrange", { year: 2, ready: true }),
-  later("modeles-apprentissage", "regression-simple", { type: "data" }),
-  later("modeles-apprentissage", "regression-multiple", { type: "data" }),
-  later("modeles-apprentissage", "qualite-modeles", { type: "data" }),
-  later("modeles-apprentissage", "inference-regression", { type: "data", labels: ["bonus"] }),
-  later("modeles-apprentissage", "matrice-confusion", { type: "data" }),
-  later("modeles-apprentissage", "regression-logistique", { type: "data" }),
-  later("modeles-apprentissage", "descente-gradient-logistique", { type: "data" }),
-  later("modeles-apprentissage", "bayes-naif", { type: "data", labels: ["bonus"] }),
-  later("modeles-apprentissage", "arbres-decision", { type: "data", labels: ["bonus"] }),
+
+  page("modeles-apprentissage", "regression-simple", { year: 2, type: "data" }),
+  page("modeles-apprentissage", "regression-multiple", { year: 2, type: "data", ready: true }),
+  page("modeles-apprentissage", "qualite-modeles", { year: 2, type: "data" }),
+  page("modeles-apprentissage", "inference-regression", { year: 2, type: "data", labels: ["bonus"] }),
+  page("modeles-apprentissage", "matrice-confusion", { year: 2, type: "data" }),
+  page("modeles-apprentissage", "regression-logistique", { year: 2, type: "data" }),
+  page("modeles-apprentissage", "descente-gradient-logistique", { year: 2, type: "data" }),
+  page("modeles-apprentissage", "bayes-naif", { year: 2, type: "data", labels: ["bonus"] }),
+  page("modeles-apprentissage", "arbres-decision", { year: 2, type: "data", labels: ["bonus"] }),
 ];
 
 /** Pages shown in the interface. */

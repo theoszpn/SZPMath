@@ -136,5 +136,15 @@
   "page.optimisation.descente-gradient-2d": "Descente de gradient à deux variables",
   "page.optimisation.programmation-lineaire": "Programmation linéaire",
   "page.optimisation.prix-fictifs": "Prix fictifs et sensibilité",
-  "page.optimisation.lagrange": "Multiplicateurs de Lagrange"
+  "page.optimisation.lagrange": "Multiplicateurs de Lagrange",
+  "module.modeles-apprentissage.summary": "Régression linéaire, qualité d'un modèle, classification, régression logistique",
+  "page.modeles-apprentissage.regression-simple": "Régression linéaire simple",
+  "page.modeles-apprentissage.regression-multiple": "Régression multiple : méthode matricielle",
+  "page.modeles-apprentissage.qualite-modeles": "Qualité et comparaison de modèles",
+  "page.modeles-apprentissage.inference-regression": "Inférence en régression",
+  "page.modeles-apprentissage.matrice-confusion": "Matrice de confusion et métriques",
+  "page.modeles-apprentissage.regression-logistique": "Régression logistique",
+  "page.modeles-apprentissage.descente-gradient-logistique": "Descente de gradient logistique",
+  "page.modeles-apprentissage.bayes-naif": "Classification bayésienne naïve",
+  "page.modeles-apprentissage.arbres-decision": "Arbres de décision"
 }

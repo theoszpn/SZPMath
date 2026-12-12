@@ -85,7 +85,10 @@ class Grid:
 
     def item(self, delimiter: str = "paren", highlight: dict | None = None, augmented: int = 0) -> dict:
         """This matrix as an item of a `matrices` block. `delimiter`: paren | bars (determinant)."""
-        out: dict = {"kind": "matrix", "rows": [[to_latex(c, self.trace.locale) for c in row] for row in self.rows], "delimiter": delimiter, "cellValues": [list(row) for row in self.ids]}
+        # An entry whose value has its own writing (a decimal instead of a fraction) is shown that way.
+        values, written = self.trace.values, self.trace.written
+        shown = [[values[i]["latex"] if i in written else to_latex(c, self.trace.locale) for c, i in zip(row, ids, strict=True)] for row, ids in zip(self.rows, self.ids, strict=True)]
+        out: dict = {"kind": "matrix", "rows": shown, "delimiter": delimiter, "cellValues": [list(row) for row in self.ids]}
         if highlight:
             out["highlight"] = highlight
         if augmented:

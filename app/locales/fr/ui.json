@@ -80,5 +80,12 @@
   "practice.answer.value": "Valeur de {{name}}",
   "practice.answer.single": "Votre réponse",
   "input.error.relation": "Écrivez une seule contrainte, avec une expression de chaque côté du signe ≤, ≥ ou =.",
-  "input.error.strict": "Utilisez ≤ ou ≥ (tapez <= ou >=) : une inégalité stricte n'est pas acceptée."
+  "input.error.strict": "Utilisez ≤ ou ≥ (tapez <= ou >=) : une inégalité stricte n'est pas acceptée.",
+  "table.error.shape": "Le tableau de données n'a pas la forme attendue.",
+  "table.error.empty_cell": "Une case de cette ligne est vide.",
+  "table.error.too_few": "Il faut au moins {{min}} observations.",
+  "table.error.too_many": "Cette page accepte au plus {{max}} observations.",
+  "ui.table.cell": "Ligne {{row}}, colonne {{col}}",
+  "ui.table.copy": "Copier le tableau",
+  "ui.table.paste": "Coller un tableau"
 }

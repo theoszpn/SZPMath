@@ -1,0 +1,363 @@
+{
+  "moyenne": {
+    "term": "Moyenne",
+    "module": "modeles-apprentissage",
+    "short": "La somme des valeurs divisée par leur nombre.",
+    "detail": "La moyenne d'une série $x_1, \\dots, x_n$ est $\\bar x = \\frac{1}{n}\\sum x_i$. C'est la valeur autour de laquelle on mesure la dispersion ([[variance|variance]], [[écart-type|ecart-type]]).",
+    "example": "Pour 4, 6 et 11 : $\\bar x = \\frac{4 + 6 + 11}{3} = 7$.",
+    "related": [
+      "variance",
+      "ecart-type"
+    ]
+  },
+  "variance": {
+    "term": "Variance",
+    "module": "modeles-apprentissage",
+    "short": "La moyenne des carrés des écarts à la moyenne : elle mesure la dispersion d'une série.",
+    "detail": "Dans le formulaire des exercices, $V(x) = \\frac{1}{n}\\sum (x_i - \\bar x)^2$. Les diapositives du cours divisent par $n - 1$ et notent $s_x^2$ : les deux nombres diffèrent, il faut savoir quelle convention on utilise. Le [[coefficient de corrélation|coefficient-de-correlation]], les coefficients d'une régression et $R^2$ ne dépendent pas de ce choix.",
+    "example": "Pour 4, 6 et 11, de moyenne 7 : $V(x) = \\frac{9 + 1 + 16}{3} \\approx 8{,}67$, et $s_x^2 = \\frac{26}{2} = 13$ avec le diviseur $n - 1$.",
+    "related": [
+      "moyenne",
+      "ecart-type",
+      "covariance"
+    ]
+  },
+  "ecart-type": {
+    "term": "Écart-type",
+    "module": "modeles-apprentissage",
+    "short": "La racine carrée de la variance, dans la même unité que les données.",
+    "detail": "On note $\\sigma_x = \\sqrt{V(x)}$ (ou $s_x$ avec le diviseur $n - 1$). Contrairement à la [[variance|variance]], il s'exprime dans l'unité de la variable, ce qui le rend plus facile à interpréter.",
+    "example": "Si $V(x) = 9$, alors $\\sigma_x = 3$.",
+    "related": [
+      "variance",
+      "moyenne"
+    ]
+  },
+  "covariance": {
+    "term": "Covariance",
+    "module": "modeles-apprentissage",
+    "short": "La moyenne des produits des écarts aux moyennes de deux variables : son signe donne le sens de leur liaison.",
+    "detail": "$\\operatorname{cov}(x, y) = \\frac{1}{n}\\sum (x_i - \\bar x)(y_i - \\bar y)$. Positive, les deux variables varient dans le même sens ; négative, en sens contraire. Sa valeur dépend des unités : pour mesurer l'intensité de la liaison on utilise le [[coefficient de corrélation|coefficient-de-correlation]].",
+    "example": "Si les grandes valeurs de $x$ vont avec les grandes valeurs de $y$, les produits des écarts sont positifs et la covariance aussi.",
+    "related": [
+      "variance",
+      "coefficient-de-correlation"
+    ]
+  },
+  "coefficient-de-correlation": {
+    "term": "Coefficient de corrélation",
+    "module": "modeles-apprentissage",
+    "short": "Un nombre entre −1 et 1 qui mesure le sens et l'intensité de la liaison linéaire entre deux variables.",
+    "detail": "$r_{xy} = \\frac{\\operatorname{cov}(x, y)}{\\sigma_x\\,\\sigma_y}$. Proche de 1 ou de −1 : liaison linéaire forte, croissante ou décroissante. Proche de 0 : pas de liaison linéaire, ce qui n'exclut pas une liaison d'une autre forme. Une corrélation n'est pas une preuve de causalité. Entre deux variables explicatives, une corrélation forte signale une [[multicolinéarité|multicolinearite]].",
+    "example": "$r_{xy} = 0{,}95$ : les points sont presque alignés sur une droite croissante.",
+    "related": [
+      "covariance",
+      "ecart-type",
+      "multicolinearite",
+      "coefficient-de-determination"
+    ]
+  },
+  "multicolinearite": {
+    "term": "Multicolinéarité",
+    "module": "modeles-apprentissage",
+    "short": "Des variables explicatives fortement liées entre elles, qui apportent en partie la même information.",
+    "detail": "Quand deux variables explicatives ont un [[coefficient de corrélation|coefficient-de-correlation]] proche de 1 ou de −1, le modèle ne peut pas bien séparer leurs effets : les [[coefficients|coefficient-de-regression]] deviennent instables et changent beaucoup quand on ajoute ou retire une variable. À l'extrême, $X^TX$ n'est plus [[inversible|matrice-inversible]].",
+    "example": "Si la charge d'un serveur et le nombre de serveurs actifs sont corrélés à 0,96, ajouter la seconde variable modifie fortement le coefficient de la première.",
+    "related": [
+      "coefficient-de-correlation",
+      "coefficient-de-regression",
+      "toutes-choses-egales"
+    ]
+  },
+  "forme-matricielle": {
+    "term": "Forme matricielle du modèle",
+    "module": "modeles-apprentissage",
+    "short": "L'écriture du modèle avec des matrices, qui rassemble toutes les observations.",
+    "detail": "$Y$ est la colonne des $n$ valeurs observées, $X$ la matrice à $n$ lignes et $p + 1$ colonnes (une colonne de 1 pour la constante, puis une colonne par variable explicative), $\\beta$ la colonne des $p + 1$ coefficients et $\\varepsilon$ celle des $n$ erreurs. Donner les dimensions de chaque matrice fait partie de la réponse attendue.",
+    "example": "Avec 6 observations et 2 variables explicatives : $Y$ est de taille $(6, 1)$, $X$ de taille $(6, 3)$, $\\beta$ de taille $(3, 1)$.",
+    "related": [
+      "equations-normales",
+      "moindres-carres",
+      "coefficient-de-regression"
+    ]
+  },
+  "moindres-carres": {
+    "term": "Moindres carrés",
+    "module": "modeles-apprentissage",
+    "short": "La méthode qui choisit les coefficients rendant la somme des carrés des résidus la plus petite possible.",
+    "detail": "On cherche les coefficients qui minimisent $\\sum (y_i - \\hat y_i)^2$. La solution est donnée par les [[équations normales|equations-normales]]. Pour un modèle estimé ainsi avec une constante, la somme des [[résidus|residu]] est nulle et SST = SSR + SSE ([[sommes des carrés|somme-des-carres]]).",
+    "example": "Parmi toutes les droites possibles, la droite des moindres carrés est celle dont les écarts verticaux aux points, élevés au carré puis additionnés, donnent le plus petit total.",
+    "related": [
+      "equations-normales",
+      "residu",
+      "somme-des-carres"
+    ]
+  },
+  "equations-normales": {
+    "term": "Équations normales",
+    "module": "modeles-apprentissage",
+    "short": "La formule matricielle qui donne les coefficients des moindres carrés.",
+    "detail": "On calcule $X^TX$ (matrice carrée symétrique dont les coefficients sont $n$, les sommes des $x$, de leurs carrés et de leurs produits), puis $X^TY$, puis l'inverse de $X^TX$, par la [[comatrice|comatrice]] quand elle est d'ordre 3. La première équation normale s'écrit $\\sum y_i = n\\hat\\beta_0 + \\hat\\beta_1 \\sum x_{i1} + \\dots$ : elle sert de vérification.",
+    "example": "Avec une seule variable, $X^TX = \\begin{pmatrix} n & \\sum x_i \\\\ \\sum x_i & \\sum x_i^2 \\end{pmatrix}$.",
+    "related": [
+      "forme-matricielle",
+      "moindres-carres",
+      "matrice-inversible",
+      "transposee"
+    ]
+  },
+  "coefficient-de-regression": {
+    "term": "Coefficient de régression",
+    "module": "modeles-apprentissage",
+    "short": "Le nombre qui multiplie une variable explicative dans le modèle estimé.",
+    "detail": "Les coefficients estimés se notent $\\hat\\beta_0, \\hat\\beta_1, \\dots$ ; $\\hat\\beta_0$ est la constante. $\\hat\\beta_j$ est la variation moyenne de $y$ quand $x_j$ augmente d'une unité, [[toutes choses égales par ailleurs|toutes-choses-egales]]. En régression simple, le formulaire écrit $\\hat y = \\hat a\\,x + \\hat b$ ; les diapositives écrivent $y = \\beta_0 + \\beta_1 x$ sans chapeau.",
+    "example": "Dans $\\hat y = 12 + 4x_1 - 2x_2$, une unité de plus pour $x_2$, à $x_1$ fixé, fait baisser $y$ de 2 en moyenne.",
+    "related": [
+      "moindres-carres",
+      "toutes-choses-egales",
+      "multicolinearite"
+    ]
+  },
+  "toutes-choses-egales": {
+    "term": "Toutes choses égales par ailleurs",
+    "module": "modeles-apprentissage",
+    "short": "L'effet d'une variable se lit en supposant que les autres variables ne changent pas.",
+    "detail": "Dans une régression multiple, chaque [[coefficient|coefficient-de-regression]] mesure l'effet propre de sa variable, les autres étant maintenues constantes. C'est pourquoi un coefficient peut changer quand on ajoute au modèle une variable corrélée à la première ([[multicolinéarité|multicolinearite]]).",
+    "example": "« À surface égale, une pièce de plus augmente le loyer de 40 euros en moyenne. »",
+    "related": [
+      "coefficient-de-regression",
+      "multicolinearite"
+    ]
+  },
+  "valeur-predite": {
+    "term": "Valeur prédite",
+    "module": "modeles-apprentissage",
+    "short": "La valeur que le modèle donne pour une observation.",
+    "detail": "On l'obtient en remplaçant les variables par les valeurs de l'observation dans l'équation du modèle. L'écart avec la valeur observée est le [[résidu|residu]].",
+    "example": "Avec $\\hat y = 12 + 4x$ et $x_i = 3$ : $\\hat y_i = 24$.",
+    "related": [
+      "residu",
+      "prediction"
+    ]
+  },
+  "residu": {
+    "term": "Résidu",
+    "module": "modeles-apprentissage",
+    "short": "L'écart entre la valeur observée et la valeur prédite.",
+    "detail": "Un résidu positif signifie que le modèle sous-estime l'observation. Pour un modèle des [[moindres carrés|moindres-carres]] avec une constante, la somme des résidus est nulle. La somme de leurs carrés est SSE ([[sommes des carrés|somme-des-carres]]).",
+    "example": "Observé 26, prédit 24 : $e_i = 2$.",
+    "related": [
+      "valeur-predite",
+      "somme-des-carres",
+      "moindres-carres"
+    ]
+  },
+  "somme-des-carres": {
+    "term": "Sommes des carrés (SST, SSR, SSE)",
+    "module": "modeles-apprentissage",
+    "short": "Les trois sommes qui décomposent la dispersion de la variable à expliquer : totale, expliquée, résiduelle.",
+    "detail": "$SST = \\sum (y_i - \\bar y)^2$ (totale), $SSR = \\sum (\\hat y_i - \\bar y)^2$ (expliquée par le modèle), $SSE = \\sum (y_i - \\hat y_i)^2$ (résiduelle). Pour un modèle des [[moindres carrés|moindres-carres]] avec une constante, $SST = SSR + SSE$.\n\nAttention aux sigles : les diapositives notent les mêmes quantités TSS, ESS, RSS, ou SCT, SCE, SCR. Le « R » de SSR veut dire régression (expliquée), celui de RSS et de SCR veut dire résiduelle.",
+    "example": "Si SST = 200 et SSE = 20, alors SSR = 180 : le modèle explique 90 % de la dispersion.",
+    "related": [
+      "coefficient-de-determination",
+      "residu",
+      "moindres-carres"
+    ]
+  },
+  "coefficient-de-determination": {
+    "term": "Coefficient de détermination R²",
+    "module": "modeles-apprentissage",
+    "short": "La part de la dispersion de la variable à expliquer que le modèle explique.",
+    "detail": "$R^2 = 1 - \\frac{SSE}{SST}$, égal à $\\frac{SSR}{SST}$ pour un modèle des moindres carrés ([[sommes des carrés|somme-des-carres]]). Il est compris entre 0 et 1 pour un tel modèle. En régression simple, $R^2 = r_{xy}^2$. Ajouter une variable ne peut que l'augmenter : pour comparer des modèles de tailles différentes, on utilise le [[$R^2$ ajusté|r2-ajuste]].",
+    "example": "$R^2 = 0{,}90$ : 90 % des variations de $y$ sont expliquées par les variables du modèle.",
+    "related": [
+      "somme-des-carres",
+      "r2-ajuste",
+      "coefficient-de-correlation"
+    ]
+  },
+  "r2-ajuste": {
+    "term": "R² ajusté",
+    "module": "modeles-apprentissage",
+    "short": "Un coefficient de détermination corrigé du nombre de variables explicatives.",
+    "detail": "$R^2_{\\text{ajusté}} = 1 - \\frac{(1 - R^2)(n - 1)}{n - p - 1}$, avec $n$ observations et $p$ variables explicatives. Il peut diminuer quand on ajoute une variable inutile : c'est le critère qui peut donner l'avantage au modèle le plus simple.",
+    "example": "Avec $R^2 = 0{,}90$, $n = 8$ et $p = 2$ : $R^2_{\\text{ajusté}} = 1 - \\frac{0{,}10 \\times 7}{5} = 0{,}86$.",
+    "related": [
+      "coefficient-de-determination"
+    ]
+  },
+  "mae": {
+    "term": "MAE",
+    "module": "modeles-apprentissage",
+    "short": "L'erreur absolue moyenne : la moyenne des valeurs absolues des résidus.",
+    "detail": "$MAE = \\frac{1}{n}\\sum |y_i - \\hat y_i|$. Elle s'exprime dans l'unité de $y$ et se lit comme l'erreur moyenne du modèle.",
+    "example": "Résidus 2, −1, 0 et −1 : $MAE = \\frac{2 + 1 + 0 + 1}{4} = 1$.",
+    "related": [
+      "mse",
+      "rmse",
+      "mape",
+      "residu"
+    ]
+  },
+  "mse": {
+    "term": "MSE",
+    "module": "modeles-apprentissage",
+    "short": "L'erreur quadratique moyenne : la moyenne des carrés des résidus.",
+    "detail": "$MSE = \\frac{1}{n}\\sum (y_i - \\hat y_i)^2 = \\frac{SSE}{n}$. Elle s'exprime dans le carré de l'unité de $y$ ; on lui préfère souvent sa racine, la [[RMSE|rmse]].",
+    "example": "Résidus 2, −1, 0 et −1 : $MSE = \\frac{4 + 1 + 0 + 1}{4} = 1{,}5$.",
+    "related": [
+      "rmse",
+      "mae",
+      "somme-des-carres"
+    ]
+  },
+  "rmse": {
+    "term": "RMSE",
+    "module": "modeles-apprentissage",
+    "short": "La racine carrée de la MSE, dans l'unité de la variable à expliquer.",
+    "detail": "$RMSE = \\sqrt{MSE}$. Comme la [[MAE|mae]], elle se lit dans l'unité de $y$, mais elle pénalise davantage les grandes erreurs : elle est toujours au moins égale à la MAE.",
+    "example": "$MSE = 1{,}5$ donne $RMSE \\approx 1{,}22$.",
+    "related": [
+      "mse",
+      "mae"
+    ]
+  },
+  "mape": {
+    "term": "MAPE",
+    "module": "modeles-apprentissage",
+    "short": "L'erreur absolue moyenne en pourcentage de la valeur observée.",
+    "detail": "$MAPE = \\frac{100}{n}\\sum \\left|\\frac{y_i - \\hat y_i}{y_i}\\right|$. Sans unité, elle permet de comparer des modèles sur des données d'échelles différentes. Elle n'est pas définie si une valeur observée est nulle.",
+    "example": "Observé 50, prédit 45 : l'erreur de cette observation est de 10 %.",
+    "related": [
+      "mae",
+      "rmse"
+    ]
+  },
+  "prediction": {
+    "term": "Prévision",
+    "module": "modeles-apprentissage",
+    "short": "La valeur que le modèle donne pour de nouvelles valeurs des variables explicatives.",
+    "detail": "On remplace les variables par leurs valeurs dans l'équation estimée, en respectant les unités de l'énoncé. Une prévision est d'autant plus fiable que le point se trouve à l'intérieur des valeurs observées ; au-delà, c'est une [[extrapolation|extrapolation]].",
+    "example": "Avec $\\hat y = 12 + 4x_1 - 2x_2$, pour $x_1 = 5$ et $x_2 = 3$ : $\\hat y_0 = 26$.",
+    "related": [
+      "valeur-predite",
+      "extrapolation"
+    ]
+  },
+  "extrapolation": {
+    "term": "Extrapolation",
+    "module": "modeles-apprentissage",
+    "short": "Une prévision faite en dehors de l'intervalle des valeurs observées.",
+    "detail": "Le modèle a été estimé sur une certaine plage de valeurs ; rien ne garantit que la relation reste linéaire au-delà. Une [[prévision|prediction]] par extrapolation doit toujours être accompagnée de cette réserve.",
+    "example": "Si $x$ a été observé entre 2 et 9, prévoir pour $x = 20$ est une extrapolation.",
+    "related": [
+      "prediction"
+    ]
+  },
+  "score-lineaire": {
+    "term": "Score linéaire",
+    "module": "modeles-apprentissage",
+    "short": "La combinaison linéaire des variables calculée avant d'appliquer la sigmoïde.",
+    "detail": "En régression logistique, on calcule d'abord le score $z_i$ de chaque observation, puis sa probabilité $p_i = \\sigma(z_i)$ par la [[sigmoïde|sigmoide]]. Un score positif donne une probabilité supérieure à 0,5. Le score est aussi le logarithme de la cote : $z = \\ln\\frac{p}{1 - p}$ ; les diapositives l'appellent LOGIT.",
+    "example": "Avec $\\beta_0 = -4$, $\\beta_1 = 2$ et $x = 3$ : $z = 2$.",
+    "related": [
+      "sigmoide",
+      "log-loss"
+    ]
+  },
+  "sigmoide": {
+    "term": "Sigmoïde",
+    "module": "modeles-apprentissage",
+    "short": "La fonction qui transforme un score en une probabilité comprise entre 0 et 1.",
+    "detail": "Elle prend ses valeurs entre 0 et 1, vaut 0,5 en $z = 0$ et vérifie $\\sigma(-z) = 1 - \\sigma(z)$. Sur la calculatrice : calculer $e^{-z}$, ajouter 1, prendre l'inverse. Les diapositives l'appellent fonction logistique et la notent $f$.",
+    "example": "$\\sigma(2) = \\frac{1}{1 + e^{-2}} \\approx 0{,}88$.",
+    "related": [
+      "score-lineaire",
+      "log-loss"
+    ]
+  },
+  "matrice-de-confusion": {
+    "term": "Matrice de confusion",
+    "module": "modeles-apprentissage",
+    "short": "Le tableau qui croise les classes réelles et les classes prédites.",
+    "detail": "Lignes : réel 0 puis réel 1. Colonnes : prédit 0 puis prédit 1. On y lit les vrais négatifs (VN) et les faux positifs (FP) sur la première ligne, les faux négatifs (FN) et les vrais positifs (VP) sur la seconde. La classe 1 est l'événement étudié. Toutes les métriques de classification s'en déduisent : [[exactitude|exactitude]], [[précision|precision-classification]], [[rappel|rappel]], [[spécificité|specificite]].",
+    "example": "VN = 5, FP = 1, FN = 2, VP = 4 : sur 12 observations, 9 sont bien classées.",
+    "related": [
+      "exactitude",
+      "precision-classification",
+      "rappel",
+      "specificite",
+      "score-f1"
+    ]
+  },
+  "exactitude": {
+    "term": "Exactitude",
+    "module": "modeles-apprentissage",
+    "short": "La proportion d'observations bien classées.",
+    "detail": "$\\text{Exactitude} = \\frac{VP + VN}{VP + VN + FP + FN}$. Le taux d'erreur est son complément à 1. Seule, elle peut tromper : si une classe est rare, un modèle qui répond toujours la classe majoritaire a une bonne exactitude sans rien détecter.",
+    "example": "VN = 5, FP = 1, FN = 2, VP = 4 : exactitude $= \\frac{9}{12} = 0{,}75$.",
+    "related": [
+      "matrice-de-confusion",
+      "precision-classification",
+      "rappel"
+    ]
+  },
+  "precision-classification": {
+    "term": "Précision",
+    "module": "modeles-apprentissage",
+    "short": "Parmi les observations prédites positives, la proportion qui l'est vraiment.",
+    "detail": "$\\text{Précision} = \\frac{VP}{VP + FP}$. Elle se lit sur la colonne « prédit 1 » de la [[matrice de confusion|matrice-de-confusion]]. Une précision faible signifie beaucoup de fausses alertes. Ne pas confondre avec l'[[exactitude|exactitude]], ni avec l'emploi courant du mot pour désigner $R^2$.",
+    "example": "VP = 4 et FP = 1 : précision $= \\frac{4}{5} = 0{,}80$.",
+    "related": [
+      "matrice-de-confusion",
+      "rappel",
+      "score-f1"
+    ]
+  },
+  "rappel": {
+    "term": "Rappel (sensibilité)",
+    "module": "modeles-apprentissage",
+    "short": "Parmi les observations réellement positives, la proportion que le modèle détecte.",
+    "detail": "$\\text{Rappel} = \\frac{VP}{VP + FN}$, aussi appelé sensibilité ou taux de vrais positifs (TVP). Il se lit sur la ligne « réel 1 ». Son complément est le taux de faux négatifs. Quand on baisse le seuil de classification, le rappel augmente et la [[spécificité|specificite]] diminue.",
+    "example": "VP = 4 et FN = 2 : rappel $= \\frac{4}{6} \\approx 0{,}67$.",
+    "related": [
+      "matrice-de-confusion",
+      "precision-classification",
+      "specificite",
+      "score-f1"
+    ]
+  },
+  "specificite": {
+    "term": "Spécificité",
+    "module": "modeles-apprentissage",
+    "short": "Parmi les observations réellement négatives, la proportion que le modèle reconnaît.",
+    "detail": "$\\text{Spécificité} = \\frac{VN}{VN + FP}$, ou taux de vrais négatifs (TVN). Son complément est le taux de faux positifs (TFP).",
+    "example": "VN = 5 et FP = 1 : spécificité $= \\frac{5}{6} \\approx 0{,}83$.",
+    "related": [
+      "matrice-de-confusion",
+      "rappel"
+    ]
+  },
+  "score-f1": {
+    "term": "Score F1",
+    "module": "modeles-apprentissage",
+    "short": "La moyenne harmonique de la précision et du rappel.",
+    "detail": "$F_1 = \\frac{2 \\times \\text{Précision} \\times \\text{Rappel}}{\\text{Précision} + \\text{Rappel}} = \\frac{2\\,VP}{2\\,VP + FP + FN}$. Il n'est élevé que si la [[précision|precision-classification]] et le [[rappel|rappel]] le sont tous les deux.",
+    "example": "VP = 4, FP = 1, FN = 2 : $F_1 = \\frac{8}{11} \\approx 0{,}73$.",
+    "related": [
+      "precision-classification",
+      "rappel"
+    ]
+  },
+  "log-loss": {
+    "term": "Log-loss",
+    "module": "modeles-apprentissage",
+    "short": "Le coût que minimise la régression logistique : la moyenne des pertes, chacune étant l'opposé du logarithme de la probabilité donnée à la bonne classe.",
+    "detail": "$J = -\\frac{1}{n}\\sum \\left[y_i \\ln p_i + (1 - y_i)\\ln(1 - p_i)\\right]$. La perte d'une observation est $-\\ln p_i$ si $y_i = 1$ et $-\\ln(1 - p_i)$ si $y_i = 0$ : une erreur faite avec assurance coûte très cher. Un modèle qui répondrait toujours 0,5 a une log-loss de $\\ln 2 \\approx 0{,}69$ ; un modèle utile doit faire mieux. On l'appelle aussi entropie croisée ; la minimiser revient à maximiser la vraisemblance des diapositives.",
+    "example": "Pour $y_i = 1$ et $p_i = 0{,}9$ : perte $= -\\ln(0{,}9) \\approx 0{,}105$. Pour $y_i = 1$ et $p_i = 0{,}1$ : perte $\\approx 2{,}303$.",
+    "related": [
+      "sigmoide",
+      "score-lineaire"
+    ]
+  }
+}
