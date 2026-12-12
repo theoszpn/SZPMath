@@ -1,0 +1,48 @@
+{
+ "title": "Formulaire de la qualité d'un modèle",
+ "sections": [
+  {
+   "title": "Résidus",
+   "rows": [
+    {
+     "label": "[[Résidu|residu]]",
+     "formula": "e_i = y_i - \\hat y_i"
+    },
+    {
+     "label": "[[Équation normale|equations-normales]]",
+     "formula": "\\sum y_i = n\\beta_0 + \\beta_1\\sum x_{i1} + \\dots + \\beta_p\\sum x_{ip}"
+    }
+   ]
+  },
+  {
+   "title": "Variance",
+   "rows": [
+    {
+     "label": "[[Sommes des carrés|somme-des-carres]]",
+     "formula": "SST = \\sum (y_i - \\bar y)^2, \\quad SSR = \\sum (\\hat y_i - \\bar y)^2, \\quad SSE = \\sum e_i^2"
+    },
+    {
+     "label": "[[Coefficient de détermination|coefficient-de-determination]]",
+     "formula": "R^2 = 1 - \\frac{SSE}{SST}"
+    },
+    {
+     "label": "[[R² ajusté|r2-ajuste]]",
+     "formula": "R^2_{\\text{aj}} = 1 - \\frac{(1 - R^2)(n - 1)}{n - p - 1}"
+    }
+   ]
+  },
+  {
+   "title": "Erreurs",
+   "rows": [
+    {
+     "label": "[[MAE|mae]] et [[MSE|mse]]",
+     "formula": "\\frac{1}{n}\\sum |e_i|, \\qquad \\frac{1}{n}\\sum e_i^2"
+    },
+    {
+     "label": "[[RMSE|rmse]]",
+     "formula": "\\sqrt{MSE}"
+    }
+   ]
+  }
+ ]
+}

@@ -18,7 +18,7 @@
      "formula": "\\frac{VP + VN}{n}, \\qquad \\frac{FP + FN}{n}"
     },
     {
-     "label": "[[Score $F_1$|score-f1]]",
+     "label": "[[Score F₁|score-f1]]",
      "formula": "F_1 = \\frac{2\\,VP}{2\\,VP + FP + FN}"
     }
    ]

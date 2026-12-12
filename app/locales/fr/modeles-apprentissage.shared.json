@@ -48,7 +48,7 @@
   "ma.ss.names": "Attention aux sigles : d'autres documents du cours notent ces trois [[sommes de carrés|somme-des-carres]] TSS, ESS, RSS ou SCT, SCE, SCR. Ici SSR est la somme expliquée et SSE la somme résiduelle.",
   "ma.r2.undefined": "Tous les $y_i$ sont égaux : SST est nulle et le coefficient de détermination n'est pas défini.",
   "ma.r2.reading": "Le [[coefficient de détermination|coefficient-de-determination]] vaut {{r2}} : le modèle explique environ {{percent}} des variations de $y$.",
-  "ma.r2.adjusted": "Le [[$R^2$ ajusté|r2-ajuste]] vaut {{value}}. Il tient compte du nombre de variables explicatives et sert à comparer des modèles qui n'en ont pas le même nombre.",
+  "ma.r2.adjusted": "Le [[R² ajusté|r2-ajuste]] vaut {{value}}. Il tient compte du nombre de variables explicatives et sert à comparer des modèles qui n'en ont pas le même nombre.",
   "ma.logit.first": "Pour la première observation, le score vaut {{z}}. Sur la calculatrice, la sigmoïde se calcule en trois temps et donne {{p}} :",
   "ma.confusion.predicted": "Prédit {{k}}",
   "ma.confusion.real": "Réel {{k}}",
