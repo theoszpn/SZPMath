@@ -11,7 +11,7 @@ import styles from "./Shell.module.css";
 const DECIMALS = ["1", "2", "3", "4", "5", "6"].map((value) => ({ value, label: t("settings.rounding.decimals", { count: value }) }));
 
 export function Settings() {
-  const { theme, systemDisplay, rounding, chartGrid, set, reset } = useStore();
+  const { theme, systemDisplay, rounding, chartGrid, pinGraph, set, reset } = useStore();
   const [confirm, setConfirm] = useState(false);
   const state = engine.getState();
   return (
@@ -61,6 +61,7 @@ export function Settings() {
             <small>{t("settings.charts.hint")}</small>
           </span>
           <Switch checked={chartGrid} onChange={(value) => set({ chartGrid: value })} label={t("settings.charts.grid")} />
+          <Switch checked={pinGraph} onChange={(value) => set({ pinGraph: value })} label={t("settings.charts.pin")} />
         </div>
         <div className={styles.setting}>
           <span className={styles.settingLabel}>

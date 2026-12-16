@@ -45,3 +45,28 @@ test("an invalid input is reported and the last drawing stays", async ({ page })
   await expect(page.getByRole("alert")).toBeVisible();
   await expect(drawing(page)).toBeVisible();
 });
+
+test("a trackpad swipe zooms gently, a sideways one moves, and the drawing stays pinned", async ({ page }) => {
+  const span = async () => {
+    const [x0, x1] = (await drawing(page).getAttribute("data-window"))!.split(" ").map(Number);
+    return { from: x0!, width: x1! - x0! };
+  };
+  const swipe = (deltaX: number, deltaY: number) =>
+    drawing(page).evaluate(
+      (svg, delta) => {
+        const box = svg.getBoundingClientRect();
+        for (let i = 0; i < 30; i++) svg.dispatchEvent(new WheelEvent("wheel", { ...delta, clientX: box.x + box.width / 2, clientY: box.y + box.height / 2, bubbles: true, cancelable: true }));
+      },
+      { deltaX, deltaY },
+    );
+  const start = await span();
+  await swipe(0, -4);
+  await expect.poll(async () => (await span()).width).toBeLessThan(start.width);
+  expect((await span()).width).toBeGreaterThan(start.width * 0.7);
+  const zoomed = await span();
+  await swipe(4, 0);
+  await expect.poll(async () => (await span()).from).toBeGreaterThan(zoomed.from);
+  expect((await span()).width).toBeCloseTo(zoomed.width, 1);
+  await page.getByTestId("explanation").locator("[data-step]").last().scrollIntoViewIfNeeded();
+  await expect(plane(page)).toBeInViewport();
+});

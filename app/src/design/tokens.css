@@ -263,5 +263,7 @@
 
   /* Third and fourth curve of a drawing with several functions. */
   --curve-third: var(--color-success);
+  /* How tall a pinned drawing may be. */
+  --pinned-height: 32vh;
   --curve-fourth: var(--hue-probabilites);
 }

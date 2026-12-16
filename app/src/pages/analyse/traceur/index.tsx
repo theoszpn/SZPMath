@@ -4,6 +4,7 @@ import { Plus, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import examples from "../../../../content/fr/examples/traceur.json";
 import { Button, IconButton } from "../../../components/Button";
+import { Pinned } from "../../../components/charts/Pinned";
 import { PlaneChart, type PlaneWindow } from "../../../components/charts/Plane";
 import { EmptyState, Progress, Skeleton } from "../../../components/Feedback";
 import { TextField } from "../../../components/Field";
@@ -158,6 +159,7 @@ export default function TraceurPage({ page }: { page: PageEntry }) {
   } else {
     output = (
       <div className={visual.visual}>
+        <Pinned>
         <PlaneChart
           title={t(drawing.titleKey)}
           window={drawing.window}
@@ -170,6 +172,7 @@ export default function TraceurPage({ page }: { page: PageEntry }) {
           onViewReset={() => setView(undefined)}
           readout
         />
+        </Pinned>
         <span className={styles.inputLabel}>{t("tc.view.hint")}</span>
         <div className={visual.readout}>
           <TraceContext.Provider value={{ trace: shown, display, ...inspector.context }}>

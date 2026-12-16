@@ -43,6 +43,8 @@
   "display.brace": "Accolade",
   "ui.examples": "Exemples",
   "ui.clear": "Effacer",
+  "ui.plane.pin": "Épingler le graphique en haut",
+  "ui.plane.unpin": "Détacher le graphique",
   "ui.plane.zoom_in": "Zoomer",
   "ui.plane.zoom_out": "Dézoomer",
   "ui.plane.reset": "Fenêtre de départ",

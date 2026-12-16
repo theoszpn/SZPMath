@@ -58,3 +58,15 @@ test("an invalid input, a function that cannot be studied, a new exercise", asyn
   await page.getByTestId("new-exercise").click();
   await expect(page.getByTestId("practice").locator("[data-question]").first()).toBeVisible();
 });
+
+test("the drawing stays at the top while the explanation scrolls, and can be detached", async ({ page }) => {
+  await example(page, "Polynôme : un maximum et un minimum");
+  const drawing = explanation(page).getByTestId("plane");
+  await explanation(page).locator('[data-phase="conclusion"]').scrollIntoViewIfNeeded();
+  await expect(drawing).toBeInViewport();
+  await page.getByRole("button", { name: "Détacher le graphique" }).click();
+  await expect(drawing).toHaveCount(1);
+  await expect(explanation(page).locator('[data-kind="ef.drawing"]').getByTestId("plane")).toBeVisible();
+  await page.getByRole("button", { name: "Épingler le graphique en haut" }).click();
+  await expect(explanation(page).locator('[data-kind="ef.drawing"]').getByTestId("plane")).toHaveCount(0);
+});

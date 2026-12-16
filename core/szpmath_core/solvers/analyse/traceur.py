@@ -265,8 +265,11 @@ def solve(input: dict, options: dict) -> dict:
         points += _intersections(trace, phase, curves, x, counts)
     ys = y or _heights(curves, x, points)
     window = {"x": x, "y": ys}
+    # Sampled one window further on every side, so that dragging does not uncover a blank.
+    width, height = x[1] - x[0], Rational(str(ys[1])) - Rational(str(ys[0]))
+    around = {"x": (x[0] - width, x[1] + width), "y": (Rational(str(ys[0])) - height, Rational(str(ys[1])) + height)}
     drawn = [
-        {"branches": sample_curve(c.f, c.domain, window, n=480), "role": c.role, "latex": rf"y = {c.name}(x)"}
+        {"branches": sample_curve(c.f, c.domain, around, n=1440), "role": c.role, "latex": rf"y = {c.name}(x)"}
         for c in curves
     ]
     inside = [p for p in points if ys[0] <= p["y"] <= ys[1]]

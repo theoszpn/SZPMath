@@ -227,6 +227,7 @@ Order suggested by the test: `regression-logistique`, `qualite-modeles`, `descen
 
 ## Deviations and decisions log
 
+- 2026-12-16 (author's request after M6): the drawing of an explanation is pinned at its top while it scrolls, on every page with a `plot` (`components/charts/Pinned.tsx`; the first drawing when there are several), and on `traceur`; on by default, detached from the drawing or in the settings (`pinGraph`). M7 pages get it from the shared renderer. The wheel zoom of `PlaneChart` is now proportional to the travel (a trackpad sends dozens of small events, which each zoomed by 15 %), a sideways swipe pans, and an answer older than the gesture no longer makes the drawing jump back. `traceur` samples one window further on every side.
 - 2026-12-16 (M6): the tangent slider of `derivation` (SPEC §12.2) is not built, the point is a field.
 - 2026-12-16 (M6): `traceur` is sampled by the core, not by a TypeScript evaluator, and drawn in SVG, not on a canvas (SPEC §4 updated): no expression is evaluated outside the engine. During a gesture the drawing moves what it has; the engine is asked again when it ends. The pointer readout is interpolated between samples and written with `≈`.
 - 2026-12-16 (M6): `integrales` needs both bounds or none, the lower one first, and refuses a bound outside the interval of the domain (no improper integrals); it recognises no trigonometric form; when `f` changes sign a warning says the integral is not the area.

@@ -308,3 +308,41 @@
 .readoutValue {
   font-variant-numeric: tabular-nums;
 }
+
+/* A drawing that stays at the top of the scrolled explanation. */
+.pinnable {
+  position: relative;
+}
+
+/* On the corner of the drawing, so that it takes no height. */
+.pinRow {
+  position: absolute;
+  top: var(--space-2);
+  right: 0;
+  z-index: 1;
+}
+
+.pinned {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding-top: var(--space-2);
+  border-bottom: var(--hairline) solid var(--color-border);
+  background: var(--color-surface);
+}
+
+/* Narrowed rather than cut in height, so that the drawing keeps its proportions. */
+.pinned .figure {
+  max-width: calc(var(--pinned-height) * 1.4);
+  margin: 0 0 var(--space-2);
+}
+
+:global(html[data-exporting]) .pinned {
+  position: static;
+}
+
+@media print {
+  .pinned {
+    position: static;
+  }
+}

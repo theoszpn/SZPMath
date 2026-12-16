@@ -134,6 +134,7 @@
   "settings.charts": "Graphiques",
   "settings.charts.hint": "Les deux axes sont toujours tracés ; la grille de fond aide à lire les valeurs.",
   "settings.charts.grid": "Afficher la grille",
+  "settings.charts.pin": "Garder le graphique en haut de l'explication",
   "page.header.export.pdf": "Document PDF",
   "page.header.export.png": "Image PNG",
   "statistics.answered": "Questions répondues",

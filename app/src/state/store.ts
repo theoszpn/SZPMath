@@ -14,6 +14,8 @@ interface State {
   rounding: { general: number; probability: number };
   /** Background grid behind charts. */
   chartGrid: boolean;
+  /** A drawing stays at the top of the explanation while it is scrolled. */
+  pinGraph: boolean;
   sidebarOpen: boolean;
   favourites: string[];
   recents: string[];
@@ -37,6 +39,7 @@ const DEFAULTS = {
   systemDisplay: "matrix" as SystemDisplay,
   rounding: { general: 2, probability: 4 },
   chartGrid: true,
+  pinGraph: true,
   sidebarOpen: true,
   favourites: [] as string[],
   recents: [] as string[],

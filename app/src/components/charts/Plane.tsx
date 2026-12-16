@@ -23,6 +23,12 @@ export type PlaneWindow = { x: Pair; y: Pair };
 const SETTLE = 250;
 const MAX_SPAN = 999;
 const MIN_SPAN = 0.01;
+/** Zoom per pixel of wheel travel, and per pixel of a pinch (sent as a wheel with Ctrl). */
+const PER_PIXEL = 0.0015;
+const PER_PINCH = 0.01;
+const MAX_STEP = 0.2;
+/** Pixels in one step of a wheel that counts in lines or pages. */
+const WHEEL_UNIT = [1, 16, 400];
 
 export interface PlaneChartProps {
   title: string;
@@ -72,6 +78,9 @@ function zoomed(view: PlaneWindow, factor: number, at: Pair): PlaneWindow {
   return { x: axis(view.x, at[0]), y: axis(view.y, at[1]) };
 }
 
+const sameWindow = (a: PlaneWindow, b: PlaneWindow): boolean =>
+  (["x", "y"] as const).every((k) => [0, 1].every((i) => Math.abs(a[k][i]! - b[k][i]!) <= (b[k][1] - b[k][0]) / 100));
+
 const moved = (view: PlaneWindow, dx: number, dy: number): PlaneWindow => ({ x: [view.x[0] + dx, view.x[1] + dx], y: [view.y[0] + dy, view.y[1] + dy] });
 
 /** A name with an index: `D_1` is drawn as D with a lowered 1. */
@@ -109,7 +118,19 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
   const drag = useRef<{ x: number; y: number; from: PlaneWindow } | undefined>(undefined);
   const settle = useRef<number | undefined>(undefined);
   const window = view ?? given;
-  useEffect(() => setView(undefined), [given]);
+  // What the gesture has reached, and what was last asked of the engine.
+  const latest = useRef<PlaneWindow | undefined>(undefined);
+  const asked = useRef<PlaneWindow | undefined>(undefined);
+  const forget = () => {
+    globalThis.clearTimeout(settle.current);
+    settle.current = asked.current = latest.current = undefined;
+    setView(undefined);
+  };
+  useEffect(() => {
+    // An answer older than the gesture would make the drawing jump back.
+    if (drag.current || settle.current !== undefined || (asked.current && !sameWindow(given, asked.current))) return;
+    forget();
+  }, [given]);
   const sx = scaleLinear().domain(window.x).range([M.left, W - M.right]);
   const sy = scaleLinear().domain(window.y).range([H - M.bottom, M.top]);
   const tx = sx.ticks(8);
@@ -136,10 +157,21 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
     const box = svg.current!.getBoundingClientRect();
     return [((clientX - box.left) / box.width) * W, ((clientY - box.top) / box.height) * H];
   };
-  const change = (next: PlaneWindow, wait = SETTLE) => {
+  const report = (next: PlaneWindow) => {
+    asked.current = next;
+    onViewChange?.(next);
+  };
+  const follow = (next: PlaneWindow) => {
+    latest.current = next;
     setView(next);
+  };
+  const change = (next: PlaneWindow, wait = SETTLE) => {
+    follow(next);
     globalThis.clearTimeout(settle.current);
-    settle.current = globalThis.setTimeout(() => onViewChange?.(next), wait);
+    settle.current = globalThis.setTimeout(() => {
+      settle.current = undefined;
+      report(next);
+    }, wait);
   };
   const centre = (): Pair => [(window.x[0] + window.x[1]) / 2, (window.y[0] + window.y[1]) / 2];
 
@@ -147,8 +179,20 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
   const wheel = useRef<(event: WheelEvent) => void>(undefined);
   wheel.current = (event) => {
     event.preventDefault();
+    const unit = WHEEL_UNIT[event.deltaMode] ?? 1;
+    const from = latest.current ?? given;
+    // A sideways swipe of a trackpad moves the drawing.
+    if (!event.ctrlKey && Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+      const width = svg.current!.getBoundingClientRect().width;
+      change(moved(from, (event.deltaX * unit * (from.x[1] - from.x[0])) / width, 0));
+      return;
+    }
+    // In proportion to the travel: a trackpad sends many small events, a mouse wheel a few big ones.
+    const travel = event.deltaY * unit * (event.ctrlKey ? PER_PINCH : PER_PIXEL);
     const [px, py] = locate(event.clientX, event.clientY);
-    change(zoomed(window, event.deltaY > 0 ? 1.15 : 1 / 1.15, [sx.invert(px), sy.invert(py)]));
+    const share: Pair = [(px - M.left) / (W - M.left - M.right), (H - M.bottom - py) / (H - M.top - M.bottom)];
+    const at: Pair = [from.x[0] + share[0] * (from.x[1] - from.x[0]), from.y[0] + share[1] * (from.y[1] - from.y[0])];
+    change(zoomed(from, Math.exp(Math.max(-MAX_STEP, Math.min(MAX_STEP, travel))), at));
   };
   const movable = onViewChange !== undefined;
   useEffect(() => {
@@ -163,7 +207,9 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
   const down = (event: PointerEvent<SVGSVGElement>) => {
     if (!movable || event.button !== 0 || (event.target as Element).closest("[role=button]")) return;
     event.currentTarget.setPointerCapture(event.pointerId);
-    drag.current = { x: event.clientX, y: event.clientY, from: window };
+    globalThis.clearTimeout(settle.current);
+    settle.current = undefined;
+    drag.current = { x: event.clientX, y: event.clientY, from: latest.current ?? given };
   };
   const move = (event: PointerEvent<SVGSVGElement>) => {
     const held = drag.current;
@@ -172,7 +218,7 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
       const perPixel = (span: Pair, size: number, margin: number, total: number) => (span[1] - span[0]) / (size * ((total - margin) / total));
       const dx = -(event.clientX - held.x) * perPixel(held.from.x, box.width, M.left + M.right, W);
       const dy = (event.clientY - held.y) * perPixel(held.from.y, box.height, M.top + M.bottom, H);
-      setView(moved(held.from, dx, dy));
+      follow(moved(held.from, dx, dy));
       setHover(undefined);
     } else if (readout) {
       const [px] = locate(event.clientX, event.clientY);
@@ -182,7 +228,7 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
   const up = () => {
     if (!drag.current) return;
     drag.current = undefined;
-    if (view) onViewChange?.(view);
+    if (latest.current) report(latest.current);
   };
   const keys = (event: KeyboardEvent<SVGSVGElement>) => {
     const [dx, dy] = [(window.x[1] - window.x[0]) / 10, (window.y[1] - window.y[0]) / 10];
@@ -305,7 +351,11 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
           <IconButton size="s" label={t("ui.plane.zoom_out")} onClick={() => change(zoomed(window, 1.4, centre()), 0)}>
             <Minus />
           </IconButton>
-          <IconButton size="s" label={t("ui.plane.reset")} onClick={() => onViewReset?.()}>
+          <IconButton size="s" label={t("ui.plane.reset")} onClick={() => {
+              forget();
+              onViewReset?.();
+            }}
+          >
             <RotateCcw />
           </IconButton>
         </div>

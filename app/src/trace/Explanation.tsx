@@ -1,18 +1,25 @@
 // The main renderer of a trace: the whole derivation, top to bottom (SPEC §8.1).
 // It maps blocks to shared components and contains no mathematics.
+import { createContext, useContext } from "react";
+import { Pinned } from "../components/charts/Pinned";
 import { PlaneChart } from "../components/charts/Plane";
 import { Callout, DataTableDisplay, MatrixDisplay, ResultBox, RuleBox, SystemDisplay, VariationTable } from "../components/math/Display";
 import { InlineMath, MathBlock } from "../components/math/tex";
 import { Tag } from "../components/Surface";
 import type { Block, Step, TableCell, Trace } from "../engine/protocol";
 import { t } from "../i18n";
+import { useStore } from "../state/store";
 import FadeContent from "../vendor/react-bits/FadeContent";
 import { useTrace } from "./context";
 import { RichText } from "./RichText";
 import styles from "./Trace.module.css";
 
+/** The drawing of the explanation that can be pinned at its top, and whether it is. */
+const PinnedDrawing = createContext<{ block: Block | undefined; pinned: boolean }>({ block: undefined, pinned: false });
+
 export function BlockView({ block }: { block: Block }) {
   const { display, compact, onValue } = useTrace();
+  const drawing = useContext(PinnedDrawing);
   switch (block.type) {
     case "paragraph":
       return (
@@ -75,8 +82,8 @@ export function BlockView({ block }: { block: Block }) {
     }
     case "variation-table":
       return <VariationTable variable={block.variable} signLabel={block.signLabel} funcLabel={block.funcLabel} points={block.points} intervals={block.intervals} onValueClick={onValue} />;
-    case "plot":
-      return (
+    case "plot": {
+      const chart = (
         <PlaneChart
           title={t(block.titleKey)}
           window={block.window}
@@ -91,6 +98,10 @@ export function BlockView({ block }: { block: Block }) {
           onPointClick={onValue}
         />
       );
+      if (block !== drawing.block) return chart;
+      // While pinned it is shown at the top of the explanation instead of here.
+      return drawing.pinned ? null : <Pinned>{chart}</Pinned>;
+    }
     case "system":
       if (display === "brace") return <SystemDisplay rows={block.brace.rows} labels={block.brace.labels} />;
       return (
@@ -156,8 +167,16 @@ export function StepView({ step, number }: { step: Step; number?: number }) {
 export function Explanation({ trace }: { trace: Trace }) {
   const top = trace.steps.filter((step) => step.parentId === null);
   let number = 0;
+  const pinned = useStore((s) => s.pinGraph);
+  const drawing = trace.steps.flatMap((step) => step.blocks).find((block) => block.type === "plot");
   return (
     <article className={styles.explanation} data-testid="explanation">
+      {pinned && drawing && (
+        <Pinned>
+          <BlockView block={drawing} />
+        </Pinned>
+      )}
+      <PinnedDrawing.Provider value={{ block: drawing, pinned }}>
       <FadeContent trigger="mount" duration={0.3} stagger={0.04} className={styles.flow}>
         <div>
           {trace.intro.map((block, i) => (
@@ -183,6 +202,7 @@ export function Explanation({ trace }: { trace: Trace }) {
           ))}
         </div>
       </FadeContent>
+      </PinnedDrawing.Provider>
     </article>
   );
 }
