@@ -7,9 +7,9 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 **Order changed by the author on 2026-12-11:** the year-2 modules come before the rest of year 1, because the class has exams on them. Optimisation first, then Modèles d'apprentissage, then M6 to M10. Token budget is tight: follow the "Sessions and tokens" rules in `CLAUDE.md`.
 
 - **Current milestone:** MA — Modèles d'apprentissage (year 2) is **done** (2026-12-16): its nine pages are built. Both year-2 modules are complete.
-- **Next:** M6 (year 1), in a fresh session. A new release with the two year-2 modules has not been made: `v2.0.0-beta.1` predates most of them.
+- **Next:** M6 (year 1), in a fresh session.
 - **Later, in this order:** M6 to M10 (year 1), M11. Backlog after the exams: restyle `transformations` (dark canvas in both themes, faint original grid under a bright transformed grid, one fixed colour per basis vector shared with the matrix columns, the unit square filled with its area written inside, autoplay when the matrix changes; then dragging the basis vectors; a real 3D engine only if the restyled 3D still disappoints).
-- **Released:** `v2.0.0-beta.1` (pre-release, 2026-12-12). To release again: bump the version (`npm version <v> --workspaces --include-workspace-root --no-git-tag-version`), write `docs/releases/v<v>.md`, commit, push, then push the tag `v<v>`.
+- **Released:** `v2.0.0-beta.2` (pre-release, 2026-12-16, both year-2 modules complete; `beta.1` was 2026-12-12). To release again: bump the version (`npm version <v> --workspaces --include-workspace-root --no-git-tag-version`), write `docs/releases/v<v>.md`, commit, push, then push the tag `v<v>`.
 - **Waiting on the author:** four convention questions of MA were asked on 2026-12-12 and the work went on with the defaults (see the log below, "MA, defaults"). An answer that differs changes `methods/decimales.py` or one page, not the structure.
 
 ## Milestones
