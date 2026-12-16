@@ -1,0 +1,6 @@
+[
+  { "id": "product", "name": "Produit avec une exponentielle", "input": { "f": "(x^2 - 3)*exp(x)", "a": "0", "definition": false } },
+  { "id": "quotient", "name": "Quotient et tangente", "input": { "f": "(2x + 1)/(x - 3)", "a": "4", "definition": false } },
+  { "id": "definition", "name": "Par la définition", "input": { "f": "x^3 - 2x", "a": "2", "definition": true } },
+  { "id": "composed", "name": "Fonction composée", "input": { "f": "sqrt(x^2 + 9)", "a": "4", "definition": false } }
+]

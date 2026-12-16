@@ -1,0 +1,18 @@
+{
+  "racine": {
+    "term": "Racine",
+    "module": "analyse",
+    "short": "Une valeur de la variable qui annule la fonction.",
+    "detail": "Sur le dessin, c'est l'abscisse d'un point où la courbe rencontre l'axe des abscisses.",
+    "example": "Les racines de $x^2 - 4$ sont $-2$ et $2$.",
+    "related": ["point-intersection"]
+  },
+  "point-intersection": {
+    "term": "Point d'intersection",
+    "module": "analyse",
+    "short": "Un point commun à deux courbes.",
+    "detail": "Son abscisse est solution de $f(x) = g(x)$, et son ordonnée est la valeur commune.",
+    "example": "Les courbes de $x^2$ et de $x$ se coupent en $0$ et en $1$.",
+    "related": ["racine"]
+  }
+}

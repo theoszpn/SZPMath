@@ -1,0 +1,24 @@
+{
+  "nombre-derive": {
+    "term": "Nombre dérivé",
+    "module": "analyse",
+    "short": "La limite du taux d'accroissement en un point.",
+    "detail": "Le quotient $\\frac{f(a+h) - f(a)}{h}$ est la pente d'une droite qui coupe la courbe en deux points. Quand $h$ tend vers $0$, sa limite, si elle existe et est finie, est $f'(a)$.",
+    "example": "Pour $x^2$ en $a = 3$, le taux vaut $6 + h$, donc $f'(3) = 6$.",
+    "related": [
+      "derivee",
+      "tangente"
+    ]
+  },
+  "tangente": {
+    "term": "Tangente",
+    "module": "analyse",
+    "short": "La droite qui suit la courbe au plus près en un point.",
+    "detail": "Elle passe par le point d'abscisse $a$ et son coefficient directeur est $f'(a)$ : $y = f'(a)(x - a) + f(a)$.",
+    "example": "La tangente à $x^2$ en $1$ est $y = 2x - 1$.",
+    "related": [
+      "nombre-derive",
+      "derivee"
+    ]
+  }
+}

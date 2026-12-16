@@ -1,0 +1,26 @@
+{
+  "convexe": {
+    "term": "Fonction convexe",
+    "module": "analyse",
+    "short": "Sa courbe est au-dessus de ses tangentes.",
+    "detail": "Le segment qui joint deux points de la courbe passe au-dessus d'elle. Pour une fonction deux fois dérivable, cela revient à $f''(x) \\ge 0$.",
+    "example": "$x^2$ est convexe sur $\\mathbb{R}$.",
+    "related": ["concave", "point-inflexion", "derivee-seconde"]
+  },
+  "concave": {
+    "term": "Fonction concave",
+    "module": "analyse",
+    "short": "Sa courbe est en dessous de ses tangentes.",
+    "detail": "Le segment qui joint deux points de la courbe passe en dessous d'elle. Pour une fonction deux fois dérivable, cela revient à $f''(x) \\le 0$.",
+    "example": "$\\ln x$ est concave sur $]0 \\,;\\, +\\infty[$.",
+    "related": ["convexe", "point-inflexion"]
+  },
+  "point-inflexion": {
+    "term": "Point d'inflexion",
+    "module": "analyse",
+    "short": "Un point où la courbe change de convexité.",
+    "detail": "La dérivée seconde s'y annule en changeant de signe, et la tangente traverse la courbe. Une dérivée seconde nulle sans changement de signe ne suffit pas.",
+    "example": "$x^3$ a un point d'inflexion en $0$.",
+    "related": ["convexe", "concave", "tangente"]
+  }
+}

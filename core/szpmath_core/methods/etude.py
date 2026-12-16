@@ -28,6 +28,15 @@ def shown(value: Expr, decimals: int = 3) -> tuple[str, str | None]:
     return to_latex(value), None
 
 
+def letter(at: Expr, used: list[str]) -> str:
+    """The name of an abscissa in a table: the number, or a letter when it has no simple writing."""
+    if at.has(CRootOf) or at.count_ops() > 8:
+        name = (r"\alpha", r"\beta", r"\gamma", r"\delta")[len(used) % 4]
+        used.append(name)
+        return name
+    return to_latex(at)
+
+
 def value_of(step: Step, value: Expr, role: str, head: str, extra: tuple[str, ...] = ()) -> str:
     written, approx = shown(value)
     relation = APPROX if approx else "="

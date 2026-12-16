@@ -14,7 +14,7 @@ from sympy import CRootOf, Expr, Mul, Rational, Symbol, expand, oo, srepr
 from ...api import register, register_check, register_generate
 from ...errors import InvalidInput
 from ...methods import derivation
-from ...methods.etude import APPROX, domain_latex, explain_domain, interval_latex, positive_reason, shown, sign_table, value_of, window
+from ...methods.etude import APPROX, domain_latex, explain_domain, interval_latex, letter, positive_reason, shown, sign_table, value_of, window
 from ...methods.fonctions import (
     Interval,
     Sign,
@@ -83,14 +83,6 @@ def _parse(input: dict) -> Study:
 # ---------- the mathematics ----------
 
 
-def _letter(at: Expr, used: list[str]) -> str:
-    if at.has(CRootOf) or at.count_ops() > 8:
-        name = (r"\alpha", r"\beta", r"\gamma", r"\delta")[len(used) % 4]
-        used.append(name)
-        return name
-    return to_latex(at)
-
-
 def _solve(study: Study) -> None:
     f = study.f
     check_studiable(f)
@@ -107,7 +99,7 @@ def _solve(study: Study) -> None:
         i = next(k for k, p in enumerate(study.sign.points) if compare(p, at) == 0)
         before, after = study.sign.signs[i - 1], study.sign.signs[i]
         nature = "min" if (before, after) == (-1, 1) else "max" if (before, after) == (1, -1) else "none"
-        study.critical.append(Critical(at, value_at(f, at), _letter(at, used), nature))
+        study.critical.append(Critical(at, value_at(f, at), letter(at, used), nature))
     for interval in study.domain:
         for point, closed, side in ((interval.lo, interval.lo_closed, "+"), (interval.hi, interval.hi_closed, "-")):
             study.ends[(point, side)] = value_at(f, point) if closed else limit_at(f, point, side)

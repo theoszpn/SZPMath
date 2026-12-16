@@ -1,0 +1,31 @@
+{
+  "title": "Formulaire de la dérivation",
+  "sections": [
+    {
+      "title": "Dérivées usuelles",
+      "rows": [
+        { "label": "Puissance", "formula": "(x^n)' = n\\,x^{n-1}" },
+        { "label": "Inverse", "formula": "\\left(\\dfrac{1}{x}\\right)' = -\\dfrac{1}{x^2}" },
+        { "label": "Racine carrée", "formula": "(\\sqrt{x})' = \\dfrac{1}{2\\sqrt{x}}" },
+        { "label": "Exponentielle", "formula": "(e^{kx})' = k\\,e^{kx}" },
+        { "label": "Logarithme", "formula": "(\\ln x)' = \\dfrac{1}{x}" },
+        { "label": "Sinus et cosinus", "formula": "(\\sin x)' = \\cos x \\qquad (\\cos x)' = -\\sin x" }
+      ]
+    },
+    {
+      "title": "Opérations",
+      "rows": [
+        { "label": "Produit", "formula": "(uv)' = u'v + uv'" },
+        { "label": "Quotient", "formula": "\\left(\\dfrac{u}{v}\\right)' = \\dfrac{u'v - uv'}{v^2}" },
+        { "label": "Composée", "formula": "\\big(v(u(x))\\big)' = v'(u(x))\\,u'(x)" }
+      ]
+    },
+    {
+      "title": "Nombre dérivé et tangente",
+      "rows": [
+        { "label": "Définition", "formula": "f'(a) = \\lim_{h \\to 0} \\dfrac{f(a+h) - f(a)}{h}" },
+        { "label": "Tangente en a", "formula": "y = f'(a)(x - a) + f(a)" }
+      ]
+    }
+  ]
+}

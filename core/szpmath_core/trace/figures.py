@@ -80,7 +80,7 @@ def plot(title_key: str, window: dict, x_label: str, y_label: str, *, region: li
 
     window    `{"x": (lo, hi), "y": (lo, hi)}`
     region    the vertices of the shaded polygon, already limited to the window
-    curves    `{"branches": [[(x, y), ...]], "role": main | secondary, "latex"?}`: graphs of functions,
+    curves    `{"branches": [[(x, y), ...]], "role": main | secondary | third | fourth, "latex"?}`: graphs of functions,
               already limited to the window; separate branches are never joined
     lines     `{"a", "b", "c", "role": constraint | level | tangent | asymptote, "label"?, "latex"?}` for the line `a x + b y = c`;
               `label` is a short name drawn next to the line (`D_1`), `latex` its entry in the legend

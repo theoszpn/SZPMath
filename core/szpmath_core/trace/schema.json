@@ -512,7 +512,7 @@
         "maxItems": 2
        }
       },
-      "curves": {"type": "array", "items": {"type": "object", "required": ["branches", "role"], "properties": {"branches": {"type": "array"}, "role": {"enum": ["main", "secondary"]}, "latex": {"type": "string"}}}},
+      "curves": {"type": "array", "items": {"type": "object", "required": ["branches", "role"], "properties": {"branches": {"type": "array"}, "role": {"enum": ["main", "secondary", "third", "fourth"]}, "latex": {"type": "string"}}}},
       "lines": {
        "type": "array",
        "items": {

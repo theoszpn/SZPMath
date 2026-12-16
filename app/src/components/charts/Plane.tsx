@@ -2,9 +2,12 @@
 // and named points. It draws what it is given and computes nothing but screen positions.
 import { contours } from "d3-contour";
 import { scaleLinear } from "d3-scale";
-import { useId, type KeyboardEvent } from "react";
+import { Minus, Plus, RotateCcw } from "lucide-react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { t } from "../../i18n";
 import { formatNumber } from "../../i18n/format";
 import { useStore } from "../../state/store";
+import { IconButton } from "../Button";
 import { InlineMath } from "../math/tex";
 import styles from "./Charts.module.css";
 
@@ -14,6 +17,12 @@ const M = { top: 18, right: 18, bottom: 18, left: 18 };
 const HEAD = 7;
 
 type Pair = [number, number];
+export type PlaneWindow = { x: Pair; y: Pair };
+
+/** How long after the last turn of the wheel the new window is reported. */
+const SETTLE = 250;
+const MAX_SPAN = 999;
+const MIN_SPAN = 0.01;
 
 export interface PlaneChartProps {
   title: string;
@@ -26,14 +35,44 @@ export interface PlaneChartProps {
   /** The line `a x + b y = c`; `label` is drawn next to it, `latex` is its entry in the legend. */
   lines?: { a: number; b: number; c: number; role: "constraint" | "level" | "tangent" | "asymptote"; label?: string; latex?: string }[];
   /** Graphs of functions, already limited to the window; branches are never joined. */
-  curves?: { branches: Pair[][]; role: "main" | "secondary"; latex?: string }[];
+  curves?: { branches: Pair[][]; role: "main" | "secondary" | "third" | "fourth"; latex?: string }[];
   /** Level curves of a function sampled on a grid of the window (row by row from the bottom). */
   contours?: { grid: { nx: number; ny: number; values: (number | null)[] }; levels: number[]; role: "constraint" | "level" }[];
   arrows?: { from: Pair; to: Pair; role: "gradient" | "path" }[];
   points?: { x: number; y: number; role: "vertex" | "optimum" | "point"; label?: string; value?: string }[];
   /** Called with the `value` of a point when it is clicked. */
   onPointClick?: (valueId: string) => void;
+  /** Lets the reader pan and zoom. The new window is reported once the gesture ends, so that
+   * the engine can sample the curves again; `reset` asks for the starting window. */
+  onViewChange?: (window: PlaneWindow) => void;
+  onViewReset?: () => void;
+  /** Under the drawing, the abscissa under the pointer and the height of each curve there. */
+  readout?: boolean;
 }
+
+/** The height of a sampled curve at `x`, between the two samples that surround it. */
+function heightAt(branches: Pair[][], x: number): number | undefined {
+  for (const branch of branches) {
+    for (let i = 1; i < branch.length; i++) {
+      const [x0, y0] = branch[i - 1]!;
+      const [x1, y1] = branch[i]!;
+      if (x >= x0 && x <= x1) return x1 === x0 ? y0 : y0 + ((x - x0) / (x1 - x0)) * (y1 - y0);
+    }
+  }
+  return undefined;
+}
+
+/** The window scaled by `factor` about the point `at`, within sensible spans. */
+function zoomed(view: PlaneWindow, factor: number, at: Pair): PlaneWindow {
+  const axis = ([lo, hi]: Pair, centre: number): Pair => {
+    const span = Math.min(MAX_SPAN, Math.max(MIN_SPAN, (hi - lo) * factor));
+    const share = (centre - lo) / (hi - lo);
+    return [centre - share * span, centre + (1 - share) * span];
+  };
+  return { x: axis(view.x, at[0]), y: axis(view.y, at[1]) };
+}
+
+const moved = (view: PlaneWindow, dx: number, dy: number): PlaneWindow => ({ x: [view.x[0] + dx, view.x[1] + dx], y: [view.y[0] + dy, view.y[1] + dy] });
 
 /** A name with an index: `D_1` is drawn as D with a lowered 1. */
 function Name({ text }: { text: string }) {
@@ -60,9 +99,17 @@ function visible(a: number, b: number, c: number, [x0, x1]: Pair, [y0, y1]: Pair
   return [found[0]!, found[found.length - 1]!];
 }
 
-export function PlaneChart({ title, window, xLabel, yLabel, region, lines = [], contours: levelSets = [], curves = [], arrows = [], points = [], onPointClick }: PlaneChartProps) {
+export function PlaneChart({ title, window: given, onViewChange, onViewReset, readout, xLabel, yLabel, region, lines = [], contours: levelSets = [], curves = [], arrows = [], points = [], onPointClick }: PlaneChartProps) {
   const grid = useStore((s) => s.chartGrid);
   const clip = useId();
+  // While a gesture lasts, the drawing follows it with what it already has.
+  const [view, setView] = useState<PlaneWindow>();
+  const [hover, setHover] = useState<number>();
+  const svg = useRef<SVGSVGElement>(null);
+  const drag = useRef<{ x: number; y: number; from: PlaneWindow } | undefined>(undefined);
+  const settle = useRef<number | undefined>(undefined);
+  const window = view ?? given;
+  useEffect(() => setView(undefined), [given]);
   const sx = scaleLinear().domain(window.x).range([M.left, W - M.right]);
   const sy = scaleLinear().domain(window.y).range([H - M.bottom, M.top]);
   const tx = sx.ticks(8);
@@ -84,6 +131,74 @@ export function PlaneChart({ title, window, xLabel, yLabel, region, lines = [], 
     });
   });
 
+  /** Screen position of the pointer, in the units of the drawing. */
+  const locate = (clientX: number, clientY: number): Pair => {
+    const box = svg.current!.getBoundingClientRect();
+    return [((clientX - box.left) / box.width) * W, ((clientY - box.top) / box.height) * H];
+  };
+  const change = (next: PlaneWindow, wait = SETTLE) => {
+    setView(next);
+    globalThis.clearTimeout(settle.current);
+    settle.current = globalThis.setTimeout(() => onViewChange?.(next), wait);
+  };
+  const centre = (): Pair => [(window.x[0] + window.x[1]) / 2, (window.y[0] + window.y[1]) / 2];
+
+  // The wheel must not scroll the page while it zooms, which needs a listener that is not passive.
+  const wheel = useRef<(event: WheelEvent) => void>(undefined);
+  wheel.current = (event) => {
+    event.preventDefault();
+    const [px, py] = locate(event.clientX, event.clientY);
+    change(zoomed(window, event.deltaY > 0 ? 1.15 : 1 / 1.15, [sx.invert(px), sy.invert(py)]));
+  };
+  const movable = onViewChange !== undefined;
+  useEffect(() => {
+    const element = svg.current;
+    if (!movable || !element) return;
+    const listener = (event: WheelEvent) => wheel.current?.(event);
+    element.addEventListener("wheel", listener, { passive: false });
+    return () => element.removeEventListener("wheel", listener);
+  }, [movable]);
+  useEffect(() => () => globalThis.clearTimeout(settle.current), []);
+
+  const down = (event: PointerEvent<SVGSVGElement>) => {
+    if (!movable || event.button !== 0 || (event.target as Element).closest("[role=button]")) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    drag.current = { x: event.clientX, y: event.clientY, from: window };
+  };
+  const move = (event: PointerEvent<SVGSVGElement>) => {
+    const held = drag.current;
+    if (held) {
+      const box = event.currentTarget.getBoundingClientRect();
+      const perPixel = (span: Pair, size: number, margin: number, total: number) => (span[1] - span[0]) / (size * ((total - margin) / total));
+      const dx = -(event.clientX - held.x) * perPixel(held.from.x, box.width, M.left + M.right, W);
+      const dy = (event.clientY - held.y) * perPixel(held.from.y, box.height, M.top + M.bottom, H);
+      setView(moved(held.from, dx, dy));
+      setHover(undefined);
+    } else if (readout) {
+      const [px] = locate(event.clientX, event.clientY);
+      setHover(px >= M.left && px <= W - M.right ? sx.invert(px) : undefined);
+    }
+  };
+  const up = () => {
+    if (!drag.current) return;
+    drag.current = undefined;
+    if (view) onViewChange?.(view);
+  };
+  const keys = (event: KeyboardEvent<SVGSVGElement>) => {
+    const [dx, dy] = [(window.x[1] - window.x[0]) / 10, (window.y[1] - window.y[0]) / 10];
+    const next =
+      event.key === "ArrowLeft" ? moved(window, -dx, 0)
+      : event.key === "ArrowRight" ? moved(window, dx, 0)
+      : event.key === "ArrowUp" ? moved(window, 0, dy)
+      : event.key === "ArrowDown" ? moved(window, 0, -dy)
+      : event.key === "+" || event.key === "=" ? zoomed(window, 1 / 1.3, centre())
+      : event.key === "-" ? zoomed(window, 1.3, centre())
+      : undefined;
+    if (!next) return;
+    event.preventDefault();
+    change(next);
+  };
+
   const legend = [...curves, ...lines].filter((entry) => entry.latex);
   const press = (id: string) => (event: KeyboardEvent<SVGGElement>) => {
     if (event.key === "Enter" || event.key === " ") {
@@ -94,7 +209,21 @@ export function PlaneChart({ title, window, xLabel, yLabel, region, lines = [], 
 
   return (
     <figure className={styles.figure} data-testid="plane">
-      <svg className={styles.chart} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title}>
+      <svg
+        ref={svg}
+        className={movable ? `${styles.chart} ${styles.movable}` : styles.chart}
+        viewBox={`0 0 ${W} ${H}`}
+        role={movable ? "application" : "img"}
+        aria-label={title}
+        tabIndex={movable ? 0 : undefined}
+        data-window={movable ? [...window.x, ...window.y].join(" ") : undefined}
+        onPointerDown={down}
+        onPointerMove={move}
+        onPointerUp={up}
+        onPointerCancel={up}
+        onPointerLeave={() => setHover(undefined)}
+        onKeyDown={movable ? keys : undefined}
+      >
         <clipPath id={clip}>
           <rect x={M.left} y={M.top} width={W - M.left - M.right} height={H - M.top - M.bottom} />
         </clipPath>
@@ -105,6 +234,7 @@ export function PlaneChart({ title, window, xLabel, yLabel, region, lines = [], 
           {contourPaths}
           {curves.flatMap((curve, c) => curve.branches.map((branch, i) => <polyline key={`${c}-${i}`} className={styles.curve} data-role={curve.role} data-testid="curve" points={branch.map(at).join(" ")} />))}
         </g>
+        {readout && hover !== undefined && <line className={styles.guide} x1={sx(hover)} x2={sx(hover)} y1={M.top} y2={H - M.bottom} />}
         <line className={styles.axis} x1={M.left} x2={W - M.right} y1={axisY} y2={axisY} />
         <line className={styles.axis} x1={axisX} x2={axisX} y1={M.top} y2={H - M.bottom} />
         {tx.filter((v) => v !== 0).map((v) => (
@@ -167,12 +297,37 @@ export function PlaneChart({ title, window, xLabel, yLabel, region, lines = [], 
           );
         })}
       </svg>
+      {movable && (
+        <div className={styles.viewControls}>
+          <IconButton size="s" label={t("ui.plane.zoom_in")} onClick={() => change(zoomed(window, 1 / 1.4, centre()), 0)}>
+            <Plus />
+          </IconButton>
+          <IconButton size="s" label={t("ui.plane.zoom_out")} onClick={() => change(zoomed(window, 1.4, centre()), 0)}>
+            <Minus />
+          </IconButton>
+          <IconButton size="s" label={t("ui.plane.reset")} onClick={() => onViewReset?.()}>
+            <RotateCcw />
+          </IconButton>
+        </div>
+      )}
       {legend.length > 0 && (
-        <ul className={styles.legend}>
+        <ul className={styles.legend} data-testid="plane-legend">
+          {readout && hover !== undefined && (
+            <li className={styles.legendItem} data-testid="plane-readout">
+              <InlineMath latex="x" />
+              <span className={styles.readoutValue}>≈ {formatNumber(hover, 2)}</span>
+            </li>
+          )}
           {legend.map((entry, i) => (
             <li key={i} className={styles.legendItem}>
               <span className={styles.swatch} data-role={entry.role} />
               <InlineMath latex={entry.latex ?? ""} />
+              {readout && hover !== undefined && "branches" in entry && (
+                <span className={styles.readoutValue}>{(() => {
+                  const y = heightAt(entry.branches, hover);
+                  return y === undefined ? "" : `≈ ${formatNumber(y, 2)}`;
+                })()}</span>
+              )}
             </li>
           ))}
         </ul>

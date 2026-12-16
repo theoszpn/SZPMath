@@ -1,0 +1,20 @@
+{
+  "title": "Formulaire de la convexité",
+  "sections": [
+    {
+      "title": "Signe de la dérivée seconde",
+      "rows": [
+        { "label": "Convexe", "formula": "f''(x) \\ge 0" },
+        { "label": "Concave", "formula": "f''(x) \\le 0" },
+        { "label": "Point d'inflexion", "text": "La dérivée seconde s'annule et change de signe" },
+        { "label": "Tangente en a", "formula": "y = f'(a)(x - a) + f(a)" }
+      ]
+    },
+    {
+      "title": "Définition",
+      "rows": [
+        { "label": "Convexe", "formula": "f(\\lambda x + (1-\\lambda)y) \\le \\lambda f(x) + (1-\\lambda) f(y)" }
+      ]
+    }
+  ]
+}

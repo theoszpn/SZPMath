@@ -1,0 +1,22 @@
+{
+  "title": "Formulaire des intégrales",
+  "sections": [
+    {
+      "title": "Primitives des formes usuelles",
+      "rows": [
+        { "label": "Puissance", "formula": "u'u^n \\to \\dfrac{u^{n+1}}{n+1} \\quad (n \\neq -1)" },
+        { "label": "Quotient", "formula": "\\dfrac{u'}{u} \\to \\ln|u|" },
+        { "label": "Exponentielle", "formula": "u'e^{u} \\to e^{u}" },
+        { "label": "Affine", "formula": "e^{ax+b} \\to \\dfrac{1}{a}e^{ax+b}" }
+      ]
+    },
+    {
+      "title": "Intégrale",
+      "rows": [
+        { "label": "Crochet", "formula": "\\int_a^b f(x)\\,dx = F(b) - F(a)" },
+        { "label": "Par parties", "formula": "\\int u\\,v' = u\\,v - \\int u'\\,v" },
+        { "label": "Valeur moyenne", "formula": "\\mu = \\dfrac{1}{b-a}\\int_a^b f(x)\\,dx" }
+      ]
+    }
+  ]
+}

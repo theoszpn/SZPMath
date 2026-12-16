@@ -260,4 +260,8 @@
   --hl-changed-bg: color-mix(in srgb, var(--hl-changed) 12%, transparent);
   --hl-result-bg: color-mix(in srgb, var(--hl-result) 16%, transparent);
   --hl-rejected-bg: color-mix(in srgb, var(--hl-rejected) 14%, transparent);
+
+  /* Third and fourth curve of a drawing with several functions. */
+  --curve-third: var(--color-success);
+  --curve-fourth: var(--hue-probabilites);
 }

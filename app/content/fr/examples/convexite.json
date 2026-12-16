@@ -1,0 +1,6 @@
+[
+  { "id": "quartic", "name": "Deux points d'inflexion", "input": { "f": "x^4 - 6x^2 + 2x" } },
+  { "id": "flat", "name": "Dérivée seconde nulle sans changer de signe", "input": { "f": "x^4 + 3x - 1" } },
+  { "id": "exp", "name": "Avec une exponentielle", "input": { "f": "x*exp(-x)" } },
+  { "id": "forbidden", "name": "Avec une valeur interdite", "input": { "f": "x + 4/x" } }
+]

@@ -95,7 +95,7 @@ export interface PlotBlock {
   /** The line `a x + b y = c`; `label` is drawn next to it, `latex` is its entry in the legend. */
   lines: { a: number; b: number; c: number; role: "constraint" | "level" | "tangent" | "asymptote"; label?: string; latex?: string }[];
   /** Graphs of functions, limited to the window; branches are never joined. */
-  curves?: { branches: [number, number][][]; role: "main" | "secondary"; latex?: string }[];
+  curves?: { branches: [number, number][][]; role: "main" | "secondary" | "third" | "fourth"; latex?: string }[];
   contours: { grid: PlotGrid; levels: number[]; role: "constraint" | "level" }[];
   arrows: { from: [number, number]; to: [number, number]; role: "gradient" | "path" }[];
   /** `value` is the id of the value the inspector opens when the point is clicked. */

@@ -1,0 +1,6 @@
+[
+  { "id": "sum", "name": "Somme de formes usuelles", "input": { "f": "3x^2 - 2x + 4/x^2", "variable": "x", "from": "1", "to": "2" } },
+  { "id": "log", "name": "La forme u'/u", "input": { "f": "2x/(x^2 + 3)", "variable": "x", "from": "0", "to": "3" } },
+  { "id": "parts", "name": "Par parties avec une exponentielle", "input": { "f": "(2t + 1)*exp(t)", "variable": "t", "from": "-1", "to": "1" } },
+  { "id": "ln", "name": "Par parties avec un logarithme", "input": { "f": "x*ln(x)", "variable": "x", "from": "1", "to": "e" } }
+]

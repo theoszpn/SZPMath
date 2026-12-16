@@ -1,0 +1,6 @@
+[
+  { "id": "parabola", "name": "Parabole et droite", "input": { "functions": ["x^2 - 3", "2x"], "xmin": "-6", "xmax": "6", "ymin": "", "ymax": "" } },
+  { "id": "cubic", "name": "Polynôme et ses extremums", "input": { "functions": ["x^3 - 3x + 1"], "xmin": "-4", "xmax": "4", "ymin": "", "ymax": "" } },
+  { "id": "trig", "name": "Sinus et cosinus", "input": { "functions": ["sin(x)", "cos(x)"], "xmin": "-7", "xmax": "7", "ymin": "-2", "ymax": "2" } },
+  { "id": "four", "name": "Exponentielle, logarithme et inverses", "input": { "functions": ["exp(x)", "ln(x)", "x", "1/x"], "xmin": "-5", "xmax": "5", "ymin": "-5", "ymax": "5" } }
+]

@@ -1,0 +1,47 @@
+// Traceur de courbes: several curves, readout, zoom and pan, features in the inspector.
+import { expect, test, type Page } from "@playwright/test";
+import { engineReady } from "./flow";
+
+const ORIGIN = process.env.SZP_ORIGIN ?? "http://localhost:4173";
+const plane = (page: Page) => page.getByTestId("plane");
+const drawing = (page: Page) => plane(page).locator("svg[data-window]");
+
+test.beforeEach(async ({ page }) => {
+  await page.goto(`${ORIGIN}/#/m/analyse/traceur`);
+  await engineReady(page);
+  await page.getByRole("button", { name: "Parabole et droite", exact: true }).click();
+  await expect(drawing(page)).toBeVisible();
+});
+
+test("two curves, their points, the inspector and a key word", async ({ page }) => {
+  await expect(plane(page).getByTestId("curve").first()).toBeVisible();
+  await expect(page.getByTestId("explanation")).toContainText("Intersections");
+  await plane(page).locator('[data-point="I_1"]').click();
+  const inspector = page.getByRole("complementary", { name: "Inspecteur" });
+  await expect(inspector.getByTestId("value-view")).toBeVisible();
+  await page.getByTestId("explanation").locator('[data-concept="racine"]').first().click();
+  await expect(inspector).toContainText("Racine");
+});
+
+test("readout, zoom, pan and back to the starting window", async ({ page }) => {
+  const box = (await drawing(page).boundingBox())!;
+  await page.mouse.move(box.x + box.width * 0.7, box.y + box.height * 0.3);
+  await expect(page.getByTestId("plane-readout")).toContainText("≈");
+  const start = await drawing(page).getAttribute("data-window");
+  await plane(page).getByRole("button", { name: "Zoomer", exact: true }).click();
+  await expect(drawing(page)).not.toHaveAttribute("data-window", start!);
+  const zoomed = await drawing(page).getAttribute("data-window");
+  await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.2, { steps: 5 });
+  await page.mouse.up();
+  await expect(drawing(page)).not.toHaveAttribute("data-window", zoomed!);
+  await plane(page).getByRole("button", { name: "Fenêtre de départ" }).click();
+  await expect(drawing(page)).toHaveAttribute("data-window", start!);
+});
+
+test("an invalid input is reported and the last drawing stays", async ({ page }) => {
+  await page.getByRole("textbox", { name: "Fonction 1" }).fill("x + y");
+  await expect(page.getByRole("alert")).toBeVisible();
+  await expect(drawing(page)).toBeVisible();
+});
