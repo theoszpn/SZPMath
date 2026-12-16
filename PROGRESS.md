@@ -198,6 +198,7 @@ Order suggested by the test: `regression-logistique`, `qualite-modeles`, `descen
 
 ## Open problems
 
+- At the end of M7 (2026-12-16): `npm run test` green; web suite on both browsers 403 passed, 1 skipped, 2 failed on one `prix-fictifs` test whose key word was under the floating inspector (most likely since the pinned drawing; the test now closes the inspector first, and that spec passed, 10 of 10). Packaged desktop app rebuilt, its test passed on Windows.
 - M7 (2026-12-16): the dark screenshots of `limites`, `descente-gradient` and `points-critiques` and the light one of `plusieurs-variables` were captured, not looked at. The drawing of a two-piece or repaired function shows no open circle at an excluded value (the `plot` block has none).
 
 - At the end of M6 (2026-12-16): `npm run test` green; web suite on both browsers 367 passed, 1 skipped, 4 failed: `programmation-lineaire` used `traceur` as its example of an unbuilt page (now `limites`, fixed) and two `applications-lineaires` tests timed out on slow loads in WebKit; both spec files then passed (38 of 38). Packaged desktop app rebuilt, its test passed on Windows.

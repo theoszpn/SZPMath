@@ -49,6 +49,8 @@ test("the inspector opens on a point of the drawing and on a key word", async ({
   await explanation(page).getByTestId("plane").getByRole("button", { name: "B'", exact: true }).locator("circle").first().click();
   await expect(inspector.getByTestId("value-view")).toContainText("Valeur de la fonction objectif");
   await expect(inspector.getByTestId("value-view")).toContainText("Calcul");
+  // The floating inspector may cover the word: it is closed before the next click.
+  await inspector.getByRole("button", { name: "Fermer" }).click();
   await explanation(page).locator('[data-concept="prix-fictif"]').first().click();
   await expect(inspector.getByTestId("concept-view")).toContainText("valeur duale");
 });
