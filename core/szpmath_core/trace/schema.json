@@ -425,6 +425,7 @@
       "items"
      ]
     },
+    {"type": "object", "required": ["type", "variable", "signLabel", "funcLabel", "points", "intervals"], "properties": {"type": {"const": "variation-table"}, "variable": {"type": "string"}, "signLabel": {"type": "string"}, "funcLabel": {"type": "string"}, "points": {"type": "array", "items": {"type": "object", "required": ["x", "mark"], "properties": {"x": {"type": "string"}, "mark": {"enum": ["plain", "zero", "forbidden", "bound"]}, "value": {"type": "string"}, "left": {"type": "string"}, "right": {"type": "string"}}, "additionalProperties": false}}, "intervals": {"type": "array", "items": {"type": "object", "required": ["sign", "shape"], "properties": {"sign": {"enum": ["+", "-", "0", null]}, "shape": {"enum": ["up", "down", "flat", "convex", "concave", "none"]}}, "additionalProperties": false}}}, "additionalProperties": false},
     {
      "properties": {
       "type": {
@@ -511,6 +512,7 @@
         "maxItems": 2
        }
       },
+      "curves": {"type": "array", "items": {"type": "object", "required": ["branches", "role"], "properties": {"branches": {"type": "array"}, "role": {"enum": ["main", "secondary"]}, "latex": {"type": "string"}}}},
       "lines": {
        "type": "array",
        "items": {
@@ -534,7 +536,9 @@
          "role": {
           "enum": [
            "constraint",
-           "level"
+           "level",
+           "tangent",
+           "asymptote"
           ]
          },
          "label": {

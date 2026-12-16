@@ -74,12 +74,15 @@ def sample(expr: Expr, x: Symbol, y: Symbol, window: dict, n: int = 41) -> dict:
 
 
 def plot(title_key: str, window: dict, x_label: str, y_label: str, *, region: list[Point] | None = None, lines: list[dict] | None = None,
-         contours: list[dict] | None = None, arrows: list[dict] | None = None, points: list[dict] | None = None) -> dict:
+         contours: list[dict] | None = None, arrows: list[dict] | None = None, points: list[dict] | None = None,
+         curves: list[dict] | None = None) -> dict:
     """A drawing of the plane.
 
     window    `{"x": (lo, hi), "y": (lo, hi)}`
     region    the vertices of the shaded polygon, already limited to the window
-    lines     `{"a", "b", "c", "role": constraint | level, "label"?, "latex"?}` for the line `a x + b y = c`;
+    curves    `{"branches": [[(x, y), ...]], "role": main | secondary, "latex"?}`: graphs of functions,
+              already limited to the window; separate branches are never joined
+    lines     `{"a", "b", "c", "role": constraint | level | tangent | asymptote, "label"?, "latex"?}` for the line `a x + b y = c`;
               `label` is a short name drawn next to the line (`D_1`), `latex` its entry in the legend
     contours  `{"grid": sample(...), "levels": [...], "role": level | constraint}`
     arrows    `{"from": (x, y), "to": (x, y), "role": gradient | path}`
@@ -99,6 +102,8 @@ def plot(title_key: str, window: dict, x_label: str, y_label: str, *, region: li
         "arrows": [{**arrow, "from": pair(arrow["from"]), "to": pair(arrow["to"])} for arrow in arrows or []],
         "points": [{**point, "x": number(point["x"]), "y": number(point["y"])} for point in points or []],
     }
+    if curves:
+        out["curves"] = [{**curve, "branches": [[pair(p) for p in branch] for branch in curve["branches"]]} for curve in curves]
     if region:
         out["region"] = [pair(p) for p in region]
     return out

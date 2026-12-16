@@ -1,7 +1,7 @@
 // The main renderer of a trace: the whole derivation, top to bottom (SPEC §8.1).
 // It maps blocks to shared components and contains no mathematics.
 import { PlaneChart } from "../components/charts/Plane";
-import { Callout, DataTableDisplay, MatrixDisplay, ResultBox, RuleBox, SystemDisplay } from "../components/math/Display";
+import { Callout, DataTableDisplay, MatrixDisplay, ResultBox, RuleBox, SystemDisplay, VariationTable } from "../components/math/Display";
 import { InlineMath, MathBlock } from "../components/math/tex";
 import { Tag } from "../components/Surface";
 import type { Block, Step, TableCell, Trace } from "../engine/protocol";
@@ -73,6 +73,8 @@ export function BlockView({ block }: { block: Block }) {
       const cell = (content: TableCell) => ("latex" in content ? <InlineMath latex={content.latex} onValueClick={onValue ? (id) => onValue(id) : undefined} /> : <RichText text={content.text} />);
       return <DataTableDisplay align="start" columns={block.head.map(cell)} rows={block.rows.map((row) => row.map(cell))} highlight={block.highlight} />;
     }
+    case "variation-table":
+      return <VariationTable variable={block.variable} signLabel={block.signLabel} funcLabel={block.funcLabel} points={block.points} intervals={block.intervals} onValueClick={onValue} />;
     case "plot":
       return (
         <PlaneChart
@@ -85,6 +87,7 @@ export function BlockView({ block }: { block: Block }) {
           contours={block.contours}
           arrows={block.arrows}
           points={block.points}
+          curves={block.curves}
           onPointClick={onValue}
         />
       );

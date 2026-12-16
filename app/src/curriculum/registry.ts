@@ -57,7 +57,7 @@ export const PAGES: PageEntry[] = [
 
   page("analyse", "traceur", { type: "visual" }),
   page("analyse", "derivation"),
-  page("analyse", "etude-fonction"),
+  page("analyse", "etude-fonction", { ready: true }),
   page("analyse", "convexite"),
   page("analyse", "limites"),
   page("analyse", "continuite"),

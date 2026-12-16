@@ -2,7 +2,7 @@
 import { Info, Lightbulb, Shuffle, TriangleAlert } from "lucide-react";
 import type { ReactNode } from "react";
 import { cx } from "../cx";
-import { InlineMath, tex } from "./tex";
+import { InlineMath, tex, type ValueClick } from "./tex";
 import styles from "./Math.module.css";
 
 /** Fixed highlight roles (SPEC §9.2): the same colour means the same thing in every module. */
@@ -108,64 +108,97 @@ export function SystemDisplay(props: { rows: string[][]; labels?: (string | null
 }
 
 export interface VariationTableProps {
-  labels: { x: string; derivative: string; func: string };
+  /** Heading of the sign row and of the function row; `variable` heads the abscissas. */
+  variable: string;
+  signLabel: string;
+  funcLabel: string;
   /** Remarkable abscissas, left to right, including the bounds. */
-  points: { x: string; derivative?: "zero" | "undefined" | "none"; value?: string; forbidden?: boolean }[];
-  /** One entry per interval between consecutive points. */
-  intervals: { sign: "+" | "-"; direction: "up" | "down" }[];
+  points: { x: string; mark: "plain" | "zero" | "forbidden" | "bound"; value?: string; left?: string; right?: string }[];
+  /** One entry per stretch between consecutive points; `sign` null is outside the domain. */
+  intervals: { sign: "+" | "-" | "0" | null; shape: "up" | "down" | "flat" | "convex" | "concave" | "none" }[];
+  onValueClick?: ValueClick;
 }
 
-/** Tableau de variations: x, sign of the derivative, arrows of the function. */
-export function VariationTable({ labels, points, intervals }: VariationTableProps) {
+/** The two ends of each arrow, and the bend of each convexity mark, in a 80 × 48 box. */
+const ARROWS = {
+  up: ["M6 42 L74 6", "66,6 74,6 71,13.5"],
+  down: ["M6 6 L74 42", "66,42 74,42 71,34.5"],
+  flat: ["M6 24 L74 24", "67,19 74,24 67,29"],
+  convex: ["M8 8 Q40 70 72 8", ""],
+  concave: ["M8 40 Q40 -22 72 40", ""],
+} as const;
+
+/** Tableau de variations: x, sign of the derivative, what the function does. */
+export function VariationTable({ variable, signLabel, funcLabel, points, intervals, onValueClick }: VariationTableProps) {
   const columns = points.length * 2 - 1;
+  // A forbidden value needs room for a limit on each side of its double bar.
+  const widths = Array.from({ length: columns }, (_, i) => (i % 2 === 1 ? "var(--v-stretch)" : points[i / 2]?.mark === "forbidden" ? "var(--v-forbidden)" : "var(--v-point)"));
+  const template = `var(--v-label) ${widths.join(" ")}`;
   const at = (i: number) => (i % 2 === 0 ? points[i / 2] : undefined);
   const between = (i: number) => (i % 2 === 1 ? intervals[(i - 1) / 2] : undefined);
   const indexes = Array.from({ length: columns }, (_, i) => i);
+  const math = (latex: string) => <InlineMath latex={`\\displaystyle ${latex}`} onValueClick={onValueClick} />;
+  const forbidden = (i: number) => at(i)?.mark === "forbidden" && styles.forbidden;
+  // Where a value sits in the function row: high after a rise or before a fall.
+  const level = (i: number, side: "left" | "right") => {
+    const shape = intervals[side === "left" ? i / 2 - 1 : i / 2]?.shape;
+    return (side === "left" ? shape === "up" : shape === "down") ? styles.vHigh : shape === "up" || shape === "down" ? styles.vLow : undefined;
+  };
   return (
-    <div className={styles.variation} style={{ "--cols": columns } as React.CSSProperties} role="table">
-      <div className={styles.vRow} role="row">
-        <span className={styles.vLabel}><InlineMath latex={labels.x} /></span>
-        {indexes.map((i) => (
-          <span key={i} className={styles.vCell}>{at(i) && <InlineMath latex={at(i)!.x} />}</span>
-        ))}
-      </div>
-      <div className={styles.vRow} role="row">
-        <span className={styles.vLabel}><InlineMath latex={labels.derivative} /></span>
-        {indexes.map((i) => {
-          const point = at(i);
-          const interval = between(i);
-          return (
-            <span key={i} className={cx(styles.vCell, point?.forbidden && styles.forbidden)}>
-              {interval ? <InlineMath latex={interval.sign === "+" ? "+" : "-"} /> : point?.derivative === "zero" ? <InlineMath latex="0" /> : null}
-            </span>
-          );
-        })}
-      </div>
-      <div className={cx(styles.vRow, styles.vTall)} role="row">
-        <span className={styles.vLabel}><InlineMath latex={labels.func} /></span>
-        {indexes.map((i) => {
-          const point = at(i);
-          const interval = between(i);
-          if (interval) {
-            const up = interval.direction === "up";
+    <div className={styles.variationScroll} data-testid="variation-table">
+      <div className={styles.variation} style={{ "--template": template } as React.CSSProperties} role="table">
+        <div className={styles.vRow} role="row">
+          <span className={styles.vLabel}><InlineMath latex={variable} /></span>
+          {indexes.map((i) => (
+            <span key={i} className={styles.vCell} role="cell">{at(i) && math(at(i)!.x)}</span>
+          ))}
+        </div>
+        <div className={styles.vRow} role="row">
+          <span className={styles.vLabel}><InlineMath latex={signLabel} /></span>
+          {indexes.map((i) => {
+            const interval = between(i);
             return (
-              <span key={i} className={cx(styles.vCell, styles.vArrow)}>
-                <svg viewBox="0 0 80 48" aria-hidden>
-                  <line x1="6" y1={up ? 42 : 6} x2="74" y2={up ? 6 : 42} />
-                  <polyline points={up ? "66,6 74,6 71,13.5" : "66,42 74,42 71,34.5"} />
-                </svg>
+              <span key={i} className={cx(styles.vCell, forbidden(i), interval?.sign === null && styles.vOutside)} role="cell">
+                {interval?.sign ? <InlineMath latex={interval.sign} /> : at(i)?.mark === "zero" ? <InlineMath latex="0" /> : null}
               </span>
             );
-          }
-          const before = intervals[i / 2 - 1]?.direction;
-          const after = intervals[i / 2]?.direction;
-          const high = before === "up" || (before === undefined && after === "down");
-          return (
-            <span key={i} className={cx(styles.vCell, point?.forbidden && styles.forbidden, high ? styles.vHigh : styles.vLow)}>
-              {point?.value && <InlineMath latex={`\\displaystyle ${point.value}`} />}
-            </span>
-          );
-        })}
+          })}
+        </div>
+        <div className={cx(styles.vRow, styles.vTall)} role="row">
+          <span className={styles.vLabel}><InlineMath latex={funcLabel} /></span>
+          {indexes.map((i) => {
+            const point = at(i);
+            const interval = between(i);
+            if (interval) {
+              const arrow = interval.shape === "none" ? undefined : ARROWS[interval.shape];
+              return (
+                <span key={i} className={cx(styles.vCell, styles.vArrow, !arrow && styles.vOutside)} role="cell" data-shape={interval.shape}>
+                  {arrow && (
+                    <svg viewBox="0 0 80 48" aria-hidden>
+                      <path d={arrow[0]} />
+                      {arrow[1] && <polyline points={arrow[1]} />}
+                    </svg>
+                  )}
+                </span>
+              );
+            }
+            if (point?.mark === "forbidden") {
+              return (
+                <span key={i} className={cx(styles.vCell, styles.vSides, styles.forbidden)} role="cell">
+                  <span className={cx(styles.vSide, level(i, "left"))}>{point.left && math(point.left)}</span>
+                  <span className={cx(styles.vSide, level(i, "right"))}>{point.right && math(point.right)}</span>
+                </span>
+              );
+            }
+            // At an end only one side exists; inside, the two sides agree on a turning point.
+            const height = i === 0 ? level(i, "right") : i === columns - 1 ? level(i, "left") : level(i, "left");
+            return (
+              <span key={i} className={cx(styles.vCell, height)} role="cell">
+                {point?.value && math(point.value)}
+              </span>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

@@ -24,7 +24,9 @@ export interface PlaneChartProps {
   /** The shaded polygon. */
   region?: Pair[];
   /** The line `a x + b y = c`; `label` is drawn next to it, `latex` is its entry in the legend. */
-  lines?: { a: number; b: number; c: number; role: "constraint" | "level"; label?: string; latex?: string }[];
+  lines?: { a: number; b: number; c: number; role: "constraint" | "level" | "tangent" | "asymptote"; label?: string; latex?: string }[];
+  /** Graphs of functions, already limited to the window; branches are never joined. */
+  curves?: { branches: Pair[][]; role: "main" | "secondary"; latex?: string }[];
   /** Level curves of a function sampled on a grid of the window (row by row from the bottom). */
   contours?: { grid: { nx: number; ny: number; values: (number | null)[] }; levels: number[]; role: "constraint" | "level" }[];
   arrows?: { from: Pair; to: Pair; role: "gradient" | "path" }[];
@@ -58,7 +60,7 @@ function visible(a: number, b: number, c: number, [x0, x1]: Pair, [y0, y1]: Pair
   return [found[0]!, found[found.length - 1]!];
 }
 
-export function PlaneChart({ title, window, xLabel, yLabel, region, lines = [], contours: curves = [], arrows = [], points = [], onPointClick }: PlaneChartProps) {
+export function PlaneChart({ title, window, xLabel, yLabel, region, lines = [], contours: levelSets = [], curves = [], arrows = [], points = [], onPointClick }: PlaneChartProps) {
   const grid = useStore((s) => s.chartGrid);
   const clip = useId();
   const sx = scaleLinear().domain(window.x).range([M.left, W - M.right]);
@@ -70,7 +72,7 @@ export function PlaneChart({ title, window, xLabel, yLabel, region, lines = [], 
   const axisX = sx(Math.min(Math.max(0, window.x[0]), window.x[1]));
   const at = ([x, y]: Pair) => `${sx(x)},${sy(y)}`;
 
-  const curvePaths = curves.flatMap((curve, c) => {
+  const contourPaths = levelSets.flatMap((curve, c) => {
     const { nx, ny, values } = curve.grid;
     // A cell of the grid is centred on its sample: grid position g is the sample g - 0.5.
     const gx = (g: number) => sx(window.x[0] + ((g - 0.5) / (nx - 1)) * (window.x[1] - window.x[0]));
@@ -82,7 +84,7 @@ export function PlaneChart({ title, window, xLabel, yLabel, region, lines = [], 
     });
   });
 
-  const legend = lines.filter((line) => line.latex);
+  const legend = [...curves, ...lines].filter((entry) => entry.latex);
   const press = (id: string) => (event: KeyboardEvent<SVGGElement>) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
@@ -100,7 +102,8 @@ export function PlaneChart({ title, window, xLabel, yLabel, region, lines = [], 
         {grid && tx.map((v) => <line key={`gx${v}`} className={styles.grid} x1={sx(v)} x2={sx(v)} y1={M.top} y2={H - M.bottom} />)}
         <g clipPath={`url(#${clip})`}>
           {region && region.length > 2 && <polygon className={styles.region} data-role="region" points={region.map(at).join(" ")} />}
-          {curvePaths}
+          {contourPaths}
+          {curves.flatMap((curve, c) => curve.branches.map((branch, i) => <polyline key={`${c}-${i}`} className={styles.curve} data-role={curve.role} data-testid="curve" points={branch.map(at).join(" ")} />))}
         </g>
         <line className={styles.axis} x1={M.left} x2={W - M.right} y1={axisY} y2={axisY} />
         <line className={styles.axis} x1={axisX} x2={axisX} y1={M.top} y2={H - M.bottom} />
@@ -166,10 +169,10 @@ export function PlaneChart({ title, window, xLabel, yLabel, region, lines = [], 
       </svg>
       {legend.length > 0 && (
         <ul className={styles.legend}>
-          {legend.map((line, i) => (
+          {legend.map((entry, i) => (
             <li key={i} className={styles.legendItem}>
-              <span className={styles.swatch} data-role={line.role} />
-              <InlineMath latex={line.latex ?? ""} />
+              <span className={styles.swatch} data-role={entry.role} />
+              <InlineMath latex={entry.latex ?? ""} />
             </li>
           ))}
         </ul>

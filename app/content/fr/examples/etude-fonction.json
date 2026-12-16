@@ -1,0 +1,38 @@
+[
+  {
+    "id": "cubic",
+    "name": "Polynôme : un maximum et un minimum",
+    "input": {
+      "f": "x^3 - 3x^2 - 9x + 5",
+      "from": "",
+      "to": ""
+    }
+  },
+  {
+    "id": "forbidden",
+    "name": "Quotient avec une valeur interdite",
+    "input": {
+      "f": "(x^2 + x + 2)/(x - 1)",
+      "from": "",
+      "to": ""
+    }
+  },
+  {
+    "id": "flat",
+    "name": "La dérivée s'annule sans changer de signe",
+    "input": {
+      "f": "3x^4 - 8x^3 + 6x^2 - 1",
+      "from": "",
+      "to": ""
+    }
+  },
+  {
+    "id": "exp",
+    "name": "Avec une exponentielle",
+    "input": {
+      "f": "(x + 1)*exp(-x)",
+      "from": "",
+      "to": ""
+    }
+  }
+]

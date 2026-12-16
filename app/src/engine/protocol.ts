@@ -71,6 +71,18 @@ export interface PlotGrid {
   values: (number | null)[];
 }
 
+/** A tableau de variations, or of convexity: `intervals[i]` lies between `points[i]` and `points[i + 1]`. */
+export interface VariationTableBlock {
+  type: "variation-table";
+  variable: string;
+  signLabel: string;
+  funcLabel: string;
+  /** Values are LaTeX, with clickable values inside; `left` and `right` are the limits around a forbidden value. */
+  points: { x: string; mark: "plain" | "zero" | "forbidden" | "bound"; value?: string; left?: string; right?: string }[];
+  /** `sign` is null outside the domain. */
+  intervals: { sign: "+" | "-" | "0" | null; shape: "up" | "down" | "flat" | "convex" | "concave" | "none" }[];
+}
+
 /** A drawing of the plane. Positions are screen geometry, never results. */
 export interface PlotBlock {
   type: "plot";
@@ -81,7 +93,9 @@ export interface PlotBlock {
   /** The shaded polygon, already limited to the window. */
   region?: [number, number][];
   /** The line `a x + b y = c`; `label` is drawn next to it, `latex` is its entry in the legend. */
-  lines: { a: number; b: number; c: number; role: "constraint" | "level"; label?: string; latex?: string }[];
+  lines: { a: number; b: number; c: number; role: "constraint" | "level" | "tangent" | "asymptote"; label?: string; latex?: string }[];
+  /** Graphs of functions, limited to the window; branches are never joined. */
+  curves?: { branches: [number, number][][]; role: "main" | "secondary"; latex?: string }[];
   contours: { grid: PlotGrid; levels: number[]; role: "constraint" | "level" }[];
   arrows: { from: [number, number]; to: [number, number]; role: "gradient" | "path" }[];
   /** `value` is the id of the value the inspector opens when the point is clicked. */
@@ -97,7 +111,8 @@ export type Block =
   | MatricesBlock
   | SystemBlock
   | TableBlock
-  | PlotBlock;
+  | PlotBlock
+  | VariationTableBlock;
 
 export interface Value {
   id: string;

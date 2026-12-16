@@ -1,0 +1,76 @@
+{
+  "title": "Formulaire de l'étude de fonction",
+  "sections": [
+    {
+      "title": "Dérivées usuelles",
+      "rows": [
+        {
+          "label": "Puissance",
+          "formula": "(x^n)' = n\\,x^{n-1}"
+        },
+        {
+          "label": "Inverse",
+          "formula": "\\left(\\dfrac{1}{x}\\right)' = -\\dfrac{1}{x^2}"
+        },
+        {
+          "label": "Racine carrée",
+          "formula": "(\\sqrt{x})' = \\dfrac{1}{2\\sqrt{x}}"
+        },
+        {
+          "label": "Exponentielle",
+          "formula": "(e^{kx})' = k\\,e^{kx}"
+        },
+        {
+          "label": "Logarithme",
+          "formula": "(\\ln x)' = \\dfrac{1}{x}"
+        }
+      ]
+    },
+    {
+      "title": "Opérations",
+      "rows": [
+        {
+          "label": "Produit",
+          "formula": "(uv)' = u'v + uv'"
+        },
+        {
+          "label": "Quotient",
+          "formula": "\\left(\\dfrac{u}{v}\\right)' = \\dfrac{u'v - uv'}{v^2}"
+        },
+        {
+          "label": "Puissance",
+          "formula": "(u^n)' = n\\,u'\\,u^{n-1}"
+        },
+        {
+          "label": "Exponentielle",
+          "formula": "(e^{u})' = u'e^{u}"
+        },
+        {
+          "label": "Logarithme",
+          "formula": "(\\ln u)' = \\dfrac{u'}{u}"
+        },
+        {
+          "label": "Racine carrée",
+          "formula": "(\\sqrt{u})' = \\dfrac{u'}{2\\sqrt{u}}"
+        }
+      ]
+    },
+    {
+      "title": "Variations et tangente",
+      "rows": [
+        {
+          "label": "Croissante",
+          "formula": "f'(x) \\ge 0 \\text{ sur l'intervalle}"
+        },
+        {
+          "label": "Extremum",
+          "text": "La dérivée s'annule et change de signe"
+        },
+        {
+          "label": "Tangente en a",
+          "formula": "y = f'(a)(x - a) + f(a)"
+        }
+      ]
+    }
+  ]
+}

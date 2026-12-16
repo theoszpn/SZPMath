@@ -151,6 +151,30 @@
   stroke-width: var(--hairline);
 }
 
+.curve {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: var(--stroke-icon);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.curve[data-role="secondary"],
+.planeLine[data-role="tangent"] {
+  stroke: var(--hl-pivot);
+}
+
+.planeLine[data-role="asymptote"] {
+  stroke: var(--color-text-secondary);
+  stroke-width: var(--hairline);
+  stroke-dasharray: 4 4;
+}
+
+.swatch[data-role="secondary"],
+.swatch[data-role="tangent"] {
+  border-top-color: var(--hl-pivot);
+}
+
 .lineLabel {
   fill: var(--accent-ink);
   font-size: var(--text-caption);

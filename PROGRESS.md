@@ -6,8 +6,8 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 
 **Order changed by the author on 2026-12-11:** the year-2 modules come before the rest of year 1, because the class has exams on them. Optimisation first, then Modèles d'apprentissage, then M6 to M10. Token budget is tight: follow the "Sessions and tokens" rules in `CLAUDE.md`.
 
-- **Current milestone:** MA — Modèles d'apprentissage (year 2) is **done** (2026-12-16): its nine pages are built. Both year-2 modules are complete.
-- **Next:** M6 (year 1), in a fresh session.
+- **Current milestone:** M6 — Analyse A, started 2026-12-16. **Session A is done:** the shared analysis layer and the model page `etude-fonction`. Both year-2 modules are complete.
+- **Next:** M6 session B (`derivation`, `convexite`, `integrales`, then `traceur`), in a fresh session, **once the author gives his go** after looking at the model page. Briefs below. `v2.0.0-beta.2` (both year-2 modules) does not contain M6.
 - **Later, in this order:** M6 to M10 (year 1), M11. Backlog after the exams: restyle `transformations` (dark canvas in both themes, faint original grid under a bright transformed grid, one fixed colour per basis vector shared with the matrix columns, the unit square filled with its area written inside, autoplay when the matrix changes; then dragging the basis vectors; a real 3D engine only if the restyled 3D still disappoints).
 - **Released:** `v2.0.0-beta.2` (pre-release, 2026-12-16, both year-2 modules complete; `beta.1` was 2026-12-12). To release again: bump the version (`npm version <v> --workspaces --include-workspace-root --no-git-tag-version`), write `docs/releases/v<v>.md`, commit, push, then push the tag `v<v>`.
 - **Waiting on the author:** four convention questions of MA were asked on 2026-12-12 and the work went on with the defaults (see the log below, "MA, defaults"). An answer that differs changes `methods/decimales.py` or one page, not the structure.
@@ -24,7 +24,7 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 | M5 Algèbre B | done 2026-12-11 | Five pages (one visual, with the 2D/3D scene); Gauss reuse; 405 core tests, about 45 new web tests per browser |
 | MO Optimisation (year 2) | done 2026-12-12 | Six pages; shared layer for relations, tables, plane drawings and derivatives; 601 core tests; 256 web runs (both browsers) |
 | MA Modèles d'apprentissage (year 2) | done 2026-12-16 | Conventions, page specifications, shared layer and the nine pages. Full test command green (760 core tests); web suite on both browsers 339 passed, 1 skipped, 2 WebKit timeouts that passed when rerun |
-| M6 Analyse A | not started | after the year-2 modules |
+| M6 Analyse A | in progress | session A done 2026-12-16: shared layer and `etude-fonction` |
 | M7 Analyse B | not started | |
 | M8 Statistique descriptive | not started | |
 | M9 Probabilités | not started | |
@@ -64,7 +64,7 @@ Status: `—` not started, `core` solver done, `ui` page done, `done` contract a
 | modeles-apprentissage | arbres-decision | done |
 | analyse | traceur | — |
 | analyse | derivation | — |
-| analyse | etude-fonction | — |
+| analyse | etude-fonction | built (model page) |
 | analyse | convexite | — |
 | analyse | limites | — |
 | analyse | continuite | — |
@@ -171,8 +171,29 @@ Common to all: read "How to add a page" in `CLAUDE.md`, SPEC §11.7 and the page
 
 Order suggested by the test: `regression-logistique`, `qualite-modeles`, `descente-gradient-logistique`, `matrice-confusion`, `regression-simple`, then the three bonus pages.
 
+## What M6 session A built (for whoever resumes)
+
+- `methods/fonctions.py`: functions of one variable, exact. `parse_function`, `check_studiable` (refuses trigonometry, absolute values, odd roots, variable exponents), `domain` (with an optional study interval), `zeros` (complete, or `Unsupported`), `sign_study`, `value_at`, `limit_at`, `sample_curve`. A function it cannot study ends as an explained result (`fn.unsupported.<reason>`), never a partial table.
+- `methods/derivation.py`: the derivative explained by the course's rules, each piece that needs a rule being a foldable child (`explain(step, f, x, name)`); `forms` (one denominator, factorised); `same` to mark a typed derivative. Trigonometric functions are differentiated here.
+- `methods/etude.py`: `shown`, `value_of`, `interval_latex`, `domain_latex`, `explain_domain`, `sign_table`, `positive_reason`, `window`.
+- New block `variation-table` (`trace/variations.py`), also for convexity (`stretch(sign, "convex" | "concave")`). `plot` gained `curves` and the line roles `tangent` and `asymptote`.
+- Strings shared by the module: `analyse.shared.json` (`diff.*`, `fn.*`); glossary `analyse.json`. `derivee-seconde`, `point-critique` and `extremum-local` come from `optimisation.sans-contrainte.json`.
+- Conventions recorded: extrema by the sign change of `f'` only (SPEC §11.3); "global" when no value or limit on the domain goes further; a zero without a simple writing is named `α`, `β` and given in decimals with `≈`, and practice accepts it within 0,005; limits are computed by the engine and stated (the techniques belong to `limites`, M7).
+
+## Briefs for M6 session B (four pages, cheaper model)
+
+Model to copy: `etude-fonction` (solver, tests, strings, e2e). Read its solver, `methods/etude.py` and the headers of `fonctions.py` and `derivation.py`; do not re-derive them. Each page: solver, core tests, strings `analyse.<page>.json`, examples, formula sheet, `index.tsx`, registry line, e2e spec, screenshots in `docs/pages/`. Digest: `annee-1-calcul-differentiel.md`, chapter 1 (§2) and §4.1; original data only.
+
+- **`derivation`** — input: `f`, an optional point `a`, a choice "with the definition". Steps: `derivation.explain` then `forms`; the nombre dérivé from the definition (digest M1: quotient, expand, cancel, simplify by `h`, limit) for polynomials of degree ≤ 3 and `1/(x + c)` only, otherwise a callout; tangent at `a` (`y = f'(a)(x − a) + f(a)`, then reduced) with a plot: curve, line of role `tangent` (`a = −f'(a), b = 1, c = f(a) − f'(a)·a`), point. No `check_studiable`: trigonometry is allowed; check `f(a)` and `f'(a)` exist. Checkpoints: the structure (choice: somme, produit, quotient, composée, usuelle), `u'` and `v'` (expressions), `f'(x)` (`derivation.same`), the tangent (expression). The slider of SPEC §12.2 needs an interactive drawing, a shared change: build with the field `a` only and record it.
+- **`convexite`** — input: `f`. Steps: domain (`explain_domain`); `f'` then `f''` (two calls of `derivation.explain`, names `f` and `f'`); zeros and `sign_table` of the factorised `f''`; `variation_table("x", "f''(x)", "f(x)", …)` with shapes `convex` / `concave`; inflection points where `f''` changes sign, with the tangent there; plot. Concepts to add: `convexe`, `concave`, `point-inflexion`, `tangente`. Checkpoints: `f''(x)`, the zeros, the intervals where `f` is convex (choices), the inflection points.
+- **`integrales`** (label "Hors programme") — input: `f`, bounds, variable `x` or `t` (`parse_function(variable=…)`; the methods take the symbol). Primitive by recognised forms (`u'uⁿ`, `u'/u`, `u'eᵘ`, `e^{ax+b}`, sums) and by parts (polynomial × exp or ln), in the page's own solver; verify every primitive with `derivation.same(diff(F), f)`; otherwise an explained dead end. Definite integral with the bracket, valeur moyenne, area as the plot's `region` polygon under `sample_curve` (one interval of the domain containing both bounds, else refused). Checkpoints: the form (choice), a primitive (accept any constant), the value.
+- **`traceur`** (`visual`) — build **last, and only in a session allowed to change shared code**: SPEC §12.2 asks for pan and zoom, a hover readout and several functions, so `PlaneChart` needs pan/zoom and readout, and `plot.curves` needs up to four colour roles with tokens. Core: per function `sample_curve`, roots, extrema, pairwise intersections (`fonctions.zeros`; numeric with `≈` when `Unsupported`). No practice mode (as `transformations`).
+
+At the end of M6: full suites, `docs/pages/`, `PROGRESS.md`, push.
+
 ## Open problems
 
+- `etude-fonction` (2026-12-16): checked with its core tests, ruff, type check, lints, unit tests, build, its end-to-end spec, the shell spec and the two pages with drawings, in both browsers; the full suites and the packaged app were not run. Only the light screenshot was looked at.
 - At the end of MA (2026-12-16): `npm run test` green; the web suite ran once (339 passed, 1 skipped, 2 failed on slow loads in WebKit, `diagonalisation` and `familles-vecteurs`, then 34 of 34 rerun green). The packaged desktop app was not rebuilt or tested: none of the nine pages, nor the quantiles computed with mpmath, has run in it. Dark screenshots of the eight session B pages were captured, not looked at.
 - A formula or value parameter placed between dollar signs in a sentence prints its name (`${{classes}}$`). Fixed in 18 places, two of them on `diagonalisation`; `assert_valid_trace` now refuses it, for the branches the tests reach.
 - `arbres-decision`: where SPEC is silent, a tree stops splitting a node when no threshold lowers its impurity (so a XOR layout stays a leaf), and the first of tied thresholds is kept.

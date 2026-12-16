@@ -200,18 +200,26 @@
 }
 
 /* ---------- Variation table ---------- */
-.variation {
-  display: inline-grid;
+.variationScroll {
+  max-width: 100%;
   margin: var(--space-3) 0;
+  overflow-x: auto;
+}
+
+.variation {
+  --v-label: var(--space-12);
+  --v-point: minmax(var(--space-12), 1fr);
+  --v-stretch: minmax(var(--space-12), 1fr);
+  --v-forbidden: minmax(calc(var(--space-12) * 2.4), 1.8fr);
+  display: inline-grid;
   border: var(--hairline) solid var(--color-border-strong);
   border-radius: var(--radius-m);
   overflow: hidden;
-  max-width: 100%;
 }
 
 .vRow {
   display: grid;
-  grid-template-columns: var(--space-12) repeat(var(--cols), minmax(calc(var(--space-10) * 2), 1fr));
+  grid-template-columns: var(--template);
   min-height: var(--control-l);
   align-items: center;
 }
@@ -252,8 +260,35 @@
   padding: var(--space-1);
 }
 
+.vSides {
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  align-content: stretch;
+  padding-inline: 0;
+}
+
+.vSide {
+  display: grid;
+  align-content: center;
+}
+
+.vSide.vHigh {
+  align-content: start;
+}
+
+.vSide.vLow {
+  align-content: end;
+}
+
+/* A stretch outside the domain. */
+.vOutside {
+  align-self: stretch;
+  background: var(--color-fill);
+}
+
 .vArrow svg {
-  width: calc(var(--space-10) * 2);
+  width: 100%;
+  max-width: calc(var(--space-10) * 1.6);
   height: var(--space-12);
   fill: none;
   stroke: var(--color-text);

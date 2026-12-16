@@ -209,9 +209,11 @@ export function Gallery() {
         </Card>
         <Row label="Variations" top>
           <VariationTable
-            labels={{ x: "x", derivative: "f'(x)", func: "f(x)" }}
-            points={[{ x: "-\\infty", value: "+\\infty" }, { x: "0", derivative: "zero", value: "0" }, { x: "2", derivative: "zero", value: "\\frac{4}{e^2}" }, { x: "+\\infty", value: "0" }]}
-            intervals={[{ sign: "-", direction: "down" }, { sign: "+", direction: "up" }, { sign: "-", direction: "down" }]}
+            variable="x"
+            signLabel="f'(x)"
+            funcLabel="f(x)"
+            points={[{ x: "-\\infty", mark: "bound", value: "+\\infty" }, { x: "0", mark: "zero", value: "0" }, { x: "1", mark: "forbidden", left: "+\\infty", right: "-\\infty" }, { x: "+\\infty", mark: "bound", value: "0" }]}
+            intervals={[{ sign: "-", shape: "down" }, { sign: "+", shape: "up" }, { sign: "+", shape: "up" }]}
           />
         </Row>
         <Row label="Tableau" top>

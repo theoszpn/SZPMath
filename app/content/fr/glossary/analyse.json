@@ -1,0 +1,96 @@
+{
+  "domaine-definition": {
+    "term": "Domaine de définition",
+    "module": "analyse",
+    "short": "L'ensemble des réels pour lesquels la fonction existe.",
+    "detail": "On écarte les valeurs qui annulent un dénominateur, rendent négatif l'argument d'une racine carrée ou ne rendent pas strictement positif celui d'un logarithme.",
+    "example": "$\\ln(x - 2)$ est défini sur $]2 \\,;\\, +\\infty[$.",
+    "related": [
+      "limite",
+      "asymptote"
+    ]
+  },
+  "derivee": {
+    "term": "Dérivée",
+    "module": "analyse",
+    "short": "La fonction qui donne la pente de la tangente en chaque point.",
+    "detail": "La dérivée se calcule à partir des dérivées usuelles et des règles sur les sommes, produits, quotients et fonctions composées. Son signe donne le [[sens de variation|sens-de-variation]].",
+    "example": "La dérivée de $x^2$ est $2x$.",
+    "related": [
+      "fonction-composee",
+      "sens-de-variation"
+    ]
+  },
+  "fonction-composee": {
+    "term": "Fonction composée",
+    "module": "analyse",
+    "short": "Une fonction appliquée au résultat d'une autre.",
+    "detail": "Pour dériver $v(u(x))$, on multiplie $v'(u(x))$ par $u'(x)$. Oublier le facteur $u'(x)$ est l'erreur la plus fréquente.",
+    "example": "La dérivée de $e^{3x}$ est $3e^{3x}$.",
+    "related": [
+      "derivee"
+    ]
+  },
+  "tableau-de-signes": {
+    "term": "Tableau de signes",
+    "module": "analyse",
+    "short": "Le signe de chaque facteur, intervalle par intervalle.",
+    "detail": "Le signe d'un produit ou d'un quotient se déduit du signe de ses facteurs. Les bornes des intervalles sont les valeurs qui annulent un facteur et les valeurs interdites.",
+    "related": [
+      "sens-de-variation"
+    ],
+    "example": "$x(x - 2)$ est positif sur $]-\\infty \\,;\\, 0[$, négatif sur $]0 \\,;\\, 2[$, puis positif."
+  },
+  "tableau-de-variations": {
+    "term": "Tableau de variations",
+    "module": "analyse",
+    "short": "Le résumé des variations d'une fonction.",
+    "detail": "On y range les bornes et les valeurs remarquables de $x$, le signe de la [[dérivée|derivee]], puis des flèches qui montent ou descendent. Une double barre marque une valeur interdite.",
+    "related": [
+      "tableau-de-signes",
+      "extremum-local"
+    ],
+    "example": "Pour $x^2$ : une flèche descend jusqu'à $0$, puis une flèche remonte."
+  },
+  "sens-de-variation": {
+    "term": "Sens de variation",
+    "module": "analyse",
+    "short": "Croissante ou décroissante sur un intervalle.",
+    "detail": "Si la dérivée est positive sur un intervalle, la fonction y est croissante ; si elle est négative, elle y est décroissante. On conclut intervalle par intervalle.",
+    "related": [
+      "derivee",
+      "tableau-de-variations"
+    ],
+    "example": "$x^2$ est décroissante sur $]-\\infty \\,;\\, 0]$ et croissante sur $[0 \\,;\\, +\\infty[$."
+  },
+  "extremum-global": {
+    "term": "Extremum global",
+    "module": "analyse",
+    "short": "La plus grande ou la plus petite valeur sur tout le domaine.",
+    "detail": "Un [[extremum local|extremum-local]] est global si aucune autre valeur de la fonction, ni aucune limite au bord du domaine, ne le dépasse.",
+    "related": [
+      "extremum-local"
+    ],
+    "example": "$x^2$ a son minimum global en $0$."
+  },
+  "limite": {
+    "term": "Limite",
+    "module": "analyse",
+    "short": "La valeur dont la fonction s'approche.",
+    "detail": "La limite décrit le comportement de la fonction quand $x$ s'approche d'un point ou devient très grand, même là où la fonction n'est pas définie.",
+    "example": "$\\frac{1}{x}$ a pour limite $0$ quand $x$ tend vers $+\\infty$.",
+    "related": [
+      "asymptote"
+    ]
+  },
+  "asymptote": {
+    "term": "Asymptote",
+    "module": "analyse",
+    "short": "Une droite dont la courbe s'approche indéfiniment.",
+    "detail": "Une limite finie $\\ell$ à l'infini donne l'asymptote horizontale $y = \\ell$. Une limite infinie en un point $a$ donne l'asymptote verticale $x = a$.",
+    "related": [
+      "limite"
+    ],
+    "example": "La courbe de $\\frac{1}{x}$ admet les asymptotes $x = 0$ et $y = 0$."
+  }
+}
