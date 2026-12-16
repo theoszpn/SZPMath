@@ -1,0 +1,22 @@
+{
+  "title": "Formulaire des méthodes itératives",
+  "sections": [
+    {
+      "title": "Itérations",
+      "rows": [
+        {
+          "label": "Descente de gradient",
+          "formula": "a_{k+1} = a_k - \\delta\\, f'(a_k)"
+        },
+        {
+          "label": "Plusieurs variables",
+          "formula": "w_{k+1} = w_k - \\eta\\, \\nabla J(w_k)"
+        },
+        {
+          "label": "Newton",
+          "formula": "x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}"
+        }
+      ]
+    }
+  ]
+}

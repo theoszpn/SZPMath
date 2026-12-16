@@ -6,9 +6,9 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 
 **Order changed by the author on 2026-12-11:** the year-2 modules come before the rest of year 1, because the class has exams on them. Optimisation first, then Modèles d'apprentissage, then M6 to M10. Token budget is tight: follow the "Sessions and tokens" rules in `CLAUDE.md`.
 
-- **Current milestone:** M6 — Analyse A is **done** (2026-12-16): `etude-fonction`, `derivation`, `convexite`, `integrales`, `traceur`. Both year-2 modules are complete.
-- **Next:** M7 — Analyse B (`limites`, `continuite`, `descente-gradient`, `plusieurs-variables`, `points-critiques`), in a fresh session, once the author gives his go. `v2.0.0-beta.2` (both year-2 modules) does not contain M6.
-- **Later, in this order:** M7 to M10 (year 1), M11. Backlog after the exams: restyle `transformations` (dark canvas in both themes, faint original grid under a bright transformed grid, one fixed colour per basis vector shared with the matrix columns, the unit square filled with its area written inside, autoplay when the matrix changes; then dragging the basis vectors; a real 3D engine only if the restyled 3D still disappoints).
+- **Current milestone:** M7 — Analyse B is **done** (2026-12-16): `limites`, `continuite`, `descente-gradient`, `plusieurs-variables`, `points-critiques`. The Analyse module and both year-2 modules are complete.
+- **Next:** M8 — Statistique descriptive, in a fresh session, once the author gives his go. `v2.0.0-beta.2` (both year-2 modules) contains neither M6 nor M7.
+- **Later, in this order:** M8 to M10 (year 1), M11. Backlog after the exams: restyle `transformations` (dark canvas in both themes, faint original grid under a bright transformed grid, one fixed colour per basis vector shared with the matrix columns, the unit square filled with its area written inside, autoplay when the matrix changes; then dragging the basis vectors; a real 3D engine only if the restyled 3D still disappoints).
 - **Released:** `v2.0.0-beta.2` (pre-release, 2026-12-16, both year-2 modules complete; `beta.1` was 2026-12-12). To release again: bump the version (`npm version <v> --workspaces --include-workspace-root --no-git-tag-version`), write `docs/releases/v<v>.md`, commit, push, then push the tag `v<v>`.
 - **Waiting on the author:** four convention questions of MA were asked on 2026-12-12 and the work went on with the defaults (see the log below, "MA, defaults"). An answer that differs changes `methods/decimales.py` or one page, not the structure.
 
@@ -25,7 +25,7 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 | MO Optimisation (year 2) | done 2026-12-12 | Six pages; shared layer for relations, tables, plane drawings and derivatives; 601 core tests; 256 web runs (both browsers) |
 | MA Modèles d'apprentissage (year 2) | done 2026-12-16 | Conventions, page specifications, shared layer and the nine pages. Full test command green (760 core tests); web suite on both browsers 339 passed, 1 skipped, 2 WebKit timeouts that passed when rerun |
 | M6 Analyse A | done 2026-12-16 | Five pages (one visual, `traceur`, with pan, zoom and readout); full suites and packaged app run |
-| M7 Analyse B | not started | |
+| M7 Analyse B | done 2026-12-16 | Five pages; full suites and packaged app run |
 | M8 Statistique descriptive | not started | |
 | M9 Probabilités | not started | |
 | M10 Statistique inférentielle | not started | |
@@ -62,16 +62,16 @@ Status: `—` not started, `core` solver done, `ui` page done, `done` contract a
 | modeles-apprentissage | descente-gradient-logistique | done |
 | modeles-apprentissage | bayes-naif | done |
 | modeles-apprentissage | arbres-decision | done |
-| analyse | traceur | — |
-| analyse | derivation | — |
-| analyse | etude-fonction | built (model page) |
-| analyse | convexite | — |
-| analyse | limites | — |
-| analyse | continuite | — |
-| analyse | integrales | — |
-| analyse | descente-gradient | — |
-| analyse | plusieurs-variables | — |
-| analyse | points-critiques | — |
+| analyse | traceur | done |
+| analyse | derivation | done |
+| analyse | etude-fonction | done |
+| analyse | convexite | done |
+| analyse | limites | done |
+| analyse | continuite | done |
+| analyse | integrales | done |
+| analyse | descente-gradient | done |
+| analyse | plusieurs-variables | done |
+| analyse | points-critiques | done |
 | stat-descriptive | tableaux-graphiques | — |
 | stat-descriptive | tendance-centrale | — |
 | stat-descriptive | dispersion | — |
@@ -187,7 +187,18 @@ Order suggested by the test: `regression-logistique`, `qualite-modeles`, `descen
 - `integrales` (hors programme): its own primitive finder in the solver (`u'uⁿ`, `u'/u`, `u'eᵘ`, develop, parts), every primitive checked by differentiation.
 - `traceur` (visual): up to four functions; the engine samples them and finds roots, extrema and intersections; the drawing is `summary.plot`, rendered by the page. `PlaneChart` gained `onViewChange`, `onViewReset` and `readout`; `plot.curves` gained the roles `third` and `fourth` (tokens `--curve-third`, `--curve-fourth`).
 
+## What M7 built
+
+- `limites`: the form is named, then one technique (substitution, factorisation, conjugué, changement de variable, l'Hôpital, degrees, sign of `k/0`); the value shown is the engine's. A second expression (`g`) makes a two-piece function for one-sided limits.
+- `continuite`: three tasks. Pieces (two or three, with who gives `f(a)`; the letters `k, m, b, c, p` are constants to find, two at most), an expression on its domain (excluded points classified, repair), théorème des valeurs intermédiaires.
+- `descente-gradient`: one variable (table, analytic minimum, factor `1 - 2aδ` for a quadratic), Newton (tangents), two variables (the trace of `optimisation/descente-gradient-2d`, with its `dg2.*` strings).
+- `plusieurs-variables`: domain, partial derivatives, gradient at a point, level curve (line or circle recognised), tangent plane, linear approximation; two or three variables.
+- `points-critiques`: two variables (`det H` and `∂²f/∂x²`), three (signs of the eigenvalues, counted exactly by Descartes' rule), rectangle. The two-variable system is explained by the code of `optimisation/sans_contrainte`, imported from there.
+- `methods/reponses.py`: verdicts, typed answers with `+inf` / `-inf`, exact comparison.
+
 ## Open problems
+
+- M7 (2026-12-16): the dark screenshots of `limites`, `descente-gradient` and `points-critiques` and the light one of `plusieurs-variables` were captured, not looked at. The drawing of a two-piece or repaired function shows no open circle at an excluded value (the `plot` block has none).
 
 - At the end of M6 (2026-12-16): `npm run test` green; web suite on both browsers 367 passed, 1 skipped, 4 failed: `programmation-lineaire` used `traceur` as its example of an unbuilt page (now `limites`, fixed) and two `applications-lineaires` tests timed out on slow loads in WebKit; both spec files then passed (38 of 38). Packaged desktop app rebuilt, its test passed on Windows.
 - M6 session B (2026-12-16): one screenshot per page looked at (derivation and integrales light, convexite and traceur dark). On `derivation` and `convexite` the derivative of a quotient is first written as the engine gives it (a difference of two fractions), then reduced in the next step; the rules are the shared layer's.
@@ -227,6 +238,9 @@ Order suggested by the test: `regression-logistique`, `qualite-modeles`, `descen
 
 ## Deviations and decisions log
 
+- 2026-12-16 (M7): `descente-gradient` accepts polynomials and quotients of polynomials only, so that every iterate stays an exact fraction (no `exp` or `ln`); it stops when fractions pass 10^60.
+- 2026-12-16 (M7): `plusieurs-variables` draws level curves, not a surface (SPEC §12.2 asked for both): a surface would need a new block type.
+- 2026-12-16 (M7): choices where SPEC is silent: `k/0` is named as a form with infinite limits though the course names only `0/0` and `∞/∞`; a jump in `continuite` with an infinite limit is « essentielle »; the uniqueness remark of the TVI appears only when `f'` has no zero inside the interval.
 - 2026-12-16 (author's request after M6): the drawing of an explanation is pinned at its top while it scrolls, on every page with a `plot` (`components/charts/Pinned.tsx`; the first drawing when there are several), and on `traceur`; on by default, detached from the drawing or in the settings (`pinGraph`). M7 pages get it from the shared renderer. The wheel zoom of `PlaneChart` is now proportional to the travel (a trackpad sends dozens of small events, which each zoomed by 15 %), a sideways swipe pans, and an answer older than the gesture no longer makes the drawing jump back. `traceur` samples one window further on every side.
 - 2026-12-16 (M6): the tangent slider of `derivation` (SPEC §12.2) is not built, the point is a field.
 - 2026-12-16 (M6): `traceur` is sampled by the core, not by a TypeScript evaluator, and drawn in SVG, not on a canvas (SPEC §4 updated): no expression is evaluated outside the engine. During a gesture the drawing moves what it has; the engine is asked again when it ends. The pointer readout is interpolated between samples and written with `≈`.

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "quad",
+    "name": "Descente sur une parabole",
+    "input": {
+      "task": "one",
+      "f": "x^2 - 8x + 3",
+      "x0": "1",
+      "y0": "0",
+      "step": "0,2",
+      "iterations": 4
+    }
+  },
+  {
+    "id": "big",
+    "name": "Pas trop grand",
+    "input": {
+      "task": "one",
+      "f": "x^2 - 4x",
+      "x0": "0",
+      "y0": "0",
+      "step": "1,2",
+      "iterations": 4
+    }
+  },
+  {
+    "id": "newton",
+    "name": "Newton : racine de 7",
+    "input": {
+      "task": "newton",
+      "f": "x^2 - 7",
+      "x0": "3",
+      "y0": "0",
+      "step": "0,1",
+      "iterations": 3
+    }
+  },
+  {
+    "id": "two",
+    "name": "Deux variables",
+    "input": {
+      "task": "two",
+      "f": "2x^2 + y^2 - 4x",
+      "x0": "0",
+      "y0": "2",
+      "step": "0,2",
+      "iterations": 2
+    }
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "methode-newton": {
+    "term": "Méthode de Newton",
+    "module": "analyse",
+    "short": "Approcher une racine en suivant les tangentes.",
+    "detail": "Chaque point suivant est l'endroit où la tangente coupe l'axe des abscisses. Le point de départ ne doit pas être trop loin de la racine.",
+    "example": "$x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$.",
+    "related": [
+      "tangente",
+      "convergence"
+    ]
+  },
+  "convergence": {
+    "term": "Convergence",
+    "module": "analyse",
+    "short": "La suite des points se rapproche d'une limite.",
+    "detail": "En descente de gradient, la suite converge quand les déplacements deviennent de plus en plus petits autour du minimum.",
+    "example": "$1; 0{,}5; 0{,}25; \\ldots$ converge vers $0$.",
+    "related": [
+      "descente-gradient",
+      "pas-descente"
+    ]
+  }
+}

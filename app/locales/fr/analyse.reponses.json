@@ -1,0 +1,5 @@
+{
+  "an.error.number": "Écrivez un nombre réel, par exemple 2, -1/2 ou sqrt(2).",
+  "an.error.no_choice": "Choisissez une réponse.",
+  "an.error.question": "Question inconnue."
+}

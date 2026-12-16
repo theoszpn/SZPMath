@@ -1,0 +1,46 @@
+[
+  {
+    "id": "circle",
+    "name": "Cercles de niveau",
+    "input": {
+      "count": 2,
+      "f": "x^2 + y^2",
+      "a": "1",
+      "b": "2",
+      "c": ""
+    }
+  },
+  {
+    "id": "product",
+    "name": "Produit et exponentielle",
+    "input": {
+      "count": 2,
+      "f": "x*exp(y) - 2y*x^2",
+      "a": "1",
+      "b": "0",
+      "c": ""
+    }
+  },
+  {
+    "id": "domain",
+    "name": "Domaine à deux conditions",
+    "input": {
+      "count": 2,
+      "f": "ln(y - x^2) + sqrt(x)",
+      "a": "1",
+      "b": "2",
+      "c": ""
+    }
+  },
+  {
+    "id": "three",
+    "name": "Trois variables",
+    "input": {
+      "count": 3,
+      "f": "x^2*y + y*z^2",
+      "a": "1",
+      "b": "2",
+      "c": "-1"
+    }
+  }
+]

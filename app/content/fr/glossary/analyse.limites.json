@@ -1,0 +1,85 @@
+{
+  "forme-indeterminee": {
+    "term": "Forme indéterminée",
+    "module": "analyse",
+    "short": "Une écriture qui ne permet pas de conclure sur la limite.",
+    "detail": "Les formes $\\frac{0}{0}$ et $\\frac{\\infty}{\\infty}$ demandent de transformer l'expression avant de remplacer.",
+    "example": "$\\frac{x^2-1}{x-1}$ est de la forme $\\frac{0}{0}$ en $1$.",
+    "related": [
+      "limite",
+      "factorisation"
+    ]
+  },
+  "limite-laterale": {
+    "term": "Limite à gauche, à droite",
+    "module": "analyse",
+    "short": "La limite quand on approche le point d'un seul côté.",
+    "detail": "La limite en un point existe seulement si la limite à gauche et la limite à droite sont égales.",
+    "example": "$\\frac{1}{x}$ tend vers $-\\infty$ à gauche de $0$ et vers $+\\infty$ à droite.",
+    "related": [
+      "limite"
+    ]
+  },
+  "factorisation": {
+    "term": "Factorisation",
+    "module": "analyse",
+    "short": "Écrire une expression comme un produit pour simplifier un facteur commun.",
+    "detail": "Quand numérateur et dénominateur s'annulent en $a$, ils ont en commun le facteur $x - a$.",
+    "example": "$x^2 - 9 = (x-3)(x+3)$.",
+    "related": [
+      "forme-indeterminee"
+    ]
+  },
+  "expression-conjuguee": {
+    "term": "Expression conjuguée",
+    "module": "analyse",
+    "short": "La même somme de deux termes avec le signe du milieu changé.",
+    "detail": "Multiplier par le conjugué fait disparaître les racines carrées grâce à $(A-B)(A+B) = A^2 - B^2$.",
+    "example": "Le conjugué de $\\sqrt{x} - 3$ est $\\sqrt{x} + 3$.",
+    "related": [
+      "forme-indeterminee"
+    ]
+  },
+  "changement-variable-limite": {
+    "term": "Changement de variable",
+    "module": "analyse",
+    "short": "Remplacer une expression par une nouvelle lettre pour reconnaître une limite connue.",
+    "detail": "Il faut aussi trouver vers quoi tend la nouvelle variable.",
+    "example": "Avec $u = 5x$, $u$ tend vers $0$ quand $x$ tend vers $0$.",
+    "related": [
+      "limite-reference"
+    ]
+  },
+  "limite-reference": {
+    "term": "Limite de référence",
+    "module": "analyse",
+    "short": "Une limite du cours que l'on utilise sans la redémontrer.",
+    "detail": "Les plus courantes au voisinage de $0$ : $\\frac{\\sin u}{u}$, $\\frac{\\tan u}{u}$ et $\\frac{\\ln(1+u)}{u}$ tendent vers $1$.",
+    "example": "$\\frac{\\sin u}{u}$ tend vers $1$.",
+    "related": [
+      "changement-variable-limite"
+    ]
+  },
+  "regle-hopital": {
+    "term": "Règle de l'Hôpital",
+    "module": "analyse",
+    "short": "Pour une forme indéterminée, on dérive séparément le haut et le bas du quotient.",
+    "detail": "La règle ne s'applique qu'après avoir vérifié la forme $\\frac{0}{0}$ ou $\\frac{\\infty}{\\infty}$. Ce n'est pas la dérivée du quotient.",
+    "example": "$\\frac{e^x - 1}{x}$ a la même limite en $0$ que $\\frac{e^x}{1}$.",
+    "related": [
+      "forme-indeterminee",
+      "derivee"
+    ]
+  },
+  "terme-dominant": {
+    "term": "Terme dominant",
+    "module": "analyse",
+    "short": "Le terme de plus haut degré d'un polynôme, qui l'emporte à l'infini.",
+    "detail": "La limite à l'infini d'un quotient de polynômes est celle du quotient des termes dominants.",
+    "example": "Dans $3x^2 - 5x + 1$, c'est $3x^2$.",
+    "related": [
+      "limite",
+      "asymptote"
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "jump",
+    "name": "Trois morceaux",
+    "input": {
+      "task": "pieces",
+      "count": 3,
+      "f1": "x^2 + 1",
+      "f2": "2x + 1",
+      "f3": "8 - x",
+      "a1": "0",
+      "at1": "right",
+      "v1": "",
+      "a2": "2",
+      "at2": "right",
+      "v2": "",
+      "f": "",
+      "lo": "",
+      "hi": "",
+      "k": ""
+    }
+  },
+  {
+    "id": "constant",
+    "name": "Constante à trouver",
+    "input": {
+      "task": "pieces",
+      "count": 2,
+      "f1": "k*x + 4",
+      "f2": "x^2 - 1",
+      "f3": "",
+      "a1": "3",
+      "at1": "right",
+      "v1": "",
+      "a2": "",
+      "at2": "right",
+      "v2": "",
+      "f": "",
+      "lo": "",
+      "hi": "",
+      "k": ""
+    }
+  },
+  {
+    "id": "repair",
+    "name": "Point à réparer",
+    "input": {
+      "task": "expression",
+      "count": 2,
+      "f1": "",
+      "f2": "",
+      "f3": "",
+      "a1": "",
+      "at1": "right",
+      "v1": "",
+      "a2": "",
+      "at2": "right",
+      "v2": "",
+      "f": "(x^2 - 16)/(x - 4)",
+      "lo": "",
+      "hi": "",
+      "k": ""
+    }
+  },
+  {
+    "id": "tvi",
+    "name": "Existence d'une solution",
+    "input": {
+      "task": "tvi",
+      "count": 2,
+      "f1": "",
+      "f2": "",
+      "f3": "",
+      "a1": "",
+      "at1": "right",
+      "v1": "",
+      "a2": "",
+      "at2": "right",
+      "v2": "",
+      "f": "x^3 + 2x - 7",
+      "lo": "1",
+      "hi": "2",
+      "k": "0"
+    }
+  }
+]

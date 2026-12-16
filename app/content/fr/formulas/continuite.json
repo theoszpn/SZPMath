@@ -1,0 +1,18 @@
+{
+  "title": "Formulaire de la continuité",
+  "sections": [
+    {
+      "title": "Continuité",
+      "rows": [
+        {
+          "label": "En un point",
+          "formula": "\\lim_{x \\to a^-} f(x) = \\lim_{x \\to a^+} f(x) = f(a)"
+        },
+        {
+          "label": "Valeurs intermédiaires",
+          "formula": "f(a) \\le k \\le f(b) \\Rightarrow \\exists c \\in [a, b],\\ f(c) = k"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "plan-tangent": {
+    "term": "Plan tangent",
+    "module": "analyse",
+    "short": "Le plan qui colle à la surface en un point.",
+    "detail": "Il se construit avec la valeur de la fonction et les deux dérivées partielles au point.",
+    "example": "Pour $x^2 + y^2$ en $(1, 0)$ : $z = 1 + 2(x - 1)$.",
+    "related": [
+      "approximation-lineaire",
+      "gradient"
+    ]
+  },
+  "approximation-lineaire": {
+    "term": "Approximation linéaire",
+    "module": "analyse",
+    "short": "Remplacer la fonction, près d'un point, par une expression du premier degré.",
+    "detail": "Elle est d'autant meilleure qu'on reste près du point.",
+    "example": "$e^x$ vaut environ $1 + x$ près de $0$.",
+    "related": [
+      "plan-tangent"
+    ]
+  }
+}

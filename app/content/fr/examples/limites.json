@@ -1,0 +1,42 @@
+[
+  {
+    "id": "factor",
+    "name": "Factorisation",
+    "input": {
+      "f": "(x^2 + 2x - 15)/(x - 3)",
+      "g": "",
+      "a": "3",
+      "side": "both"
+    }
+  },
+  {
+    "id": "root",
+    "name": "Conjugué",
+    "input": {
+      "f": "(sqrt(x + 7) - 3)/(x - 2)",
+      "g": "",
+      "a": "2",
+      "side": "both"
+    }
+  },
+  {
+    "id": "hopital",
+    "name": "Règle de l'Hôpital",
+    "input": {
+      "f": "(exp(2x) - 1 - 2x)/x^2",
+      "g": "",
+      "a": "0",
+      "side": "both"
+    }
+  },
+  {
+    "id": "pieces",
+    "name": "Deux morceaux",
+    "input": {
+      "f": "x^2 - 1",
+      "g": "3x - 2",
+      "a": "2",
+      "side": "both"
+    }
+  }
+]

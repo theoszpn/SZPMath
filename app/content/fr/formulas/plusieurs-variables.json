@@ -1,0 +1,26 @@
+{
+  "title": "Formulaire à plusieurs variables",
+  "sections": [
+    {
+      "title": "Dérivées et plan",
+      "rows": [
+        {
+          "label": "Gradient",
+          "formula": "\\nabla f = \\left(\\dfrac{\\partial f}{\\partial x},\\ \\dfrac{\\partial f}{\\partial y}\\right)"
+        },
+        {
+          "label": "Plan tangent",
+          "formula": "z = f(a,b) + f'_x(a,b)(x-a) + f'_y(a,b)(y-b)"
+        },
+        {
+          "label": "Vecteur normal",
+          "formula": "\\vec{n} = (f'_x(a,b),\\ f'_y(a,b),\\ -1)"
+        },
+        {
+          "label": "Courbe de niveau",
+          "formula": "f(x,y) = f(a,b)"
+        }
+      ]
+    }
+  ]
+}

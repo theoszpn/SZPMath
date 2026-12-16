@@ -1,0 +1,44 @@
+{
+  "continuite": {
+    "term": "Continuité",
+    "module": "analyse",
+    "short": "La courbe se trace sans lever le crayon.",
+    "detail": "$f$ est continue en $a$ quand la limite de $f$ en $a$ vaut $f(a)$.",
+    "example": "Les polynômes sont continus sur $\\mathbb{R}$.",
+    "related": [
+      "limite",
+      "discontinuite"
+    ]
+  },
+  "discontinuite": {
+    "term": "Discontinuité",
+    "module": "analyse",
+    "short": "Un point où la fonction n'est pas continue.",
+    "detail": "Réparable : la limite existe mais la valeur diffère ou manque. Par saut : les deux côtés diffèrent. Essentielle : une limite est infinie ou n'existe pas.",
+    "example": "$\\frac{1}{x}$ a une discontinuité essentielle en $0$.",
+    "related": [
+      "continuite",
+      "prolongement-continuite"
+    ]
+  },
+  "prolongement-continuite": {
+    "term": "Prolongement par continuité",
+    "module": "analyse",
+    "short": "Donner à la fonction, en un point, la valeur de sa limite.",
+    "detail": "C'est possible exactement quand la limite en ce point existe et est finie.",
+    "example": "$\\frac{\\sin x}{x}$ se prolonge par la valeur $1$ en $0$.",
+    "related": [
+      "discontinuite"
+    ]
+  },
+  "theoreme-valeurs-intermediaires": {
+    "term": "Théorème des valeurs intermédiaires",
+    "module": "analyse",
+    "short": "Une fonction continue sur un intervalle fermé prend toutes les valeurs entre ses deux valeurs aux bornes.",
+    "detail": "Il prouve l'existence d'une solution de $f(x) = k$, sans la donner.",
+    "example": "Si $f(0) < 0 < f(1)$ et $f$ continue, $f$ s'annule entre $0$ et $1$.",
+    "related": [
+      "continuite"
+    ]
+  }
+}
