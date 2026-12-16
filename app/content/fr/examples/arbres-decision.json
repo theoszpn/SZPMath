@@ -1,0 +1,162 @@
+[
+ {
+  "id": "split",
+  "name": "Une séparation",
+  "input": {
+   "task": "separation",
+   "criterion": "gini",
+   "parent": [
+    "6",
+    "6"
+   ],
+   "children": [
+    [
+     "5",
+     "1"
+    ],
+    [
+     "1",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "compare",
+  "name": "Deux séparations à comparer",
+  "input": {
+   "task": "separation",
+   "criterion": "entropie",
+   "parent": [
+    "8",
+    "6"
+   ],
+   "children": [
+    [
+     "6",
+     "1"
+    ],
+    [
+     "2",
+     "5"
+    ]
+   ],
+   "second": [
+    [
+     "4",
+     "3"
+    ],
+    [
+     "4",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "tree",
+  "name": "Un arbre à une variable",
+  "input": {
+   "task": "arbre",
+   "criterion": "gini",
+   "variables": 1,
+   "data": [
+    [
+     "2",
+     "Non"
+    ],
+    [
+     "3",
+     "Non"
+    ],
+    [
+     "4",
+     "Non"
+    ],
+    [
+     "6",
+     "Oui"
+    ],
+    [
+     "7",
+     "Oui"
+    ],
+    [
+     "8",
+     "Non"
+    ],
+    [
+     "9",
+     "Oui"
+    ],
+    [
+     "10",
+     "Oui"
+    ]
+   ],
+   "observation": [
+    "5"
+   ]
+  }
+ },
+ {
+  "id": "plane",
+  "name": "Un arbre à deux variables",
+  "input": {
+   "task": "arbre",
+   "criterion": "gini",
+   "variables": 2,
+   "data": [
+    [
+     "1",
+     "2",
+     "A"
+    ],
+    [
+     "2",
+     "3",
+     "A"
+    ],
+    [
+     "3",
+     "1",
+     "A"
+    ],
+    [
+     "2",
+     "8",
+     "B"
+    ],
+    [
+     "3",
+     "9",
+     "B"
+    ],
+    [
+     "7",
+     "2",
+     "B"
+    ],
+    [
+     "8",
+     "3",
+     "B"
+    ],
+    [
+     "9",
+     "8",
+     "A"
+    ],
+    [
+     "8",
+     "9",
+     "B"
+    ]
+   ],
+   "observation": [
+    "2",
+    "7"
+   ]
+  }
+ }
+]

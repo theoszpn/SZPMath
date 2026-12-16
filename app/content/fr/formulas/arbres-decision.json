@@ -1,0 +1,31 @@
+{
+ "title": "Formulaire des arbres de décision",
+ "sections": [
+  {
+   "title": "Impureté d'un nœud",
+   "rows": [
+    {
+     "label": "[[Indice de Gini|impurete-gini]]",
+     "formula": "g = 1 - \\sum p_k^2"
+    },
+    {
+     "label": "[[Entropie|impurete-entropie]]",
+     "formula": "e = -\\sum p_k \\log_2 p_k"
+    }
+   ]
+  },
+  {
+   "title": "Qualité d'une séparation",
+   "rows": [
+    {
+     "label": "[[Impureté pondérée|impurete-ponderee]]",
+     "formula": "\\frac{n_1}{n} g_1 + \\frac{n_2}{n} g_2"
+    },
+    {
+     "label": "[[Gain d'information|gain-information]]",
+     "formula": "e(N) - \\left(\\frac{n_1}{n} e_1 + \\frac{n_2}{n} e_2\\right)"
+    }
+   ]
+  }
+ ]
+}

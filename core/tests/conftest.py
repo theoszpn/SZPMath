@@ -29,6 +29,22 @@ def text_keys(node):
             yield from text_keys(child)
 
 
+def wrapped_formulas(node):
+    """Sentences whose template puts a formula or a value between dollar signs: the parameter's name would be printed."""
+    if isinstance(node, dict):
+        if set(node) >= {"key", "params"}:
+            for key in (node["key"], node["key"] + ".one"):
+                inside = LOCALE.get(key, "").split("$")[1::2]
+                for name, value in node["params"].items():
+                    if isinstance(value, dict) and ("latex" in value or "value" in value) and any("{{" + name + "}}" in part for part in inside):
+                        yield f"{key}: {name}"
+        for child in node.values():
+            yield from wrapped_formulas(child)
+    elif isinstance(node, list):
+        for child in node:
+            yield from wrapped_formulas(child)
+
+
 def assert_valid_trace(trace: dict) -> None:
     """The contract every solver obeys (SPEC §13.1)."""
     jsonschema.validate(trace, SCHEMA)
@@ -41,4 +57,6 @@ def assert_valid_trace(trace: dict) -> None:
         assert set(step["values"]) <= set(trace["values"])
     missing = sorted(set(text_keys(trace)) - set(LOCALE))
     assert not missing, f"keys without a French string: {missing}"
+    wrapped = sorted(set(wrapped_formulas(trace)))
+    assert not wrapped, f"formula parameters between dollar signs: {wrapped}"
     json.dumps(trace)  # everything is plain JSON

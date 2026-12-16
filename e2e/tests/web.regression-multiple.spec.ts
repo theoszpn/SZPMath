@@ -131,14 +131,11 @@ test("an invalid input is explained and its cell is marked", async ({ page }) =>
   await expect(page.getByRole("alert")).toContainText("Il faut au moins 3 observations");
 });
 
-test("a new exercise, the formula sheet, and the module in the shell", async ({ page }) => {
+test("a new exercise, and the formula sheet", async ({ page }) => {
   await page.getByRole("radiogroup", { name: "Mode" }).getByText("Entraînement").click();
   await page.getByTestId("new-exercise").click();
   await expect(page.getByTestId("practice").locator("[data-question]").first()).toBeVisible();
   await page.getByRole("button", { name: "Formulaire" }).click();
   await expect(page.getByTestId("formula-sheet")).toContainText("Équations normales");
   await page.keyboard.press("Escape");
-  await page.goto(`${ORIGIN}/#/m/modeles-apprentissage/arbres-decision`);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Arbres de décision/);
-  await expect(page.getByText("Cette page est en construction")).toBeVisible();
 });

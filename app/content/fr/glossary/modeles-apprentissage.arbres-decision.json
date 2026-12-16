@@ -1,0 +1,74 @@
+{
+ "arbre-de-decision": {
+  "term": "Arbre de décision",
+  "module": "modeles-apprentissage",
+  "short": "Un modèle qui classe par une suite de questions.",
+  "detail": "Chaque nœud pose un test sur une variable, chaque branche en est une réponse, et chaque [[feuille|feuille]] donne une classe.",
+  "example": "« La note dépasse-t-elle 10 ? » puis « Le stage est-il validé ? ».",
+  "related": [
+   "feuille",
+   "separation-noeud"
+  ]
+ },
+ "feuille": {
+  "term": "Feuille",
+  "module": "modeles-apprentissage",
+  "short": "Un nœud terminal de l'arbre, qui donne la classe.",
+  "detail": "La classe prédite est la plus fréquente parmi les observations de la feuille. Une feuille pure n'en contient qu'une.",
+  "example": "Une feuille avec 4 « oui » et 1 « non » prédit « oui ».",
+  "related": [
+   "arbre-de-decision"
+  ]
+ },
+ "separation-noeud": {
+  "term": "Séparation",
+  "module": "modeles-apprentissage",
+  "short": "Le test qui partage les observations d'un nœud entre deux fils.",
+  "detail": "Pour une variable numérique, c'est une comparaison à un seuil, $x \\leq c$. On choisit le test qui rend les fils les plus purs.",
+  "example": "$x \\leq 3{,}5$ envoie à gauche les observations de valeur au plus 3,5.",
+  "related": [
+   "impurete-ponderee",
+   "gain-information"
+  ]
+ },
+ "impurete-gini": {
+  "term": "Indice de Gini",
+  "module": "modeles-apprentissage",
+  "short": "Une mesure du mélange des classes dans un nœud.",
+  "detail": "$g = 1 - \\sum p_k^2$. Il vaut 0 pour un nœud pur et 0,5 au plus avec deux classes.",
+  "example": "Avec moitié-moitié : $g = 1 - 0{,}25 - 0{,}25 = 0{,}5$.",
+  "related": [
+   "impurete-entropie"
+  ]
+ },
+ "impurete-entropie": {
+  "term": "Entropie",
+  "module": "modeles-apprentissage",
+  "short": "Une autre mesure du mélange des classes, avec le logarithme en base 2.",
+  "detail": "$e = -\\sum p_k \\log_2 p_k$. Elle vaut 0 pour un nœud pur et 1 au plus avec deux classes.",
+  "example": "Avec moitié-moitié : $e = 1$.",
+  "related": [
+   "impurete-gini"
+  ]
+ },
+ "impurete-ponderee": {
+  "term": "Impureté pondérée",
+  "module": "modeles-apprentissage",
+  "short": "La moyenne des impuretés des fils, selon leurs effectifs.",
+  "detail": "$\\frac{n_1}{n} g_1 + \\frac{n_2}{n} g_2$. Plus elle est petite, meilleure est la séparation.",
+  "example": "Un fils de 8 observations pèse quatre fois plus qu'un fils de 2.",
+  "related": [
+   "gain-information"
+  ]
+ },
+ "gain-information": {
+  "term": "Gain d'information",
+  "module": "modeles-apprentissage",
+  "short": "Ce qu'une séparation enlève à l'impureté.",
+  "detail": "C'est l'impureté du nœud moins l'[[impureté pondérée|impurete-ponderee]] des fils. Avec le Gini, on parle de changement d'impureté.",
+  "example": "Un nœud à 0,5 séparé en deux fils purs gagne 0,5.",
+  "related": [
+   "impurete-ponderee"
+  ]
+ }
+}

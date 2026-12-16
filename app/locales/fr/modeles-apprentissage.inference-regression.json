@@ -49,7 +49,7 @@
  "ir.normality.keep": "La statistique ne dépasse pas le seuil : on ne rejette pas la normalité des erreurs.",
  "ir.normality.reject": "La statistique dépasse le seuil : on rejette la normalité des erreurs, et les conclusions des tests sont à prendre avec prudence.",
  "ir.normality.small": "Sur un petit échantillon, ce test détecte très mal les écarts à la normalité.",
- "ir.conclusion": "Le modèle estimé est ${{equation}}$.",
+ "ir.conclusion": "Le modèle estimé est {{equation}}.",
  "ir.conclusion.singular": "Les coefficients ne peuvent pas être estimés : il n'y a rien à tester.",
  "ir.conclusion.perfect": "L'ajustement est exact : aucun test n'est possible.",
  "ir.conclusion.significant": "Le modèle est globalement significatif au niveau de 5 %.",
