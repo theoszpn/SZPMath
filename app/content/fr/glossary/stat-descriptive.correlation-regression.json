@@ -1,0 +1,46 @@
+{
+ "nuage-de-points": {
+  "term": "Nuage de points",
+  "module": "stat-descriptive",
+  "short": "Le graphique qui place chaque individu au point de coordonnées ses deux valeurs.",
+  "detail": "Il montre l'intensité, la forme et le sens d'une liaison avant tout calcul. On le trace pour voir si une droite est un modèle raisonnable.",
+  "example": "La taille et le poids de dix personnes donnent dix points.",
+  "related": [
+   "coefficient-de-correlation",
+   "point-moyen"
+  ]
+ },
+ "point-moyen": {
+  "term": "Point moyen",
+  "module": "stat-descriptive",
+  "short": "Le point dont les coordonnées sont les moyennes des deux caractères.",
+  "detail": "On le note $G(\\bar x ; \\bar y)$. La [[droite de régression|droite-de-regression]] passe toujours par ce point.",
+  "example": "Avec $\\bar x = 3$ et $\\bar y = 10$, le point moyen est $G(3 ; 10)$.",
+  "related": [
+   "droite-de-regression",
+   "nuage-de-points"
+  ]
+ },
+ "causalite": {
+  "term": "Causalité",
+  "module": "stat-descriptive",
+  "short": "Le fait qu'un phénomène en provoque un autre, ce qu'une corrélation ne prouve pas.",
+  "detail": "Deux caractères peuvent être fortement corrélés parce qu'ils dépendent d'une même troisième cause, ou par hasard sur un petit échantillon. Établir une cause demande un autre raisonnement, souvent une expérience.",
+  "example": "Les ventes de glaces et de lunettes de soleil varient ensemble : toutes deux suivent l'ensoleillement.",
+  "related": [
+   "coefficient-de-correlation"
+  ]
+ },
+ "test-de-correlation": {
+  "term": "Test de significativité de la corrélation",
+  "module": "stat-descriptive",
+  "short": "Le test qui dit si la corrélation observée sur un échantillon s'explique par le seul hasard.",
+  "detail": "On teste $H_0 : r = 0$ avec $t = \\frac{R\\sqrt{n-2}}{\\sqrt{1-R^2}}$, qui suit sous $H_0$ une loi de Student à $n - 2$ degrés de liberté.",
+  "example": "Avec $n = 5$ et $R = 0{,}5$, $t = 1$ : la corrélation n'est pas significative.",
+  "related": [
+   "test-de-student",
+   "hypothese-nulle",
+   "coefficient-de-correlation"
+  ]
+ }
+}

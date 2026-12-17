@@ -5,6 +5,7 @@ import { Pinned } from "../components/charts/Pinned";
 import { PlaneChart } from "../components/charts/Plane";
 import { Callout, DataTableDisplay, MatrixDisplay, ResultBox, RuleBox, SystemDisplay, VariationTable } from "../components/math/Display";
 import { InlineMath, MathBlock } from "../components/math/tex";
+import { ChartView } from "../components/charts/ChartView";
 import { Tag } from "../components/Surface";
 import type { Block, Step, TableCell, Trace } from "../engine/protocol";
 import { t } from "../i18n";
@@ -82,6 +83,8 @@ export function BlockView({ block }: { block: Block }) {
     }
     case "variation-table":
       return <VariationTable variable={block.variable} signLabel={block.signLabel} funcLabel={block.funcLabel} points={block.points} intervals={block.intervals} onValueClick={onValue} />;
+    case "chart":
+      return <ChartView block={block} />;
     case "plot": {
       const chart = (
         <PlaneChart

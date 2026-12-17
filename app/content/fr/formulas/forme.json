@@ -1,0 +1,21 @@
+{
+ "title": "Formulaire des paramètres de forme",
+ "sections": [
+  {
+   "title": "Moments (diviseur n)",
+   "rows": [
+    {"label": "[[Moment centré|moment-centre]] d'ordre k", "formula": "m_k = \\frac{1}{n}\\sum n_i (x_i - \\bar x)^k"},
+    {"label": "[[Écart-type|ecart-type]]", "formula": "\\sigma = \\sqrt{m_2}"}
+   ]
+  },
+  {
+   "title": "Coefficients",
+   "rows": [
+    {"label": "[[Asymétrie|asymetrie]] (skewness)", "formula": "\\gamma_1 = \\frac{m_3}{\\sigma^3}"},
+    {"label": "[[Aplatissement|aplatissement]] (excès)", "formula": "\\gamma_2 = \\frac{m_4}{\\sigma^4} - 3"},
+    {"label": "Asymétrie : seuils", "formula": "|\\gamma_1| = 0{,}5 \\text{ puis } 1"},
+    {"label": "Aplatissement : mésokurtique", "formula": "-2 \\le \\gamma_2 \\le 2"}
+   ]
+  }
+ ]
+}

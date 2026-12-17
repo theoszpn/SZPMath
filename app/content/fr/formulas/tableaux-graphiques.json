@@ -1,0 +1,20 @@
+{
+ "title": "Formulaire des tableaux et graphiques",
+ "sections": [
+  {
+   "title": "Tableau",
+   "rows": [
+    { "label": "[[Fréquence|frequence]]", "formula": "f_i = \\frac{n_i}{n} \\times 100\\ (\\%)" },
+    { "label": "[[Fréquence cumulée|frequence-cumulee]]", "formula": "F_i = f_1 + \\dots + f_i" },
+    { "label": "[[Densité de fréquence|densite-de-frequence]]", "formula": "d_i = \\frac{f_i}{b_i - a_i}" }
+   ]
+  },
+  {
+   "title": "Graphiques",
+   "rows": [
+    { "label": "Angle d'un secteur du [[diagramme circulaire|diagramme-circulaire]]", "formula": "\\theta_i = f_i \\times 360^\\circ" },
+    { "label": "Aire d'un rectangle de l'[[histogramme|histogramme]]", "formula": "d_i \\times (b_i - a_i) = f_i" }
+   ]
+  }
+ ]
+}

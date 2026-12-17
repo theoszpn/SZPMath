@@ -1,0 +1,5 @@
+[
+ {"id": "symmetric", "name": "Des tailles de colis", "input": {"mode": "effectifs", "effectifs": [["2", "3"], ["3", "7"], ["4", "11"], ["5", "7"], ["6", "3"]]}},
+ {"id": "right", "name": "Des temps d'attente", "input": {"mode": "brute", "brute": [["2"], ["3"], ["3"], ["4"], ["4"], ["4"], ["5"], ["6"], ["9"], ["17"]]}},
+ {"id": "classes", "name": "Des durées en classes", "input": {"mode": "classes", "classes": [["0", "5", "3"], ["5", "10", "8"], ["10", "15", "15"], ["15", "20", "24"], ["20", "25", "10"]]}}
+]

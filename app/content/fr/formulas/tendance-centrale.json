@@ -1,0 +1,43 @@
+{
+ "title": "Formulaire de tendance centrale",
+ "sections": [
+  {
+   "title": "Position",
+   "rows": [
+    {
+     "label": "[[Moyenne|moyenne]] pondérée",
+     "formula": "\\bar x = \\frac{1}{n}\\sum n_i x_i"
+    },
+    {
+     "label": "[[Médiane|mediane]] (n impair, n = 2k + 1)",
+     "formula": "M_e = x_{(k+1)}"
+    },
+    {
+     "label": "[[Médiane|mediane]] (n pair, n = 2k)",
+     "formula": "M_e = \\frac{x_{(k)} + x_{(k+1)}}{2}"
+    },
+    {
+     "label": "Médiane par interpolation (classes)",
+     "formula": "M_e = a_i + (b_i - a_i)\\,\\frac{\\frac{n}{2} - N_{i-1}}{n_i}"
+    },
+    {
+     "label": "[[Densité de fréquence|densite-de-frequence]]",
+     "formula": "d_i = \\frac{f_i}{b_i - a_i}"
+    }
+   ]
+  },
+  {
+   "title": "Autres moyennes",
+   "rows": [
+    {
+     "label": "[[Géométrique|moyenne-geometrique]]",
+     "formula": "\\bar x_g = \\sqrt[n]{\\prod x_i}"
+    },
+    {
+     "label": "[[Harmonique|moyenne-harmonique]]",
+     "formula": "\\bar x_h = \\frac{n}{\\sum \\frac{1}{x_i}}"
+    }
+   ]
+  }
+ ]
+}

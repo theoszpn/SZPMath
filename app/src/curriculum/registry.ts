@@ -66,11 +66,11 @@ export const PAGES: PageEntry[] = [
   page("analyse", "plusieurs-variables", { ready: true }),
   page("analyse", "points-critiques", { ready: true }),
 
-  page("stat-descriptive", "tableaux-graphiques", { type: "data" }),
-  page("stat-descriptive", "tendance-centrale", { type: "data" }),
-  page("stat-descriptive", "dispersion", { type: "data" }),
-  page("stat-descriptive", "forme", { type: "data" }),
-  page("stat-descriptive", "correlation-regression", { type: "data" }),
+  page("stat-descriptive", "tableaux-graphiques", { type: "data", ready: true }),
+  page("stat-descriptive", "tendance-centrale", { type: "data", ready: true }),
+  page("stat-descriptive", "dispersion", { type: "data", ready: true }),
+  page("stat-descriptive", "forme", { type: "data", ready: true }),
+  page("stat-descriptive", "correlation-regression", { type: "data", ready: true }),
 
   page("probabilites", "denombrement"),
   page("probabilites", "variable-discrete"),

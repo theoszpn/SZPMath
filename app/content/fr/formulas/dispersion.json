@@ -1,0 +1,24 @@
+{
+  "title": "Formulaire de dispersion",
+  "sections": [
+    {"title": "Dispersion absolue", "rows": [
+      {"label": "[[Étendue|etendue]]", "formula": "E = x_{\\max} - x_{\\min}"},
+      {"label": "[[Écart interquartile|ecart-interquartile]]", "formula": "IQR = Q_3 - Q_1"},
+      {"label": "[[Écart absolu moyen|ecart-absolu-moyen]]", "formula": "e = \\frac{1}{n}\\sum n_i |x_i - \\bar x|"},
+      {"label": "[[Écart absolu médian|ecart-absolu-median]]", "formula": "e' = \\frac{1}{n}\\sum n_i |x_i - M_e|"},
+      {"label": "[[Variance|variance]]", "formula": "V_x = \\frac{1}{n}\\sum n_i (x_i - \\bar x)^2"},
+      {"label": "[[Koenig|formule-de-koenig]]", "formula": "V_x = \\frac{1}{n}\\sum n_i x_i^2 - \\bar x^{\\,2}"},
+      {"label": "[[Variance corrigée|variance-corrigee]]", "formula": "V'_x = \\frac{1}{n-1}\\sum n_i (x_i - \\bar x)^2"},
+      {"label": "[[Écart-type|ecart-type]]", "formula": "\\sigma_x = \\sqrt{V_x}"}
+    ]},
+    {"title": "Dispersion relative", "rows": [
+      {"label": "[[Coefficient de variation|coefficient-de-variation]]", "formula": "CV_x = \\frac{\\sigma_x}{\\bar x}"},
+      {"label": "[[Coefficient interquartile relatif|coefficient-interquartile-relatif]]", "formula": "\\frac{Q_3 - Q_1}{M_e}"},
+      {"label": "[[Écart moyen relatif|ecart-moyen-relatif]]", "formula": "\\frac{e}{\\bar x}"}
+    ]},
+    {"title": "Valeurs extrêmes", "rows": [
+      {"label": "Limites des [[valeurs aberrantes|valeur-aberrante]]", "formula": "\\left[Q_1 - 1{,}5\\,IQR \\,;\\, Q_3 + 1{,}5\\,IQR\\right]"},
+      {"label": "Nombre remplacé par [[winsorisation|winsorisation]]", "formula": "\\lfloor \\alpha\\, n \\rfloor"}
+    ]}
+  ]
+}

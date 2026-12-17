@@ -1,7 +1,7 @@
 // SVG charts drawn from tokens. One frame (axes, grid, scales), several marks.
 import { extent } from "d3-array";
 import { scaleBand, scaleLinear, type ScaleLinear } from "d3-scale";
-import { area, line } from "d3-shape";
+import { arc, area, curveStepAfter, line } from "d3-shape";
 import { useState, type PointerEvent, type ReactNode } from "react";
 import { formatNumber } from "../../i18n/format";
 import { useStore } from "../../state/store";
@@ -25,6 +25,8 @@ interface FrameProps {
   xLabel?: string;
   yLabel?: string;
   xTicks?: number[];
+  /** How an abscissa is written, for bars named by words. */
+  xFormat?: (value: number) => string;
   hideY?: boolean;
   /** Points that show a readout when the pointer is near them. */
   hover?: HoverPoint[];
@@ -38,7 +40,7 @@ function pad([lo, hi]: [number, number], ratio = 0.06): [number, number] {
 
 const pair = (x: number, y: number) => `(${formatNumber(x, 3)} ; ${formatNumber(y, 4)})`;
 
-function Frame({ x, y, height = 260, title, xLabel, yLabel, xTicks, hideY, hover, children }: FrameProps) {
+function Frame({ x, y, height = 260, title, xLabel, yLabel, xTicks, xFormat, hideY, hover, children }: FrameProps) {
   const grid = useStore((s) => s.chartGrid);
   const [active, setActive] = useState<HoverPoint>();
   const sx = scaleLinear().domain(x).range([M.left, W - M.right]);
@@ -72,7 +74,7 @@ function Frame({ x, y, height = 260, title, xLabel, yLabel, xTicks, hideY, hover
       {tx.map((v) => (
         <g key={v}>
           <line className={styles.axis} x1={sx(v)} x2={sx(v)} y1={bottom} y2={bottom + 4} />
-          <text className={styles.tick} x={sx(v)} y={bottom + 16} textAnchor="middle">{formatNumber(v, 3)}</text>
+          <text className={styles.tick} x={sx(v)} y={bottom + 16} textAnchor="middle">{xFormat ? xFormat(v) : formatNumber(v, 3)}</text>
         </g>
       ))}
       {xLabel && <text className={styles.label} x={W - M.right} y={height - 6} textAnchor="end">{xLabel}</text>}
@@ -93,14 +95,14 @@ function Frame({ x, y, height = 260, title, xLabel, yLabel, xTicks, hideY, hover
 }
 
 /** Diagramme en bâtons: one thin bar per value. `selected` marks the bars of the event. */
-export function BarChart(props: { data: { x: number; y: number }[]; selected?: (x: number) => boolean; title: string; xLabel?: string; yLabel?: string }) {
+export function BarChart(props: { data: { x: number; y: number }[]; selected?: (x: number) => boolean; names?: string[]; title: string; xLabel?: string; yLabel?: string }) {
   const xs = props.data.map((d) => d.x);
   const [lo = 0, hi = 1] = extent(xs);
   const ymax = Math.max(...props.data.map((d) => d.y), 0);
   const band = scaleBand<number>().domain(xs).range([0, W - M.left - M.right]).bandwidth();
   const width = Math.max(2, Math.min(18, band * 0.5 || 6));
   return (
-    <Frame x={pad([lo, hi], 0.08)} y={[0, ymax]} title={props.title} xLabel={props.xLabel} yLabel={props.yLabel} xTicks={xs.length <= 16 ? xs : undefined} hover={props.data.map((d) => ({ x: d.x, y: d.y, label: pair(d.x, d.y) }))}>
+    <Frame x={pad([lo, hi], 0.08)} y={[0, ymax]} title={props.title} xLabel={props.xLabel} yLabel={props.yLabel} xTicks={xs.length <= 16 ? xs : undefined} xFormat={props.names ? (v) => props.names![xs.indexOf(v)] ?? "" : undefined} hover={props.data.map((d, i) => ({ x: d.x, y: d.y, label: props.names ? `${props.names[i]} : ${formatNumber(d.y, 4)}` : pair(d.x, d.y) }))}>
       {({ sx, sy }) => props.data.map((d) => (
         <rect key={d.x} className={styles.bar} data-selected={props.selected?.(d.x) || undefined} data-dim={(props.selected && !props.selected(d.x)) || undefined} x={sx(d.x) - width / 2} width={width} y={sy(d.y)} height={sy(0) - sy(d.y)} rx={2} />
       ))}
@@ -123,7 +125,7 @@ export function Histogram(props: { classes: { from: number; to: number; height: 
 }
 
 /** Line through points, with markers: cumulative curve, polygon, iterates. */
-export function LineChart(props: { points: [number, number][]; title: string; xLabel?: string; yLabel?: string; markers?: boolean; reference?: { y: number; label?: string } }) {
+export function LineChart(props: { points: [number, number][]; title: string; xLabel?: string; yLabel?: string; markers?: boolean; step?: boolean; mark?: number; reference?: { y: number; label?: string } }) {
   const [x0 = 0, x1 = 1] = extent(props.points, (p) => p[0]);
   const [y0 = 0, y1 = 1] = extent(props.points, (p) => p[1]);
   return (
@@ -131,7 +133,8 @@ export function LineChart(props: { points: [number, number][]; title: string; xL
       {({ sx, sy }) => (
         <>
           {props.reference && <line className={styles.reference} x1={M.left} x2={W - M.right} y1={sy(props.reference.y)} y2={sy(props.reference.y)} />}
-          <path className={styles.line} d={line<[number, number]>().x((p) => sx(p[0])).y((p) => sy(p[1]))(props.points) ?? ""} />
+          <path className={styles.line} d={(props.step ? line<[number, number]>().curve(curveStepAfter) : line<[number, number]>()).x((p) => sx(p[0])).y((p) => sy(p[1]))(props.points) ?? ""} />
+          {props.mark !== undefined && props.reference && <line className={styles.reference} x1={sx(props.mark)} x2={sx(props.mark)} y1={sy(props.reference.y)} y2={sy(0)} />}
           {props.markers !== false && props.points.map((p, i) => <circle key={i} className={styles.dot} cx={sx(p[0])} cy={sy(p[1])} r={3} />)}
         </>
       )}
@@ -183,7 +186,7 @@ export function BoxPlot(props: { min: number; q1: number; median: number; q3: nu
 }
 
 /** Nuage de points, with an optional fitted line y = a x + b. */
-export function ScatterChart(props: { points: [number, number][]; fit?: { a: number; b: number }; title: string; xLabel?: string; yLabel?: string }) {
+export function ScatterChart(props: { points: [number, number][]; fit?: { a: number; b: number }; curve?: [number, number][]; title: string; xLabel?: string; yLabel?: string }) {
   const [x0 = 0, x1 = 1] = extent(props.points, (p) => p[0]);
   const [y0 = 0, y1 = 1] = extent(props.points, (p) => p[1]);
   const xd = pad([x0, x1]);
@@ -192,9 +195,42 @@ export function ScatterChart(props: { points: [number, number][]; fit?: { a: num
       {({ sx, sy }) => (
         <>
           {props.fit && <line className={styles.fit} x1={sx(xd[0])} x2={sx(xd[1])} y1={sy(props.fit.a * xd[0] + props.fit.b)} y2={sy(props.fit.a * xd[1] + props.fit.b)} />}
+          {props.curve && <path className={styles.fit} d={line<[number, number]>().x((p) => sx(p[0])).y((p) => sy(p[1]))(props.curve) ?? ""} />}
           {props.points.map((p, i) => <circle key={i} className={styles.point} cx={sx(p[0])} cy={sy(p[1])} r={4} />)}
         </>
       )}
     </Frame>
+  );
+}
+
+const PIE_R = 100;
+const PIE_H = 260;
+
+/** Diagramme circulaire: each sector named at its middle, with its angle in degrees on hover. */
+export function PieChart(props: { labels: string[]; values: number[]; title: string }) {
+  const total = props.values.reduce((sum, v) => sum + v, 0) || 1;
+  const sector = arc<{ startAngle: number; endAngle: number }>().innerRadius(0).outerRadius(PIE_R);
+  let start = 0;
+  return (
+    <svg className={styles.chart} viewBox={`0 0 ${W} ${PIE_H}`} role="img" aria-label={props.title}>
+      <g transform={`translate(${W / 2} ${PIE_H / 2})`}>
+        {props.values.map((value, i) => {
+          const angle = (value / total) * 2 * Math.PI;
+          const slice = { startAngle: start, endAngle: start + angle };
+          start += angle;
+          const middle = slice.startAngle + angle / 2;
+          const x = Math.sin(middle) * (PIE_R + 14);
+          const y = -Math.cos(middle) * (PIE_R + 14);
+          return (
+            <g key={i}>
+              <path className={styles.slice} data-shade={i % 5} d={sector(slice) ?? ""}>
+                <title>{`${props.labels[i]} : ${formatNumber((value / total) * 360, 1)}°`}</title>
+              </path>
+              <text className={styles.tick} x={x} y={y} dy="0.32em" textAnchor={Math.abs(x) < 20 ? "middle" : x > 0 ? "start" : "end"}>{props.labels[i]}</text>
+            </g>
+          );
+        })}
+      </g>
+    </svg>
   );
 }

@@ -6,9 +6,9 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 
 **Order changed by the author on 2026-12-11:** the year-2 modules come before the rest of year 1, because the class has exams on them. Optimisation first, then Modèles d'apprentissage, then M6 to M10. Token budget is tight: follow the "Sessions and tokens" rules in `CLAUDE.md`.
 
-- **Current milestone:** M7 — Analyse B is **done** (2026-12-16): `limites`, `continuite`, `descente-gradient`, `plusieurs-variables`, `points-critiques`. The Analyse module and both year-2 modules are complete.
-- **Next:** M8 — Statistique descriptive, in a fresh session, once the author gives his go. `v2.0.0-beta.2` (both year-2 modules) contains neither M6 nor M7.
-- **Later, in this order:** M8 to M10 (year 1), M11. Backlog after the exams: restyle `transformations` (dark canvas in both themes, faint original grid under a bright transformed grid, one fixed colour per basis vector shared with the matrix columns, the unit square filled with its area written inside, autoplay when the matrix changes; then dragging the basis vectors; a real 3D engine only if the restyled 3D still disappoints).
+- **Current milestone:** M8 — Statistique descriptive is **done** (2026-12-16): `tableaux-graphiques`, `tendance-centrale`, `dispersion`, `forme`, `correlation-regression`, the shared data input and the `chart` block. The Analyse module and both year-2 modules are complete too.
+- **Next:** M9 — Probabilités, in a fresh session, once the author gives his go. `v2.0.0-beta.2` (both year-2 modules) contains neither M6, M7 nor M8.
+- **Later, in this order:** M9 and M10 (year 1), M11. Backlog after the exams: restyle `transformations` (dark canvas in both themes, faint original grid under a bright transformed grid, one fixed colour per basis vector shared with the matrix columns, the unit square filled with its area written inside, autoplay when the matrix changes; then dragging the basis vectors; a real 3D engine only if the restyled 3D still disappoints).
 - **Released:** `v2.0.0-beta.2` (pre-release, 2026-12-16, both year-2 modules complete; `beta.1` was 2026-12-12). To release again: bump the version (`npm version <v> --workspaces --include-workspace-root --no-git-tag-version`), write `docs/releases/v<v>.md`, commit, push, then push the tag `v<v>`.
 - **Waiting on the author:** four convention questions of MA were asked on 2026-12-12 and the work went on with the defaults (see the log below, "MA, defaults"). An answer that differs changes `methods/decimales.py` or one page, not the structure.
 
@@ -26,7 +26,7 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 | MA Modèles d'apprentissage (year 2) | done 2026-12-16 | Conventions, page specifications, shared layer and the nine pages. Full test command green (760 core tests); web suite on both browsers 339 passed, 1 skipped, 2 WebKit timeouts that passed when rerun |
 | M6 Analyse A | done 2026-12-16 | Five pages (one visual, `traceur`, with pan, zoom and readout); full suites and packaged app run |
 | M7 Analyse B | done 2026-12-16 | Five pages; full suites and packaged app run |
-| M8 Statistique descriptive | not started | |
+| M8 Statistique descriptive | done | 2026-12-16 |
 | M9 Probabilités | not started | |
 | M10 Statistique inférentielle | not started | |
 | M11 Finish | not started | |
@@ -72,11 +72,11 @@ Status: `—` not started, `core` solver done, `ui` page done, `done` contract a
 | analyse | descente-gradient | done |
 | analyse | plusieurs-variables | done |
 | analyse | points-critiques | done |
-| stat-descriptive | tableaux-graphiques | — |
-| stat-descriptive | tendance-centrale | — |
-| stat-descriptive | dispersion | — |
-| stat-descriptive | forme | — |
-| stat-descriptive | correlation-regression | — |
+| stat-descriptive | tableaux-graphiques | built |
+| stat-descriptive | tendance-centrale | built |
+| stat-descriptive | dispersion | built |
+| stat-descriptive | forme | built |
+| stat-descriptive | correlation-regression | built |
 | probabilites | denombrement | — |
 | probabilites | variable-discrete | — |
 | probabilites | lois-discretes | — |
@@ -196,7 +196,20 @@ Order suggested by the test: `regression-logistique`, `qualite-modeles`, `descen
 - `points-critiques`: two variables (`det H` and `∂²f/∂x²`), three (signs of the eigenvalues, counted exactly by Descartes' rule), rectangle. The two-variable system is explained by the code of `optimisation/sans_contrainte`, imported from there.
 - `methods/reponses.py`: verdicts, typed answers with `+inf` / `-inf`, exact comparison.
 
+## What M8 built
+
+- **Shared data input.** `app/src/pages/SeriesField.tsx`: raw series, values with counts, classes, and modalities (tables and graphs only). `SolverPage` has a `shared` prop that keeps those fields from one page of the module to the next. A one-line list pasted into a one-column table fills the rows.
+- **Series.** `methods/serie.py`: `parse_serie`, `Serie` (median, quartiles by « médiane des moitiés » or interpolation, variance with both divisors, densities in percent per unit as in the course, modes), the values with their computations, the charts, `generate_input`, `check_number`.
+- **Charts.** New `chart` block (`trace/charts.py`, `ChartView`): bars, histogram, pie (new), cumulative curve with the reading of the median, box plot, scatter with a line or curve.
+- Conventions chosen where the course decks disagree: quartiles by « médiane des moitiés » without the median when n is odd; the écart absolu médian e' is the mean of the deviations from the median; `forme` uses divisor n (the slides' n − 1 values are given too); classes are written `]a ; b]`.
+- Model page `tendance-centrale`; the four others were built by Sonnet subagents. `correlation-regression` has its own table of pairs and does not use the shared series.
+
 ## Open problems
+
+- At the end of M8 (2026-12-17): `npm run test` green (1007 core tests), web suite on both browsers 445 passed, 1 skipped, packaged app rebuilt and its test passed on Windows.
+- M8: one screenshot per page looked at (light; dispersion also dark). `plain` parameters written between dollar signs print their name (seen as « n = n », fixed in this module); `assert_valid_trace` only refuses formula and value parameters, and two sentences of `algebre.sous-espaces.json` (`sousespaces.search.sum` and `.scalar`, `${{low}}$`) may have the same defect: not checked.
+- `forme`: with divisor `n` the excess kurtosis is never below −2, so « platikurtique » cannot occur; the page keeps the course threshold and says so.
+- `correlation-regression`: the p-value function is local to the solver (`methods/quantiles.py` has none; M10 will want it shared). The best-model solve with 20 pairs takes 1,7 s natively, not measured in the browser.
 
 - At the end of M7 (2026-12-16): `npm run test` green; web suite on both browsers 403 passed, 1 skipped, 2 failed on one `prix-fictifs` test whose key word was under the floating inspector (most likely since the pinned drawing; the test now closes the inspector first, and that spec passed, 10 of 10). Packaged desktop app rebuilt, its test passed on Windows.
 - M7 (2026-12-16): the dark screenshots of `limites`, `descente-gradient` and `points-critiques` and the light one of `plusieurs-variables` were captured, not looked at. The drawing of a two-piece or repaired function shows no open circle at an excluded value (the `plot` block has none).

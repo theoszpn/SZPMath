@@ -1,0 +1,52 @@
+{
+ "title": "Formulaire de corrélation et régression",
+ "sections": [
+  {
+   "title": "Liaison",
+   "rows": [
+    {
+     "label": "[[Covariance|covariance]] (Koenig)",
+     "formula": "C_{xy} = \\overline{xy} - \\bar x\\,\\bar y"
+    },
+    {
+     "label": "[[Corrélation|coefficient-de-correlation]]",
+     "formula": "R_{xy} = \\frac{C_{xy}}{\\sigma_x\\,\\sigma_y}"
+    },
+    {
+     "label": "[[Test|test-de-correlation]] (n − 2 degrés de liberté)",
+     "formula": "t = \\frac{R\\sqrt{n-2}}{\\sqrt{1-R^2}}"
+    }
+   ]
+  },
+  {
+   "title": "Droite de régression",
+   "rows": [
+    {
+     "label": "Pente",
+     "formula": "a = \\frac{C_{xy}}{\\sigma_x^2}"
+    },
+    {
+     "label": "Ordonnée à l'origine",
+     "formula": "b = \\bar y - a\\,\\bar x"
+    }
+   ]
+  },
+  {
+   "title": "Changements de variable",
+   "rows": [
+    {
+     "label": "Exponentiel",
+     "formula": "y = b\\,a^{x} : \\; Y = \\ln y"
+    },
+    {
+     "label": "Puissance",
+     "formula": "y = b\\,x^{a} : \\; X = \\ln x,\\; Y = \\ln y"
+    },
+    {
+     "label": "Logarithmique",
+     "formula": "y = a\\ln x + b : \\; X = \\ln x"
+    }
+   ]
+  }
+ ]
+}

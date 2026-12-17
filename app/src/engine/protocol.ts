@@ -102,7 +102,27 @@ export interface PlotBlock {
   points: { x: number; y: number; role: "vertex" | "optimum" | "point"; label?: string; value?: string }[];
 }
 
+/** A statistical drawing. Positions are screen geometry, never results; names of slices and bars are the student's words. */
+export interface ChartBlock {
+  type: "chart";
+  kind: "bars" | "histogram" | "pie" | "cumulative" | "box" | "scatter";
+  titleKey: string;
+  xKey?: string;
+  yKey?: string;
+  data?: [number, number][];
+  labels?: string[];
+  classes?: [number, number, number][];
+  values?: number[];
+  step?: boolean;
+  level?: number;
+  mark?: number;
+  box?: { min: number; q1: number; median: number; q3: number; max: number; outliers: number[] };
+  line?: { a: number; b: number };
+  curve?: [number, number][];
+}
+
 export type Block =
+  | ChartBlock
   | { type: "paragraph"; text: TextRef }
   | { type: "math"; latex: string; valueRefs: string[] }
   | { type: "callout"; tone: "remark" | "alternative" | "warning" | "tip" | "hors-programme"; text: TextRef }

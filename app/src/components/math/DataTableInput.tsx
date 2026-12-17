@@ -47,7 +47,9 @@ export function DataTableInput({ columns, rows, onChange, minRows = 1, maxRows =
     const text = event.clipboardData.getData("text");
     if (!/[\t\n;]/.test(text)) return;
     event.preventDefault();
-    const pasted = parseGrid(text);
+    let pasted = parseGrid(text);
+    // A single line of numbers pasted into a one-column table is a list of observations.
+    if (width === 1 && pasted.length === 1) pasted = pasted[0]!.map((value) => [value]);
     const next = rows.map((row) => [...row]);
     while (next.length < Math.min(maxRows, r + pasted.length)) next.push(blank());
     pasted.forEach((row, i) => row.forEach((cell, j) => {

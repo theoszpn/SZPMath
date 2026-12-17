@@ -3,7 +3,7 @@
 // every page: remembering the input, running the engine, Ctrl+Entrée, examples, the inspector,
 // the formula sheet, export, the history, new exercises. A page gives its fields and little else.
 import { Lightbulb, Play, Shuffle } from "lucide-react";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Button } from "../components/Button";
 import { Segmented } from "../components/Choice";
 import { EmptyState, ErrorState, Progress, Skeleton } from "../components/Feedback";
@@ -44,6 +44,8 @@ export interface SolverPageProps<I extends object> {
   solver: string;
   /** The empty form. */
   initial: I;
+  /** Fields that keep their content across the pages of a module (the data of a series). */
+  shared?: { key: string; fields: (keyof I)[] };
   /** True when nothing has been typed yet. */
   isBlank: (input: I) => boolean;
   /** Built-in examples (`content/fr/examples/<page>.json`). */
@@ -70,7 +72,17 @@ export interface SolverPageProps<I extends object> {
 export function SolverPage<I extends object>(props: SolverPageProps<I>) {
   const { page, solver } = props;
   const pageKey = `${page.module}/${page.id}`;
-  const [input, setInput] = usePageState<I>(solver, props.initial);
+  const [stored, setStored] = usePageState<I>(solver, props.initial);
+  const [common, setCommon] = usePageState<Partial<I> | undefined>(props.shared?.key ?? `${solver}:none`, undefined);
+  const input = useMemo(() => (common ? { ...stored, ...common } : stored), [stored, common]);
+  const fields = props.shared?.fields;
+  const setInput = useCallback(
+    (next: I) => {
+      setStored(next);
+      if (fields) setCommon(Object.fromEntries(fields.map((f) => [f, next[f]])) as Partial<I>);
+    },
+    [setStored, setCommon, fields],
+  );
   const [mode, setMode] = useState<PageMode>("explanation");
   const [level, setLevel] = useState<Level>("2");
   const [examplesOpen, setExamplesOpen] = useState(false);

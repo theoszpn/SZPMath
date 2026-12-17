@@ -1,0 +1,35 @@
+{
+  "moyenne-tronquee": {
+    "term": "Moyenne tronquée",
+    "module": "stat-descriptive",
+    "short": "La moyenne calculée après avoir retiré les valeurs les plus petites et les plus grandes.",
+    "detail": "On retire $\\lfloor p\\,\\% \\times n \\rfloor$ observations à chaque bout de la série ordonnée. Elle résiste mieux aux valeurs extrêmes que la [[moyenne|moyenne]].",
+    "example": "À $10\\,\\%$ sur $20$ valeurs, on retire les $2$ plus petites et les $2$ plus grandes.",
+    "related": [
+      "moyenne",
+      "mediane"
+    ]
+  },
+  "moyenne-geometrique": {
+    "term": "Moyenne géométrique",
+    "module": "stat-descriptive",
+    "short": "La racine n-ième du produit de n valeurs positives.",
+    "detail": "$\\bar x_g = \\sqrt[n]{x_1 \\times \\dots \\times x_n}$. Elle sert aux taux d'évolution successifs, appliqués aux coefficients multiplicateurs.",
+    "example": "Une hausse de $50\\,\\%$ puis une baisse de $50\\,\\%$ : $\\sqrt{1{,}5 \\times 0{,}5} \\approx 0{,}87$, soit $-13\\,\\%$ en moyenne.",
+    "related": [
+      "moyenne",
+      "moyenne-harmonique"
+    ]
+  },
+  "moyenne-harmonique": {
+    "term": "Moyenne harmonique",
+    "module": "stat-descriptive",
+    "short": "L'inverse de la moyenne des inverses.",
+    "detail": "$\\bar x_h = \\frac{n}{\\sum \\frac{1}{x_i}}$, pour des valeurs positives. Elle donne la vitesse moyenne quand les distances parcourues sont égales.",
+    "example": "Aller à $30$ km/h et retour à $60$ km/h : $\\frac{2}{\\frac{1}{30} + \\frac{1}{60}} = 40$ km/h.",
+    "related": [
+      "moyenne",
+      "moyenne-geometrique"
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "variable-qualitative": {
+    "term": "Variable qualitative",
+    "module": "stat-descriptive",
+    "short": "Un caractère dont les valeurs sont des catégories et non des nombres.",
+    "detail": "Ses valeurs s'appellent des modalités. Elle est nominale si elles n'ont pas d'ordre, ordinale si elles en ont un ; seul ce second cas permet de cumuler les [[fréquences|frequence]].",
+    "example": "Le moyen de transport (bus, vélo, voiture) est une variable qualitative nominale.",
+    "related": ["diagramme-a-bandes", "diagramme-circulaire"]
+  },
+  "variable-quantitative-discrete": {
+    "term": "Variable quantitative discrète",
+    "module": "stat-descriptive",
+    "short": "Un caractère numérique dont les valeurs sont isolées et peuvent être énumérées.",
+    "detail": "Il s'agit le plus souvent d'un comptage. On la résume par un tableau des valeurs et de leurs [[effectifs|effectif]].",
+    "example": "Le nombre de frères et sœurs : $0, 1, 2, 3$.",
+    "related": ["diagramme-en-batons", "variable-quantitative-continue"]
+  },
+  "variable-quantitative-continue": {
+    "term": "Variable quantitative continue",
+    "module": "stat-descriptive",
+    "short": "Un caractère numérique qui peut prendre toute valeur d'un intervalle.",
+    "detail": "Il s'agit le plus souvent d'une mesure. On regroupe les observations en [[classes|classe]].",
+    "example": "La durée d'un trajet, regroupée en classes de dix minutes.",
+    "related": ["classe", "histogramme"]
+  },
+  "diagramme-en-batons": {
+    "term": "Diagramme en bâtons",
+    "module": "stat-descriptive",
+    "short": "Un trait vertical au-dessus de chaque valeur, de hauteur proportionnelle à son effectif.",
+    "detail": "Il convient à une [[variable quantitative discrète|variable-quantitative-discrete]].",
+    "example": "Pour les effectifs $3$ et $6$, le second bâton est deux fois plus haut.",
+    "related": ["variable-quantitative-discrete"]
+  },
+  "diagramme-a-bandes": {
+    "term": "Diagramme à bandes",
+    "module": "stat-descriptive",
+    "short": "Une bande par modalité, de hauteur proportionnelle à son effectif.",
+    "detail": "Aussi appelé tuyaux d'orgue. Il permet de comparer les modalités d'une [[variable qualitative|variable-qualitative]].",
+    "example": "Trois bandes pour les modalités bus, vélo et voiture.",
+    "related": ["diagramme-circulaire", "variable-qualitative"]
+  },
+  "diagramme-circulaire": {
+    "term": "Diagramme circulaire",
+    "module": "stat-descriptive",
+    "short": "Un disque découpé en secteurs dont les angles sont proportionnels aux fréquences.",
+    "detail": "$\\theta_i = f_i \\times 360^\\circ$ : il montre la part de chaque modalité dans l'ensemble.",
+    "example": "Une fréquence de $25\\,\\%$ donne un secteur de $90^\\circ$.",
+    "related": ["diagramme-a-bandes", "frequence"]
+  },
+  "courbe-cumulative": {
+    "term": "Courbe des fréquences cumulées",
+    "module": "stat-descriptive",
+    "short": "La courbe qui donne, pour chaque valeur, la part des observations qui ne la dépassent pas.",
+    "detail": "En escalier pour une variable discrète, en ligne brisée pour des classes. On y lit la [[médiane|mediane]] à la hauteur de $50\\,\\%$.",
+    "example": "Au-delà de la dernière valeur, la courbe reste à $100\\,\\%$.",
+    "related": ["frequence-cumulee", "mediane"]
+  }
+}

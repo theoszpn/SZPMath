@@ -76,6 +76,28 @@
   stroke: var(--hl-target);
 }
 
+.slice {
+  fill: var(--accent);
+  stroke: var(--color-surface);
+  stroke-width: var(--stroke-icon);
+}
+
+.slice[data-shade="1"] {
+  fill-opacity: 0.75;
+}
+
+.slice[data-shade="2"] {
+  fill-opacity: 0.55;
+}
+
+.slice[data-shade="3"] {
+  fill-opacity: 0.4;
+}
+
+.slice[data-shade="4"] {
+  fill-opacity: 0.25;
+}
+
 .area {
   fill: var(--accent-tint-strong);
 }

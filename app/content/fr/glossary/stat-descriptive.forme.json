@@ -1,0 +1,36 @@
+{
+  "moment-centre": {
+    "term": "Moment centré",
+    "module": "stat-descriptive",
+    "short": "La moyenne des écarts à la moyenne élevés à une même puissance.",
+    "detail": "$m_k = \\frac{1}{n}\\sum n_i(x_i - \\bar x)^k$. Le moment d'ordre 2 est la [[variance|variance]] ; l'ordre 3 sert à l'[[asymétrie|asymetrie]] et l'ordre 4 à l'[[aplatissement|aplatissement]].",
+    "example": "Pour $1, 2, 6$ (moyenne $3$) : $m_3 = \\frac{(-2)^3 + (-1)^3 + 3^3}{3} = 6$.",
+    "related": [
+      "variance",
+      "asymetrie",
+      "aplatissement"
+    ]
+  },
+  "asymetrie": {
+    "term": "Coefficient d'asymétrie",
+    "module": "stat-descriptive",
+    "short": "Un nombre sans unité qui dit de quel côté et à quel point une distribution s'étire.",
+    "detail": "$\\gamma_1 = \\frac{m_3}{\\sigma^3}$. Positif : queue à droite ; négatif : queue à gauche ; nul pour une distribution symétrique. Repères : $0{,}5$ et $1$ en valeur absolue. Il a un sens pour une variable à un seul [[mode|mode]].",
+    "example": "Des salaires, avec quelques montants très élevés, donnent souvent $\\gamma_1 > 0$.",
+    "related": [
+      "moment-centre",
+      "aplatissement"
+    ]
+  },
+  "aplatissement": {
+    "term": "Coefficient d'aplatissement",
+    "module": "stat-descriptive",
+    "short": "Un nombre sans unité qui compare le pic et les queues d'une distribution à ceux d'une loi normale.",
+    "detail": "Excès d'aplatissement : $\\gamma_2 = \\frac{m_4}{\\sigma^4} - 3$, nul pour une loi normale. Au-dessus de $2$ : leptokurtique ; au-dessous de $-2$ : platykurtique ; entre les deux : mésokurtique.",
+    "example": "Une série dont presque toutes les valeurs sont au centre, avec quelques valeurs très éloignées, a un excès positif.",
+    "related": [
+      "moment-centre",
+      "asymetrie"
+    ]
+  }
+}
