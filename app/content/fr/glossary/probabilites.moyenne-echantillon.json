@@ -1,0 +1,47 @@
+{
+  "theoreme-limite-central": {
+    "term": "Théorème limite central",
+    "module": "probabilites",
+    "short": "La moyenne d'un grand échantillon suit à peu près une loi normale, quelle que soit la loi de départ.",
+    "detail": "Si $X_1, \\dots, X_n$ sont indépendantes, d'espérance $m$ et d'écart-type $\\sigma$, et si $n > 30$, alors $\\overline{X_n} \\approx \\mathcal{N}\\left(m\\,;\\,\\frac{\\sigma^2}{n}\\right)$, c'est-à-dire $\\frac{\\overline{X_n} - m}{\\sigma / \\sqrt{n}} \\approx \\mathcal{N}(0\\,;\\,1)$.",
+    "example": "Le poids moyen de 100 pièces suit à peu près une loi normale, même si le poids d'une pièce n'en suit pas.",
+    "related": [
+      "moyenne-empirique",
+      "loi-grands-nombres",
+      "loi-normale"
+    ]
+  },
+  "moyenne-empirique": {
+    "term": "Moyenne d'échantillon",
+    "module": "probabilites",
+    "short": "La moyenne $\\overline{X_n} = \\frac{X_1 + \\dots + X_n}{n}$ de $n$ observations : c'est elle-même une variable aléatoire.",
+    "detail": "Son espérance vaut $m$ et sa variance $\\frac{\\sigma^2}{n}$ : elle varie d'un échantillon à l'autre, mais moins que chaque observation.",
+    "example": "Deux échantillons de 50 clients ont rarement exactement la même moyenne de dépense.",
+    "related": [
+      "theoreme-limite-central",
+      "ecart-type-moyenne"
+    ]
+  },
+  "ecart-type-moyenne": {
+    "term": "Écart-type de la moyenne",
+    "module": "probabilites",
+    "short": "L'écart-type σ/√n de la moyenne d'un échantillon de taille n.",
+    "detail": "Il est plus petit que l'écart-type $\\sigma$ de la population, et diminue comme $\\frac{1}{\\sqrt{n}}$ : pour le diviser par 2, il faut un échantillon quatre fois plus grand.",
+    "example": "$\\sigma = 5$ et $n = 100$ : $\\frac{5}{\\sqrt{100}} = 0,5$.",
+    "related": [
+      "moyenne-empirique",
+      "loi-grands-nombres"
+    ]
+  },
+  "loi-grands-nombres": {
+    "term": "Loi des grands nombres",
+    "module": "probabilites",
+    "short": "Quand n grandit, la moyenne d'échantillon se rapproche de l'espérance m.",
+    "detail": "Elle ne suppose rien sur la loi de départ. Elle dit où va la moyenne ; le théorème limite central dit comment ses valeurs se répartissent.",
+    "example": "La moyenne de nombreux lancers d'un dé équilibré se rapproche de 3,5.",
+    "related": [
+      "theoreme-limite-central",
+      "ecart-type-moyenne"
+    ]
+  }
+}

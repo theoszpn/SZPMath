@@ -1,0 +1,44 @@
+[
+  {
+    "id": "khi2",
+    "name": "Un seuil du khi-deux",
+    "input": {
+      "law": "khi2",
+      "k": "5",
+      "d1": "",
+      "d2": "",
+      "query": "quantile",
+      "x": "",
+      "alpha": "0,05",
+      "n": ""
+    }
+  },
+  {
+    "id": "student",
+    "name": "Une probabilité de Student",
+    "input": {
+      "law": "student",
+      "k": "12",
+      "d1": "",
+      "d2": "",
+      "query": "tail",
+      "x": "2,1",
+      "alpha": "",
+      "n": "13"
+    }
+  },
+  {
+    "id": "fisher",
+    "name": "Un rapport de variances",
+    "input": {
+      "law": "fisher",
+      "k": "",
+      "d1": "4",
+      "d2": "10",
+      "query": "cdf",
+      "x": "3",
+      "alpha": "",
+      "n": ""
+    }
+  }
+]

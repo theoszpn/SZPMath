@@ -1,8 +1,9 @@
-"""Quantiles of the Student and Fisher laws (SPEC §12.7), as exact symbolic objects.
+"""Distribution functions and quantiles of the khi-deux, Student and Fisher laws (SPEC §12.4, §12.7), as exact symbolic objects.
 
-They have no closed form: each one is a SymPy function of its probability and degrees of freedom,
-evaluated by inverting the distribution function with mpmath (bundled with SymPy). No table of
-rounded values is embedded.
+They have no closed form: each one is a SymPy function of its arguments and degrees of freedom,
+evaluated with mpmath (bundled with SymPy): the distribution functions through the regularised incomplete
+gamma and beta functions, the quantiles by inverting them. No table of rounded values is embedded.
+`StudentPValue` is the two-sided p-value of a Student statistic, shared by the pages that test with it.
 """
 
 from __future__ import annotations
@@ -79,6 +80,110 @@ class NormalQuantile(Function):
         with mpmath.workdps(digits):
             z = mpmath.sqrt(2) * mpmath.erfinv(2 * mpmath.mpf(_written(self.args[0])) - 1)
             return Float(mpmath.nstr(z, digits), digits)
+
+    def _eval_is_extended_real(self) -> bool:
+        return True
+
+
+def _two_sided(square, df, digits: int):
+    x = mpmath.mpf(int(df)) / (int(df) + mpmath.mpf(str(square.evalf(digits))))
+    return mpmath.betainc(mpmath.mpf(int(df)) / 2, mpmath.mpf("0.5"), 0, x, regularized=True)
+
+
+class StudentPValue(Function):
+    """`P(|T| >= t)` for `T` with `df` degrees of freedom, given `t²`."""
+
+    nargs = 2
+
+    def _eval_evalf(self, prec: int):
+        square, df = self.args
+        digits = prec_to_dps(prec) + 5
+        with mpmath.workdps(digits):
+            return Float(mpmath.nstr(_two_sided(square, df, digits), digits), digits)
+
+    def _eval_is_extended_real(self) -> bool:
+        return True
+
+
+class Khi2Cdf(Function):
+    """`P(X <= x)` for `X` following the khi-deux law with `k` degrees of freedom (`x >= 0`)."""
+
+    nargs = 2
+
+    def _eval_evalf(self, prec: int):
+        x, k = self.args
+        digits = prec_to_dps(prec) + 5
+        with mpmath.workdps(digits):
+            found = mpmath.gammainc(mpmath.mpf(int(k)) / 2, 0, mpmath.mpf(_written(x)) / 2, regularized=True)
+            return Float(mpmath.nstr(found, digits), digits)
+
+    def _eval_is_extended_real(self) -> bool:
+        return True
+
+
+class StudentCdf(Function):
+    """`P(T <= t)` for `T` following the Student law with `k` degrees of freedom (any real `t`)."""
+
+    nargs = 2
+
+    def _eval_evalf(self, prec: int):
+        t, k = self.args
+        digits = prec_to_dps(prec) + 5
+        with mpmath.workdps(digits):
+            value = mpmath.mpf(_written(t))
+            half_tail = _two_sided(Float(str(value**2), digits), k, digits) / 2
+            found = 1 - half_tail if value >= 0 else half_tail
+            return Float(mpmath.nstr(found, digits), digits)
+
+    def _eval_is_extended_real(self) -> bool:
+        return True
+
+
+class FisherCdf(Function):
+    """`P(F <= x)` for `F` following the Fisher law with `d1` and `d2` degrees of freedom (`x >= 0`)."""
+
+    nargs = 3
+
+    def _eval_evalf(self, prec: int):
+        x, d1, d2 = self.args
+        digits = prec_to_dps(prec) + 5
+        with mpmath.workdps(digits):
+            value = mpmath.mpf(_written(x))
+            ratio = int(d1) * value / (int(d1) * value + int(d2))
+            found = mpmath.betainc(mpmath.mpf(int(d1)) / 2, mpmath.mpf(int(d2)) / 2, 0, ratio, regularized=True)
+            return Float(mpmath.nstr(found, digits), digits)
+
+    def _eval_is_extended_real(self) -> bool:
+        return True
+
+
+@lru_cache(maxsize=256)
+def _khi2_root(k: int, probability: str, digits: int) -> mpmath.mpf:
+    """`x` with `P(X <= x) = probability` for the khi-deux law, by bisection."""
+    with mpmath.workdps(digits + 10):
+        target = mpmath.mpf(probability)
+        right = mpmath.mpf(1)
+        while mpmath.gammainc(mpmath.mpf(k) / 2, 0, right / 2, regularized=True) < target:
+            right *= 2
+        left = mpmath.mpf(0)
+        for _ in range(int((digits + 5) * 3.33) + 10):
+            middle = (left + right) / 2
+            if mpmath.gammainc(mpmath.mpf(k) / 2, 0, middle / 2, regularized=True) < target:
+                left = middle
+            else:
+                right = middle
+        return +((left + right) / 2)
+
+
+class Khi2Quantile(Function):
+    """`x` such that `P(X <= x) = probability` for the khi-deux law with `k` degrees of freedom."""
+
+    nargs = 2
+
+    def _eval_evalf(self, prec: int):
+        probability, k = self.args
+        digits = prec_to_dps(prec) + 5
+        return Float(mpmath.nstr(_khi2_root(int(k), _written(probability), digits), digits), digits)
 
     def _eval_is_extended_real(self) -> bool:
         return True

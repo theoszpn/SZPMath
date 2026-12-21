@@ -76,8 +76,8 @@ export const PAGES: PageEntry[] = [
   page("probabilites", "variable-discrete", { type: "data", ready: true }),
   page("probabilites", "lois-discretes", { ready: true }),
   page("probabilites", "lois-continues", { ready: true }),
-  page("probabilites", "khi2-student-fisher"),
-  page("probabilites", "moyenne-echantillon"),
+  page("probabilites", "khi2-student-fisher", { ready: true }),
+  page("probabilites", "moyenne-echantillon", { ready: true }),
 
   page("stat-inferentielle", "estimation", { type: "data" }),
   page("stat-inferentielle", "tests-conformite", { type: "data" }),

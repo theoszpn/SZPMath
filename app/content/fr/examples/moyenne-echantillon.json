@@ -1,0 +1,47 @@
+[
+  {
+    "id": "pieces",
+    "name": "Des pièces en série",
+    "input": {
+      "m": "12",
+      "kind": "sigma",
+      "s": "0,6",
+      "n": "144",
+      "event": {
+        "op": "le",
+        "a": "11,9",
+        "b": ""
+      }
+    }
+  },
+  {
+    "id": "temps",
+    "name": "Un temps de trajet moyen",
+    "input": {
+      "m": "35",
+      "kind": "var",
+      "s": "81",
+      "n": "50",
+      "event": {
+        "op": "between",
+        "a": "33",
+        "b": "37"
+      }
+    }
+  },
+  {
+    "id": "petit",
+    "name": "Un petit échantillon",
+    "input": {
+      "m": "80",
+      "kind": "sigma",
+      "s": "10",
+      "n": "16",
+      "event": {
+        "op": "ge",
+        "a": "83",
+        "b": ""
+      }
+    }
+  }
+]

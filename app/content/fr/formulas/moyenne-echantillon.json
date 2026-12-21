@@ -1,0 +1,44 @@
+{
+  "title": "Formulaire de la moyenne d'échantillon",
+  "sections": [
+    {
+      "title": "Moyenne d'échantillon",
+      "rows": [
+        {
+          "label": "[[Moyenne d'échantillon|moyenne-empirique]]",
+          "formula": "\\overline{X_n} = \\frac{X_1 + \\dots + X_n}{n} \\qquad E(\\overline{X_n}) = m \\qquad V(\\overline{X_n}) = \\frac{\\sigma^2}{n}"
+        },
+        {
+          "label": "[[Écart-type de la moyenne|ecart-type-moyenne]]",
+          "formula": "\\sigma(\\overline{X_n}) = \\frac{\\sigma}{\\sqrt{n}}"
+        }
+      ]
+    },
+    {
+      "title": "Théorème limite central",
+      "rows": [
+        {
+          "label": "[[Loi approchée|theoreme-limite-central]] (n > 30)",
+          "formula": "\\overline{X_n} \\approx \\mathcal{N}\\left(m\\,;\\,\\frac{\\sigma^2}{n}\\right)"
+        },
+        {
+          "label": "[[Centrer et réduire|centrer-reduire]]",
+          "formula": "Z = \\frac{\\overline{X_n} - m}{\\sigma / \\sqrt{n}} \\approx \\mathcal{N}(0\\,;\\,1)"
+        },
+        {
+          "label": "Probabilité",
+          "formula": "P(\\overline{X_n} \\le c) \\approx \\Phi\\left(\\frac{c - m}{\\sigma / \\sqrt{n}}\\right) \\qquad \\Phi(-z) = 1 - \\Phi(z)"
+        }
+      ]
+    },
+    {
+      "title": "Loi des grands nombres",
+      "rows": [
+        {
+          "label": "[[Loi des grands nombres|loi-grands-nombres]]",
+          "formula": "\\overline{X_n} \\longrightarrow m \\text{ quand } n \\to +\\infty"
+        }
+      ]
+    }
+  ]
+}

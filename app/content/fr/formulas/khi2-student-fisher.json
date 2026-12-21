@@ -1,0 +1,39 @@
+{
+  "title": "Formulaire khi-deux, Student, Fisher",
+  "sections": [
+    {
+      "title": "Définitions",
+      "rows": [
+        {
+          "label": "[[Khi-deux|loi-khi2]]",
+          "formula": "\\chi^2(k) = Z_1^2 + \\dots + Z_k^2 \\qquad E(X) = k \\qquad V(X) = 2k"
+        },
+        {
+          "label": "[[Student|loi-student]]",
+          "formula": "T = \\frac{Z}{\\sqrt{U / k}} \\sim \\mathcal{T}(k) \\qquad P(T \\le -t) = P(T \\ge t)"
+        },
+        {
+          "label": "[[Fisher|loi-fisher]]",
+          "formula": "F = \\frac{U_1 / d_1}{U_2 / d_2} \\sim \\mathcal{F}(d_1\\,;\\,d_2) \\qquad \\frac{1}{F} \\sim \\mathcal{F}(d_2\\,;\\,d_1)"
+        }
+      ]
+    },
+    {
+      "title": "Probabilités et quantiles",
+      "rows": [
+        {
+          "label": "[[Fonction de répartition|fonction-de-repartition]]",
+          "formula": "P(X \\ge x) = 1 - F(x)"
+        },
+        {
+          "label": "[[Quantile|quantile-loi]]",
+          "formula": "P(X \\le q) = 1 - \\alpha \\iff P(X \\ge q) = \\alpha"
+        },
+        {
+          "label": "Quantile de Student bilatéral",
+          "formula": "P(|T| \\ge t) = \\alpha \\iff P(T \\ge t) = \\frac{\\alpha}{2}"
+        }
+      ]
+    }
+  ]
+}

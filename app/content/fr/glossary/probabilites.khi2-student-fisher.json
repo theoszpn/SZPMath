@@ -1,0 +1,59 @@
+{
+  "loi-khi2": {
+    "term": "Loi du khi-deux",
+    "module": "probabilites",
+    "short": "La loi de la somme des carrés de k variables normales centrées réduites indépendantes.",
+    "detail": "Notée $\\chi^2(k)$, elle ne prend que des valeurs positives ; $E(X) = k$ et $V(X) = 2k$. Elle sert à comparer des effectifs et à estimer une variance.",
+    "example": "$\\chi^2(5)$ : la somme des carrés de cinq variables normales centrées réduites.",
+    "related": [
+      "degres-de-liberte",
+      "loi-student",
+      "loi-fisher"
+    ]
+  },
+  "loi-student": {
+    "term": "Loi de Student",
+    "module": "probabilites",
+    "short": "La loi du rapport d'une variable normale à la racine d'un khi-deux divisé par ses degrés de liberté.",
+    "detail": "Notée $\\mathcal{T}(k)$, elle est symétrique autour de 0 et ressemble à la loi normale, avec des queues plus épaisses ; elle s'en rapproche quand $k$ grandit. Elle sert à tester une moyenne quand l'écart-type est estimé.",
+    "example": "Avec $k = 10$, $P(T \\le -2)$ vaut environ 0,0367.",
+    "related": [
+      "degres-de-liberte",
+      "loi-khi2",
+      "loi-normale"
+    ]
+  },
+  "loi-fisher": {
+    "term": "Loi de Fisher",
+    "module": "probabilites",
+    "short": "La loi du rapport de deux khi-deux indépendants, chacun divisé par ses degrés de liberté.",
+    "detail": "Notée $\\mathcal{F}(d_1\\,;\\,d_2)$, elle ne prend que des valeurs positives. L'ordre des degrés de liberté compte : numérateur d'abord. Elle sert à comparer des variances et à tester un modèle de régression.",
+    "example": "$\\mathcal{F}(4\\,;\\,10)$ : $P(F \\le 3,48) \\approx 0,95$.",
+    "related": [
+      "degres-de-liberte",
+      "loi-khi2"
+    ]
+  },
+  "degres-de-liberte": {
+    "term": "Degrés de liberté",
+    "module": "probabilites",
+    "short": "Le nombre qui règle la forme d'une loi du khi-deux, de Student ou de Fisher.",
+    "detail": "Pour une moyenne estimée sur $n$ observations, il vaut en général $n - 1$ : une observation est « perdue » dans l'estimation de la moyenne. Plus il est grand, plus la loi de Student ressemble à la loi normale.",
+    "example": "Un échantillon de 12 observations donne 11 degrés de liberté.",
+    "related": [
+      "loi-khi2",
+      "loi-student",
+      "loi-fisher"
+    ]
+  },
+  "independance": {
+    "term": "Indépendance",
+    "module": "probabilites",
+    "short": "Deux variables sont indépendantes quand connaître l'une ne dit rien sur l'autre.",
+    "detail": "Pour des variables indépendantes, la probabilité que les deux événements arrivent est le produit des probabilités ; les variances s'additionnent.",
+    "example": "Deux lancers successifs d'un dé.",
+    "related": [
+      "evenement"
+    ]
+  }
+}

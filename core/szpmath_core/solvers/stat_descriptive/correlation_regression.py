@@ -10,9 +10,7 @@ from __future__ import annotations
 import random
 from dataclasses import dataclass
 
-import mpmath
-from sympy import Abs, Expr, Float, Function, Integer, N, Rational, exp, log, sqrt
-from sympy.core.evalf import prec_to_dps
+from sympy import Abs, Expr, Integer, N, Rational, exp, log, sqrt
 
 from ...api import register, register_check, register_generate
 from ...errors import InvalidInput
@@ -20,7 +18,7 @@ from ...methods import serie
 from ...methods.decimales import Decimals, grade
 from ...methods.descriptive import TIMES, number, total
 from ...methods.kept import Kept
-from ...methods.quantiles import StudentQuantile
+from ...methods.quantiles import StudentPValue, StudentQuantile
 from ...parsing import parse_number, parse_table
 from ...trace.charts import scatter
 from ...trace.figures import cell, table, words
@@ -40,23 +38,6 @@ class Written(Decimals):
 
     def exact(self, expr) -> str:
         return super().exact(expr) if isinstance(expr, Rational) else self.rounded(expr)[0]
-
-
-class StudentPValue(Function):
-    """`P(|T| >= t)` for `T` with `df` degrees of freedom, given `t²`."""
-
-    nargs = 2
-
-    def _eval_evalf(self, prec: int):
-        square, df = self.args
-        digits = prec_to_dps(prec) + 5
-        with mpmath.workdps(digits):
-            x = mpmath.mpf(int(df)) / (int(df) + mpmath.mpf(str(square.evalf(digits))))
-            found = mpmath.betainc(mpmath.mpf(int(df)) / 2, mpmath.mpf("0.5"), 0, x, regularized=True)
-            return Float(mpmath.nstr(found, digits), digits)
-
-    def _eval_is_extended_real(self) -> bool:
-        return True
 
 
 @dataclass
