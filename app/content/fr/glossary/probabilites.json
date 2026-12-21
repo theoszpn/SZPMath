@@ -1,0 +1,78 @@
+{
+  "variable-aleatoire-discrete": {
+    "term": "Variable aléatoire discrète",
+    "module": "probabilites",
+    "short": "Une grandeur dont la valeur dépend du hasard et ne peut prendre qu'un nombre fini (ou dénombrable) de valeurs.",
+    "detail": "C'est une fonction qui associe un nombre à chaque issue d'une expérience aléatoire. On la note par une majuscule, $X$, et ses valeurs par des minuscules, $x_i$.",
+    "example": "Le nombre de piles obtenus en lançant trois pièces est une variable aléatoire discrète de valeurs $0, 1, 2, 3$.",
+    "related": [
+      "loi-de-probabilite",
+      "esperance"
+    ]
+  },
+  "loi-de-probabilite": {
+    "term": "Loi de probabilité",
+    "module": "probabilites",
+    "short": "La liste des valeurs d'une variable aléatoire discrète avec la probabilité de chacune.",
+    "detail": "On la présente en tableau. Ses probabilités sont comprises entre 0 et 1 et leur somme vaut 1 : c'est la condition pour qu'un tableau soit une loi.",
+    "example": "$P(X = 1) = \\frac{1}{4}$ et $P(X = 2) = \\frac{3}{4}$ forment une loi de probabilité.",
+    "related": [
+      "variable-aleatoire-discrete",
+      "evenement"
+    ]
+  },
+  "esperance": {
+    "term": "Espérance",
+    "module": "probabilites",
+    "short": "La moyenne des valeurs d'une variable aléatoire, chacune pondérée par sa probabilité.",
+    "detail": "$E(X) = \\sum_i x_i P(X = x_i)$. C'est un paramètre de position : la valeur « en moyenne » sur un grand nombre de répétitions.",
+    "example": "Pour un dé équilibré, $E(X) = \\frac{1+2+3+4+5+6}{6} = 3{,}5$.",
+    "related": [
+      "variance-loi",
+      "koenig"
+    ]
+  },
+  "variance-loi": {
+    "term": "Variance d'une loi",
+    "module": "probabilites",
+    "short": "La moyenne pondérée des carrés des écarts à l'espérance : elle mesure la dispersion des valeurs.",
+    "detail": "On la calcule par la formule de Koenig : $V(X) = E(X^2) - E(X)^2$. Elle est toujours positive ou nulle ; son unité est le carré de celle de $X$.",
+    "example": "Une variable constante a une variance nulle.",
+    "related": [
+      "esperance",
+      "koenig",
+      "ecart-type-loi"
+    ]
+  },
+  "koenig": {
+    "term": "Formule de Koenig",
+    "module": "probabilites",
+    "short": "Le moyen pratique de calculer une variance : $V(X) = E(X^2) - E(X)^2$.",
+    "detail": "Elle évite de calculer chaque écart à l'espérance : il suffit de l'espérance de $X$ et de celle de $X^2$.",
+    "example": "Si $E(X) = 2$ et $E(X^2) = 5$, alors $V(X) = 5 - 4 = 1$.",
+    "related": [
+      "variance-loi",
+      "esperance"
+    ]
+  },
+  "ecart-type-loi": {
+    "term": "Écart-type d'une loi",
+    "module": "probabilites",
+    "short": "La racine carrée de la variance, dans la même unité que la variable.",
+    "detail": "On le note $\\sigma(X)$. Il indique de combien les valeurs s'écartent typiquement de l'espérance.",
+    "example": "Si $V(X) = 4$, alors $\\sigma(X) = 2$.",
+    "related": [
+      "variance-loi"
+    ]
+  },
+  "evenement": {
+    "term": "Événement",
+    "module": "probabilites",
+    "short": "Une partie des issues possibles d'une expérience aléatoire, par exemple « la variable est au plus égale à 3 ».",
+    "detail": "Pour une variable discrète, la probabilité d'un événement est la somme des probabilités des valeurs qui le réalisent. L'événement contraire a pour probabilité $1 - P(A)$.",
+    "example": "$P(X \\le 2) = P(X = 1) + P(X = 2)$ si $X$ prend les valeurs 1, 2, 3.",
+    "related": [
+      "loi-de-probabilite"
+    ]
+  }
+}

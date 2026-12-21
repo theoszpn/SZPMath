@@ -30,13 +30,13 @@ def text_keys(node):
 
 
 def wrapped_formulas(node):
-    """Sentences whose template puts a formula or a value between dollar signs: the parameter's name would be printed."""
+    """Sentences whose template puts a parameter (formula, value or plain) between dollar signs: the parameter's name would be printed."""
     if isinstance(node, dict):
         if set(node) >= {"key", "params"}:
             for key in (node["key"], node["key"] + ".one"):
                 inside = LOCALE.get(key, "").split("$")[1::2]
                 for name, value in node["params"].items():
-                    if isinstance(value, dict) and ("latex" in value or "value" in value) and any("{{" + name + "}}" in part for part in inside):
+                    if isinstance(value, dict) and ("latex" in value or "value" in value or "plain" in value) and any("{{" + name + "}}" in part for part in inside):
                         yield f"{key}: {name}"
         for child in node.values():
             yield from wrapped_formulas(child)

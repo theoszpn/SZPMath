@@ -111,6 +111,8 @@ export interface ChartBlock {
   yKey?: string;
   data?: [number, number][];
   labels?: string[];
+  /** Abscissas of the bars of an event (bars): the other bars are dimmed. */
+  marked?: number[];
   classes?: [number, number, number][];
   values?: number[];
   step?: boolean;

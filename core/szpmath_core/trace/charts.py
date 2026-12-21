@@ -24,9 +24,12 @@ def _pair(p) -> list[float]:
     return [float(p[0]), float(p[1])]
 
 
-def bars(title_key: str, data: list, *, labels: list[str] | None = None, x_key: str | None = None, y_key: str | None = None) -> dict:
-    """A stick or bar chart. `data` is [(x, height)]; `labels` names the bars of a qualitative variable."""
-    return _block("bars", title_key, x_key, y_key, data=[_pair(p) for p in data], labels=labels)
+def bars(title_key: str, data: list, *, labels: list[str] | None = None, x_key: str | None = None, y_key: str | None = None,
+         marked: list | None = None) -> dict:
+    """A stick or bar chart. `data` is [(x, height)]; `labels` names the bars of a qualitative variable;
+    `marked` lists the abscissas of the bars of an event, the others being dimmed."""
+    return _block("bars", title_key, x_key, y_key, data=[_pair(p) for p in data], labels=labels,
+                  marked=None if marked is None else [float(x) for x in marked])
 
 
 def histogram(title_key: str, classes: list, *, x_key: str | None = None, y_key: str | None = None) -> dict:

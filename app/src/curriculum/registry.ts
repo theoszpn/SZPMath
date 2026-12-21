@@ -73,7 +73,7 @@ export const PAGES: PageEntry[] = [
   page("stat-descriptive", "correlation-regression", { type: "data", ready: true }),
 
   page("probabilites", "denombrement"),
-  page("probabilites", "variable-discrete"),
+  page("probabilites", "variable-discrete", { type: "data", ready: true }),
   page("probabilites", "lois-discretes"),
   page("probabilites", "lois-continues"),
   page("probabilites", "khi2-student-fisher"),

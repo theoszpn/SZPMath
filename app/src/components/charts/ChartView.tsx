@@ -12,7 +12,7 @@ export function ChartView({ block }: { block: ChartBlock }) {
   const chart = () => {
     switch (block.kind) {
       case "bars":
-        return <BarChart title={title} xLabel={xLabel} yLabel={yLabel} names={block.labels} data={data.map(([x, y]) => ({ x, y }))} />;
+        return <BarChart title={title} xLabel={xLabel} yLabel={yLabel} names={block.labels} selected={block.marked ? (x) => block.marked!.includes(x) : undefined} data={data.map(([x, y]) => ({ x, y }))} />;
       case "histogram":
         return <Histogram title={title} xLabel={xLabel} yLabel={yLabel} classes={(block.classes ?? []).map(([from, to, height]) => ({ from, to, height }))} />;
       case "pie":

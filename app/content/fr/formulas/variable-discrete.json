@@ -1,0 +1,43 @@
+{
+  "title": "Formulaire de variable aléatoire discrète",
+  "sections": [
+    {
+      "title": "Loi et événements",
+      "rows": [
+        {
+          "label": "[[Loi de probabilité|loi-de-probabilite]]",
+          "formula": "0 \\le P(X = x_i) \\le 1 \\qquad \\sum_i P(X = x_i) = 1"
+        },
+        {
+          "label": "Probabilité d'un [[événement|evenement]]",
+          "formula": "P(X \\le a) = \\sum_{x_i \\le a} P(X = x_i)"
+        },
+        {
+          "label": "Événement contraire",
+          "formula": "P(\\bar A) = 1 - P(A)"
+        }
+      ]
+    },
+    {
+      "title": "Espérance et variance",
+      "rows": [
+        {
+          "label": "[[Espérance|esperance]]",
+          "formula": "E(X) = \\sum_i x_i P(X = x_i)"
+        },
+        {
+          "label": "Espérance du carré",
+          "formula": "E(X^2) = \\sum_i x_i^2 P(X = x_i)"
+        },
+        {
+          "label": "[[Variance|variance-loi]] ([[Koenig|koenig]])",
+          "formula": "V(X) = E(X^2) - E(X)^2"
+        },
+        {
+          "label": "[[Écart-type|ecart-type-loi]]",
+          "formula": "\\sigma(X) = \\sqrt{V(X)}"
+        }
+      ]
+    }
+  ]
+}
