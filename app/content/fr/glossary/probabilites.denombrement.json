@@ -1,0 +1,55 @@
+{
+  "factorielle": {
+    "term": "Factorielle",
+    "module": "probabilites",
+    "short": "Le produit des entiers de 1 à n, noté n!.",
+    "detail": "$n! = n \\times (n-1) \\times \\dots \\times 1$, avec la convention $0! = 1$. C'est le nombre de façons de ranger $n$ objets distincts.",
+    "example": "$4! = 4 \\times 3 \\times 2 \\times 1 = 24$.",
+    "related": [
+      "combinaison"
+    ]
+  },
+  "combinaison": {
+    "term": "Combinaison",
+    "module": "probabilites",
+    "short": "Un choix de k objets parmi n, sans tenir compte de l'ordre.",
+    "detail": "Leur nombre est $\\binom{n}{k} = \\dfrac{n!}{k!\\,(n-k)!}$. On a $\\binom{n}{k} = \\binom{n}{n-k}$.",
+    "example": "Choisir 2 élèves parmi 5 : $\\binom{5}{2} = 10$ possibilités.",
+    "related": [
+      "factorielle",
+      "arrangement"
+    ]
+  },
+  "arrangement": {
+    "term": "Arrangement (hors programme)",
+    "module": "probabilites",
+    "short": "Un choix de k objets parmi n où l'ordre compte.",
+    "detail": "Leur nombre sans répétition est $A(n, k) = \\dfrac{n!}{(n-k)!}$ ; avec répétition possible, $n^k$. Ce n'est pas au programme du cours.",
+    "example": "Un podium de 3 coureurs parmi 8 : $8 \\times 7 \\times 6 = 336$.",
+    "related": [
+      "combinaison",
+      "factorielle"
+    ]
+  },
+  "denombrement-choix": {
+    "term": "Choisir la formule de dénombrement (hors programme)",
+    "module": "probabilites",
+    "short": "Deux questions décident : l'ordre compte-t-il ? un objet peut-il se répéter ?",
+    "detail": "Ordre et pas de répétition : arrangement. Ordre et répétition : $n^k$. Pas d'ordre ni de répétition : combinaison. Pas d'ordre mais répétition : $\\binom{n+k-1}{k}$.",
+    "example": "Choisir un comité sans rôle : l'ordre ne compte pas.",
+    "related": [
+      "combinaison",
+      "arrangement"
+    ]
+  },
+  "loi-binomiale-coefficient": {
+    "term": "Loi binomiale",
+    "module": "probabilites",
+    "short": "La loi du nombre de succès dans n épreuves indépendantes de même probabilité de succès p.",
+    "detail": "$P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}$ : le coefficient $\\binom{n}{k}$ compte les façons de placer les $k$ succès parmi les $n$ épreuves.",
+    "example": "Sur 3 épreuves, 2 succès : $\\binom{3}{2} = 3$ places possibles.",
+    "related": [
+      "combinaison"
+    ]
+  }
+}

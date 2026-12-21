@@ -22,7 +22,7 @@ from ..parsing import parse_number
 from ..trace.charts import bars
 from ..trace.figures import cell, table
 from ..trace.model import Step, Trace, math, paragraph, text
-from .decimales import Decimals, grade
+from .decimales import Decimals, grade, round_half_up, to_fraction
 from .descriptive import number, total
 
 # ---------- exact functions of the usual laws ----------
@@ -130,12 +130,12 @@ def moments_of(xs: list[Expr], ps: list[Expr]) -> tuple[Expr, Expr, Expr, Expr]:
     return mean, second, variance, sqrt(variance)
 
 
-def explain_moments(trace: Trace, dec: Decimals, phase: str, xs: list[Expr], ps: list[Expr], p_ids: list[str], *, name: str = "X") -> Moments:
-    """The steps `pb.products`, `pb.expectation`, `pb.second`, `pb.variance`, `pb.std` of a discrete law."""
+def explain_moments(trace: Trace, dec: Decimals, phase: str, xs: list[Expr], ps: list[Expr], p_ids: list[str], *, name: str = "X", parent: Step | None = None) -> Moments:
+    """The steps `pb.products`, `pb.expectation`, `pb.second`, `pb.variance`, `pb.std` of a discrete law (children of `parent` when given)."""
     mean, second, variance, std = moments_of(xs, ps)
     steps: dict[str, Step] = {}
 
-    step = steps["products"] = trace.step("pb.products", phase)
+    step = steps["products"] = trace.step("pb.products", phase, parent)
     step.title = text("pb.step.products")
     step.concept("esperance", "variance-loi")
     step.add(paragraph("pb.products.intro"))
@@ -148,28 +148,28 @@ def explain_moments(trace: Trace, dec: Decimals, phase: str, xs: list[Expr], ps:
         second_terms.append(dec.exact(x**2 * p))
     step.add(table([cell("x_i"), cell(rf"P({name} = x_i)"), cell(rf"x_i P({name} = x_i)"), cell(rf"x_i^2 P({name} = x_i)")], rows))
 
-    step = steps["expectation"] = trace.step("pb.expectation", phase)
+    step = steps["expectation"] = trace.step("pb.expectation", phase, parent)
     step.title = text("pb.step.expectation")
     step.concept("esperance")
     step.add(paragraph("pb.expectation.intro"), math(rf"E({name}) = \sum_i x_i P({name} = x_i)"))
     mean_id = dec.value(step, mean, "mean", rf"E({name}) = {total(first)} {dec.tail(mean, True)}", final=True, concepts=("esperance",))
     step.add(math(rf"E({name}) {dec.shown(trace, mean_id)}", [mean_id]))
 
-    step = steps["second"] = trace.step("pb.second", phase)
+    step = steps["second"] = trace.step("pb.second", phase, parent)
     step.title = text("pb.step.second")
     step.concept("esperance")
     step.add(paragraph("pb.second.intro"), math(rf"E({name}^2) = \sum_i x_i^2 P({name} = x_i)"))
     second_id = dec.value(step, second, "pb_second_moment", rf"E({name}^2) = {total(second_terms)} {dec.tail(second, True)}", final=True, concepts=("esperance",))
     step.add(math(rf"E({name}^2) {dec.shown(trace, second_id)}", [second_id]))
 
-    step = steps["variance"] = trace.step("pb.variance", phase)
+    step = steps["variance"] = trace.step("pb.variance", phase, parent)
     step.title = text("pb.step.variance")
     step.concept("variance-loi", "koenig")
     step.add(paragraph("pb.variance.intro"), math(rf"V({name}) = E({name}^2) - E({name})^2"))
     variance_id = dec.value(step, variance, "variance", rf"V({name}) = {dec.exact(second)} - {number(dec, mean)}^2 {dec.tail(variance, True)}", final=True, concepts=("variance-loi",))
     step.add(math(rf"V({name}) {dec.shown(trace, variance_id)}", [variance_id]))
 
-    step = steps["std"] = trace.step("pb.std", phase)
+    step = steps["std"] = trace.step("pb.std", phase, parent)
     step.title = text("pb.step.std")
     step.concept("ecart-type-loi")
     std_id = dec.value(step, std, "std", rf"\sigma({name}) = \sqrt{{V({name})}} = \sqrt{{{dec.exact(variance)}}} {dec.tail(std, True)}", final=True, concepts=("ecart-type-loi",))
@@ -194,3 +194,31 @@ def check_probability(answer: dict, expected: Expr, *, note: str | None = None, 
         if match:
             out["noteKey"], out["params"] = match, {}
     return out
+
+
+# ---------- the standard normal law, shared by the pages that read Phi ----------
+
+
+def table_z(z: Expr) -> Rational:
+    """`z` read as in the table: rounded to two decimals, half away from zero."""
+    shown = round_half_up(to_fraction(z), 2)
+    return Rational(shown.numerator, shown.denominator)
+
+
+def reduce_value(trace: Trace, dec: Decimals, step: Step, x: Expr, mean: Expr, sigma: Expr, *, source: str = "x", concepts: tuple[str, ...] = ("centrer-reduire",)) -> tuple[str, Expr]:
+    """`z = (x - m) / sigma`, exact, written at two decimals (the table's reading)."""
+    z = (x - mean) / sigma
+    derivation = (rf"z = \frac{{{source} - m}}{{\sigma}} = \frac{{{dec.exact(x)} - {number(dec, mean)}}}{{{dec.exact(sigma)}}} {dec.tail(z, True)}")
+    return dec.value(step, z, "pb_z", derivation, final=True, concepts=concepts), z
+
+
+def phi_value(trace: Trace, dec: Decimals, step: Step, z: Expr, *, concepts: tuple[str, ...] = ("loi-normale-centree-reduite",)) -> tuple[str, Expr]:
+    """`Phi(z)`: exact (`erf`), written at four decimals; for a negative `z` through `1 - Phi(-z)`."""
+    shown = dec.rounded(z, True)[0]
+    if z >= 0:
+        value = normal_cdf(z)
+        return dec.value(step, value, "pb_probability", rf"\Phi({shown}) = P(Z \le {shown}) {dec.tail(value)}", concepts=concepts), value
+    positive_id, _ = phi_value(trace, dec, step, -z, concepts=concepts)
+    value = normal_cdf(z)
+    own = rf"\Phi({shown}) = 1 - \Phi({dec.rounded(-z, True)[0]}) = 1 - {trace.ref(positive_id)} {dec.tail(value)}"
+    return dec.value(step, value, "pb_probability", own, concepts=concepts), value

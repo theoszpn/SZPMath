@@ -1,0 +1,43 @@
+{
+  "title": "Formulaire de dénombrement",
+  "sections": [
+    {
+      "title": "Au programme",
+      "rows": [
+        {
+          "label": "[[Factorielle|factorielle]]",
+          "formula": "n! = n \\times (n-1) \\times \\dots \\times 1 \\qquad 0! = 1"
+        },
+        {
+          "label": "[[Combinaisons|combinaison]]",
+          "formula": "\\binom{n}{k} = \\frac{n!}{k!\\,(n-k)!}"
+        },
+        {
+          "label": "Symétrie",
+          "formula": "\\binom{n}{k} = \\binom{n}{n-k}"
+        },
+        {
+          "label": "Coefficient de la loi binomiale",
+          "formula": "P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}"
+        }
+      ]
+    },
+    {
+      "title": "Hors programme †",
+      "rows": [
+        {
+          "label": "[[Arrangements|arrangement]]",
+          "formula": "A(n,k) = \\frac{n!}{(n-k)!}"
+        },
+        {
+          "label": "Avec répétition, l'ordre compte",
+          "formula": "n^k"
+        },
+        {
+          "label": "Avec répétition, sans ordre",
+          "formula": "\\binom{n+k-1}{k}"
+        }
+      ]
+    }
+  ]
+}

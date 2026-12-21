@@ -7,7 +7,7 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 **Order changed by the author on 2026-12-11:** the year-2 modules come before the rest of year 1, because the class has exams on them. Optimisation first, then Modèles d'apprentissage, then M6 to M10. Token budget is tight: follow the "Sessions and tokens" rules in `CLAUDE.md`.
 
 - **Current milestone:** M8 — Statistique descriptive is **done** (2026-12-16): `tableaux-graphiques`, `tendance-centrale`, `dispersion`, `forme`, `correlation-regression`, the shared data input and the `chart` block. The Analyse module and both year-2 modules are complete too.
-- **Next:** M9 — Probabilités, session A done (shared layer, `variable-discrete`, briefs below); two build sessions follow. `v2.0.0-beta.2` (both year-2 modules) contains neither M6, M7 nor M8.
+- **Next:** M9 — Probabilités, sessions A and B done (shared layer; `variable-discrete`, `denombrement`, `lois-discretes`, `lois-continues`); session C builds `moyenne-echantillon` and `khi2-student-fisher`, then the full M9 run. `v2.0.0-beta.2` (both year-2 modules) contains neither M6, M7 nor M8.
 - **Later, in this order:** M9 and M10 (year 1), M11. Backlog after the exams: restyle `transformations` (dark canvas in both themes, faint original grid under a bright transformed grid, one fixed colour per basis vector shared with the matrix columns, the unit square filled with its area written inside, autoplay when the matrix changes; then dragging the basis vectors; a real 3D engine only if the restyled 3D still disappoints).
 - **Released:** `v2.0.0-beta.2` (pre-release, 2026-12-16, both year-2 modules complete; `beta.1` was 2026-12-12). To release again: bump the version (`npm version <v> --workspaces --include-workspace-root --no-git-tag-version`), write `docs/releases/v<v>.md`, commit, push, then push the tag `v<v>`.
 - **Waiting on the author:** four convention questions of MA were asked on 2026-12-12 and the work went on with the defaults (see the log below, "MA, defaults"). An answer that differs changes `methods/decimales.py` or one page, not the structure.
@@ -27,7 +27,7 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 | M6 Analyse A | done 2026-12-16 | Five pages (one visual, `traceur`, with pan, zoom and readout); full suites and packaged app run |
 | M7 Analyse B | done 2026-12-16 | Five pages; full suites and packaged app run |
 | M8 Statistique descriptive | done | 2026-12-16 |
-| M9 Probabilités | in progress | Session A done 2026-12-21: shared layer, model page `variable-discrete`, briefs for the five others |
+| M9 Probabilités | in progress | Session A done 2026-12-21 (shared layer, `variable-discrete`); session B done 2026-12-22 (`denombrement`, `lois-discretes`, `lois-continues`, `NormalQuantile`, normal helpers); session C: `moyenne-echantillon`, `khi2-student-fisher`, then the full suites |
 | M10 Statistique inférentielle | not started | |
 | M11 Finish | not started | |
 
@@ -77,10 +77,10 @@ Status: `—` not started, `core` solver done, `ui` page done, `done` contract a
 | stat-descriptive | dispersion | built |
 | stat-descriptive | forme | built |
 | stat-descriptive | correlation-regression | built |
-| probabilites | denombrement | — (brief written) |
+| probabilites | denombrement | built (M9 B), focused checks green |
 | probabilites | variable-discrete | built |
-| probabilites | lois-discretes | — (brief written) |
-| probabilites | lois-continues | — (brief written) |
+| probabilites | lois-discretes | built (M9 B), focused checks green |
+| probabilites | lois-continues | built (M9 B), focused checks green |
 | probabilites | khi2-student-fisher | — (brief written) |
 | probabilites | moyenne-echantillon | — (brief written) |
 | stat-inferentielle | estimation | — |
@@ -212,6 +212,15 @@ Order suggested by the test: `regression-logistique`, `qualite-modeles`, `descen
 - **Model page `variable-discrete`** (prefix `vd.`): `solvers/probabilites/variable_discrete.py`, `tests/test_variable_discrete.py` (16 tests), `pages/probabilites/variable-discrete/`, strings `probabilites.variable-discrete.json`, examples, formula sheet, `e2e/tests/web.variable-discrete.spec.ts` (6 tests, both browsers). Input `{data: [[x, p]], event: {op, a, b}}`; one blank probability is deduced; a table that is not a law is a result (rejected conclusion, no moments). Checkpoints: missing probability (when there is one), `E(X)`, `V(X)`, probability of the event.
 - Copy for the other pages: `_parse` (error fields `data.r.c`), the phases, `explain_moments`, `check` with traps, `generate` with three levels, the page's `Segmented` + `NumberField` event input.
 - Probabilities are written at `precision` (4 decimals, `dec.value(... )` without `final`), moments at `rounding` (2, `final=True`); an exact short decimal or fraction is never rounded.
+
+## What M9 session B built (for whoever resumes)
+
+- **`denombrement`** (`dn.`): `solvers/probabilites/denombrement.py`. Input `{task, n, k, repetition, ordered, situation}` (the last three as `"yes"`/`"no"` and a situation id). Combination with the cancellation written (`\cancel`) and the symmetry and binomial link as folded children; arrangements, choices with repetition and the guide carry « Hors programme ». `k > n` is a result with explanation. `n, k ≤ 60`; a count beyond 12 digits is written `m × 10^e` with `≈` (the exact integer stays in the value and in the summary). The generator's level 3 is the guide with a worded situation (`dn.situation.1..8`, two per formula) and a `formula` choice question; `situation` is cleared by the page as soon as a field is edited.
+- **`lois-discretes`** (`ld.`): `solvers/probabilites/lois_discretes.py`. Laws bernoulli, binomiale (`n ≤ 60`), poisson (`λ ≤ 30`), géométrique†; event bounds are integers 0 to 60. `_plan` picks the values to compute: the event, or its complement when shorter (finite support) or when unbounded above (Poisson, géométrique); `_event_value` is the one exact value, used by `solve` and `check`. A folded `ld.check` child under the variance step re-computes E and V from the full table (`explain_moments`, binomial/Bernoulli with `n ≤ 15`). Generator: worded situations (`ld.situation.1..8`) and a `model` choice question (the geometric law is not generated).
+- **`lois-continues`** (`lc.`): `solvers/probabilites/lois_continues.py`. `Problem` holds the law and the exact `cdf`/`probability`/`quantile`. Uniform and exponential: density, `F` by its integral, the event by `F(b) − F(a)`. Normal: `σ` from the variance (step `lc.sigma`), `lc.reduce` (z exact, written at 2 decimals), `lc.phi`, `lc.event` with the table reading as a remark when it differs at 4 decimals, the 68-95-99,7 remark when the interval is `m ± kσ`. Inverse reading (`P(X ≤ x) = p` or `≥`) for the three laws. Density plot with the shaded region in `event` and `quantile` steps. `P(X = c) = 0` is explained; `<`/`>` are read as `≤`/`≥`. Practice accepts the table reading (note `lc.check.table`).
+- **Shared layer touched, minimally:** `methods/quantiles.NormalQuantile` (new; inverted with mpmath `erfinv`, not by bisection, same results and simpler); `methods/probabilites`: `table_z`, `reduce_value` (z = (x − m)/σ), `phi_value` (Φ with the symmetry for a negative z) for `moyenne-echantillon` to reuse, and `explain_moments(..., parent=…)` (so its steps can be folded children); shared strings `role.pb_z`, `role.pb_quantile`.
+- Checks run: the three core test files (48 tests), `variable-discrete` and `test_trace_checks` again, ruff, typecheck, lints (tokens, i18n, concepts), unit tests, build, and the three e2e specs on both browsers (32 tests; two test expectations were wrong on the first run and fixed, then green). One screenshot (light) of `lois-continues`, the shaded density, looked at; no dark screenshots; no full suites; packaged app not rebuilt.
+- Traps for session C: the lint of concepts refuses `step.concept(f"…")`: use a dict of literal ids; the practice stepper shows one question at a time, so a spec must answer the first one (`event`, `sigma`, `value`), not `mean`; a tex/plain parameter inside `$…$` in a template is refused (write the sentence with the parameter outside the dollars); `lint-i18n` refuses text in `.tsx` (placeholders too: use locale keys); a glossary link cannot contain a formula.
 
 ## M9 briefs for the five remaining pages
 

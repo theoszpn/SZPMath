@@ -1,0 +1,62 @@
+[
+  {
+    "id": "comite",
+    "name": "Un comité",
+    "input": {
+      "task": "combinaisons",
+      "n": "8",
+      "k": "3",
+      "repetition": "no",
+      "ordered": "yes",
+      "situation": ""
+    }
+  },
+  {
+    "id": "rangement",
+    "name": "Ranger des livres",
+    "input": {
+      "task": "factorielle",
+      "n": "6",
+      "k": "",
+      "repetition": "no",
+      "ordered": "yes",
+      "situation": ""
+    }
+  },
+  {
+    "id": "symetrie",
+    "name": "Une symétrie à exploiter",
+    "input": {
+      "task": "combinaisons",
+      "n": "12",
+      "k": "10",
+      "repetition": "no",
+      "ordered": "yes",
+      "situation": ""
+    }
+  },
+  {
+    "id": "podium",
+    "name": "Un podium",
+    "input": {
+      "task": "guide",
+      "n": "9",
+      "k": "3",
+      "repetition": "no",
+      "ordered": "yes",
+      "situation": "1"
+    }
+  },
+  {
+    "id": "trop",
+    "name": "Trop d'objets à choisir",
+    "input": {
+      "task": "combinaisons",
+      "n": "4",
+      "k": "6",
+      "repetition": "no",
+      "ordered": "yes",
+      "situation": ""
+    }
+  }
+]

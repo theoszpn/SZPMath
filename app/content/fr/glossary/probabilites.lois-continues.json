@@ -1,0 +1,87 @@
+{
+  "densite": {
+    "term": "Densité",
+    "module": "probabilites",
+    "short": "Une fonction positive dont l'aire sous la courbe, entre a et b, est la probabilité de l'intervalle.",
+    "detail": "$P(a \\le X \\le b) = \\int_a^b f(t)\\,dt$ et l'aire totale vaut 1. La probabilité d'une valeur isolée est nulle.",
+    "example": "La densité d'une loi uniforme sur $[0\\,;\\,4]$ vaut $\\frac{1}{4}$ sur cet intervalle.",
+    "related": [
+      "fonction-de-repartition"
+    ]
+  },
+  "fonction-de-repartition": {
+    "term": "Fonction de répartition",
+    "module": "probabilites",
+    "short": "La fonction F(x) = P(X ≤ x).",
+    "detail": "C'est l'intégrale de la densité jusqu'à $x$ ; elle croît de 0 à 1. On a $P(a < X \\le b) = F(b) - F(a)$.",
+    "example": "Pour la loi exponentielle de taux $\\lambda$ : $F(x) = 1 - e^{-\\lambda x}$ si $x \\ge 0$.",
+    "related": [
+      "densite",
+      "quantile-loi"
+    ]
+  },
+  "loi-uniforme": {
+    "term": "Loi uniforme",
+    "module": "probabilites",
+    "short": "La loi d'une variable qui prend ses valeurs dans [a ; b] avec la même chance partout.",
+    "detail": "Densité $\\frac{1}{b-a}$ sur $[a\\,;\\,b]$, $E(X) = \\frac{a+b}{2}$, $V(X) = \\frac{(b-a)^2}{12}$.",
+    "example": "Un temps d'attente uniforme sur $[0\\,;\\,10]$ minutes.",
+    "related": [
+      "densite"
+    ]
+  },
+  "loi-exponentielle": {
+    "term": "Loi exponentielle",
+    "module": "probabilites",
+    "short": "La loi d'une durée d'attente ou de vie, de taux λ.",
+    "detail": "Densité $\\lambda e^{-\\lambda x}$ pour $x \\ge 0$, $E(X) = \\frac{1}{\\lambda}$, $V(X) = \\frac{1}{\\lambda^2}$. Elle est sans mémoire.",
+    "example": "Durée de vie d'une ampoule de moyenne 500 heures : $\\lambda = \\frac{1}{500}$.",
+    "related": [
+      "densite",
+      "fonction-de-repartition"
+    ]
+  },
+  "loi-normale": {
+    "term": "Loi normale",
+    "module": "probabilites",
+    "short": "La loi en cloche de moyenne m et de variance σ².",
+    "detail": "On note $\\mathcal{N}(m\\,;\\,\\sigma^2)$ ; le second paramètre est la variance. Environ 68 %, 95 % et 99,7 % des valeurs sont à moins de $\\sigma$, $2\\sigma$, $3\\sigma$ de $m$.",
+    "example": "$\\mathcal{N}(175\\,;\\,225)$ a pour écart-type 15.",
+    "related": [
+      "loi-normale-centree-reduite",
+      "centrer-reduire"
+    ]
+  },
+  "loi-normale-centree-reduite": {
+    "term": "Loi normale centrée réduite",
+    "module": "probabilites",
+    "short": "La loi normale de moyenne 0 et de variance 1, notée N(0 ; 1).",
+    "detail": "Sa fonction de répartition est $\\Phi$, avec $\\Phi(-z) = 1 - \\Phi(z)$. Si $X \\sim \\mathcal{N}(m\\,;\\,\\sigma^2)$, alors $Z = \\frac{X - m}{\\sigma}$ suit cette loi.",
+    "example": "$\\Phi(0) = 0,5$ et $\\Phi(1,96) \\approx 0,975$.",
+    "related": [
+      "loi-normale",
+      "centrer-reduire"
+    ]
+  },
+  "centrer-reduire": {
+    "term": "Centrer et réduire",
+    "module": "probabilites",
+    "short": "Transformer X en Z = (X − m) / σ pour se ramener à la loi normale centrée réduite.",
+    "detail": "On retranche la moyenne (centrer) puis on divise par l'écart-type (réduire). Le résultat se lit avec $\\Phi$.",
+    "example": "$X \\sim \\mathcal{N}(100\\,;\\,25)$ et $x = 110$ : $z = \\frac{110 - 100}{5} = 2$.",
+    "related": [
+      "loi-normale-centree-reduite"
+    ]
+  },
+  "quantile-loi": {
+    "term": "Quantile",
+    "module": "probabilites",
+    "short": "La valeur x telle que P(X ≤ x) vaut une probabilité donnée.",
+    "detail": "C'est la lecture inverse de la fonction de répartition. Pour la loi normale centrée réduite, on cherche $z$ tel que $\\Phi(z) = p$ ; si $p < 0,5$, $z$ est négatif.",
+    "example": "$\\Phi(z) = 0,975$ donne $z \\approx 1,96$.",
+    "related": [
+      "fonction-de-repartition",
+      "loi-normale-centree-reduite"
+    ]
+  }
+}

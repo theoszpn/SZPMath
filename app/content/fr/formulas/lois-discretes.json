@@ -1,0 +1,43 @@
+{
+  "title": "Formulaire des lois discrètes",
+  "sections": [
+    {
+      "title": "Lois du cours",
+      "rows": [
+        {
+          "label": "[[Bernoulli|loi-bernoulli]]",
+          "formula": "P(X = 1) = p \\qquad E(X) = p \\qquad V(X) = p(1-p)"
+        },
+        {
+          "label": "[[Binomiale|loi-binomiale]]",
+          "formula": "P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}"
+        },
+        {
+          "label": "Binomiale, moments",
+          "formula": "E(X) = np \\qquad V(X) = np(1-p)"
+        },
+        {
+          "label": "[[Poisson|loi-poisson]]",
+          "formula": "P(X = k) = e^{-\\lambda} \\frac{\\lambda^k}{k!}"
+        },
+        {
+          "label": "Poisson, moments",
+          "formula": "E(X) = V(X) = \\lambda"
+        },
+        {
+          "label": "Événement contraire",
+          "formula": "P(X \\ge k) = 1 - P(X \\le k - 1)"
+        }
+      ]
+    },
+    {
+      "title": "Hors programme †",
+      "rows": [
+        {
+          "label": "[[Géométrique|loi-geometrique]]",
+          "formula": "P(X = k) = (1-p)^{k-1} p \\qquad E(X) = \\frac{1}{p} \\qquad V(X) = \\frac{1-p}{p^2}"
+        }
+      ]
+    }
+  ]
+}

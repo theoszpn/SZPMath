@@ -1,0 +1,102 @@
+[
+  {
+    "id": "normale",
+    "name": "Une taille",
+    "input": {
+      "law": "normale",
+      "a": "",
+      "b": "",
+      "lam": "",
+      "m": "175",
+      "var": "225",
+      "mode": "event",
+      "p": "",
+      "event": {
+        "op": "between",
+        "a": "160",
+        "b": "190"
+      },
+      "situation": ""
+    }
+  },
+  {
+    "id": "normale-le",
+    "name": "Un score en dessous de la moyenne",
+    "input": {
+      "law": "normale",
+      "a": "",
+      "b": "",
+      "lam": "",
+      "m": "60",
+      "var": "64",
+      "mode": "event",
+      "p": "",
+      "event": {
+        "op": "le",
+        "a": "52",
+        "b": ""
+      },
+      "situation": ""
+    }
+  },
+  {
+    "id": "inverse",
+    "name": "Un seuil à 90 %",
+    "input": {
+      "law": "normale",
+      "a": "",
+      "b": "",
+      "lam": "",
+      "m": "100",
+      "var": "100",
+      "mode": "inverse",
+      "p": "0,9",
+      "event": {
+        "op": "le",
+        "a": "",
+        "b": ""
+      },
+      "situation": ""
+    }
+  },
+  {
+    "id": "exponentielle",
+    "name": "Une durée de vie",
+    "input": {
+      "law": "exponentielle",
+      "a": "",
+      "b": "",
+      "lam": "1/4",
+      "m": "",
+      "var": "",
+      "mode": "event",
+      "p": "",
+      "event": {
+        "op": "ge",
+        "a": "6",
+        "b": ""
+      },
+      "situation": ""
+    }
+  },
+  {
+    "id": "uniforme",
+    "name": "Un temps d'attente",
+    "input": {
+      "law": "uniforme",
+      "a": "0",
+      "b": "12",
+      "lam": "",
+      "m": "",
+      "var": "",
+      "mode": "event",
+      "p": "",
+      "event": {
+        "op": "between",
+        "a": "3",
+        "b": "8"
+      },
+      "situation": ""
+    }
+  }
+]

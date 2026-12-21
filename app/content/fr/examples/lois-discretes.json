@@ -1,0 +1,66 @@
+[
+  {
+    "id": "binomiale",
+    "name": "Des flèches dans la cible",
+    "input": {
+      "law": "binomiale",
+      "n": "8",
+      "p": "0,3",
+      "lam": "",
+      "event": {
+        "op": "ge",
+        "a": "3",
+        "b": ""
+      },
+      "situation": ""
+    }
+  },
+  {
+    "id": "poisson",
+    "name": "Des appels par minute",
+    "input": {
+      "law": "poisson",
+      "n": "",
+      "p": "",
+      "lam": "2,5",
+      "event": {
+        "op": "le",
+        "a": "2",
+        "b": ""
+      },
+      "situation": ""
+    }
+  },
+  {
+    "id": "bernoulli",
+    "name": "Un seul tir",
+    "input": {
+      "law": "bernoulli",
+      "n": "",
+      "p": "0,4",
+      "lam": "",
+      "event": {
+        "op": "eq",
+        "a": "1",
+        "b": ""
+      },
+      "situation": ""
+    }
+  },
+  {
+    "id": "geometrique",
+    "name": "Attendre un premier succès",
+    "input": {
+      "law": "geometrique",
+      "n": "",
+      "p": "1/4",
+      "lam": "",
+      "event": {
+        "op": "between",
+        "a": "2",
+        "b": "3"
+      },
+      "situation": ""
+    }
+  }
+]

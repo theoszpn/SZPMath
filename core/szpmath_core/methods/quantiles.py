@@ -64,3 +64,21 @@ class FisherQuantile(Function):
 
     def _eval_is_extended_real(self) -> bool:
         return True
+
+
+class NormalQuantile(Function):
+    """`z` such that `P(Z <= z) = probability` for the standard normal law `Z` (probability in the open interval from 0 to 1).
+
+    Evaluated by inverting the distribution function `(1 + erf(z / sqrt 2)) / 2` with mpmath's `erfinv`.
+    """
+
+    nargs = 1
+
+    def _eval_evalf(self, prec: int):
+        digits = prec_to_dps(prec) + 5
+        with mpmath.workdps(digits):
+            z = mpmath.sqrt(2) * mpmath.erfinv(2 * mpmath.mpf(_written(self.args[0])) - 1)
+            return Float(mpmath.nstr(z, digits), digits)
+
+    def _eval_is_extended_real(self) -> bool:
+        return True

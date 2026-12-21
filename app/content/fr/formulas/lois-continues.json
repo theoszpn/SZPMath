@@ -1,0 +1,56 @@
+{
+  "title": "Formulaire des lois continues",
+  "sections": [
+    {
+      "title": "Densité et répartition",
+      "rows": [
+        {
+          "label": "[[Densité|densite]]",
+          "formula": "P(a \\le X \\le b) = \\int_a^b f(t)\\,dt"
+        },
+        {
+          "label": "[[Fonction de répartition|fonction-de-repartition]]",
+          "formula": "F(x) = P(X \\le x) \\qquad P(a \\le X \\le b) = F(b) - F(a)"
+        }
+      ]
+    },
+    {
+      "title": "Loi uniforme et loi exponentielle",
+      "rows": [
+        {
+          "label": "[[Uniforme|loi-uniforme]]",
+          "formula": "f(x) = \\frac{1}{b-a} \\qquad E(X) = \\frac{a+b}{2} \\qquad V(X) = \\frac{(b-a)^2}{12}"
+        },
+        {
+          "label": "[[Exponentielle|loi-exponentielle]]",
+          "formula": "f(x) = \\lambda e^{-\\lambda x} \\qquad F(x) = 1 - e^{-\\lambda x}"
+        },
+        {
+          "label": "Exponentielle, moments",
+          "formula": "E(X) = \\frac{1}{\\lambda} \\qquad V(X) = \\frac{1}{\\lambda^2}"
+        }
+      ]
+    },
+    {
+      "title": "Loi normale",
+      "rows": [
+        {
+          "label": "[[Loi normale|loi-normale]]",
+          "formula": "X \\sim \\mathcal{N}(m\\,;\\,\\sigma^2) \\qquad E(X) = m \\qquad V(X) = \\sigma^2"
+        },
+        {
+          "label": "[[Centrer et réduire|centrer-reduire]]",
+          "formula": "Z = \\frac{X - m}{\\sigma} \\sim \\mathcal{N}(0\\,;\\,1)"
+        },
+        {
+          "label": "Symétrie",
+          "formula": "\\Phi(-z) = 1 - \\Phi(z)"
+        },
+        {
+          "label": "Règle 68 – 95 – 99,7",
+          "formula": "P(|X - m| \\le \\sigma) \\approx 0{,}68 \\quad P(|X - m| \\le 2\\sigma) \\approx 0{,}95"
+        }
+      ]
+    }
+  ]
+}

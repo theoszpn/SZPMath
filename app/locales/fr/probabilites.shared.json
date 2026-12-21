@@ -21,5 +21,7 @@
   "role.pb_probability": "Probabilité",
   "role.pb_event": "Probabilité d'un événement",
   "role.pb_product": "Produit valeur × probabilité",
-  "role.pb_second_moment": "Espérance du carré"
+  "role.pb_second_moment": "Espérance du carré",
+  "role.pb_z": "Valeur centrée réduite z",
+  "role.pb_quantile": "Quantile"
 }
