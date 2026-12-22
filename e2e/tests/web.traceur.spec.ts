@@ -70,3 +70,19 @@ test("a trackpad swipe zooms gently, a sideways one moves, and the drawing stays
   await page.getByTestId("explanation").locator("[data-step]").last().scrollIntoViewIfNeeded();
   await expect(plane(page)).toBeInViewport();
 });
+
+test("the four bounds of the window are labelled on screen", async ({ page }) => {
+  for (const label of ["x minimum", "x maximum", "y minimum", "y maximum"]) await expect(page.getByText(label, { exact: true })).toBeVisible();
+});
+
+test("punctuation after a key word never wraps alone", async ({ page }) => {
+  const lonely = await page.getByTestId("explanation").locator("p").evaluateAll((paragraphs) =>
+    paragraphs.filter((p) => [...p.querySelectorAll("[data-concept]")].some((c) => c.nextSibling?.textContent?.match(/^[.,;:]/) && c.getBoundingClientRect().right - p.getBoundingClientRect().left > 0 && c.nextSibling.nodeType === 3 && (() => {
+      const range = document.createRange();
+      range.setStart(c.nextSibling!, 0);
+      range.setEnd(c.nextSibling!, 1);
+      return range.getBoundingClientRect().top > c.getBoundingClientRect().bottom - 2;
+    })())).length,
+  );
+  expect(lonely).toBe(0);
+});

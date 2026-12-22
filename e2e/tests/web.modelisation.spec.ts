@@ -120,3 +120,14 @@ test("a new exercise comes with its statement, and the formula sheet", async ({ 
   await page.getByRole("button", { name: "Formulaire" }).click();
   await expect(page.getByTestId("formula-sheet")).toContainText("Les trois temps");
 });
+
+test("at a small window the data table stays inside the input column", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 680 });
+  await example(page, "Atelier de poterie : gain maximal");
+  const widths = await page.evaluate(() => {
+    const table = document.querySelector("table")!.closest("div")!;
+    const column = table.parentElement!;
+    return { table: table.getBoundingClientRect().right, column: column.getBoundingClientRect().right };
+  });
+  expect(widths.table).toBeLessThanOrEqual(widths.column + 1);
+});

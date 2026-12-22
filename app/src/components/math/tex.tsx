@@ -99,13 +99,23 @@ export function ValueChip(props: { latex: string; valueId: string; onClick?: Val
 
 /** A clickable key word: opens its glossary entry. */
 export function ConceptLink(props: { conceptId: string; children: React.ReactNode; onClick?: (conceptId: string, element: HTMLElement) => void }) {
-  // The button is an atomic inline: the word joiner keeps the punctuation that follows on its line.
+  // A real inline element (not a <button>, which is an atomic inline box): the punctuation after it cannot wrap alone.
+  const open = (element: HTMLElement) => props.onClick?.(props.conceptId, element);
   return (
-    <>
-      <button type="button" className={styles.concept} data-concept={props.conceptId} onClick={(event) => props.onClick?.(props.conceptId, event.currentTarget)}>
-        {props.children}
-      </button>
-      {"\u2060"}
-    </>
+    <span
+      role="button"
+      tabIndex={0}
+      className={styles.concept}
+      data-concept={props.conceptId}
+      onClick={(event) => open(event.currentTarget)}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          open(event.currentTarget);
+        }
+      }}
+    >
+      {props.children}
+    </span>
   );
 }

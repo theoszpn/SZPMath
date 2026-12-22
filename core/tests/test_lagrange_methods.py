@@ -237,3 +237,13 @@ def test_generated_exercises_of_every_method_are_solvable(level):
 def test_the_engine_protocol_reaches_the_methods():
     assert api.solve("lagrange", kkt("x*y", "x + y <= 4"), OPTIONS)["summary"]["method"] == "kkt"
     assert api.check("lagrange", "lag.kkt_value", {"value": "2"}, TWO)["verdict"] == "correct"
+
+
+def test_kkt_every_negative_multiplier_is_flagged_not_only_the_first():
+    # With both constraints active the point has mu1 = -2 and mu2 = -8: both must be reported as forbidden.
+    trace = run(TWO)
+    flat = [b for step in trace["steps"] if step["kind"] == "lag.kkt_case" for child in [step] for b in child["blocks"]]
+    bad = [b for b in flat if b.get("type") == "paragraph" and b["text"]["key"] == "lag.kkt.check.multiplier_bad"]
+    ok = [b for b in flat if b.get("type") == "paragraph" and b["text"]["key"] == "lag.kkt.check.multiplier"]
+    assert len(bad) == 3  # mu2 = -6 in one case, mu1 and mu2 in the case with both active
+    assert len(ok) == 1  # mu1 = 2 in the accepted case

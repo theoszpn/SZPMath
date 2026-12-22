@@ -160,7 +160,7 @@ test("the KKT conditions are outside the course: one active and one inactive con
   await expect(explanation(page)).toContainText("ne figurent pas dans le cours");
   await expect(explanation(page).locator('[data-kind="lag.kkt_case"]')).toHaveCount(4);
   await expect(explanation(page)).toContainText("la contrainte est respectée");
-  await expect(explanation(page)).toContainText("il n'est pas négatif");
+  await expect(explanation(page)).toContainText("il est positif ou nul, comme il le faut");
   await expect(explanation(page).getByTestId("plane").locator("[data-point]")).toHaveCount(1);
   await expect(conclusion(page)).toContainText("Le minimum");
   await expect(conclusion(page)).toContainText("Contraintes actives");

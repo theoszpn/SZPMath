@@ -120,3 +120,8 @@ test("a new exercise and the formula sheet", async ({ page }) => {
   await page.getByRole("button", { name: "Formulaire" }).click();
   await expect(page.getByTestId("formula-sheet")).toContainText("La règle");
 });
+
+test("the two coordinates of the starting point are labelled on screen", async ({ page }) => {
+  await expect(page.getByText("Première coordonnée du départ", { exact: true })).toBeVisible();
+  await expect(page.getByText("Seconde coordonnée du départ", { exact: true })).toBeVisible();
+});

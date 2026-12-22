@@ -312,7 +312,11 @@ def solve(input: dict, options: dict) -> dict:
         if not case.active:
             step.add(paragraph("lag.kkt.case.assume.none"))
         else:
-            step.add(paragraph("lag.kkt.case.assume", active=tex(_names(case.active, count)), zero=tex(", ".join(f"{MU}_{i + 1} = 0" for i in inactive)) if inactive else tex(r"\varnothing")))
+            step.add(
+                paragraph("lag.kkt.case.assume", active=tex(_names(case.active, count)), zero=tex(", ".join(f"{MU}_{i + 1} = 0" for i in inactive)))
+                if inactive
+                else paragraph("lag.kkt.case.assume.all", active=tex(_names(case.active, count)))
+            )
         lagrangian = _lagrangian(problem, case.active, mus)
         rows = [f"{to_latex(diff(lagrangian, v))} = 0" for v in variables] + [f"{to_latex(problem.constraints[i].g)} = {to_latex(problem.constraints[i].c)}" for i in case.active]
         step.add(math(base._cases(rows)))
@@ -328,7 +332,7 @@ def solve(input: dict, options: dict) -> dict:
             line = rf"{point_latex([trace.ref(i) for i in ids])}" + "".join(rf", \quad {MU}_{i + 1} = {trace.ref(v)}" for i, v in mu_ids.items())
             step.add(paragraph("lag.kkt.case.solution"), math(line, [*ids, *mu_ids.values()]))
             for i, mu_id in mu_ids.items():
-                bad = verdict == "multiplier" and index == i
+                bad = multipliers[i] < 0
                 step.add(paragraph("lag.kkt.check.multiplier_bad" if bad else "lag.kkt.check.multiplier", name=tex(f"{MU}_{i + 1}"), value=val(mu_id)))
             for i in inactive:
                 shown = base._tidy(problem.constraints[i].g.subs(at))
