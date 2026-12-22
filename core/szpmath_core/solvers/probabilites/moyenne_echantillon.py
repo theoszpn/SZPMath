@@ -240,11 +240,19 @@ def _lgn_step(trace: Trace, problem: Problem, dec: Decimals) -> None:
     step.add(paragraph("me.lgn.reading"), _drawing(problem, None, wide=True), callout("remark", "me.lgn.tlc"))
 
 
+def _statement(problem: Problem, dec: Decimals) -> str:
+    """What is given and what is asked, as one line (the statement of a practice exercise)."""
+    spread = r"\sigma" if problem.kind == "sigma" else r"\sigma^2"
+    given = rf"m = {dec.exact(problem.m)} \quad {spread} = {dec.exact(problem.spread)} \quad n = {problem.n}"
+    return rf"{given} \qquad {_event_name(problem.event, dec)}" if problem.event is not None else given
+
+
 @register(PAGE)
 def solve(input: dict, options: dict) -> dict:
     problem = Problem(input)
     dec = Decimals(options)
     trace = Trace(PAGE, _echo(input), options.get("locale", "fr"))
+    trace.intro = [math(_statement(problem, dec))]
     trace.phase("model", "me.phase.model")
     if problem.kind == "var":
         _sigma_step(trace, problem, dec)

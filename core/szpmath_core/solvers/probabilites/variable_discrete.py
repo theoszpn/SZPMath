@@ -78,6 +78,8 @@ def solve(input: dict, options: dict) -> dict:
     event = pb.parse_event(input.get("event"))
     dec = Decimals(options)
     trace = Trace(PAGE, _echo(input), options.get("locale", "fr"))
+    if event is not None:
+        trace.intro = [math(event.probability_latex(dec))]
     trace.phase("law", "vd.phase.law")
 
     ps, missing = _completed(xs, given)
@@ -108,7 +110,7 @@ def solve(input: dict, options: dict) -> dict:
         known = [dec.exact(p) for i, p in enumerate(ps) if i != missing]
         derivation = rf"p = 1 - \left({total(known)}\right) = {dec.exact(ps[missing])}"
         all_ids[missing] = dec.value(step, ps[missing], "pb_probability", derivation, style="exact", concepts=("loi-de-probabilite",))
-        step.add(paragraph("vd.law.missing", x=tex(dec.exact(xs[missing]))))
+        step.add(paragraph("vd.law.missing", x=tex(dec.exact(xs[missing]))), math(derivation))
     step.add(pb.law_table(trace, dec, xs, all_ids))
 
     # ----- is it a law? -----
@@ -161,7 +163,8 @@ def solve(input: dict, options: dict) -> dict:
             event_step.add(callout("tip", "vd.event.complement", contrary=tex(r"P(\bar A) = 1 - P(A)")))
         probability = (pid, value)
 
-    trace.conclusion = [result("vd.conclusion", mean=val(mean_id), variance=val(var_id), std=val(std_id))]
+    headline = [result("vd.conclusion.event", event=tex(event.probability_latex(dec)), p=val(probability[0]))] if event is not None and probability is not None else []
+    trace.conclusion = [*headline, result("vd.conclusion", mean=val(mean_id), variance=val(var_id), std=val(std_id))]
     trace.summary = {"isLaw": True, "mean": _plain(mean), "second": _plain(moments.second[1]), "variance": _plain(variance), "std": _plain(std),
                      "event": None if probability is None else _plain(probability[1])}
     questions = [

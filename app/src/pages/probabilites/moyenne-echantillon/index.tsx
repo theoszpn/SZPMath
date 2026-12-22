@@ -2,6 +2,7 @@
 import examples from "../../../../content/fr/examples/moyenne-echantillon.json";
 import { Segmented } from "../../../components/Choice";
 import { NumberField } from "../../../components/Field";
+import { InlineMath } from "../../../components/math/tex";
 import type { PageEntry } from "../../../curriculum/registry";
 import { t } from "../../../i18n";
 import styles from "../../../trace/Trace.module.css";
@@ -36,23 +37,23 @@ export default function MoyenneEchantillonPage({ page }: { page: PageEntry }) {
       form={({ input, set, invalidField }) => (
         <>
           <div className={styles.inputRow}>
-            <NumberField mono value={input.m} invalid={invalidField === "m"} aria-label={t("me.input.m")} placeholder={t("me.placeholder.m")} onChange={(m) => set({ m })} />
-            <NumberField mono value={input.n} invalid={invalidField === "n"} aria-label={t("me.input.n")} placeholder={t("me.placeholder.n")} onChange={(n) => set({ n })} />
+            <NumberField mono prefix={<InlineMath latex="m =" />} value={input.m} invalid={invalidField === "m"} aria-label={t("me.input.m")} placeholder={t("me.placeholder.m")} onChange={(m) => set({ m })} />
+            <NumberField mono prefix={<InlineMath latex="n =" />} value={input.n} invalid={invalidField === "n"} aria-label={t("me.input.n")} placeholder={t("me.placeholder.n")} onChange={(n) => set({ n })} />
           </div>
           <div className={styles.inputGroup}>
             <span className={styles.inputLabel}>{t("me.input.kind")}</span>
             <div className={styles.inputRow}>
               <Segmented<Kind> label={t("me.input.kind")} value={input.kind} onChange={(kind) => set({ kind })} options={KINDS.map((kind) => ({ value: kind, label: t(`me.kind.${kind}`) }))} />
-              <NumberField mono value={input.s} invalid={invalidField === "s"} aria-label={t(`me.input.s.${input.kind}`)} placeholder={t("me.placeholder.s")} onChange={(s) => set({ s })} />
+              <NumberField mono prefix={<InlineMath latex={input.kind === "sigma" ? "\\sigma =" : "\\sigma^2 ="} />} value={input.s} invalid={invalidField === "s"} aria-label={t(`me.input.s.${input.kind}`)} placeholder={t("me.placeholder.s")} onChange={(s) => set({ s })} />
             </div>
           </div>
           <div className={styles.inputGroup}>
             <span className={styles.inputLabel}>{t("me.input.event")}</span>
             <div className={styles.inputRow}>
               <Segmented<Op> label={t("me.input.event.op")} value={input.event.op} onChange={(op) => set({ event: { ...input.event, op } })} options={OPS.map((op) => ({ value: op, label: t(`me.op.${op}`) }))} />
-              <NumberField mono value={input.event.a} invalid={invalidField === "event.a"} aria-label={t("me.input.event.a")} onChange={(a) => set({ event: { ...input.event, a } })} />
+              <NumberField mono prefix={<InlineMath latex={input.event.op === "between" ? "\\bar{x}_1 =" : "\\bar{x} ="} />} value={input.event.a} invalid={invalidField === "event.a"} aria-label={t("me.input.event.a")} onChange={(a) => set({ event: { ...input.event, a } })} />
               {input.event.op === "between" && (
-                <NumberField mono value={input.event.b} invalid={invalidField === "event.b"} aria-label={t("me.input.event.b")} onChange={(b) => set({ event: { ...input.event, b } })} />
+                <NumberField mono prefix={<InlineMath latex="\bar{x}_2 =" />} value={input.event.b} invalid={invalidField === "event.b"} aria-label={t("me.input.event.b")} onChange={(b) => set({ event: { ...input.event, b } })} />
               )}
             </div>
           </div>

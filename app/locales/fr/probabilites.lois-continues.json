@@ -94,10 +94,6 @@
   "lc.lawtext.uniforme": "Une loi [[uniforme|loi-uniforme]] sur un intervalle donne la même chance à tous les sous-intervalles de même longueur : sa [[densité|densite]] est constante sur l'intervalle. Ici : {{law}}.",
   "lc.lawtext.exponentielle": "La loi [[exponentielle|loi-exponentielle]] modélise une durée d'attente ou de vie, de densité décroissante. Ici : {{law}}.",
   "lc.lawtext.normale": "La [[loi normale|loi-normale]] est la loi en cloche, de [[densité|densite]] symétrique autour de sa moyenne. Ici : {{law}}.",
-  "lc.placeholder.a": "a",
-  "lc.placeholder.b": "b",
-  "lc.placeholder.m": "m",
-  "lc.placeholder.var": "σ²",
-  "lc.placeholder.p": "p",
-  "lc.placeholder.lam": "λ"
+  "lc.conclusion.event": "Pour cette loi, {{event}} vaut environ {{p}}.",
+  "lc.conclusion.quantile": "La valeur cherchée, telle que {{question}}, est {{x}}."
 }

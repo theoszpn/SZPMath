@@ -1,6 +1,7 @@
 // The Lois continues page: densities, the normal law centred and reduced, the inverse reading, practice.
 import { expect, test, type Page } from "@playwright/test";
 import { engineReady } from "./flow";
+import { expectNamed, expectNoSpill, expectStatement } from "./probabilites";
 
 const ORIGIN = process.env.SZP_ORIGIN ?? "http://localhost:4173";
 const explanation = (page: Page) => page.getByTestId("explanation");
@@ -64,4 +65,30 @@ test("a new exercise and the formula sheet", async ({ page }) => {
   await expect(page.getByTestId("practice").locator("[data-question]").first()).toBeVisible();
   await page.getByRole("button", { name: "Formulaire" }).click();
   await expect(page.getByTestId("formula-sheet")).toContainText("Centrer et réduire");
+});
+
+test("the fields are named on screen, the choices fit, and the conclusion answers the question", async ({ page }) => {
+  await example(page, "Une taille");
+  await expectNoSpill(page);
+  await expectNamed(page, "σ² (variance)");
+  await expect(page.getByTestId("explanation").getByText("Pour cette loi,")).toContainText("0,68");
+  await example(page, "Un seuil à 90 %");
+  await expectNoSpill(page);
+  await expect(page.getByTestId("explanation").getByText("La valeur cherchée")).toBeVisible();
+});
+
+test("the statement of a practice exercise gives the law and what is asked", async ({ page }) => {
+  await example(page, "Une taille");
+  await page.getByRole("radiogroup", { name: "Mode" }).getByText("Entraînement").click();
+  await expectStatement(page);
+});
+
+test("the pinned drawing writes its numbers inside the window and large enough to be read", async ({ page }) => {
+  await example(page, "Une taille");
+  const tick = page.getByTestId("plane").locator("text").filter({ hasText: /^0,0\d+$/ }).first();
+  await expect(tick).toBeVisible();
+  const [figure, label] = await Promise.all([page.getByTestId("plane").boundingBox(), tick.boundingBox()]);
+  expect(label!.x).toBeGreaterThanOrEqual(figure!.x);
+  const size = await tick.evaluate((node) => (node.getBoundingClientRect().height));
+  expect(size).toBeGreaterThan(8);
 });

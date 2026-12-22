@@ -34,7 +34,7 @@
   "ld.model.replacement": "Attention : un tirage sans remise dans une petite population n'est pas une loi binomiale, car les épreuves ne sont plus indépendantes et la probabilité de succès change.",
   "ld.model.poisson.note": "Contrairement à la loi binomiale, le nombre de valeurs possibles n'est pas limité : on peut compter 0, 1, 2, 3… événements, avec des probabilités de plus en plus petites.",
   "ld.model.parameters": "Ici : {{law}}.",
-  "ld.model.bernoulli.binomial": "Une loi de Bernoulli est une loi binomiale à une seule épreuve : $\\mathcal{B}(p) = \\mathcal{B}(1, p)$.",
+  "ld.model.bernoulli.binomial": "Une loi de Bernoulli est une loi binomiale à une seule épreuve : $\\mathcal{B}(p) = \\mathcal{B}(1\\,;\\,p)$.",
   "ld.hp.geometrique": "La loi géométrique ne figure pas au programme du cours ; elle est ajoutée ici pour compléter.",
   "ld.step.pmf": "La probabilité d'une valeur",
   "ld.pmf.bernoulli": "Pour une loi de Bernoulli, $P(X = 1) = p$ et $P(X = 0) = 1 - p$.",
@@ -93,7 +93,5 @@
   "ld.situation.6": "Un standard téléphonique reçoit en moyenne {{lam}} appels par minute, au hasard. On compte les appels reçus en une minute.",
   "ld.situation.7": "Un site web enregistre en moyenne {{lam}} pannes par an, survenant au hasard. On compte les pannes d'une année.",
   "ld.situation.8": "Un tissu comporte en moyenne {{lam}} défauts par mètre, répartis au hasard. On compte les défauts d'un mètre.",
-  "ld.placeholder.n": "n",
-  "ld.placeholder.p": "p",
-  "ld.placeholder.lam": "λ"
+  "ld.conclusion.event": "Pour cette loi, {{event}} vaut environ {{p}}."
 }

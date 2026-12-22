@@ -28,7 +28,7 @@ MAX_LAMBDA = 30
 CHECK_N = 15  # a binomial table this short is added as a check of E and V
 TABLE_TERMS = 12
 CONCEPT = {"bernoulli": "loi-bernoulli", "binomiale": "loi-binomiale", "poisson": "loi-poisson", "geometrique": "loi-geometrique"}
-NOTATION = {"bernoulli": r"\mathcal{{B}}({p})", "binomiale": r"\mathcal{{B}}({n}, {p})", "poisson": r"\mathcal{{P}}({lam})", "geometrique": r"\mathcal{{G}}({p})"}
+NOTATION = {"bernoulli": r"\mathcal{{B}}({p})", "binomiale": r"\mathcal{{B}}({n}\,;\,{p})", "poisson": r"\mathcal{{P}}({lam})", "geometrique": r"\mathcal{{G}}({p})"}
 
 
 def _whole(raw: object, field: str, low: int, high: int) -> int:
@@ -145,8 +145,12 @@ def solve(input: dict, options: dict) -> dict:
     low, high = _support(law, n)
     notation = NOTATION[law].format(n=n, p=dec.exact(p), lam=dec.exact(lam))
     names = {"n": plain(str(n)), "p": plain(dec.exact(p).replace("{,}", ",")), "lam": plain(dec.exact(lam).replace("{,}", ","))}
+    wanted = event.probability_latex(dec) if event is not None else ""
     if situation in SITUATIONS_BY_ID:
-        trace.intro = [paragraph(f"ld.situation.{situation}", **names)]
+        # A callout, not a paragraph: the practice statement keeps every block but the sentences.
+        trace.intro = [callout("remark", f"ld.situation.{situation}", **names)] + ([math(wanted)] if wanted else [])
+    else:
+        trace.intro = [math(rf"X \sim {notation} \qquad {wanted}" if wanted else rf"X \sim {notation}")]
 
     # ----- the model -----
     trace.phase("model", "ld.phase.model")
@@ -270,7 +274,8 @@ def solve(input: dict, options: dict) -> dict:
         agree = inner.mean[1] == mean and inner.variance[1] == variance
         check.add(callout("remark" if agree else "warning", "ld.check.agree" if agree else "ld.check.differ"))
 
-    trace.conclusion = [result("ld.conclusion", mean=val(mean_id), variance=val(var_id), std=val(std_id))]
+    headline = [result("ld.conclusion.event", event=tex(event.probability_latex(dec)), p=val(probability[0]))] if event is not None and probability is not None else []
+    trace.conclusion = [*headline, result("ld.conclusion", mean=val(mean_id), variance=val(var_id), std=val(std_id))]
     trace.summary = {"law": law, "mean": _plain(mean), "variance": _plain(variance), "std": _plain(std), "event": None if probability is None else _plain(probability[1])}
     questions: list[dict] = []
     if situation in SITUATIONS_BY_ID:

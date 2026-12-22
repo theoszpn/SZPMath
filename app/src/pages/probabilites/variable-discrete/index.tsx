@@ -2,6 +2,7 @@
 import examples from "../../../../content/fr/examples/variable-discrete.json";
 import { Segmented } from "../../../components/Choice";
 import { NumberField } from "../../../components/Field";
+import { InlineMath } from "../../../components/math/tex";
 import type { PageEntry } from "../../../curriculum/registry";
 import { t } from "../../../i18n";
 import styles from "../../../trace/Trace.module.css";
@@ -55,9 +56,9 @@ export default function VariableDiscretePage({ page }: { page: PageEntry }) {
                 onChange={(op) => set({ event: { ...input.event, op } })}
                 options={OPS.map((op) => ({ value: op, label: t(`vd.op.${op}`) }))}
               />
-              <NumberField mono value={input.event.a} invalid={invalidField === "event.a"} aria-label={t("vd.input.event.a")} onChange={(a) => set({ event: { ...input.event, a } })} />
+              <NumberField mono prefix={<InlineMath latex={input.event.op === "between" ? "x_1 =" : "x ="} />} value={input.event.a} invalid={invalidField === "event.a"} aria-label={t("vd.input.event.a")} onChange={(a) => set({ event: { ...input.event, a } })} />
               {input.event.op === "between" && (
-                <NumberField mono value={input.event.b} invalid={invalidField === "event.b"} aria-label={t("vd.input.event.b")} onChange={(b) => set({ event: { ...input.event, b } })} />
+                <NumberField mono prefix={<InlineMath latex="x_2 =" />} value={input.event.b} invalid={invalidField === "event.b"} aria-label={t("vd.input.event.b")} onChange={(b) => set({ event: { ...input.event, b } })} />
               )}
             </div>
           </div>

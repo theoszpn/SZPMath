@@ -1,6 +1,7 @@
 // The Dénombrement page: factorial, combinations, arrangements, the guide, practice.
 import { expect, test, type Page } from "@playwright/test";
 import { engineReady } from "./flow";
+import { expectNamed, expectNoSpill, expectStatement } from "./probabilites";
 
 const ORIGIN = process.env.SZP_ORIGIN ?? "http://localhost:4173";
 const explanation = (page: Page) => page.getByTestId("explanation");
@@ -67,4 +68,20 @@ test("a new exercise and the formula sheet", async ({ page }) => {
   await expect(page.getByTestId("practice").locator("[data-question]").first()).toBeVisible();
   await page.getByRole("button", { name: "Formulaire" }).click();
   await expect(page.getByTestId("formula-sheet")).toContainText("Combinaisons");
+});
+
+test("the four tasks are all readable, the fields are named on screen, and the conclusion says what was counted", async ({ page }) => {
+  await example(page, "Un comité");
+  await expectNoSpill(page);
+  await expectNamed(page, "n (nombre d'objets)");
+  await expectNamed(page, "k (nombre d'objets choisis)");
+  await expect(explanation(page).getByText("façons de choisir")).toContainText("parmi");
+});
+
+test("a worded situation is part of the statement of a practice exercise", async ({ page }) => {
+  await page.getByRole("radiogroup", { name: "Mode" }).getByText("Entraînement").click();
+  await page.getByText("Plus difficile").click();
+  await page.getByTestId("new-exercise").click();
+  await expect(page.getByTestId("practice").locator("[data-question]").first()).toBeVisible();
+  await expectStatement(page);
 });

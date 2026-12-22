@@ -246,11 +246,24 @@ def _quantile_step(trace: Trace, problem: Problem, dec: Decimals):
     return step, q_id, value
 
 
+def _statement(problem: Problem, dec: Decimals) -> str:
+    """What is given and what is asked, as one line (the statement of a practice exercise).
+
+    When the exercise asks for the degrees of freedom the law is not stated: it would give the answer away."""
+    given = "" if problem.n is not None and problem.law != "fisher" else rf"X \sim {problem.notation(dec)}"
+    if problem.query == "quantile":
+        asked = rf"P(X \ge q) = {dec.exact(problem.alpha)}"
+    else:
+        asked = rf"P(X {r'\le' if problem.query == 'cdf' else r'\ge'} {dec.exact(problem.x)})"
+    return rf"{given} \qquad {asked}" if given else asked
+
+
 @register(PAGE)
 def solve(input: dict, options: dict) -> dict:
     problem = Problem(input)
     dec = Decimals(options)
     trace = Trace(PAGE, _echo(input), options.get("locale", "fr"))
+    trace.intro = [math(_statement(problem, dec))]
     definition = _definition_step(trace, problem, dec)
     questions: list[dict] = []
     if problem.n is not None and problem.law != "fisher":
@@ -265,7 +278,7 @@ def solve(input: dict, options: dict) -> dict:
         step, p_id, value = _probability_step(trace, problem, dec)
         trace.summary["probability"] = str(N(value, 12))
         questions.append({"id": "probability", "kind": "ksf.probability", "stepId": step.id, "answerType": "number", "prompt": text("ksf.q.probability"), "decomposes": False})
-        trace.conclusion = [result("ksf.conclusion.probability", p=val(p_id))]
+        trace.conclusion = [result("ksf.conclusion.probability", event=tex(rf"P(X {r'\le' if problem.query == 'cdf' else r'\ge'} {dec.exact(problem.x)})"), p=val(p_id))]
     trace.questions = questions
     return trace.to_dict()
 

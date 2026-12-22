@@ -144,3 +144,11 @@ def test_generate_is_reproducible_and_solvable(level):
         trace = page.solve(api.generate("lois-continues", level, seed), OPTIONS)
         assert_valid_trace(trace)
         assert trace["questions"]
+
+
+def test_statement_and_conclusion_answer_the_question():
+    trace = solve(law="normale", m="175", var="225", op="between", a=160, b=190)
+    assert [block["type"] for block in trace["intro"]] == ["math"]
+    assert [block["text"]["key"] for block in trace["conclusion"]] == ["lc.conclusion.event", "lc.conclusion"]
+    inverse = solve(law="normale", mode="inverse", m="100", var="100", op="le", p="0,9")
+    assert inverse["conclusion"][0]["text"]["key"] == "lc.conclusion.quantile"

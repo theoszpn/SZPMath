@@ -103,3 +103,11 @@ def test_generate_is_reproducible_and_solvable(level):
         assert_valid_trace(trace)
         assert trace["summary"]["defined"] is True
         assert (trace["questions"][0]["id"] == "formula") == (level == 3)
+
+
+def test_the_conclusion_says_what_was_counted_and_a_situation_is_part_of_the_statement():
+    assert solve(task="combinaisons", n=8, k=3)["conclusion"][0]["text"]["key"] == "dn.conclusion.combination"
+    assert solve(task="factorielle", n=5)["conclusion"][0]["text"]["key"] == "dn.conclusion.factorial"
+    trace = solve(task="guide", n=9, k=3, situation="1")
+    # a sentence would be dropped from the statement of a practice exercise: the situation is a callout
+    assert [block["type"] for block in trace["intro"]] == ["callout"]

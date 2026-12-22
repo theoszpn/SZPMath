@@ -209,7 +209,7 @@ def solve(input: dict, options: dict) -> dict:
     trace.phase("count", "dn.phase.count")
     if task == "guide":
         if situation in SITUATIONS:
-            trace.intro = [paragraph(f"dn.situation.{situation}", n=plain(str(n)), k=plain(str(k)))]
+            trace.intro = [callout("remark", f"dn.situation.{situation}", n=plain(str(n)), k=plain(str(k)))]
         _guide(trace, "count", ordered, repetition)
     if not _defined(kind, n, k):
         step = trace.step("dn.impossible", "count")
@@ -232,7 +232,7 @@ def solve(input: dict, options: dict) -> dict:
     else:
         value_id, value = _combination_rep(trace, "count", n, k)
     value_step = trace.values[value_id]["producedBy"]
-    trace.conclusion = [result("dn.conclusion", value=val(value_id))]
+    trace.conclusion = [result(f"dn.conclusion.{kind}", value=val(value_id), n=tex(str(n)), k=tex(str(k)))]
     trace.summary = {"defined": True, "task": task, "kind": kind, "value": str(value)}
     question = {"id": "value", "kind": "dn.value", "stepId": value_step, "answerType": "number", "prompt": text("dn.q.value"), "decomposes": False}
     trace.questions = [question]

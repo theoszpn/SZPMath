@@ -331,7 +331,7 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
           </g>
         ))}
         <text className={styles.label} x={W - M.right} y={axisY - 8} textAnchor="end"><Name text={xLabel} /></text>
-        <text className={styles.label} x={axisX + 8} y={M.top + 4}><Name text={yLabel} /></text>
+        <text className={styles.label} x={axisX + 8} y={onEdge ? M.top - 6 : M.top + 4}><Name text={yLabel} /></text>
         <g clipPath={`url(#${clip})`}>
           {lines.map((line, i) => {
             const ends = visible(line.a, line.b, line.c, window.x, window.y);

@@ -49,7 +49,11 @@
   "dn.impossible.text": "On voudrait choisir {{k}} objets distincts parmi seulement {{n}}.",
   "dn.impossible.callout": "On ne peut pas choisir plus d'objets distincts qu'il n'y en a : il n'y a aucun choix possible, et la formule n'a pas de sens ici ($k$ doit être au plus égal à $n$).",
   "dn.conclusion.impossible": "Il n'y a aucun moyen de choisir {{k}} objets distincts parmi {{n}}.",
-  "dn.conclusion": "Le nombre cherché vaut {{value}}.",
+  "dn.conclusion.factorial": "Il y a {{value}} façons de ranger {{n}} objets les uns à la suite des autres.",
+  "dn.conclusion.combination": "Il y a {{value}} façons de choisir {{k}} objets parmi {{n}}, sans tenir compte de l'ordre.",
+  "dn.conclusion.arrangement": "Il y a {{value}} façons de choisir {{k}} objets parmi {{n}} en tenant compte de l'ordre.",
+  "dn.conclusion.arrangement_rep": "Il y a {{value}} listes ordonnées de {{k}} objets pris parmi {{n}}, un même objet pouvant revenir plusieurs fois.",
+  "dn.conclusion.combination_rep": "Il y a {{value}} façons de choisir {{k}} objets parmi {{n}}, sans tenir compte de l'ordre, un même objet pouvant être choisi plusieurs fois.",
   "dn.q.value": "Quelle est la valeur cherchée ?",
   "dn.q.value.short": "Valeur",
   "dn.q.formula": "Quelle formule faut-il utiliser ?",
@@ -80,7 +84,5 @@
   "dn.table.repetition": "Répétition possible",
   "dn.table.formula": "Formule",
   "dn.table.yes": "oui",
-  "dn.table.no": "non",
-  "dn.placeholder.n": "n",
-  "dn.placeholder.k": "k"
+  "dn.table.no": "non"
 }

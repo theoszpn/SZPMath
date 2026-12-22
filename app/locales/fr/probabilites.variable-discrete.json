@@ -49,5 +49,6 @@
   "vd.check.event": "Additionnez les probabilités des valeurs qui réalisent l'événement.",
   "vd.check.event.complement": "Vous avez donné la probabilité de l'événement contraire.",
   "vd.check.event.boundary": "Attention à l'inégalité : large ou stricte, la valeur du bord compte ou non.",
-  "vd.check.unknown": "Cette question n'est pas reconnue."
+  "vd.check.unknown": "Cette question n'est pas reconnue.",
+  "vd.conclusion.event": "Pour cette loi, {{event}} vaut {{p}}."
 }

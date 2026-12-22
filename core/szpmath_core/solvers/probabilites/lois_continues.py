@@ -168,16 +168,30 @@ def _drawing(problem: Problem, shade: tuple[float, float] | None, marker: tuple[
 # ---------- the explanation ----------
 
 
+def _notation(problem: Problem, dec: Decimals) -> str:
+    return {"uniforme": rf"\mathcal{{U}}([{dec.exact(problem.a)}\,;\,{dec.exact(problem.b)}])", "exponentielle": rf"\mathcal{{E}}({dec.exact(problem.lam)})",
+            "normale": rf"\mathcal{{N}}({dec.exact(problem.m)}\,;\,{dec.exact(problem.var)})"}[problem.law]
+
+
+def _statement(problem: Problem, dec: Decimals) -> str:
+    """What is given and what is asked, as one line (the statement of a practice exercise)."""
+    asked = ""
+    if problem.mode == "event" and problem.event is not None:
+        asked = problem.event.probability_latex(dec)
+    elif problem.mode == "inverse" and problem.p is not None:
+        asked = rf"P(X {r'\le' if problem.op == 'le' else r'\ge'} x) = {dec.exact(problem.p)}"
+    return rf"X \sim {_notation(problem, dec)} \qquad {asked}" if asked else rf"X \sim {_notation(problem, dec)}"
+
+
 def _law_step(trace: Trace, problem: Problem, dec: Decimals) -> None:
     trace.phase("law", "lc.phase.law")
     step = trace.step("lc.law", "law")
     step.title = text("lc.step.law")
     step.concept(CONCEPT[problem.law], "densite")
     law = problem.law
-    notation = {"uniforme": rf"\mathcal{{U}}([{dec.exact(problem.a)}\,;\,{dec.exact(problem.b)}])", "exponentielle": rf"\mathcal{{E}}({dec.exact(problem.lam)})",
-                "normale": rf"\mathcal{{N}}({dec.exact(problem.m)}\,;\,{dec.exact(problem.var)})"}[law]
+    notation = _notation(problem, dec)
     step.add(paragraph(f"lc.lawtext.{law}", law=tex(rf"X \sim {notation}")))
-    density = {"uniforme": r"f(x) = \frac{1}{b - a} \text{ si } a \le x \le b, \quad 0 \text{ sinon}", "exponentielle": r"f(x) = \lambda e^{-\lambda x} \text{ si } x \ge 0, \quad 0 \text{ sinon}",
+    density = {"uniforme": r"f(x) = \begin{cases} \dfrac{1}{b - a} & a \le x \le b \\ 0 & x \notin [a\,;\,b] \end{cases}", "exponentielle": r"f(x) = \begin{cases} \lambda e^{-\lambda x} & x \ge 0 \\ 0 & x < 0 \end{cases}",
                "normale": r"f(x) = \frac{1}{\sigma\sqrt{2\pi}} \, e^{-\frac{(x - m)^2}{2\sigma^2}}"}[law]
     step.add(math(density))
     if law == "uniforme":
@@ -196,7 +210,7 @@ def _cdf_step(trace: Trace, problem: Problem, dec: Decimals) -> None:
     step.add(paragraph("lc.cdf.intro"), math(r"F(x) = P(X \le x) = \int_{-\infty}^{x} f(t)\,dt"))
     if problem.law == "uniforme":
         step.add(math(r"F(x) = \int_a^x \frac{1}{b - a}\,dt = \frac{x - a}{b - a} \quad (a \le x \le b)"),
-                 math(rf"F(x) = \frac{{x - {pb.number(dec, problem.a)}}}{{{dec.exact(problem.b - problem.a)}}} \text{{ sur }} [{dec.exact(problem.a)}\,;\,{dec.exact(problem.b)}]"),
+                 math(rf"F(x) = \frac{{x - {pb.number(dec, problem.a)}}}{{{dec.exact(problem.b - problem.a)}}} \quad \left(x \in [{dec.exact(problem.a)}\,;\,{dec.exact(problem.b)}]\right)"),
                  callout("remark", "lc.uniform.outside"))
     else:
         step.add(math(r"F(x) = \int_0^x \lambda e^{-\lambda t}\,dt = \left[-e^{-\lambda t}\right]_0^x = 1 - e^{-\lambda x} \quad (x \ge 0)"),
@@ -298,6 +312,7 @@ def solve(input: dict, options: dict) -> dict:
     problem = Problem(input)
     dec = Decimals(options)
     trace = Trace(PAGE, _echo(input), options.get("locale", "fr"))
+    trace.intro = [math(_statement(problem, dec))]
     law = problem.law
     sigma_step = None
     _law_step(trace, problem, dec)
@@ -308,6 +323,7 @@ def solve(input: dict, options: dict) -> dict:
 
     questions: list[dict] = []
     answer_step = None
+    headline: list[dict] = []
     trace.summary = {"law": law}
     if problem.mode == "event" and problem.event is not None:
         event = problem.event
@@ -339,6 +355,7 @@ def solve(input: dict, options: dict) -> dict:
             shade = (float(event.a) if event.op != "le" else -_math.inf, float(event.b) if event.op == "between" and event.b is not None else float(event.a) if event.op == "le" else _math.inf)
             answer_step.add(_drawing(problem, shade))
         trace.summary["event"] = _plain(value)
+        headline = [result("lc.conclusion.event", event=tex(event.probability_latex(dec)), p=val(prob_id))]
         if law == "normale" and reduce_step is not None:
             questions.append({"id": "z", "kind": "lc.z", "stepId": reduce_step.id, "answerType": "number", "prompt": text("lc.q.z", x=plain(dec.exact(event.a).replace("{,}", ","))), "decomposes": False})
         if sigma_step is not None:
@@ -377,6 +394,7 @@ def solve(input: dict, options: dict) -> dict:
         x_id = dec.value(step, value, "pb_quantile", derivation, final=True, concepts=("quantile-loi",))
         step.add(math(f"x {dec.shown(trace, x_id)}", [x_id]), _drawing(problem, (-_math.inf, float(value.evalf())), (float(value.evalf()), "x")))
         answer_step = step
+        headline = [result("lc.conclusion.quantile", question=tex(rf"P(X {side} x) = {dec.exact(p)}"), x=val(x_id))]
         trace.summary["quantile"] = _plain(value) if value.is_Rational else str(float(value.evalf()))
         questions.append({"id": "quantile", "kind": "lc.quantile", "stepId": step.id, "answerType": "number", "prompt": text("lc.q.quantile"), "decomposes": False})
     else:
@@ -391,7 +409,7 @@ def solve(input: dict, options: dict) -> dict:
         questions.append({"id": "variance", "kind": "lc.variance", "stepId": moments_step.id, "answerType": "number", "prompt": text("lc.q.variance"), "decomposes": False})
     mean, variance = problem.moments()
     trace.summary.update({"mean": _plain(mean), "variance": _plain(variance)})
-    trace.conclusion = [result("lc.conclusion", mean=val(mean_id), variance=val(var_id), std=val(std_id))]
+    trace.conclusion = [*headline, result("lc.conclusion", mean=val(mean_id), variance=val(var_id), std=val(std_id))]
     trace.questions = questions
     return trace.to_dict()
 

@@ -19,7 +19,11 @@
       "rows": [
         {
           "label": "[[Uniforme|loi-uniforme]]",
-          "formula": "f(x) = \\frac{1}{b-a} \\qquad E(X) = \\frac{a+b}{2} \\qquad V(X) = \\frac{(b-a)^2}{12}"
+          "formula": "f(x) = \\frac{1}{b-a}"
+        },
+        {
+          "label": "Uniforme, moments",
+          "formula": "E(X) = \\frac{a+b}{2} \\qquad V(X) = \\frac{(b-a)^2}{12}"
         },
         {
           "label": "[[Exponentielle|loi-exponentielle]]",

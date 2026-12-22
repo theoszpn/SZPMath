@@ -1,6 +1,7 @@
 // The Variable aléatoire discrète page: a law as a table, its moments, an event, practice.
 import { expect, test, type Page } from "@playwright/test";
 import { engineReady } from "./flow";
+import { expectNamed, expectNoSpill, expectStatement } from "./probabilites";
 
 const ORIGIN = process.env.SZP_ORIGIN ?? "http://localhost:4173";
 const explanation = (page: Page) => page.getByTestId("explanation");
@@ -68,4 +69,11 @@ test("a new exercise and the formula sheet", async ({ page }) => {
   await expect(page.getByTestId("practice").locator("[data-question]").first()).toBeVisible();
   await page.getByRole("button", { name: "Formulaire" }).click();
   await expect(page.getByTestId("formula-sheet")).toContainText("Espérance");
+});
+
+test("the event value is named on screen, and the conclusion gives the probability of the event", async ({ page }) => {
+  await example(page, "Un jeu de tickets");
+  await expectNoSpill(page);
+  await expectNamed(page, "Valeur (borne inférieure pour « entre »)");
+  await expect(page.getByTestId("explanation").getByText("Pour cette loi,")).toContainText("0,4");
 });

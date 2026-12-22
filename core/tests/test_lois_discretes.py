@@ -119,3 +119,14 @@ def test_generate_is_reproducible_and_solvable(level):
         assert_valid_trace(trace)
         assert trace["questions"][0]["id"] == "model"
         assert data["situation"] and page.SITUATIONS_BY_ID[data["situation"]] == data["law"]
+
+
+def test_statement_conclusion_and_notation():
+    trace = solve(law="binomiale", n=8, p="0,3", op="ge", a=3)
+    assert [block["type"] for block in trace["intro"]] == ["math"]
+    assert r"\,;\," in trace["intro"][0]["latex"] and "P(X" in trace["intro"][0]["latex"]
+    assert [block["text"]["key"] for block in trace["conclusion"]] == ["ld.conclusion.event", "ld.conclusion"]
+    # a worded situation hides the law but keeps the event, and is not a sentence (practice drops sentences)
+    worded = solve(law="binomiale", n=8, p="0,3", op="ge", a=3, situation="3")
+    assert [block["type"] for block in worded["intro"]] == ["callout", "math"]
+    assert "sim" not in worded["intro"][1]["latex"]

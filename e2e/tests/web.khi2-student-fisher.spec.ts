@@ -1,6 +1,7 @@
 // The Khi-deux, Student, Fisher page: definition, a probability, a quantile, the density, practice.
 import { expect, test, type Page } from "@playwright/test";
 import { engineReady } from "./flow";
+import { expectNamed, expectNoSpill, expectStatement } from "./probabilites";
 
 const ORIGIN = process.env.SZP_ORIGIN ?? "http://localhost:4173";
 const explanation = (page: Page) => page.getByTestId("explanation");
@@ -60,4 +61,12 @@ test("a new exercise and the formula sheet", async ({ page }) => {
   await expect(page.getByTestId("practice").locator("[data-question]").first()).toBeVisible();
   await page.getByRole("button", { name: "Formulaire" }).click();
   await expect(page.getByTestId("formula-sheet")).toContainText("Khi-deux");
+});
+
+test("the fields are named on screen, the choices fit, and the statement of an exercise says what is asked", async ({ page }) => {
+  await page.getByRole("radiogroup", { name: "Mode" }).getByText("Entraînement").click();
+  await page.getByTestId("new-exercise").click();
+  await expect(page.getByTestId("practice").locator("[data-question]").first()).toBeVisible();
+  await expectNoSpill(page);
+  await expectStatement(page);
 });

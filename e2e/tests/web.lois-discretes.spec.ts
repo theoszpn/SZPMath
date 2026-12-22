@@ -1,6 +1,7 @@
 // The Lois discrètes page: the model, P(X = k) and events, E and V, practice.
 import { expect, test, type Page } from "@playwright/test";
 import { engineReady } from "./flow";
+import { expectNamed, expectNoSpill, expectStatement } from "./probabilites";
 
 const ORIGIN = process.env.SZP_ORIGIN ?? "http://localhost:4173";
 const explanation = (page: Page) => page.getByTestId("explanation");
@@ -62,4 +63,22 @@ test("a new exercise starts with a situation to recognise, and the formula sheet
   await expect(page.getByTestId("practice").locator('[data-question="model"]')).toBeVisible();
   await page.getByRole("button", { name: "Formulaire" }).click();
   await expect(page.getByTestId("formula-sheet")).toContainText("Poisson");
+});
+
+test("the four laws are all readable, the fields are named on screen, and the conclusion gives the probability", async ({ page }) => {
+  await example(page, "Des flèches dans la cible");
+  await expectNoSpill(page);
+  await expectNamed(page, "n (nombre d'épreuves)");
+  await expectNamed(page, "p (probabilité de succès)");
+  await expect(page.getByTestId("explanation").getByText("Pour cette loi,")).toContainText("0,4482");
+});
+
+test("the statement of a practice exercise shows the law and the event, or the situation", async ({ page }) => {
+  await example(page, "Des flèches dans la cible");
+  await page.getByRole("radiogroup", { name: "Mode" }).getByText("Entraînement").click();
+  await expectStatement(page);
+  await page.getByTestId("new-exercise").click();
+  await expect(page.getByTestId("practice").locator('[data-question="model"]')).toBeVisible();
+  await expectStatement(page);
+  await expect(page.getByTestId("practice").locator('[class*="_statement_"]')).toContainText("P(");
 });

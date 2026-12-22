@@ -2,6 +2,7 @@
 import examples from "../../../../content/fr/examples/lois-continues.json";
 import { Segmented } from "../../../components/Choice";
 import { NumberField } from "../../../components/Field";
+import { InlineMath } from "../../../components/math/tex";
 import type { PageEntry } from "../../../curriculum/registry";
 import { t } from "../../../i18n";
 import styles from "../../../trace/Trace.module.css";
@@ -49,15 +50,15 @@ export default function LoisContinuesPage({ page }: { page: PageEntry }) {
           <div className={styles.inputRow}>
             {input.law === "uniforme" && (
               <>
-                <NumberField mono value={input.a} invalid={invalidField === "a"} aria-label={t("lc.input.a")} placeholder={t("lc.placeholder.a")} onChange={(a) => set({ a })} />
-                <NumberField mono value={input.b} invalid={invalidField === "b"} aria-label={t("lc.input.b")} placeholder={t("lc.placeholder.b")} onChange={(b) => set({ b })} />
+                <NumberField mono prefix={<InlineMath latex="a =" />} value={input.a} invalid={invalidField === "a"} aria-label={t("lc.input.a")} onChange={(a) => set({ a })} />
+                <NumberField mono prefix={<InlineMath latex="b =" />} value={input.b} invalid={invalidField === "b"} aria-label={t("lc.input.b")} onChange={(b) => set({ b })} />
               </>
             )}
-            {input.law === "exponentielle" && <NumberField mono value={input.lam} invalid={invalidField === "lam"} aria-label={t("lc.input.lam")} placeholder={t("lc.placeholder.lam")} onChange={(lam) => set({ lam })} />}
+            {input.law === "exponentielle" && <NumberField mono prefix={<InlineMath latex="\lambda =" />} value={input.lam} invalid={invalidField === "lam"} aria-label={t("lc.input.lam")} onChange={(lam) => set({ lam })} />}
             {input.law === "normale" && (
               <>
-                <NumberField mono value={input.m} invalid={invalidField === "m"} aria-label={t("lc.input.m")} placeholder={t("lc.placeholder.m")} onChange={(m) => set({ m })} />
-                <NumberField mono value={input.var} invalid={invalidField === "var"} aria-label={t("lc.input.var")} placeholder={t("lc.placeholder.var")} onChange={(v) => set({ var: v })} />
+                <NumberField mono prefix={<InlineMath latex="m =" />} value={input.m} invalid={invalidField === "m"} aria-label={t("lc.input.m")} onChange={(m) => set({ m })} />
+                <NumberField mono prefix={<InlineMath latex="\sigma^2 =" />} value={input.var} invalid={invalidField === "var"} aria-label={t("lc.input.var")} onChange={(v) => set({ var: v })} />
               </>
             )}
           </div>
@@ -76,13 +77,13 @@ export default function LoisContinuesPage({ page }: { page: PageEntry }) {
               />
               {input.mode === "event" ? (
                 <>
-                  <NumberField mono value={input.event.a} invalid={invalidField === "event.a"} aria-label={t("lc.input.event.a")} onChange={(a) => set({ event: { ...input.event, a } })} />
+                  <NumberField mono prefix={<InlineMath latex={input.event.op === "between" ? "x_1 =" : "x ="} />} value={input.event.a} invalid={invalidField === "event.a"} aria-label={t("lc.input.event.a")} onChange={(a) => set({ event: { ...input.event, a } })} />
                   {input.event.op === "between" && (
-                    <NumberField mono value={input.event.b} invalid={invalidField === "event.b"} aria-label={t("lc.input.event.b")} onChange={(b) => set({ event: { ...input.event, b } })} />
+                    <NumberField mono prefix={<InlineMath latex="x_2 =" />} value={input.event.b} invalid={invalidField === "event.b"} aria-label={t("lc.input.event.b")} onChange={(b) => set({ event: { ...input.event, b } })} />
                   )}
                 </>
               ) : (
-                <NumberField mono value={input.p} invalid={invalidField === "p"} aria-label={t("lc.input.p")} placeholder={t("lc.placeholder.p")} onChange={(p) => set({ p })} />
+                <NumberField mono prefix={<InlineMath latex="p =" />} value={input.p} invalid={invalidField === "p"} aria-label={t("lc.input.p")} onChange={(p) => set({ p })} />
               )}
             </div>
           </div>

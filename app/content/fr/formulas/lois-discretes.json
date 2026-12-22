@@ -35,7 +35,11 @@
       "rows": [
         {
           "label": "[[Géométrique|loi-geometrique]]",
-          "formula": "P(X = k) = (1-p)^{k-1} p \\qquad E(X) = \\frac{1}{p} \\qquad V(X) = \\frac{1-p}{p^2}"
+          "formula": "P(X = k) = (1-p)^{k-1} p"
+        },
+        {
+          "label": "Géométrique, moments",
+          "formula": "E(X) = \\frac{1}{p} \\qquad V(X) = \\frac{1-p}{p^2}"
         }
       ]
     }

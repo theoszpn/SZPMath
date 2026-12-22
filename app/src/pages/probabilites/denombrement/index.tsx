@@ -1,7 +1,8 @@
 // Dénombrement: n!, combinations, arrangements and the choice of the formula.
 import examples from "../../../../content/fr/examples/denombrement.json";
-import { Segmented } from "../../../components/Choice";
+import { RadioGroup, Segmented } from "../../../components/Choice";
 import { NumberField } from "../../../components/Field";
+import { InlineMath } from "../../../components/math/tex";
 import type { PageEntry } from "../../../curriculum/registry";
 import { t } from "../../../i18n";
 import styles from "../../../trace/Trace.module.css";
@@ -42,11 +43,11 @@ export default function DenombrementPage({ page }: { page: PageEntry }) {
         <>
           <div className={styles.inputGroup}>
             <span className={styles.inputLabel}>{t("dn.input.task")}</span>
-            <Segmented<Task> label={t("dn.input.task")} value={input.task} onChange={(task) => set({ task, situation: "" })} options={TASKS.map((task) => ({ value: task, label: t(`dn.task.${task}`) }))} />
+            <RadioGroup<Task> name="dn-task" label={t("dn.input.task")} value={input.task} onChange={(task) => set({ task, situation: "" })} options={TASKS.map((task) => ({ value: task, label: t(`dn.task.${task}`) }))} />
           </div>
           <div className={styles.inputRow}>
-            <NumberField mono value={input.n} invalid={invalidField === "n"} aria-label={t("dn.input.n")} placeholder={t("dn.placeholder.n")} onChange={(n) => set({ n, situation: "" })} />
-            {input.task !== "factorielle" && <NumberField mono value={input.k} invalid={invalidField === "k"} aria-label={t("dn.input.k")} placeholder={t("dn.placeholder.k")} onChange={(k) => set({ k, situation: "" })} />}
+            <NumberField mono prefix={<InlineMath latex="n =" />} value={input.n} invalid={invalidField === "n"} aria-label={t("dn.input.n")} onChange={(n) => set({ n, situation: "" })} />
+            {input.task !== "factorielle" && <NumberField mono prefix={<InlineMath latex="k =" />} value={input.k} invalid={invalidField === "k"} aria-label={t("dn.input.k")} onChange={(k) => set({ k, situation: "" })} />}
           </div>
           {(input.task === "arrangements" || input.task === "combinaisons" || input.task === "guide") && (
             <div className={styles.inputGroup}>

@@ -1,6 +1,7 @@
 // The Moyenne d'échantillon page: the law of the mean, centre and reduce with σ/√n, the loi des grands nombres, practice.
 import { expect, test, type Page } from "@playwright/test";
 import { engineReady } from "./flow";
+import { expectNamed, expectNoSpill, expectStatement } from "./probabilites";
 
 const ORIGIN = process.env.SZP_ORIGIN ?? "http://localhost:4173";
 const explanation = (page: Page) => page.getByTestId("explanation");
@@ -62,4 +63,13 @@ test("a new exercise and the formula sheet", async ({ page }) => {
   await expect(page.getByTestId("practice").locator("[data-question]").first()).toBeVisible();
   await page.getByRole("button", { name: "Formulaire" }).click();
   await expect(page.getByTestId("formula-sheet")).toContainText("Centrer et réduire");
+});
+
+test("the fields are named on screen, and the statement of an exercise gives the data and the event", async ({ page }) => {
+  await page.getByRole("radiogroup", { name: "Mode" }).getByText("Entraînement").click();
+  await page.getByTestId("new-exercise").click();
+  await expect(page.getByTestId("practice").locator("[data-question]").first()).toBeVisible();
+  await expectNoSpill(page);
+  await expectNamed(page, "n (taille de l'échantillon)");
+  await expectStatement(page);
 });

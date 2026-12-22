@@ -14,7 +14,7 @@
     "module": "probabilites",
     "short": "La loi du nombre de succès de n épreuves de Bernoulli indépendantes de même probabilité p.",
     "detail": "$P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}$, $E(X) = np$, $V(X) = np(1-p)$. Elle suppose épreuves indépendantes, même $p$ et $n$ fixé.",
-    "example": "Sur 5 lancers d'une pièce équilibrée, le nombre de piles suit $\\mathcal{B}(5, 0,5)$.",
+    "example": "Sur 5 lancers d'une pièce équilibrée, le nombre de piles suit $\\mathcal{B}(5\\,;\\,0{,}5)$.",
     "related": [
       "loi-bernoulli",
       "loi-poisson"
