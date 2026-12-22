@@ -83,3 +83,18 @@ test("a new exercise and the formula sheet", async ({ page }) => {
   await page.getByRole("button", { name: "Formulaire" }).click();
   await expect(page.getByTestId("formula-sheet")).toContainText("Rapport de cotes");
 });
+
+test("a pasted table longer than the limit says so, and a refusal on a long form is brought into view", async ({ page }) => {
+  const rows = Array.from({ length: 24 }, (_, i) => `${i + 1}\t${i % 2}`).join("\n");
+  await page.getByTestId("solve").scrollIntoViewIfNeeded();
+  await page.getByRole("table", { name: "Données" }).getByLabel("Ligne 1, colonne 1", { exact: true }).focus();
+  await page.evaluate((text) => {
+    const data = new DataTransfer();
+    data.setData("text", text);
+    document.activeElement!.dispatchEvent(new ClipboardEvent("paste", { clipboardData: data, bubbles: true, cancelable: true }));
+  }, rows);
+  await expect(page.getByRole("table", { name: "Données" }).locator("tbody tr")).toHaveCount(20);
+  await expect(page.getByRole("status")).toContainText("Nombre maximal de lignes atteint (20)");
+  await page.getByTestId("solve").click();
+  await expect(page.getByRole("alert")).toBeInViewport();
+});

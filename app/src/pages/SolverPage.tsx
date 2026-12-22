@@ -87,6 +87,7 @@ export function SolverPage<I extends object>(props: SolverPageProps<I>) {
   const [level, setLevel] = useState<Level>("2");
   const [examplesOpen, setExamplesOpen] = useState(false);
   const examplesButton = useRef<HTMLSpanElement>(null);
+  const inputError = useRef<HTMLSpanElement>(null);
   const display = useStore((s) => s.systemDisplay);
   const engineStatus = useEngineStatus();
   const { state, solve, reset } = useSolve(solver);
@@ -132,11 +133,16 @@ export function SolverPage<I extends object>(props: SolverPageProps<I>) {
     else if (element) void exportPng(element, t(pageTitleKey(page)));
   };
 
+  // A refused input is explained next to the form: bring the message into view when the form is long.
+  useEffect(() => {
+    if (state.status === "invalid") inputError.current?.scrollIntoView?.({ block: "nearest" });
+  }, [state]);
+
   const form = (
     <div className={styles.inputColumn}>
       {props.form({ input, set: (patch) => setInput({ ...input, ...patch }), invalidField: state.status === "invalid" ? state.field : undefined })}
       {state.status === "invalid" && (
-        <span className={styles.inputError} role="alert">
+        <span ref={inputError} className={styles.inputError} role="alert">
           <NoteText noteKey={state.messageKey} params={state.params} />
         </span>
       )}

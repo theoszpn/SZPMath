@@ -102,6 +102,7 @@ export function DataTableInput({ columns, rows, onChange, minRows = 1, maxRows =
       <Button variant="ghost" size="s" icon={<Plus />} disabled={rows.length >= maxRows} onClick={() => onChange([...rows, blank()])}>
         {t("ui.table.addRow")}
       </Button>
+      {rows.length >= maxRows && <span className={styles.tableLimit} role="status">{t("ui.table.maxRows", { max: maxRows })}</span>}
     </div>
   );
 }

@@ -3,6 +3,7 @@
   "ui.matrix.rows": "Lignes",
   "ui.matrix.cols": "Colonnes",
   "ui.table.addRow": "Ajouter une ligne",
+  "ui.table.maxRows": "Nombre maximal de lignes atteint ({{max}}). Les lignes en trop d'un collage sont ignorées.",
   "ui.table.removeRow": "Retirer cette ligne",
   "ui.expression.symbols": "Symboles",
   "ui.rowOperation.invalid": "Écrivez une opération comme L2 <- 2L2 - 3L1 ou L1 <-> L3.",
