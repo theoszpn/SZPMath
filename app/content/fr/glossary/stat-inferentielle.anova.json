@@ -4,7 +4,7 @@
     "module": "stat-inferentielle",
     "short": "Un test qui compare les moyennes de plusieurs groupes en comparant la variabilité entre les groupes à celle à l'intérieur des groupes.",
     "detail": "On rejette l'égalité des moyennes quand $F = \\mathrm{CM}_{\\mathrm{inter}} / \\mathrm{CM}_{\\mathrm{intra}}$ dépasse la valeur critique de la loi de Fisher $\\mathcal{F}(k - 1\\,;\\, n - k)$. Elle ne dit pas quelles moyennes diffèrent.",
-    "example": "Trois recettes de pain, cinq pains chacune : le temps de levée moyen est-il le même ?",
+    "example": "Trois recettes de pain, cinq pains chacune : le temps de levée moyen est-il le même ?",
     "related": [
       "somme-des-carres-inter",
       "somme-des-carres-intra",
@@ -16,7 +16,7 @@
     "module": "stat-inferentielle",
     "short": "La variabilité due à l'écart des moyennes des groupes à la moyenne générale.",
     "detail": "$\\mathrm{SCE}_{\\mathrm{inter}} = \\sum_j n_j (\\bar x_j - \\bar x)^2$. Aussi notée SCE expliquée, SCE factorielle, ESS (explained sum of squares) ou SSB (between).",
-    "example": "Groupes de moyennes 10, 12 et 14, de même effectif : plus ces moyennes sont écartées, plus $\\mathrm{SCE}_{\\mathrm{inter}}$ est grande.",
+    "example": "Groupes de moyennes 10, 12 et 14, de même effectif : plus ces moyennes sont écartées, plus $\\mathrm{SCE}_{\\mathrm{inter}}$ est grande.",
     "related": [
       "somme-des-carres-intra",
       "somme-des-carres-totale",
@@ -39,7 +39,7 @@
     "module": "stat-inferentielle",
     "short": "La variabilité de toutes les valeurs autour de la moyenne générale.",
     "detail": "$\\mathrm{SCE}_{\\mathrm{tot}} = \\mathrm{SCE}_{\\mathrm{inter}} + \\mathrm{SCE}_{\\mathrm{intra}}$. Aussi notée TSS (total sum of squares).",
-    "example": "Quinze valeurs rangées en trois groupes : $\\mathrm{SCE}_{\\mathrm{tot}}$ ignore les groupes.",
+    "example": "Quinze valeurs rangées en trois groupes : $\\mathrm{SCE}_{\\mathrm{tot}}$ ignore les groupes.",
     "related": [
       "somme-des-carres-inter",
       "somme-des-carres-intra"
@@ -59,9 +59,9 @@
   "table-anova": {
     "term": "Table d'analyse de la variance",
     "module": "stat-inferentielle",
-    "short": "Le tableau qui résume les sources de variabilité : somme de carrés, degrés de liberté, carré moyen et $F$.",
-    "detail": "Trois lignes : inter-groupes, intra-groupes, totale. Les degrés de liberté s'additionnent : $(k - 1) + (n - k) = n - 1$.",
-    "example": "Source inter : SCE 30, ddl 2, CM 15 ; source intra : SCE 24, ddl 12, CM 2 ; $F = 7,5$.",
+    "short": "Le tableau qui résume les sources de variabilité : somme de carrés, degrés de liberté, carré moyen et $F$.",
+    "detail": "Trois lignes : inter-groupes, intra-groupes, totale. Les degrés de liberté s'additionnent : $(k - 1) + (n - k) = n - 1$.",
+    "example": "Source inter : SCE 30, ddl 2, CM 15 ; source intra : SCE 24, ddl 12, CM 2 ; $F = 7,5$.",
     "related": [
       "carre-moyen",
       "analyse-de-la-variance"
@@ -83,7 +83,7 @@
     "module": "stat-inferentielle",
     "short": "La part de la variabilité que l'appartenance au groupe n'explique pas.",
     "detail": "C'est $\\mathrm{SCE}_{\\mathrm{intra}}$ : l'écart de chaque valeur à la moyenne de son groupe.",
-    "example": "Deux pains de la même recette ne lèvent pas exactement pareil : c'est la variabilité résiduelle.",
+    "example": "Deux pains de la même recette ne lèvent pas exactement pareil : c'est la variabilité résiduelle.",
     "related": [
       "somme-des-carres-intra",
       "variabilite-expliquee"

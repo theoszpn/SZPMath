@@ -14,8 +14,8 @@
     "term": "Test bilatéral, test unilatéral",
     "module": "stat-inferentielle",
     "short": "Un test est bilatéral quand l'écart peut aller dans les deux sens, unilatéral quand on n'en cherche qu'un.",
-    "detail": "En bilatéral, la zone de rejet est partagée entre les deux extrémités de la courbe (probabilité $\\alpha / 2$ de chaque côté). En unilatéral, elle est d'un seul côté (probabilité $\\alpha$) : à gauche si $H_1$ contient $<$, à droite si elle contient $>$.",
-    "example": "Pour $\\alpha = 0,05$ avec la loi normale : valeur critique $1,96$ en bilatéral, $1,6449$ en unilatéral.",
+    "detail": "En bilatéral, la zone de rejet est partagée entre les deux extrémités de la courbe (probabilité $\\alpha / 2$ de chaque côté). En unilatéral, elle est d'un seul côté (probabilité $\\alpha$) : à gauche si $H_1$ contient $<$, à droite si elle contient $>$.",
+    "example": "Pour $\\alpha = 0,05$ avec la loi normale : valeur critique $1,96$ en bilatéral, $1,6449$ en unilatéral.",
     "related": [
       "zone-de-rejet",
       "valeur-critique",
@@ -25,8 +25,8 @@
   "risque-premiere-espece": {
     "term": "Risque de première espèce",
     "module": "stat-inferentielle",
-    "short": "La probabilité de rejeter $H_0$ alors qu'elle est vraie ; le seuil $\\alpha$ en est la borne.",
-    "detail": "On fixe $\\alpha$ avant de regarder les données (souvent $0,05$). Le risque de seconde espèce, ne pas rejeter $H_0$ alors qu'elle est fausse, ne se contrôle pas en même temps : on choisit de maîtriser le premier.",
+    "short": "La probabilité de rejeter $H_0$ alors qu'elle est vraie ; le seuil $\\alpha$ en est la borne.",
+    "detail": "On fixe $\\alpha$ avant de regarder les données (souvent $0,05$). Le risque de seconde espèce, ne pas rejeter $H_0$ alors qu'elle est fausse, ne se contrôle pas en même temps : on choisit de maîtriser le premier.",
     "example": "Avec $\\alpha = 0,05$, on se trompe en rejetant à tort environ une fois sur vingt quand $H_0$ est vraie.",
     "related": [
       "risque-seconde-espece",
@@ -38,7 +38,7 @@
     "term": "Risque de seconde espèce",
     "module": "stat-inferentielle",
     "short": "La probabilité de ne pas rejeter $H_0$ alors qu'elle est fausse.",
-    "detail": "Il dépend de l'écart réel avec $H_0$ et de la taille de l'échantillon ; il est plus difficile à évaluer que le risque de première espèce, et diminue quand $n$ augmente.",
+    "detail": "Il dépend de l'écart réel avec $H_0$ et de la taille de l'échantillon ; il est plus difficile à évaluer que le risque de première espèce, et diminue quand $n$ augmente.",
     "example": "Un échantillon trop petit ne détecte pas un écart pourtant réel.",
     "related": [
       "risque-premiere-espece"
@@ -49,7 +49,7 @@
     "module": "stat-inferentielle",
     "short": "L'ensemble des valeurs de la statistique pour lesquelles on rejette $H_0$.",
     "detail": "Elle est construite pour que sa probabilité sous $H_0$ soit égale à $\\alpha$ ; ses bornes sont les valeurs critiques. Si la statistique observée y tombe, on rejette $H_0$.",
-    "example": "Test bilatéral à 5 % : on rejette si $|z| \\ge 1,96$.",
+    "example": "Test bilatéral à 5 % : on rejette si $|z| \\ge 1,96$.",
     "related": [
       "valeur-critique",
       "risque-premiere-espece",
@@ -60,8 +60,8 @@
     "term": "Valeur critique",
     "module": "stat-inferentielle",
     "short": "La borne de la zone de rejet, lue dans la loi de la statistique sous $H_0$.",
-    "detail": "C'est un quantile de cette loi : de niveau $1 - \\alpha / 2$ en bilatéral, $1 - \\alpha$ en unilatéral. Le cours la note $t_\\alpha$ (bilatéral, loi normale).",
-    "example": "Pour $\\alpha = 0,05$ en bilatéral : $t_\\alpha = 1,96$.",
+    "detail": "C'est un quantile de cette loi : de niveau $1 - \\alpha / 2$ en bilatéral, $1 - \\alpha$ en unilatéral. Le cours la note $t_\\alpha$ (bilatéral, loi normale).",
+    "example": "Pour $\\alpha = 0,05$ en bilatéral : $t_\\alpha = 1,96$.",
     "related": [
       "zone-de-rejet",
       "quantile-loi"
@@ -72,7 +72,7 @@
     "module": "stat-inferentielle",
     "short": "La probabilité, sous $H_0$, d'obtenir une statistique au moins aussi extrême que celle observée.",
     "detail": "On rejette $H_0$ quand la p-valeur est plus petite que le seuil $\\alpha$ ; c'est la même décision que par la valeur critique. Ce n'est pas la probabilité que $H_0$ soit vraie.",
-    "example": "$z = 2,23$ en bilatéral : $p = 0,0257$, donc rejet à 5 %, pas à 1 %.",
+    "example": "$z = 2,23$ en bilatéral : $p = 0,0257$, donc rejet à 5 %, pas à 1 %.",
     "related": [
       "valeur-critique",
       "risque-premiere-espece"

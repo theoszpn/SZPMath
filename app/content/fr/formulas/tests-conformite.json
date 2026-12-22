@@ -4,26 +4,56 @@
     {
       "title": "Déroulement d'un test",
       "rows": [
-        { "label": "[[Hypothèses|hypothese-nulle]]", "formula": "H_0 : \\theta = \\theta_0 \\qquad H_1 : \\theta \\ne \\theta_0 \\ (\\text{ou} < , >)" },
-        { "label": "[[Seuil|risque-premiere-espece]]", "formula": "\\alpha = P(\\text{rejeter } H_0 \\mid H_0 \\text{ vraie})" },
-        { "label": "[[Valeur critique|valeur-critique]] bilatérale", "formula": "P(\\lvert Z \\rvert \\ge t_\\alpha) = \\alpha \\qquad t_\\alpha = \\Phi^{-1}\\left(1 - \\tfrac{\\alpha}{2}\\right)" },
-        { "label": "Décision par la [[p-valeur|p-valeur]]", "formula": "\\text{rejeter } H_0 \\iff p < \\alpha" }
+        {
+          "label": "[[Hypothèses|hypothese-nulle]]",
+          "formula": "H_0 : \\theta = \\theta_0 \\qquad H_1 : \\theta \\ne \\theta_0 \\ (\\text{ou} < , >)"
+        },
+        {
+          "label": "[[Seuil|risque-premiere-espece]]",
+          "formula": "\\alpha = P(\\text{rejeter } H_0 \\mid H_0 \\text{ vraie})"
+        },
+        {
+          "label": "[[Valeur critique|valeur-critique]] bilatérale",
+          "formula": "P(\\lvert Z \\rvert \\ge t_\\alpha) = \\alpha \\qquad t_\\alpha = \\Phi^{-1}\\left(1 - \\tfrac{\\alpha}{2}\\right)"
+        },
+        {
+          "label": "Décision par la [[p-valeur|p-valeur]]",
+          "formula": "\\text{rejeter } H_0 \\iff p < \\alpha"
+        }
       ]
     },
     {
       "title": "Statistiques de test",
       "rows": [
-        { "label": "Moyenne ($n > 30$ ou $\\sigma$ connu)", "formula": "z = \\frac{\\bar x - m_0}{s / \\sqrt{n}}" },
-        { "label": "Moyenne ($n \\le 30$, loi normale)", "formula": "t = \\frac{\\bar x - m_0}{s / \\sqrt{n}} \\sim \\mathcal{T}(n - 1)" },
-        { "label": "Proportion", "formula": "z = \\frac{\\bar x - p_0}{\\sqrt{p_0 (1 - p_0) / n}}" },
-        { "label": "Intensité de Poisson", "formula": "z = \\frac{\\bar x - \\lambda_0}{\\sqrt{\\lambda_0 / n}}" }
+        {
+          "label": "Moyenne ($n > 30$ ou $\\sigma$ connu)",
+          "formula": "z = \\frac{\\bar x - m_0}{s / \\sqrt{n}}"
+        },
+        {
+          "label": "Moyenne ($n \\le 30$, loi normale)",
+          "formula": "t = \\frac{\\bar x - m_0}{s / \\sqrt{n}} \\sim \\mathcal{T}(n - 1)"
+        },
+        {
+          "label": "Proportion",
+          "formula": "z = \\frac{\\bar x - p_0}{\\sqrt{p_0 (1 - p_0) / n}}"
+        },
+        {
+          "label": "Intensité de Poisson",
+          "formula": "z = \\frac{\\bar x - \\lambda_0}{\\sqrt{\\lambda_0 / n}}"
+        }
       ]
     },
     {
       "title": "Valeurs critiques usuelles (loi normale)",
       "rows": [
-        { "label": "$\\alpha = 0,05$", "formula": "1,96 \\ (\\text{bilatéral}) \\qquad 1,6449 \\ (\\text{unilatéral})" },
-        { "label": "$\\alpha = 0,01$", "formula": "2,5758 \\ (\\text{bilatéral}) \\qquad 2,3263 \\ (\\text{unilatéral})" }
+        {
+          "label": "$\\alpha = 0,05$",
+          "formula": "1,96 \\ (\\text{bilatéral}) \\qquad 1,6449 \\ (\\text{unilatéral})"
+        },
+        {
+          "label": "$\\alpha = 0,01$",
+          "formula": "2,5758 \\ (\\text{bilatéral}) \\qquad 2,3263 \\ (\\text{unilatéral})"
+        }
       ]
     }
   ]

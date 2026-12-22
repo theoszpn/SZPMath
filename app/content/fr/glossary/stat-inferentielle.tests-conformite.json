@@ -4,7 +4,7 @@
     "module": "stat-inferentielle",
     "short": "Un test qui compare un paramètre observé sur un échantillon à une valeur théorique, une norme.",
     "detail": "On fixe $H_0$ (le paramètre vaut la norme), on calcule la statistique de test, on décide par la zone de rejet ou par la p-valeur, puis on conclut dans le contexte du problème.",
-    "example": "Des paquets censés peser 500 g : la moyenne de l'échantillon est-elle compatible avec cette norme ?",
+    "example": "Des paquets censés peser 500 g : la moyenne de l'échantillon est-elle compatible avec cette norme ?",
     "related": [
       "hypothese-nulle",
       "statistique-de-test"

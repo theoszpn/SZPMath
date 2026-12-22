@@ -336,6 +336,7 @@ def explain_decision(trace: Trace, dec: Decimals, law: NullLaw, statistic: Expr,
     critical.add(math(test, [statistic_id, *critical_ids]))
     critical.add(paragraph("ts.critical.reject" if by_critical else "ts.critical.keep"))
     plain = {r"\chi^2": "χ²", r"\mathrm{JB}": "JB"}.get(statistic_name, statistic_name)
+    critical.add(paragraph("ts.chart.legend"))
     critical.add(rejection_plot(law, criticals, statistic, side, statistic_id=statistic_id, critical_ids=critical_ids, label=plain))
 
     # the rule by the p-value

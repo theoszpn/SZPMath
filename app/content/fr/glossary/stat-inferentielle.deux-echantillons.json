@@ -4,7 +4,7 @@
     "module": "stat-inferentielle",
     "short": "Un test qui décide si deux échantillons proviennent de populations de même paramètre.",
     "detail": "L'hypothèse nulle dit que les deux paramètres (moyennes, proportions ou variances) sont égaux. On compare la différence observée à ce que le hasard de l'échantillonnage peut produire.",
-    "example": "Deux ateliers fabriquent la même pièce : leurs longueurs moyennes sont-elles différentes ?",
+    "example": "Deux ateliers fabriquent la même pièce : leurs longueurs moyennes sont-elles différentes ?",
     "related": [
       "hypothese-nulle",
       "test-de-conformite",
@@ -14,8 +14,8 @@
   "echantillons-apparies": {
     "term": "Échantillons appariés",
     "module": "stat-inferentielle",
-    "short": "Deux séries de mesures faites sur les mêmes individus : chaque valeur est liée à une autre.",
-    "detail": "On travaille sur les différences des paires, ce qui revient à un test de conformité de la moyenne des différences à 0. Utiliser la formule des échantillons indépendants serait une erreur : elle ignore le lien entre les deux valeurs d'une paire.",
+    "short": "Deux séries de mesures faites sur les mêmes individus : chaque valeur est liée à une autre.",
+    "detail": "On travaille sur les différences des paires, ce qui revient à un test de conformité de la moyenne des différences à 0. Utiliser la formule des échantillons indépendants serait une erreur : elle ignore le lien entre les deux valeurs d'une paire.",
     "example": "Le temps de réaction de dix personnes avant et après une pause.",
     "related": [
       "test-de-comparaison",
@@ -37,8 +37,8 @@
     "term": "Proportion commune",
     "module": "stat-inferentielle",
     "short": "La proportion de succès des deux échantillons réunis, utilisée sous l'hypothèse que les deux proportions sont égales.",
-    "detail": "$\\hat r = \\frac{k_1 + k_2}{n_1 + n_2}$. Sous $H_0$ les deux populations ont la même proportion : on l'estime avec toutes les observations pour calculer l'erreur standard.",
-    "example": "30 succès sur 100 et 50 sur 150 : $\\hat r = 80 / 250 = 0,32$.",
+    "detail": "$\\hat r = \\frac{k_1 + k_2}{n_1 + n_2}$. Sous $H_0$ les deux populations ont la même proportion : on l'estime avec toutes les observations pour calculer l'erreur standard.",
+    "example": "30 succès sur 100 et 50 sur 150 : $\\hat r = 80 / 250 = 0,32$.",
     "related": [
       "test-de-comparaison"
     ]

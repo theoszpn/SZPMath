@@ -1,6 +1,7 @@
 // The ANOVA page: sums of squares, the analysis-of-variance table, the Fisher decision, practice.
 import { expect, test, type Page } from "@playwright/test";
 import { engineReady } from "./flow";
+import { expectNoOverflow, expectStatement } from "./stat-inf";
 
 const ORIGIN = process.env.SZP_ORIGIN ?? "http://localhost:4173";
 const explanation = (page: Page) => page.getByTestId("explanation");
@@ -61,4 +62,27 @@ test("a new exercise and the formula sheet", async ({ page }) => {
   await expect(page.getByTestId("practice").locator("[data-question]").first()).toBeVisible();
   await page.getByRole("button", { name: "Formulaire" }).click();
   await expect(page.getByTestId("formula-sheet")).toContainText("Sommes de carrés");
+});
+
+test("the form: choices and risk fit, the observations table scrolls inside its block", async ({ page }) => {
+  await expectNoOverflow(page, { table: true });
+  await expect(page.getByText("Seuil α", { exact: true }).first()).toBeVisible();
+  await page.getByRole("radiogroup", { name: "Données" }).getByText("Résumé par groupe").click();
+  await expectNoOverflow(page);
+});
+
+test("practice shows the observations of each group", async ({ page }) => {
+  await example(page, "Trois recettes de pain");
+  await expect(explanation(page)).toContainText("Les observations de chaque groupe");
+  await page.getByRole("radiogroup", { name: "Mode" }).getByText("Entraînement").click();
+  await expectStatement(page);
+  await page.getByRole("radiogroup", { name: "Mode" }).getByText("Explication").click();
+  await example(page, "Trois ateliers (résumé)");
+  await expect(explanation(page)).toContainText("L'effectif, la moyenne et la variance de chaque groupe");
+});
+
+test("the sums of squares are written in roman type", async ({ page }) => {
+  await example(page, "Trois recettes de pain");
+  await expect(explanation(page).locator(".katex .mathrm").first()).toBeVisible();
+  await expect(explanation(page).locator('[data-kind="an.inter"] .katex-html').first()).toContainText("SCEinter");
 });

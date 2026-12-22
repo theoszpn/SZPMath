@@ -1,6 +1,7 @@
 // The Tests de conformité page: hypotheses, statistic, decision by critical value and by p-value, conclusion, practice.
 import { expect, test, type Page } from "@playwright/test";
 import { engineReady } from "./flow";
+import { expectNoOverflow, expectStatement } from "./stat-inf";
 
 const ORIGIN = process.env.SZP_ORIGIN ?? "http://localhost:4173";
 const explanation = (page: Page) => page.getByTestId("explanation");
@@ -71,3 +72,36 @@ test("a new exercise and the formula sheet", async ({ page }) => {
   await page.getByRole("button", { name: "Formulaire" }).click();
   await expect(page.getByTestId("formula-sheet")).toContainText("Statistiques de test");
 });
+
+test("the form: every field has its visible label and nothing is cut, for each parameter", async ({ page }) => {
+  for (const [param, label] of [["Moyenne", "Moyenne observée"], ["Proportion", "Proportion observée"], ["Poisson", "Moyenne observée"]]) {
+    await page.getByRole("radiogroup", { name: "Paramètre testé" }).getByText(param, { exact: true }).click();
+    await expect(page.getByText("Taille n", { exact: true })).toBeVisible();
+    await expect(page.getByText(label, { exact: true })).toBeVisible();
+    await expectNoOverflow(page);
+  }
+  await page.getByRole("radiogroup", { name: "Paramètre testé" }).getByText("Moyenne", { exact: true }).click();
+  await page.getByRole("radiogroup", { name: "Écart-type utilisé" }).getByText("De la population (σ)").click();
+  await expect(page.getByText("Écart-type σ", { exact: true })).toBeVisible();
+  await expectNoOverflow(page);
+});
+
+test("practice shows the data of the exercise, and a key word of the inspector renders its mathematics", async ({ page }) => {
+  await example(page, "Des pots de confiture");
+  await expect(explanation(page)).toContainText("Les données de l'énoncé");
+  await page.getByRole("radiogroup", { name: "Mode" }).getByText("Entraînement").click();
+  await expectStatement(page);
+  await page.getByRole("radiogroup", { name: "Mode" }).getByText("Explication").click();
+  await explanation(page).getByText("zone de rejet", { exact: true }).first().click();
+  const concept = page.getByTestId("concept-view");
+  await expect(concept.locator(".katex").first()).toBeVisible();
+  await expect(concept).not.toContainText("$");
+});
+
+test("the drawing names the observed statistic and the critical values", async ({ page }) => {
+  await example(page, "Des pots de confiture");
+  const drawing = explanation(page).getByTestId("plane");
+  await expect(drawing.locator("[data-point]")).toHaveCount(3);
+  await expect(drawing).toContainText("zobs");
+});
+

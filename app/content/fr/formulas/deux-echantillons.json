@@ -22,7 +22,7 @@
       "title": "Données appariées",
       "rows": [
         {
-          "label": "[[Échantillons appariés|echantillons-apparies]] : différences $d_i = x_i - y_i$",
+          "label": "[[Échantillons appariés|echantillons-apparies]] : différences $d_i = x_i - y_i$",
           "formula": "t = \\frac{\\bar d}{s_d / \\sqrt{n}} \\sim \\mathcal{T}(n - 1)"
         }
       ]

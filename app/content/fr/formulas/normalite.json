@@ -1,22 +1,43 @@
 {
- "title": "Formulaire du test de normalité",
- "sections": [
-  {
-   "title": "Coefficients de forme (diviseur n)",
-   "rows": [
-    {"label": "[[Moment centré|moment-centre]]", "formula": "m_k = \\frac{1}{n}\\sum n_i (x_i - \\bar x)^k"},
-    {"label": "[[Asymétrie|asymetrie]]", "formula": "S = \\frac{m_3}{m_2^{3/2}}"},
-    {"label": "[[Aplatissement|aplatissement]]", "formula": "K = \\frac{m_4}{m_2^{2}}"}
-   ]
-  },
-  {
-   "title": "Test de Jarque-Bera",
-   "rows": [
-    {"label": "Statistique", "formula": "JB = \\frac{n}{6}\\left(S^2 + \\frac{(K-3)^2}{4}\\right)"},
-    {"label": "Loi sous $H_0$", "formula": "JB \\sim \\chi^2(2)"},
-    {"label": "[[p-valeur|p-valeur]]", "formula": "p = e^{-JB/2}"},
-    {"label": "Valeur critique", "formula": "t_{\\alpha,2} = -2\\ln\\alpha \\quad (5,99 \\text{ pour } \\alpha = 0,05)"}
-   ]
-  }
- ]
+  "title": "Formulaire du test de normalité",
+  "sections": [
+    {
+      "title": "Coefficients de forme (diviseur n)",
+      "rows": [
+        {
+          "label": "[[Moment centré|moment-centre]]",
+          "formula": "m_k = \\frac{1}{n}\\sum n_i (x_i - \\bar x)^k"
+        },
+        {
+          "label": "[[Asymétrie|asymetrie]]",
+          "formula": "S = \\frac{m_3}{m_2^{3/2}}"
+        },
+        {
+          "label": "[[Aplatissement|aplatissement]]",
+          "formula": "K = \\frac{m_4}{m_2^{2}}"
+        }
+      ]
+    },
+    {
+      "title": "Test de Jarque-Bera",
+      "rows": [
+        {
+          "label": "Statistique",
+          "formula": "JB = \\frac{n}{6}\\left(S^2 + \\frac{(K-3)^2}{4}\\right)"
+        },
+        {
+          "label": "Loi sous $H_0$",
+          "formula": "JB \\sim \\chi^2(2)"
+        },
+        {
+          "label": "[[p-valeur|p-valeur]]",
+          "formula": "p = e^{-JB/2}"
+        },
+        {
+          "label": "Valeur critique",
+          "formula": "t_{\\alpha,2} = -2\\ln\\alpha \\quad (5,99 \\text{ pour } \\alpha = 0,05)"
+        }
+      ]
+    }
+  ]
 }

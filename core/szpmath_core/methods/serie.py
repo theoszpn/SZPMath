@@ -244,7 +244,7 @@ def sorted_latex(serie: Serie, dec: Decimals, limit: int = 60) -> str:
     lines = [r" \;;\; ".join(shown[i : i + 12]) for i in range(0, len(shown), 12)]
     if len(lines) == 1:
         return lines[0]
-    return r"\begin{gathered}" + r" \;; \\ ".join(lines) + r"\end{gathered}"
+    return r"\begin{aligned} & " + r" \;; \\ & ".join(lines) + r"\end{aligned}"
 
 
 def statement(trace: Trace, serie: Serie, dec: Decimals) -> None:
