@@ -4,6 +4,13 @@ on:
   push:
     branches: [v2]
   pull_request:
+  workflow_dispatch:
+
+# One run at a time per branch. A run that has started always finishes; of those waiting, only
+# the latest is kept, so a burst of pushes does not queue a macOS runner for each of them.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   core:

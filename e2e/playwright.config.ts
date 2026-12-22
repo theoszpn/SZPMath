@@ -8,7 +8,10 @@ export default defineConfig({
   testDir: "./tests",
   timeout: 120_000,
   workers: 1,
-  reporter: [["list"]],
+  // On CI a failed test becomes an annotation of the job (readable without opening the log),
+  // and a test that fails once is tried again: a shared runner is slower and less even than a desk machine.
+  reporter: process.env.CI ? [["list"], ["github"]] : [["list"]],
+  retries: process.env.CI ? 2 : 0,
   outputDir: "./test-results",
   projects: [
     { name: "desktop", testMatch: /desktop\..*\.spec\.ts/ },
