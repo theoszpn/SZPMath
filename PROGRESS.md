@@ -6,8 +6,8 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 
 **Order changed by the author on 2026-12-11:** the year-2 modules come before the rest of year 1, because the class has exams on them. Optimisation first, then Modèles d'apprentissage, then M6 to M10. Token budget is tight: follow the "Sessions and tokens" rules in `CLAUDE.md`.
 
-- **Current milestone:** M9 — Probabilités is **done** (2026-12-22): `denombrement`, `variable-discrete`, `lois-discretes`, `lois-continues`, `khi2-student-fisher`, `moyenne-echantillon`; full suites and packaged app run. Before it, M8 (Statistique descriptive, 2026-12-16).
-- **Next:** M10 — Statistique inférentielle: all seven pages are built (2026-12-22, sessions A, B, C; 53 of 53 pages `ready: true`). A final session runs the full suites (core, web on both browsers, packaged app) for M10 and closes the milestone; then M11 and releases (not started). `v2.0.0-beta.2` (both year-2 modules) contains neither M6, M7, M8, M9 nor M10.
+- **Current milestone:** M10 — Statistique inférentielle is **done** (2026-12-22, closing run below). M9 — Probabilités is **done** (2026-12-22): `denombrement`, `variable-discrete`, `lois-discretes`, `lois-continues`, `khi2-student-fisher`, `moyenne-echantillon`; full suites and packaged app run. Before it, M8 (Statistique descriptive, 2026-12-16).
+- **Next:** M11 — the shell items are built (see "What M11 built"); what remains is the version bump to 2.0.0, the release notes and the tag. The engine stays usable without the interface (SPEC §6.1b, the future SZP connector).
 - **M11 (finish): everything but the release is built** (2026-12-22, see "What M11 built"); what remains is the version bump to 2.0.0, the release notes and the tag.
 - **Later, in this order:** M9 and M10 (year 1), M11. The backlog item "restyle `transformations`" is done (2026-12-22, see "What the restyle of `transformations` built").
 - **Released:** `v2.0.0-beta.2` (pre-release, 2026-12-16, both year-2 modules complete; `beta.1` was 2026-12-12). To release again: bump the version (`npm version <v> --workspaces --include-workspace-root --no-git-tag-version`), write `docs/releases/v<v>.md`, commit, push, then push the tag `v<v>`.
@@ -29,7 +29,7 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 | M7 Analyse B | done 2026-12-16 | Five pages; full suites and packaged app run |
 | M8 Statistique descriptive | done | 2026-12-16 |
 | M9 Probabilités | done 2026-12-22 | Six pages (sessions A–C); full suites and packaged app run in session D |
-| M10 Statistique inférentielle | sessions A, B done 2026-12-22 | A: shared layer `methods/tests.py`, `tests-conformite`; B: `normalite`, `khi2-adequation`, `khi2-independance`, `estimation`; C to do: `deux-echantillons`, `anova` |
+| M10 Statistique inférentielle | done 2026-12-22 | Seven pages (sessions A–C); full suites and packaged app run in the closing session |
 | M11 Finish | all but the release, done 2026-12-22 | Home with live data, Glossaire, Statistiques, complete search, update notice, READMEs with screenshots, `LICENSE` (already there), CI building the installers. Remaining: version 2.0.0, release notes, tag |
 
 ## Pages (53)
@@ -311,6 +311,16 @@ A third session is not needed unless `deux-echantillons` runs long: split `anova
 3. One-sided tests: the course teaches only two-sided tests, one-sided ones come from the notebooks; the page offers both (default two-sided). Fine?
 4. A small sample (`n ≤ 30`) with an estimated standard deviation uses Student `n − 1` degrees of freedom (course: only large samples). The typed standard deviation is then read as the corrected `s`. Fine, or keep the normal law and warn only?
 5. Decision styles: always both (valeur critique and p-valeur). Fine, or a switch?
+
+## M10 closing run and the engine without the interface (2026-12-22)
+
+- **Core**: 1229 tests in 363 s, then 1231 in 404 s after the changes below; ruff, typecheck, lints (5276 strings, 287 glossary entries) and 10 unit tests green. **Web e2e** (`SZP_ORIGIN=http://localhost:4373`, both browsers): 591 passed, 1 skipped, 0 failed, 45.1 min; no stale test: `web.programmation-lineaire.spec.ts` no longer needs an unbuilt page. **Packaged app**: build, `pack`, `e2e:desktop` passed (1 test, 20 s). The full web suite ran on the build that already contained the engine change; the later changes (the hypothesis profile in `conftest.py`, the 14 captures, SPEC/CLAUDE/PROGRESS) are not code the web suite exercises, so it was not rerun.
+- **Flaky hypothesis tests**: neither failed in this run or the last, so the cause was not observed. Stabilised by a shared profile in `core/tests/conftest.py` (`derandomize=True`, no deadline, `too_slow` health check suppressed): same examples on every run, no timing failures. This is a fix by construction, not by diagnosis; a failure on a fixed example would now be reproducible.
+- **Captures**: the seven `stat-inferentielle` pages had none; `docs/pages/<page>-light.png` and `-dark.png` now exist for all of them (one look at `anova`, taken before the engine had started, so the capture was redone with the `@slow` flag).
+- **Connector note**: SPEC §6.1b and `CLAUDE.md` rule 11. The future SZP connector (one MCP server shared by the author's SZP apps, SymPy computes and the AI explains) is **not built and not planned in this repository**; SZPMath must work fully offline on its own. `docs/ENGINE_API.md` is written only after v2.0.0.
+- **What already satisfies the rule**: `core/szpmath_core/api.py` `handle(request_json) -> str` is a single entry point, pure JSON in and out (`solve`, `check`, `generate`, `preview`, `versions`); solvers and checks are pure functions of their input; the worker only forwards these strings; `versions` reports protocol, core, SymPy and mpmath versions; an input problem is `invalid-input` with `messageKey`, `field` and `params`; bugs are `internal` with a traceback in `params.detail`; the core runs natively under pytest, so no browser is needed.
+- **Fixed now (small, tested in `core/tests/test_api_protocol.py`)**: every response carries `protocol`; a malformed request (not JSON, missing `type`, unknown type or page, missing field) is a new error kind `invalid-request` instead of an uncaught exception or an `internal` bug (key `engine.error.invalid-request` in the locale, type added to `protocol.ts`).
+- **Still missing (not done, by design)**: no documentation of the request and response shapes (`docs/ENGINE_API.md`, after v2.0.0); error messages are locale keys, not text, so an outside caller needs the French locale files to read them; there is no command-line or stdio entry point, only the Python function (the connector will wrap it); the shapes of `answer`, `context` and `input` are per page and only described in each page's tests; `internal` errors expose a traceback in `params.detail`, to be hidden by a caller that is not a developer.
 
 ## What the restyle of `transformations` built (2026-12-22)
 
