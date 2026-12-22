@@ -54,7 +54,11 @@ export default function LagrangePage({ page }: { page: PageEntry }) {
                 <Segmented<Method>
                   label={t("lag.input.method")}
                   value={input.method}
-                  onChange={(method) => set({ method })}
+                  onChange={(method) => {
+                    set({ method });
+                    // The explanation on screen was written for the previous method: solve again once the form has the new one.
+                    if (!isBlank(input)) window.setTimeout(() => window.dispatchEvent(new Event("szp:run")), 0);
+                  }}
                   options={[
                     { value: "lagrange", label: t("lag.method.lagrange") },
                     { value: "substitution", label: t("lag.method.substitution") },
@@ -63,6 +67,7 @@ export default function LagrangePage({ page }: { page: PageEntry }) {
                 />
                 {kkt && <Tag tone="note">{t("label.hors-programme")}</Tag>}
               </div>
+              <span className={styles.inputLabel}>{t(`lag.method.hint.${input.method}`)}</span>
             </div>
             <div className={styles.inputGroup}>
               {kkt && (

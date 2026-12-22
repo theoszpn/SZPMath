@@ -43,8 +43,12 @@ export default function DescenteGradient2dPage({ page }: { page: PageEntry }) {
           <div className={styles.inputGroup}>
             <span className={styles.inputLabel}>{t("dg2.input.start")}</span>
             <div className={styles.inputRow}>
-              <NumberField value={input.x0} invalid={invalidField === "x0"} aria-label={t("dg2.input.x0")} onChange={(x0) => set({ x0 })} />
-              <NumberField value={input.y0} invalid={invalidField === "y0"} aria-label={t("dg2.input.y0")} onChange={(y0) => set({ y0 })} />
+              <Field label={t("dg2.input.x0")}>
+                <NumberField value={input.x0} invalid={invalidField === "x0"} aria-label={t("dg2.input.x0")} onChange={(x0) => set({ x0 })} />
+              </Field>
+              <Field label={t("dg2.input.y0")}>
+                <NumberField value={input.y0} invalid={invalidField === "y0"} aria-label={t("dg2.input.y0")} onChange={(y0) => set({ y0 })} />
+              </Field>
             </div>
           </div>
           <div className={styles.inputRow}>

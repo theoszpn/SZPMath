@@ -201,3 +201,17 @@ test("a new exercise follows the chosen method", async ({ page }) => {
   await page.getByTestId("new-exercise").click();
   await expect(page.getByTestId("practice").locator('[data-question="active"]')).toBeVisible();
 });
+
+test("switching the method keeps the input and solves again with the new method", async ({ page }) => {
+  await example(page, "Somme de carrés sous une contrainte linéaire");
+  await expect(explanation(page).getByRole("heading", { name: "Écrire le lagrangien" })).toBeVisible();
+  const methods = page.getByRole("radiogroup", { name: "Méthode" });
+  await methods.getByText("Substitution", { exact: true }).click();
+  await expect(page.getByLabel("Fonction à optimiser", { exact: true })).toHaveValue("x^2 + y^2");
+  await expect(explanation(page).getByRole("heading", { name: "Écrire le lagrangien" })).toHaveCount(0);
+  await expect(explanation(page)).toContainText("substitu");
+  await expect(page.getByText("On exprime une variable grâce à la contrainte")).toBeVisible();
+  await methods.getByText("Inégalités (KKT)").click();
+  await expect(page.getByText("Hors programme", { exact: true }).first()).toBeVisible();
+  await expect(page.getByLabel("Fonction à optimiser", { exact: true })).toHaveValue("x^2 + y^2");
+});

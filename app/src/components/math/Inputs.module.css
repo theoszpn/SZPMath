@@ -218,6 +218,8 @@
 
 /* ---------- Data table: a real table, with a header row and ruled cells ---------- */
 .dataTable {
+  max-width: 100%;
+  overflow-x: auto;
   display: flex;
   flex-direction: column;
   align-items: flex-start;

@@ -57,8 +57,18 @@ export default function DescenteGradientPage({ page }: { page: PageEntry }) {
               <span className={styles.inputLabel}>{t(two ? "dsg.input.hint.two" : "dsg.input.hint.one")}</span>
               <span className={styles.inputLabel}>{t("dsg.input.start")}</span>
               <div className={styles.inputRow}>
-                <NumberField value={input.x0} invalid={invalidField === "x0"} aria-label={t("dsg.input.x0")} onChange={(x0) => set({ x0 })} />
-                {two && <NumberField value={input.y0} invalid={invalidField === "y0"} aria-label={t("dsg.input.y0")} onChange={(y0) => set({ y0 })} />}
+                {two ? (
+                  <Field label={t("dsg.input.x0")}>
+                    <NumberField value={input.x0} invalid={invalidField === "x0"} aria-label={t("dsg.input.x0")} onChange={(x0) => set({ x0 })} />
+                  </Field>
+                ) : (
+                  <NumberField value={input.x0} invalid={invalidField === "x0"} aria-label={t("dsg.input.start")} onChange={(x0) => set({ x0 })} />
+                )}
+                {two && (
+                  <Field label={t("dsg.input.y0")}>
+                    <NumberField value={input.y0} invalid={invalidField === "y0"} aria-label={t("dsg.input.y0")} onChange={(y0) => set({ y0 })} />
+                  </Field>
+                )}
               </div>
             </div>
             <div className={styles.inputRow}>
