@@ -56,7 +56,7 @@
   "lm.asymptote.horizontal": "La droite d'équation {{line}} est une [[asymptote horizontale|asymptote]] à la courbe.",
   "lm.asymptote.vertical": "La droite d'équation {{line}} est une [[asymptote verticale|asymptote]] à la courbe.",
   "lm.figure": "Courbe près du point",
-  "lm.conclusion.value": "Conclusion : {{limit}} égale {{value}}.",
+  "lm.conclusion.value": "En résumé, {{limit}} vaut {{value}}.",
   "lm.conclusion.different": "La limite n'existe pas quand {{a}}.",
   "lm.conclusion.none": "Il n'y a pas de limite quand {{a}}.",
   "lm.q.form": "Quelle forme obtient-on par substitution ?",

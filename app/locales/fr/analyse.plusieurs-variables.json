@@ -36,7 +36,7 @@
   "pv.figure": "Courbes de niveau et gradient",
   "pv.conclusion.gradient": "Gradient : {{value}}.",
   "pv.conclusion.gradient_at": "Gradient au point : {{value}}.",
-  "pv.conclusion.plane": "Plan tangent : z égale {{value}}.",
+  "pv.conclusion.plane": "Le plan tangent a pour équation $z$ égal à {{value}}.",
   "pv.conclusion.linear": "Approximation linéaire : {{value}}.",
   "pv.q.partials": "Calculez les dérivées partielles.",
   "pv.q.partials.short": "Dérivées",

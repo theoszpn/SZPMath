@@ -13,6 +13,7 @@
   "lag.sub.phase.back": "Revenir au problème de départ",
   "lag.sub.constraint.intro": "La contrainte relie les deux variables : on cherche si l'une peut s'écrire à l'aide de l'autre, sans ambiguïté.",
   "lag.sub.step.isolate": "Exprimer {{name}} avec la contrainte",
+  "lag.sub.step.isolate.dead": "Chercher à isoler une variable avec la contrainte",
   "lag.sub.isolate.intro": "En résolvant la contrainte par rapport à {{name}}, on obtient une seule expression, en fonction de {{other}} :",
   "lag.sub.domain": "Les variables sont strictement positives : {{other}} et {{name}} doivent l'être, ce qui limite les valeurs permises pour {{other}}.",
   "lag.sub.step.substitute": "Remplacer dans la fonction à optimiser",

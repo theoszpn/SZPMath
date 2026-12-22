@@ -140,6 +140,9 @@ def test_descent_follows_the_recurrence(p, start, tenths):
 def test_newton_and_checks():
     trace = run("descente-gradient", task="newton", f="x^2 - 5", x0="2", iterations=2)
     assert [sympify(v) for v in trace["summary"]["points"]] == [2, Rational(9, 4), Rational(161, 72)]
+    # Each iteration shows f and f' at the current point before substituting them.
+    keys = [b["text"]["key"] for step in trace["steps"] for b in step["blocks"] if b.get("type") == "paragraph"]
+    assert keys.count("dsg.iteration.values") == 2
     context = {"task": "newton", "f": "x^2 - 5", "x0": "2", "iterations": 2}
     assert check("descente-gradient", "dsg.x1", {"value": "9/4"}, context)["verdict"] == "correct"
     assert check("descente-gradient", "dsg.x2", {"value": "2,2361"}, context)["verdict"] != "incorrect"

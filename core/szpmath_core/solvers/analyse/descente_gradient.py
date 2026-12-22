@@ -195,6 +195,11 @@ def _explain(trace: Trace, problem: Problem, dec: Decimals) -> None:
         child.title = text("dsg.step.iteration", name=tex(f"{letter}_{{{k + 1}}}"))
         child.concept("iteration-descente" if not newton else "methode-newton")
         image, slope = _value(problem.f, current), _value(problem.derivative, current)
+        point = tex(f"{letter}_{{{k}}}")
+        if newton:
+            child.add(paragraph("dsg.iteration.values", point=point), math(rf"f({letter}_{{{k}}}) = {trace.ref(images[k])}, \quad f'({letter}_{{{k}}}) = {trace.ref(slopes[k])}", [images[k], slopes[k]]))
+        else:
+            child.add(paragraph("dsg.iteration.slope", point=point), math(rf"f'({letter}_{{{k}}}) = {trace.ref(slopes[k])}", [slopes[k]]))
         if newton:
             operation = rf"{dec.exact(current)} - \dfrac{{{dec.exact(image)}}}{{{dec.exact(slope)}}}" if image else dec.exact(current)
         else:

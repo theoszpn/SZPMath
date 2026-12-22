@@ -176,7 +176,7 @@ def solve(problem: base.Problem, input: dict, options: dict) -> dict:
     isolation = isolate(problem)
     if isinstance(isolation, str):
         step = trace.step("lag.sub_isolate", first)
-        step.title = text("lag.sub.step.isolate")
+        step.title = text("lag.sub.step.isolate.dead")
         step.concept("substitution")
         step.add(result(f"lag.sub.dead.{isolation}", tone="rejected"))
         step.add(callout("alternative", "lag.sub.dead.use_lagrange"))

@@ -27,6 +27,8 @@
   "dsg.step.rule.one": "Écrire la formule de mise à jour",
   "dsg.step.rule.newton": "Écrire la formule de Newton",
   "dsg.step.iteration": "Calculer {{name}}",
+  "dsg.iteration.values": "On calcule d'abord la valeur de la fonction et celle de sa dérivée en {{point}} :",
+  "dsg.iteration.slope": "On calcule d'abord la dérivée en {{point}} :",
   "dsg.step.table": "Tableau des itérations",
   "dsg.step.comment": "Commenter la convergence",
   "dsg.analytic.intro": "Un [[extremum|extremum-local]] intérieur annule la dérivée.",
