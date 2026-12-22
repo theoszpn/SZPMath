@@ -103,7 +103,7 @@ export function BarChart(props: { data: { x: number; y: number }[]; compare?: nu
   const ymax = Math.max(...props.data.map((d) => d.y), ...(props.compare ?? []), 0);
   const band = scaleBand<number>().domain(xs).range([0, W - M.left - M.right]).bandwidth();
   // Two series share the band of a bar: each one is narrower, side by side.
-  const width = Math.max(2, Math.min(18, band * (props.compare ? 0.36 : 0.5) || 6));
+  const width = Math.max(2, Math.min(props.names ? 64 : 18, band * (props.compare ? 0.36 : props.names ? 0.6 : 0.5) || 6));
   return (
     <Frame yWhole={[...props.data.map((d) => d.y), ...(props.compare ?? [])].every(Number.isInteger)} x={pad([lo, hi], 0.08)} y={[0, ymax]} title={props.title} xLabel={props.xLabel} yLabel={props.yLabel} xTicks={xs.length <= 16 ? xs : undefined} xFormat={props.names ? (v) => props.names![xs.indexOf(v)] ?? "" : undefined} hover={props.data.map((d, i) => ({ x: d.x, y: d.y, label: props.names ? `${props.names[i]} : ${formatNumber(d.y, 4)}${props.compare?.[i] === undefined ? "" : ` / ${formatNumber(props.compare[i], 4)}`}` : pair(d.x, d.y) }))}>
       {({ sx, sy }) => props.data.map((d, i) => {

@@ -3,7 +3,7 @@
     "term": "Variable qualitative",
     "module": "stat-descriptive",
     "short": "Un caractère dont les valeurs sont des catégories et non des nombres.",
-    "detail": "Ses valeurs s'appellent des modalités. Elle est nominale si elles n'ont pas d'ordre, ordinale si elles en ont un ; seul ce second cas permet de cumuler les [[fréquences|frequence]].",
+    "detail": "Ses valeurs s'appellent des modalités. Elle est nominale si elles n'ont pas d'ordre, ordinale si elles en ont un ; seul ce second cas permet de cumuler les [[fréquences|frequence]].",
     "example": "Le moyen de transport (bus, vélo, voiture) est une variable qualitative nominale.",
     "related": ["diagramme-a-bandes", "diagramme-circulaire"]
   },
@@ -12,7 +12,7 @@
     "module": "stat-descriptive",
     "short": "Un caractère numérique dont les valeurs sont isolées et peuvent être énumérées.",
     "detail": "Il s'agit le plus souvent d'un comptage. On la résume par un tableau des valeurs et de leurs [[effectifs|effectif]].",
-    "example": "Le nombre de frères et sœurs : $0, 1, 2, 3$.",
+    "example": "Le nombre de frères et sœurs : $0, 1, 2, 3$.",
     "related": ["diagramme-en-batons", "variable-quantitative-continue"]
   },
   "variable-quantitative-continue": {

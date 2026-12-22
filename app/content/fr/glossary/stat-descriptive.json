@@ -25,8 +25,8 @@
     "term": "Fréquence",
     "module": "stat-descriptive",
     "short": "L'effectif rapporté à l'effectif total.",
-    "detail": "$f_i = \\frac{n_i}{n}$, souvent exprimée en pourcentage ; la somme des fréquences vaut $100\\,\\%$. La [[fréquence cumulée|frequence-cumulee]] additionne les fréquences des valeurs précédentes.",
-    "example": "Trois individus sur vingt : $f = 15\\,\\%$.",
+    "detail": "$f_i = \\frac{n_i}{n}$, souvent exprimée en pourcentage ; la somme des fréquences vaut $100\\,\\%$. La [[fréquence cumulée|frequence-cumulee]] additionne les fréquences des valeurs précédentes.",
+    "example": "Trois individus sur vingt : $f = 15\\,\\%$.",
     "related": [
       "effectif",
       "frequence-cumulee"
@@ -47,7 +47,7 @@
     "term": "Classe",
     "module": "stat-descriptive",
     "short": "Un intervalle dans lequel on regroupe les valeurs d'un caractère continu.",
-    "detail": "On la note $]a_i ; b_i]$ ; son amplitude est $b_i - a_i$ et son centre $c_i = \\frac{a_i + b_i}{2}$. Les calculs sur des données groupées remplacent chaque valeur par le centre de sa classe : ce sont des approximations.",
+    "detail": "On la note $]a_i ; b_i]$ ; son amplitude est $b_i - a_i$ et son centre $c_i = \\frac{a_i + b_i}{2}$. Les calculs sur des données groupées remplacent chaque valeur par le centre de sa classe : ce sont des approximations.",
     "example": "La classe $]10 ; 20]$ a pour centre $15$ et pour amplitude $10$.",
     "related": [
       "densite-de-frequence",
@@ -57,7 +57,7 @@
   "mode": {
     "term": "Mode",
     "module": "stat-descriptive",
-    "short": "La valeur la plus fréquente ; pour des classes, la classe modale est celle de plus forte densité.",
+    "short": "La valeur la plus fréquente ; pour des classes, la classe modale est celle de plus forte densité.",
     "detail": "Une série peut avoir un mode (unimodale) ou plusieurs (bimodale, plurimodale), ce qui suggère parfois un mélange de populations différentes. Si toutes les valeurs ont le même effectif, il n'y a pas de mode.",
     "example": "Dans $4, 7, 7, 9$, le mode est $7$.",
     "related": [
@@ -69,7 +69,7 @@
     "term": "Densité de fréquence",
     "module": "stat-descriptive",
     "short": "La fréquence d'une classe divisée par son amplitude.",
-    "detail": "$d_i = \\frac{f_i}{b_i - a_i}$. Avec des classes d'amplitudes inégales, on compare les densités et non les effectifs : dans un [[histogramme|histogramme]], l'aire de chaque rectangle est proportionnelle à l'effectif.",
+    "detail": "$d_i = \\frac{f_i}{b_i - a_i}$. Avec des classes d'amplitudes inégales, on compare les densités et non les effectifs : dans un [[histogramme|histogramme]], l'aire de chaque rectangle est proportionnelle à l'effectif.",
     "example": "Une fréquence de $30\\,\\%$ sur une classe d'amplitude $5$ donne $d = 6\\,\\%$ par unité.",
     "related": [
       "classe",
@@ -80,7 +80,7 @@
     "term": "Médiane",
     "module": "stat-descriptive",
     "short": "La valeur qui partage la série ordonnée en deux moitiés de même effectif.",
-    "detail": "Pour $n$ impair c'est la valeur centrale, pour $n$ pair la moyenne des deux valeurs centrales ; pour des classes, on interpole linéairement sur les effectifs cumulés. Peu sensible aux valeurs extrêmes, contrairement à la [[moyenne|moyenne]].",
+    "detail": "Pour $n$ impair c'est la valeur centrale, pour $n$ pair la moyenne des deux valeurs centrales ; pour des classes, on interpole linéairement sur les effectifs cumulés. Peu sensible aux valeurs extrêmes, contrairement à la [[moyenne|moyenne]].",
     "example": "La médiane de $3, 5, 8, 40$ est $6{,}5$.",
     "related": [
       "quartile",
@@ -91,7 +91,7 @@
     "term": "Quartile",
     "module": "stat-descriptive",
     "short": "Les trois valeurs $Q_1$, $Q_2$, $Q_3$ qui partagent la série ordonnée en quatre.",
-    "detail": "Cette application suit la méthode « médiane des moitiés » : $Q_1$ est la médiane de la première moitié, $Q_3$ celle de la seconde ; si $n$ est impair, la médiane n'appartient à aucune moitié. D'autres définitions existent (rang, interpolation des logiciels) et peuvent donner des valeurs légèrement différentes. $Q_2$ est la [[médiane|mediane]].",
+    "detail": "Cette application suit la méthode « médiane des moitiés » : $Q_1$ est la médiane de la première moitié, $Q_3$ celle de la seconde ; si $n$ est impair, la médiane n'appartient à aucune moitié. D'autres définitions existent (rang, interpolation des logiciels) et peuvent donner des valeurs légèrement différentes. $Q_2$ est la [[médiane|mediane]].",
     "example": "Pour $1, 3, 4, 6, 9, 10$ : $Q_1 = 3$ et $Q_3 = 9$.",
     "related": [
       "mediane",
@@ -102,7 +102,7 @@
     "term": "Histogramme",
     "module": "stat-descriptive",
     "short": "Des rectangles accolés sur les classes, d'aire proportionnelle à l'effectif.",
-    "detail": "La hauteur est la [[densité de fréquence|densite-de-frequence]] quand les amplitudes diffèrent ; sinon l'effectif convient.",
+    "detail": "La hauteur est la [[densité de fréquence|densite-de-frequence]] quand les amplitudes diffèrent ; sinon l'effectif convient.",
     "example": "Deux classes d'effectifs égaux, d'amplitudes $5$ et $10$ : la première est deux fois plus haute.",
     "related": [
       "densite-de-frequence",

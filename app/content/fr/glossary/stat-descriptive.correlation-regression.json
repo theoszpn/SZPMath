@@ -26,7 +26,7 @@
   "module": "stat-descriptive",
   "short": "Le fait qu'un phénomène en provoque un autre, ce qu'une corrélation ne prouve pas.",
   "detail": "Deux caractères peuvent être fortement corrélés parce qu'ils dépendent d'une même troisième cause, ou par hasard sur un petit échantillon. Établir une cause demande un autre raisonnement, souvent une expérience.",
-  "example": "Les ventes de glaces et de lunettes de soleil varient ensemble : toutes deux suivent l'ensoleillement.",
+  "example": "Les ventes de glaces et de lunettes de soleil varient ensemble : toutes deux suivent l'ensoleillement.",
   "related": [
    "coefficient-de-correlation"
   ]

@@ -26,7 +26,7 @@
     "module": "stat-descriptive",
     "short": "L'inverse de la moyenne des inverses.",
     "detail": "$\\bar x_h = \\frac{n}{\\sum \\frac{1}{x_i}}$, pour des valeurs positives. Elle donne la vitesse moyenne quand les distances parcourues sont égales.",
-    "example": "Aller à $30$ km/h et retour à $60$ km/h : $\\frac{2}{\\frac{1}{30} + \\frac{1}{60}} = 40$ km/h.",
+    "example": "Aller à $30$ km/h et retour à $60$ km/h : $\\frac{2}{\\frac{1}{30} + \\frac{1}{60}} = 40$ km/h.",
     "related": [
       "moyenne",
       "moyenne-geometrique"
