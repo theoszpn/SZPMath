@@ -523,3 +523,41 @@ Audited the nine pages (all examples, both themes, 1280×680 and 1920×1080: ove
 - 2026-12-11: stack decided in SPEC §4 (Electron instead of Tauri, TypeScript, no SciPy). See SPEC §17 for all departures from the earlier spec.
 
 - 2026-12-21 (M9, defaults, all four confirmed by the author on 2026-12-22: "the defaults are fine, continue"): (1) the exponential law is written `E(λ)` as in SPEC §11.5 (the course deck writes `Exp(α)`); (2) normal law: Φ by software on the exact `z`, written at 4 decimals, the 2-decimal `z` shown as the table reading and the table answer accepted in practice; (3) probabilities at 4 decimals, E/V/σ at 2, one unit of the last decimal accepted; (4) loi géométrique and arrangements are labelled « Hors programme »; no conditional probability or Bayes (absent from the course). Probabilities are graded with `check_probability`. Law of the sample mean: the loi des grands nombres is illustrated by the exact `σ/√n`, not by a random simulation.
+
+## UI/UX pass: statistics and probability (2026-12-22)
+
+Scope: the 5 `stat-descriptive`, 6 `probabilites` and 7 `stat-inferentielle` pages. Done by four Sonnet sessions, one per group of pages, each in its own worktree; everything pushed to `origin v2`.
+
+**Defects fixed (grouped)**
+- *Real bug:* the `tendance-centrale` button read « Tester l'hypothèse » (locale keys `tc.*` defined in two files; the last won). Keys renamed; `lint-i18n` now fails on a key defined in two locale files.
+- *Forms:* choices with 4–6 options or long labels overflowed or overlapped (now `RadioGroup`, `Select` or short labels); number fields had only placeholders, so a filled field was unlabelled (now visible labels or KaTeX prefixes `n =`, `p =`…, aria-labels unchanged); the estimation parameter picker is a `Select` and its summary fields are labelled; empty-table errors say what to type; wide contingency tables scroll inside their own block; a refused cell in a long pasted series is scrolled into view.
+- *Practice:* the « Énoncé » was empty on the test pages and several probability pages (data, law and event now stated; the situation is shown in a callout); khi-deux does not give away the law when the question asks for the degrees of freedom.
+- *Explanations:* computed values show their substitution before the value (means, variances, covariance, R, R², t, coefficients); each bound of an interval shows its own `x₁ ⇒ z₁`; conclusions state what was counted or asked (dénombrement, lois, variable discrète, khi-deux) and the regression line in decimals; the normality p-value no longer shows a 17-digit fraction; French words removed from solver LaTeX (`\text{ si }`…) in probabilites; roman SCE/CM/ddl/obs; `𝓑(n ; p)` notation; grammar (« une statistique », agreement in paired conclusions, duplicated words); one-sided hypotheses name the quantity.
+- *Typography:* non-breaking spaces before `; : ? ! » %` and after `«` in the locales, glossary and formula sheets of all 18 pages and `shared.json`.
+- *Charts:* y-axis numbers no longer clipped (khi-deux, Fisher, JB, densities; on the left edge they are drawn inside the plot with a halo); count axes show whole numbers; categorical bars are wider; the box plot labels outliers; khi2-adequation shows observed and expected counts as one grouped chart on one scale (a `bars` block may carry a second series: `compare`, `seriesKeys`, SPEC §6.3); estimation's interval line has no meaningless y numbers and the axis is named after the parameter; the observed point is labelled `z_obs` / `t_obs`… with a legend sentence; pinned drawings have a larger text token `--pinned-text`.
+- *Shared layer, small backward-compatible fixes:* `Plane.tsx`, `Charts.tsx`, `DataTableField` hint style, `Inputs.module.css`, `InspectorHost` (glossary short line now renders `$…$`), `DataTableInput` (scroll to the refused cell).
+- *Tests added:* helpers `e2e/tests/stat-inf.ts` and `e2e/tests/probabilites.ts` (no overflow/clipping, named fields, non-empty statement); assertions for button label, whole-number ticks, outlier labels, substitution lines, KaTeX in concept short lines, chart legend/labels, pinned drawing, focus-in-view of a refused cell; core tests for `compare` bars, empty-table keys and conclusions.
+- *Captures:* `docs/pages/<page>-light.png` and `-dark.png` for all 18 pages (1440×900).
+
+**Decisions taken**
+- U+00A0 (not the narrow no-break space) for French punctuation.
+- The course's `t_α` notation is kept for critical values, also for normal-law and khi-deux tests (`methods/tests.py`).
+- A mean with more than 12 distinct values keeps the short form (formula, then value) rather than a long sum.
+- The situation of a generated probability exercise goes in a callout (page-level), not a change to `SolverPage`.
+- Plain-text field labels, full wording kept in the aria-label.
+
+**Shared-layer defects not fixed (for `ux-algebre-shell`)**
+1. `Segmented` (`components/Choice.tsx`): fixed equal-width columns with `nowrap`, so a long label overflows silently; each segment is its own Tab stop (no roving arrow keys) — visible on every form.
+2. `DataTableInput`: no height cap, so with 20–40 rows « Calculer / Exemples / Effacer » fall below the fold at 1280×680; Tab goes cell → remove button (~80 stops for 40 rows), no arrow navigation; cell aria-label is « Cellule r, c » without the column name; the solve error gives no row/column.
+3. Pinned figure (`Explanation.tsx`, `Pinned.tsx`): pins the first `plot` block, which on the test and khi-deux pages is the final decision curve, stuck at the top (~230 px at 1280×680) while earlier steps are read; small at 1920×1080 with an empty area to its right; its text size depends on window height (needs a container query).
+4. `BarChart`: y-axis ends exactly at the tallest bar (no headroom); statistical charts have no visible title (`title` is only an aria-label).
+5. Explanation column capped near 650 px on wide screens, charts left-aligned in it.
+6. On a generated exercise the form still shows the answer (law preselected in `lois-discretes`, flags in `denombrement`).
+7. The rejection plot (`methods/tests.py`) has small labels « c » and no legend entry for the rejection zone; with large statistics the curve is squeezed to the left; « on rejette H₀ » uses the error red in callouts.
+8. French words inside `\text{…}` remain in solvers of other modules (limites, optimisation…).
+9. No non-breaking spaces are applied by `t()` / `RichText`; the locales of the other modules (and any new text) still need them (a single fix in the renderer, outside mathematics, would cover the app).
+
+**Not verified**
+- 1920×1080 in both themes was looked at only for representative pages; most pages were reviewed at 1280×680 light, some in dark.
+- Practice runs (right and wrong answer) are covered by the specs, not looked at on every question type; pasting a spreadsheet column by hand and keyboard-only use were checked on a few pages only.
+- The desktop e2e suite was not run.
