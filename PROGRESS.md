@@ -266,7 +266,7 @@ Pages `normalite` (`no.`), `khi2-adequation` (`ka.`), `khi2-independance` (`ki.`
 - **Checks run (session B):** `npm run test` green (1197 core tests in 642 s, ruff, typecheck, lints 5061 strings / 275 concepts, 10 unit tests); `npm run build`; the four e2e specs on both browsers, 40 of 40 (`SZP_ORIGIN=http://localhost:4473`; the first run had 12 failures, all in the specs: practice questions appear one at a time so a later question needs « Suivant », one capital letter, and `khi2-independance` now pads an example narrower than its 7-column table). **Not run:** the rest of the web suite (shell specs that count built pages may need a look), the packaged app, any screenshot. Session C: `anova` and `deux-echantillons` must not reuse a practice test on a later question without « Suivant ».
 - **Deviations from the briefs:** `normalite` has no summary mode `{n, S, K}` and no Lilliefors (omitted, not built); the series modes are the ones of the descriptive pages. `estimation` asks the variance `V_x` with divisor `n` (as the course), not `s`. Median, skewness and kurtosis intervals not built. `khi2-adequation` does not estimate parameters from the data (typed only, as briefed).
 
-### M10, defaults (no answer needed to continue; one message of questions sent to the author)
+### M10, defaults (confirmed by the author on 2026-12-22: "the defaults are fine, continue")
 
 1. **Seuil:** `α = 0,05` pre-filled, typed as a number in `]0 ; 0,5]`; never hidden.
 2. **Both decision styles** are always shown (valeur critique then p-valeur), as the notebooks do; the conclusion states the decision once.
@@ -292,7 +292,7 @@ Common to all: read `CLAUDE.md` "How to add a page", copy `tests-conformite` (ev
 - **Session C** — `deux-echantillons`, `anova` (both build on the one-sample statistic and the Fisher/Student `NullLaw`, and both have the most statistic variants; `anova` also updates `web.programmation-lineaire.spec.ts`, whose « en construction » example is `anova`).
 A third session is not needed unless `deux-echantillons` runs long: split `anova` out of C then.
 
-### Questions for the author (one message; work goes on with the defaults above)
+### Questions for the author (answered 2026-12-22: all five defaults confirmed)
 
 1. Significance level: pre-filled `α = 0,05`, free to change. Fine?
 2. Notation of critical values: `t_α` for the two-sided normal (the course's), `t_{2α}` for one-sided with a remark, `t_{k;α}` for Student. Fine, or one notation `z_{α}`, `t_{α}` everywhere?
