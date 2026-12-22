@@ -246,7 +246,7 @@ def check(kind: str, answer: dict, context: dict) -> dict:
         value = _geometric(serie)
         if value is not None:
             return series.check_number(answer, value, note="tc.check.geometric", traps=[(mean, "tc.check.geometric.arithmetic")])
-    raise InvalidInput("tc.check.unknown", field="kind")
+    raise InvalidInput("tc.check.nokind", field="kind")
 
 
 @register_generate(PAGE)

@@ -1,5 +1,5 @@
 {
-  "tc.action": "Calculer",
+  "tc.compute": "Calculer",
   "tc.input.trim": "Moyenne tronquée : part retirée à chaque bout",
   "tc.input.trim.value": "Pourcentage retiré à chaque bout",
   "tc.phase.position": "Mode, médiane, moyenne",
@@ -65,5 +65,5 @@
   "tc.check.mean.unweighted": "Il faut pondérer chaque valeur par son effectif.",
   "tc.check.geometric": "Multipliez les valeurs (chacune autant de fois que son effectif), puis prenez la racine n-ième.",
   "tc.check.geometric.arithmetic": "C'est la moyenne arithmétique : la géométrique multiplie au lieu d'additionner.",
-  "tc.check.unknown": "Cette question ne peut pas être corrigée."
+  "tc.check.nokind": "Cette question ne peut pas être corrigée."
 }

@@ -24,7 +24,7 @@ export default function TendanceCentralePage({ page }: { page: PageEntry }) {
       shared={SERIES_SHARED}
       isBlank={isBlankSeries}
       examples={examples as { id: string; name: string; input: unknown }[]}
-      actionLabel={t("tc.action")}
+      actionLabel={t("tc.compute")}
       remember={rememberSeries}
       form={({ input, set, invalidField }) => (
         <>

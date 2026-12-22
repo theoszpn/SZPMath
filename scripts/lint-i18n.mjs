@@ -8,8 +8,17 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SKIP = [`gallery${path.sep}`, `vendor${path.sep}`];
 const strings = {};
-for (const file of readdirSync(path.join(root, "app/locales/fr"))) Object.assign(strings, JSON.parse(readFileSync(path.join(root, "app/locales/fr", file), "utf8")));
 const problems = [];
+const origin = {};
+for (const file of readdirSync(path.join(root, "app/locales/fr"))) {
+  const content = JSON.parse(readFileSync(path.join(root, "app/locales/fr", file), "utf8"));
+  // A key defined in two files silently shows the last one: two pages shared the prefix "tc.".
+  for (const key of Object.keys(content)) {
+    if (key in origin) problems.push(`app/locales/fr/${file}  key "${key}" is also defined in ${origin[key]}`);
+    origin[key] = file;
+  }
+  Object.assign(strings, content);
+}
 
 const JSX_TEXT = />\s*([^<>{}]*[A-Za-zÀ-ÿ]{2}[^<>{}]*)\s*</;
 const ATTRIBUTE = /\b(?:label|title|placeholder|aria-label|alt)="([^"]*[A-Za-zÀ-ÿ][^"]*)"/;
