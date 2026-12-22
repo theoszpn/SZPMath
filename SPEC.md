@@ -201,11 +201,17 @@ reference/                v1 archive and earlier spec (committed); courses, dige
 
 ### 6.1 Protocol (version 1)
 
-Defined once in `app/src/engine/protocol.ts` and mirrored by `core/szpmath_core/api.py`. Requests from UI to worker, each with an `id`: `init`, `solve {page, input, options}`, `preview {kind, text, variables}` (live rendering of a field as it is typed), `check {page, kind, answer, context}`, `generate {page, level, seed}`. Responses: `ready {versions, timings}`, `result {id, payload}`, `error {id, kind, messageKey, field?, params}`. `options` always carries `locale` and `rounding`. Errors are of two kinds: `invalid-input` (a field-level problem, with the field path such as `matrix.2.3`) and `internal` (a bug: shown as a generic error state, the input kept).
+Defined once in `app/src/engine/protocol.ts` and mirrored by `core/szpmath_core/api.py`. Requests from UI to worker, each with an `id`: `init`, `solve {page, input, options}`, `preview {kind, text, variables}` (live rendering of a field as it is typed), `check {page, kind, answer, context}`, `generate {page, level, seed}`. Responses: `ready {versions, timings}`, `result {id, payload}`, `error {id, kind, messageKey, field?, params}`. Every response also carries `protocol` (the protocol version). `options` always carries `locale` and `rounding`. Errors are of three kinds: `invalid-input` (a field-level problem, with the field path such as `matrix.2.3`), `invalid-request` (the request itself is malformed: not JSON, unknown type or page, missing field) and `internal` (a bug: shown as a generic error state, the input kept).
 
 Traces are computed whole: a 4×5 system solves in a few milliseconds, so steps are never fetched lazily. If a later page needs it, lazy children are a deliberate addition to this section.
 
 A mathematical dead end is never an error. A non-invertible matrix, an incompatible system or an inapplicable test is a result, and its trace explains why.
+
+### 6.1b The engine without the interface, and the future SZP connector
+
+The author will later build a separate project, the "SZP connector": one MCP server shared by all his SZP apps (SZPMath, SZPFlow and others), letting an AI use SZPMath's engine ("solve this system step by step", "check my answer", "give me three similar exercises"). SymPy does the mathematics; the AI only explains. **Nothing of it is built in this repository**: no MCP server, no AI connection, no network. SZPMath must always work fully on its own, offline.
+
+Standing rule: the engine stays usable without the interface. `api.handle(request_json)` is the single entry point: plain JSON in and out, a `protocol` version on every response, and errors with a `kind` (`invalid-input`, `invalid-request`, `internal`) and a `messageKey`. Finished work is not refactored for the connector. `docs/ENGINE_API.md` is written only after v2.0.0 is released.
 
 ### 6.2 Trace
 

@@ -4,6 +4,7 @@
   "engine.status.ready": "Moteur de calcul prêt",
   "engine.status.failed": "Le moteur de calcul n'a pas pu démarrer",
   "engine.error.internal": "Une erreur interne est survenue. Réessayez.",
+  "engine.error.invalid-request": "La requête adressée au moteur est mal formée.",
   "input.error.not_a_number": "Cette valeur n'est pas un nombre.",
   "input.error.not_square": "Le système doit avoir autant d'équations que d'inconnues.",
   "input.error.equation": "Écrivez une seule équation, avec une expression de chaque côté du signe =."

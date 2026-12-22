@@ -16,6 +16,7 @@ SZPMath is an offline desktop app (Windows and macOS) that helps students learn 
 8. **One shared component for each job.** One matrix input, one matrix display, one data table input. Pages are assembled from `app/src/components/` and never fork a component.
 9. **Fully offline.** Everything is bundled. The only network request the app may make is the optional update check.
 10. **Adding a page touches only what the page contract lists** (SPEC §7). If a page needs something shared to change, that is a deliberate change to the shared layer, reviewed as such.
+11. **The engine stays usable without the interface**: plain JSON in and out through `api.handle`, documented, versioned, clear errors; no MCP server or AI connection in this repository, and finished work is not refactored for the future SZP connector (SPEC §6.1b).
 
 ## Content rules
 

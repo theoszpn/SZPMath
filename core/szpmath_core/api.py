@@ -81,10 +81,36 @@ def versions() -> dict:
     }
 
 
+class InvalidRequest(Exception):
+    """The request itself is malformed: not JSON, unknown type or unknown page."""
+
+    def __init__(self, detail: str):
+        super().__init__(detail)
+        self.detail = detail
+
+
+def _reply(body: dict) -> str:
+    """Every response carries the protocol version, so a caller can check compatibility."""
+    return json.dumps({"protocol": PROTOCOL_VERSION, **body})
+
+
 def handle(request_json: str) -> str:
-    request = json.loads(request_json)
-    request_id = request.get("id")
+    request_id = None
     try:
+        try:
+            request = json.loads(request_json)
+        except (TypeError, ValueError) as exc:
+            raise InvalidRequest(f"not valid JSON: {exc}") from exc
+        if not isinstance(request, dict) or "type" not in request:
+            raise InvalidRequest("the request must be a JSON object with a 'type'")
+        request_id = request.get("id")
+        for name in ("page", "input") if request["type"] == "solve" else ("page",) if request["type"] in ("check", "generate") else ():
+            if name not in request:
+                raise InvalidRequest(f"missing field: {name}")
+        if request["type"] in ("solve", "check", "generate"):
+            _load_solvers()
+            if request["page"] not in _SOLVERS:
+                raise InvalidRequest(f"unknown page: {request['page']}")
         kind = request["type"]
         if kind == "solve":
             payload = solve(request["page"], request["input"], request.get("options"))
@@ -100,10 +126,20 @@ def handle(request_json: str) -> str:
         elif kind == "versions":
             payload = versions()
         else:
-            raise KeyError(f"unknown request type: {kind}")
-        return json.dumps({"type": "result", "id": request_id, "payload": payload})
+            raise InvalidRequest(f"unknown request type: {kind}")
+        return _reply({"type": "result", "id": request_id, "payload": payload})
+    except InvalidRequest as exc:
+        return _reply(
+            {
+                "type": "error",
+                "id": request_id,
+                "kind": "invalid-request",
+                "messageKey": "engine.error.invalid-request",
+                "params": {"detail": exc.detail},
+            }
+        )
     except InvalidInput as exc:
-        return json.dumps(
+        return _reply(
             {
                 "type": "error",
                 "id": request_id,
@@ -114,7 +150,7 @@ def handle(request_json: str) -> str:
             }
         )
     except Exception:  # noqa: BLE001 - a bug: reported, never shown raw to the student
-        return json.dumps(
+        return _reply(
             {
                 "type": "error",
                 "id": request_id,

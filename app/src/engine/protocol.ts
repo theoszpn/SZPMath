@@ -241,6 +241,7 @@ export interface SolveOptions {
 
 export type EngineError =
   | { type: "error"; id: number; kind: "invalid-input"; messageKey: string; field: string | null; params: Record<string, string> }
+  | { type: "error"; id: number; kind: "invalid-request"; messageKey: string; params: Record<string, string> }
   | { type: "error"; id: number; kind: "internal"; messageKey: string; params: Record<string, string> };
 
 export type EngineResponse =
