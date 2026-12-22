@@ -1,0 +1,6 @@
+[
+ {"id": "paiement", "name": "Moyen de paiement et âge", "input": {"kind": "independence", "alpha": "0,05", "table": [["", "Moins de 30 ans", "30 à 50 ans", "Plus de 50 ans"], ["Carte", "62", "55", "28"], ["Espèces", "18", "35", "47"], ["Chèque", "5", "12", "38"]]}},
+ {"id": "traitement", "name": "Un traitement et la guérison", "input": {"kind": "independence", "alpha": "0,05", "table": [["", "Guéri", "Non guéri"], ["Traitement", "46", "24"], ["Placebo", "38", "32"]]}},
+ {"id": "groupes", "name": "Deux ateliers, trois niveaux", "input": {"kind": "homogeneity", "alpha": "0,05", "table": [["", "Débutant", "Moyen", "Avancé"], ["Atelier A", "22", "35", "13"], ["Atelier B", "9", "20", "6"]]}},
+ {"id": "petit", "name": "Un petit tableau à regrouper", "input": {"kind": "independence", "alpha": "0,05", "table": [["", "Oui", "Non", "Peut-être"], ["Matin", "14", "9", "2"], ["Midi", "11", "10", "3"], ["Soir", "6", "4", "1"]]}}
+]

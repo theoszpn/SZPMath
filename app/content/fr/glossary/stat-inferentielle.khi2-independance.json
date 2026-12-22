@@ -1,0 +1,34 @@
+{
+  "test-d-independance": {
+    "term": "Test d'indépendance du khi-deux",
+    "module": "stat-inferentielle",
+    "short": "Un test qui décide si deux variables qualitatives sont indépendantes, à partir d'un tableau d'effectifs.",
+    "detail": "On compare les effectifs observés aux effectifs théoriques $\\frac{n_{i\\cdot} n_{\\cdot j}}{n}$ qu'on aurait si les variables étaient indépendantes. La distance du khi-deux suit à peu près une loi du khi-deux à $(k-1)(l-1)$ degrés de liberté.",
+    "example": "Le choix d'un moyen de transport dépend-il de la tranche d'âge ?",
+    "related": ["table-de-contingence", "effectif-theorique", "v-de-cramer", "independance"]
+  },
+  "table-de-contingence": {
+    "term": "Tableau de contingence",
+    "module": "stat-inferentielle",
+    "short": "Un tableau d'effectifs qui classe les individus selon deux variables : une en lignes, une en colonnes.",
+    "detail": "La case $(i, j)$ contient le nombre d'individus de la modalité $i$ de la première variable et $j$ de la seconde. On lui ajoute les totaux des lignes et des colonnes (les marges).",
+    "example": "Des clients classés par moyen de paiement (lignes) et par tranche d'âge (colonnes).",
+    "related": ["marges-table", "effectif"]
+  },
+  "marges-table": {
+    "term": "Marges d'un tableau",
+    "module": "stat-inferentielle",
+    "short": "Les totaux de chaque ligne $n_{i\\cdot}$ et de chaque colonne $n_{\\cdot j}$, avec l'effectif total $n$.",
+    "detail": "Les marges donnent la répartition de chaque variable séparément. Les effectifs théoriques s'en déduisent : $\\frac{n_{i\\cdot}\\, n_{\\cdot j}}{n}$.",
+    "example": "Dans un tableau de 200 individus, 80 sont dans la première ligne : $n_{1\\cdot} = 80$.",
+    "related": ["table-de-contingence", "effectif-theorique"]
+  },
+  "v-de-cramer": {
+    "term": "V de Cramer",
+    "module": "stat-inferentielle",
+    "short": "Un nombre entre 0 et 1 qui mesure l'intensité du lien entre deux variables d'un tableau de contingence.",
+    "detail": "$V = \\sqrt{\\frac{\\chi^2}{n\\,(\\min(k, l) - 1)}}$. Il vaut 0 pour des variables indépendantes et 1 pour un lien total.",
+    "example": "$\\chi^2 = 12$, $n = 200$, un tableau $3 \\times 4$ : $V = \\sqrt{\\frac{12}{400}} \\approx 0,17$.",
+    "related": ["test-d-independance", "statistique-du-khi2"]
+  }
+}

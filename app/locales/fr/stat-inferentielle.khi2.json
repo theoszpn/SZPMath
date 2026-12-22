@@ -5,5 +5,6 @@
   "role.ka_df": "Degrés de liberté",
   "kh.check.chi2.nodivide": "Vous avez additionné les carrés des écarts sans diviser chacun par l'effectif théorique $E_i$.",
   "kh.check.chi2.observed": "Chaque carré d'écart se divise par l'effectif théorique $E_i$, pas par l'effectif observé.",
+  "kh.error.count": "Un effectif est un nombre entier positif ou nul.",
   "kh.check.unknown": "Cette question n'est pas reconnue."
 }

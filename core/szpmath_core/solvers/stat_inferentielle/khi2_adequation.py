@@ -117,7 +117,7 @@ class Problem:
                 numbers = numbers[1:]
             count = numbers[0]
             if count != int(count) or count < 0:
-                raise InvalidInput("sd.error.count", field=f"{field}.{r}.1")
+                raise InvalidInput("kh.error.count", field=f"{field}.{r}.1")
             self.observed.append(int(count))
             out.append([None, count, *numbers[1:]])
         return out

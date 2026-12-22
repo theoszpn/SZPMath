@@ -1,0 +1,27 @@
+{
+ "title": "Formulaire du khi-deux d'indépendance",
+ "sections": [
+  {
+   "title": "Tableau et effectifs théoriques",
+   "rows": [
+    {"label": "[[Marges|marges-table]]", "formula": "n_{i\\cdot} = \\sum_j n_{ij} \\qquad n_{\\cdot j} = \\sum_i n_{ij}"},
+    {"label": "[[Effectif théorique|effectif-theorique]]", "formula": "E_{ij} = \\frac{n_{i\\cdot}\\, n_{\\cdot j}}{n} \\quad (\\ge 5)"}
+   ]
+  },
+  {
+   "title": "Test",
+   "rows": [
+    {"label": "[[Distance du khi-deux|statistique-du-khi2]]", "formula": "\\chi^2 = \\sum_{i,j} \\frac{(n_{ij} - E_{ij})^2}{E_{ij}}"},
+    {"label": "[[Degrés de liberté|degres-de-liberte]]", "formula": "\\nu = (k - 1)(l - 1)"},
+    {"label": "[[p-valeur|p-valeur]]", "formula": "p = P\\left(\\chi^2(\\nu) \\ge \\chi^2_{obs}\\right)"},
+    {"label": "Rejet", "formula": "\\chi^2_{obs} > t_{\\alpha, \\nu} \\iff p < \\alpha"}
+   ]
+  },
+  {
+   "title": "Intensité du lien",
+   "rows": [
+    {"label": "[[V de Cramer|v-de-cramer]]", "formula": "V = \\sqrt{\\frac{\\chi^2}{n\\,(\\min(k, l) - 1)}}"}
+   ]
+  }
+ ]
+}
