@@ -237,6 +237,13 @@
   max-width: 100%;
 }
 
+.matricesGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 100%;
+}
+
 /* ---------- A titled child step, folded or open ---------- */
 .substep {
   margin: var(--space-2) 0;

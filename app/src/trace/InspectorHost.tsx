@@ -102,6 +102,7 @@ export function useInspector(trace: Trace | undefined): { context: Pick<TraceCon
       title={title}
       rect={rect}
       onRectChange={(next) => set({ inspector: next })}
+      viewKey={view ? `${view.type}:${view.id}` : undefined}
     >
       <TraceContext.Provider value={{ trace, display, compact: true, ...context }}>
         {view?.type === "concept" && <ConceptView id={view.id} onConcept={context.onConcept} />}

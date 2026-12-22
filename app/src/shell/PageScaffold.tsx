@@ -40,14 +40,19 @@ export function PageHeader(props: { page: PageEntry; mode: PageMode; onModeChang
           ]}
         />
       )}
-      <Button variant="ghost" icon={<SquareFunction />} disabled={!props.onFormulas} onClick={props.onFormulas}>
-        {t("page.header.formulas")}
-      </Button>
-      <span ref={exportButton}>
-        <Button variant="ghost" icon={<Download />} disabled={!props.onExport} onClick={() => setExporting(!exporting)}>
-          {t("page.header.export")}
+      {/* A visual page has no formula sheet and nothing to export: it shows no button that could never work. */}
+      {(props.onFormulas || props.page.type !== "visual") && (
+        <Button variant="ghost" icon={<SquareFunction />} disabled={!props.onFormulas} onClick={props.onFormulas}>
+          {t("page.header.formulas")}
         </Button>
-      </span>
+      )}
+      {(props.onExport || props.page.type !== "visual") && (
+        <span ref={exportButton}>
+          <Button variant="ghost" icon={<Download />} disabled={!props.onExport} onClick={() => setExporting(!exporting)}>
+            {t("page.header.export")}
+          </Button>
+        </span>
+      )}
       <Popover open={exporting} onClose={() => setExporting(false)} anchor={exportButton.current} align="end" label={t("page.header.export")}>
         {(["pdf", "png"] as const).map((format) => (
           <button key={format} type="button" className={styles.menuItem} onClick={() => { setExporting(false); props.onExport?.(format); }}>

@@ -41,6 +41,8 @@ test("Tab folds the sidebar only when nothing has focus; Ctrl+B always does", as
   await expect(app(page)).toHaveAttribute("data-sidebar", "open");
   // Retried: a freshly loaded page may not have keyboard focus yet.
   await expect(async () => {
+    // Nothing has focus: a Tab that arrived before the page had the keyboard may have focused a control.
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     if ((await app(page).getAttribute("data-sidebar")) === "open") await page.keyboard.press("Tab");
     await expect(app(page)).toHaveAttribute("data-sidebar", "rail", { timeout: 500 });
   }).toPass();
@@ -108,10 +110,11 @@ test("text colours meet WCAG AA contrast in both themes and every module", async
     };
     for (const theme of ["light", "dark"]) {
       document.documentElement.dataset["theme"] = theme;
-      for (const surface of ["--color-window", "--color-surface", "--color-sidebar"]) {
+      for (const surface of ["--color-window", "--color-surface", "--color-surface-raised", "--color-sidebar"]) {
         check(`${theme} text on ${surface}`, probe, "var(--color-text)", [`var(${surface})`], 7);
         check(`${theme} secondary on ${surface}`, probe, "var(--color-text-secondary)", [`var(${surface})`], 4.5);
-        check(`${theme} tertiary on ${surface}`, probe, "var(--color-text-tertiary)", [`var(${surface})`], 3);
+        // Tertiary text is used for small labels and hints (section titles, field hints): it is read, so it meets AA too.
+        check(`${theme} tertiary on ${surface}`, probe, "var(--color-text-tertiary)", [`var(${surface})`], 4.5);
       }
       for (const role of ["success", "warning", "danger"]) check(`${theme} ${role} ink on tint`, probe, `var(--ink-${role})`, ["var(--color-surface)", `var(--tint-${role})`], 4.5);
       for (const module of ["", "algebre", "analyse", "stat-descriptive", "probabilites", "stat-inferentielle", "optimisation", "modeles-apprentissage"]) {

@@ -8,11 +8,22 @@ import styles from "./Math.module.css";
 
 const cache = new Map<string, string>();
 
+const ROWS = /\\begin\{(pmatrix|vmatrix|bmatrix|matrix|cases)\}((?:(?!\\begin\{)[\s\S])*?)\\end\{\1\}/g;
+
+/**
+ * Rows of a matrix, a column vector or a system that hold a fraction get more room: at KaTeX's
+ * default spacing the fractions of neighbouring rows touch, and their value highlights overlap.
+ */
+export function roomyRows(latex: string): string {
+  if (!latex.includes("\\frac") || !latex.includes("\\begin{")) return latex;
+  return latex.replace(ROWS, (whole: string, env: string, body: string) => (body.includes("\\frac") ? `\\begin{${env}}${body.replace(/\\\\(?!\[)/g, "\\\\[0.5em]")}\\end{${env}}` : whole));
+}
+
 export function tex(latex: string, display = false): string {
   const key = (display ? "D" : "I") + latex;
   let html = cache.get(key);
   if (html === undefined) {
-    html = katex.renderToString(latex, {
+    html = katex.renderToString(roomyRows(latex), {
       displayMode: display,
       throwOnError: false,
       strict: false,

@@ -75,7 +75,7 @@ test("home shows where to resume, what to practise next, favourites and progress
   await expect(page.getByTestId("module-progress")).toHaveCount(1);
   const practice = page.getByTestId("home-practice");
   await practice.scrollIntoViewIfNeeded();
-  await expect(practice).toContainText("Questions répondues");
+  await expect(practice).toContainText("Réponses données");
   await expect(practice).toContainText("56 %");
   await expect(page.getByRole("main").getByRole("link", { name: /Lois continues/ })).toBeVisible();
   await next.getByRole("button", { name: "Ouvrir la page" }).click();

@@ -46,6 +46,8 @@ function visualLength(latex: string): number {
   return latex
     .replace(/\\htmlData\{[^}]*\}/g, "")
     .replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, (_, top: string, bottom: string) => (top.length >= bottom.length ? top : bottom))
+    // A radical sign and a named operator take room of their own.
+    .replace(/\\sqrt/g, "√√")
     .replace(/\\[a-zA-Z]+|[{}_^\s]/g, "").length;
 }
 

@@ -213,3 +213,7 @@
 .splitter:focus-visible {
   box-shadow: none;
 }
+
+.splitter:focus-visible span {
+  box-shadow: var(--focus-ring);
+}

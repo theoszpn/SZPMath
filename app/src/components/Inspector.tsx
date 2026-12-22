@@ -1,7 +1,7 @@
 // The inspector: the only free-floating element. Draggable and resizable, always kept
 // inside its container (the content area), so it never covers the sidebar or the top bar.
 import { ArrowLeft, X } from "lucide-react";
-import { useCallback, useEffect, useRef, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { t } from "../i18n";
 import { IconButton } from "./Button";
 import { useDismiss } from "./overlay";
@@ -22,6 +22,15 @@ export interface InspectorProps {
   rect: InspectorRect;
   onRectChange: (rect: InspectorRect) => void;
   children: ReactNode;
+  /** Changes when the inspector shows something else: it then moves off what was just clicked, if it covers it. */
+  viewKey?: string;
+}
+
+const GAP = 12;
+/** What the student last pressed, and when: the element the inspector must not hide. */
+const pressed: { element: Element | null; at: number } = { element: null, at: 0 };
+if (typeof window !== "undefined") {
+  window.addEventListener("pointerdown", (event) => { pressed.element = event.target as Element; pressed.at = Date.now(); }, true);
 }
 
 const MIN = { width: 260, height: 160 };
@@ -35,7 +44,7 @@ function clamp(rect: InspectorRect, bounds: { width: number; height: number }): 
   return { x, y, width, height };
 }
 
-export function Inspector({ open, onClose, onBack, title, rect, onRectChange, children }: InspectorProps) {
+export function Inspector({ open, onClose, onBack, title, rect, onRectChange, children, viewKey }: InspectorProps) {
   const ref = useRef<HTMLElement>(null);
   useDismiss(open, onClose, ref, null, false);
 
@@ -43,6 +52,24 @@ export function Inspector({ open, onClose, onBack, title, rect, onRectChange, ch
     const parent = ref.current?.offsetParent as HTMLElement | null;
     return parent ? { width: parent.clientWidth, height: parent.clientHeight } : { width: window.innerWidth, height: window.innerHeight };
   }, []);
+
+  // Opening on a value or a word must not hide it: the panel slides below it, or above, when it would.
+  const latest = useRef({ rect, onRectChange });
+  latest.current = { rect, onRectChange };
+  useLayoutEffect(() => {
+    const panel = ref.current;
+    const parent = panel?.offsetParent;
+    if (!open || !panel || !parent) return;
+    const anchor = Date.now() - pressed.at < 1000 ? pressed.element : document.activeElement;
+    if (!anchor || anchor === document.body || panel.contains(anchor) || !parent.contains(anchor)) return;
+    const [a, p, frame] = [anchor.getBoundingClientRect(), panel.getBoundingClientRect(), parent.getBoundingClientRect()];
+    if (a.right < p.left || a.left > p.right || a.bottom < p.top || a.top > p.bottom) return;
+    const current = latest.current.rect;
+    const below = a.bottom - frame.top + GAP;
+    const above = a.top - frame.top - GAP - p.height;
+    if (below + p.height <= frame.height - MARGIN) latest.current.onRectChange({ ...current, y: below });
+    else if (above >= MARGIN) latest.current.onRectChange({ ...current, y: above });
+  }, [open, viewKey]);
 
   // Stay inside the content area when it is resized.
   useEffect(() => {

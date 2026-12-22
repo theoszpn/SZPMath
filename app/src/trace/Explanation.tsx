@@ -1,6 +1,6 @@
 // The main renderer of a trace: the whole derivation, top to bottom (SPEC §8.1).
 // It maps blocks to shared components and contains no mathematics.
-import { createContext, useContext } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import { Pinned } from "../components/charts/Pinned";
 import { PlaneChart } from "../components/charts/Plane";
 import { Callout, DataTableDisplay, MatrixDisplay, ResultBox, RuleBox, SystemDisplay, VariationTable } from "../components/math/Display";
@@ -51,9 +51,8 @@ export function BlockView({ block }: { block: Block }) {
     case "rule":
       return <RuleBox name={t(block.nameKey)} latex={block.latex} />;
     case "matrices":
-      return (
-        <div className={styles.matrices}>
-          {block.items.map((item, i) =>
+    {
+      const shown = block.items.map((item, i) =>
             item.kind === "latex" ? (
               <InlineMath key={i} latex={item.latex} onValueClick={onValue ? (id) => onValue(id) : undefined} />
             ) : (
@@ -75,9 +74,23 @@ export function BlockView({ block }: { block: Block }) {
                 }
               />
             ),
-          )}
+      );
+      // What is written before a matrix (its name, an equals sign, a factor) stays on its line.
+      const groups: ReactNode[][] = [[]];
+      block.items.forEach((item, i) => {
+        groups[groups.length - 1]!.push(shown[i]);
+        if (item.kind !== "latex" && i < block.items.length - 1) groups.push([]);
+      });
+      return (
+        <div className={styles.matrices}>
+          {groups.map((group, i) => (
+            <span key={i} className={styles.matricesGroup}>
+              {group}
+            </span>
+          ))}
         </div>
       );
+    }
     case "table": {
       const cell = (content: TableCell) => ("latex" in content ? <InlineMath latex={content.latex} onValueClick={onValue ? (id) => onValue(id) : undefined} /> : <RichText text={content.text} />);
       return <DataTableDisplay align="start" columns={block.head.map(cell)} rows={block.rows.map((row) => row.map(cell))} highlight={block.highlight} />;

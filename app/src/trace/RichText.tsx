@@ -4,7 +4,7 @@
 import { Fragment, type ReactNode } from "react";
 import { ConceptLink, InlineMath, ValueChip } from "../components/math/tex";
 import type { Param, TextRef } from "../engine/protocol";
-import { template } from "../i18n";
+import { frenchSpaces, template } from "../i18n";
 import { useTrace } from "./context";
 
 const PIECES = /(\{\{\w+\}\}|\[\[[^\]|]+\|[^\]]+\]\]|\$[^$]+\$)/g;
@@ -31,7 +31,7 @@ function Pieces({ source, params }: { source: string; params: Record<string, Par
       );
     }
     if (piece.startsWith("$") && piece.length > 1) return <InlineMath key={i} latex={piece.slice(1, -1)} />;
-    return <Fragment key={i}>{piece}</Fragment>;
+    return <Fragment key={i}>{frenchSpaces(piece)}</Fragment>;
   });
   return <>{out}</>;
 }
@@ -48,6 +48,11 @@ export function NoteText({ noteKey, params }: { noteKey: string; params?: Record
   const typed: Record<string, Param> = {};
   for (const [name, value] of Object.entries(params ?? {})) typed[name] = /[\\_^{]/.test(value) ? { latex: value } : { plain: value };
   return <RichText text={{ key: noteKey, params: typed }} />;
+}
+
+/** One line from the content files (a glossary entry's short definition): $math$ and [[links|id]], no paragraph. */
+export function ContentLine({ source }: { source: string }) {
+  return <Pieces source={source} params={{}} />;
 }
 
 /** Text from the content files (glossary): paragraphs, $math$ and [[links|id]]. */

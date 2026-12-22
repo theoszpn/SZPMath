@@ -283,7 +283,7 @@ export function Gallery() {
           <Card><EmptyState icon={<Inbox />} title="Aucune donnée pour l'instant" action={<Button variant="primary">Charger un exemple</Button>}>Saisissez un système à gauche, ou partez d'un exemple.</EmptyState></Card>
           <Card><ErrorState title="Le calcul n'a pas abouti" action={<Button>Réessayer</Button>}>Votre saisie est conservée.</ErrorState></Card>
         </Row>
-        <Row label="Divers"><Kbd>Ctrl</Kbd><Kbd>K</Kbd><Kbd>Échap</Kbd><StatTile label="Réussite" value={82} suffix=" %" hint="sur 34 questions" /><StatTile label="Questions répondues" value={34} /></Row>
+        <Row label="Divers"><Kbd>Ctrl</Kbd><Kbd>K</Kbd><Kbd>Échap</Kbd><StatTile label="Réussite" value={82} suffix=" %" hint="sur 34 questions" /><StatTile label="Réponses données" value={34} /></Row>
       </Section>
 
       <Section title="Navigation" note="La barre de pages du module, en haut de chaque page.">

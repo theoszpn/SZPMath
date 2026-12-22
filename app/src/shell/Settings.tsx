@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "../components/Button";
 import { Segmented, Switch } from "../components/Choice";
 import { Select } from "../components/Field";
@@ -15,7 +15,12 @@ const DECIMALS = ["1", "2", "3", "4", "5", "6"].map((value) => ({ value, label: 
 export function Settings() {
   const { theme, systemDisplay, rounding, chartGrid, pinGraph, updateCheck, set, reset } = useStore();
   const [confirm, setConfirm] = useState(false);
-  const state = engine.getState();
+  // The engine may become ready while the page is open: the version line follows it.
+  const [state, setState] = useState(engine.getState());
+  useEffect(() => {
+    setState(engine.getState());
+    return engine.subscribe(setState);
+  }, []);
   return (
     <div className={styles.column}>
       <h1 className={styles.pageTitle}>{t("settings.title")}</h1>

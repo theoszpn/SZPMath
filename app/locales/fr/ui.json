@@ -65,6 +65,8 @@
   "practice.verdict.correct": "Correct",
   "practice.verdict.valid-alternative": "Correct, par une autre voie",
   "practice.verdict.incorrect": "Incorrect",
+  "practice.verdict.unreadable": "Réponse à revoir",
+  "practice.answer.blank": "Remplissez la matrice avant de valider.",
   "practice.new": "Nouvel exercice",
   "practice.level": "Niveau",
   "practice.level.1": "Application directe",

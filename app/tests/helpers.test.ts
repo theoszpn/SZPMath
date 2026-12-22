@@ -63,3 +63,11 @@ describe("practice summary", () => {
     expect(summarise([])).toMatchObject({ answered: 0, success: 0 });
   });
 });
+
+describe("matrix rows holding fractions", () => {
+  it("get more room, and only they", async () => {
+    const { roomyRows } = await import("../src/components/math/tex");
+    expect(roomyRows("\\begin{pmatrix} \\frac{1}{2} \\\\ 1 \\end{pmatrix}")).toBe("\\begin{pmatrix} \\frac{1}{2} \\\\[0.5em] 1 \\end{pmatrix}");
+    expect(roomyRows("\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix} + \\frac{1}{2}")).toBe("\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix} + \\frac{1}{2}");
+  });
+});

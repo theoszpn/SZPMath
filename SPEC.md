@@ -276,10 +276,12 @@ Page types (layout in §9.4): `solver` (most pages), `visual` (`traceur`, `trans
 The full derivation renders at once and scrolls; it is not step-gated. Phase headings and step separators give the structure. Values and concepts are marked as interactive with one consistent treatment (underline plus the module tint). Highlight colours inside explanations are fixed roles (§9.2), identical in every module. Each explanation states the method it uses and, where the teacher accepts another, mentions it in a `callout`.
 
 ### 8.2 Inspector
-A floating panel, draggable and resizable, **confined to the content area** (it never covers the sidebar or the top bar, and stays in bounds when the window resizes). It opens when a value or a concept is clicked. For a value: the step that produced it, its inputs and the relevant concepts. For a concept: the glossary entry. Content inside is itself interactive: clicking replaces the content and pushes onto a navigation stack with a back button. Position and size persist for the session.
+A floating panel, draggable and resizable, **confined to the content area** (it never covers the sidebar or the top bar, and stays in bounds when the window resizes). It opens when a value or a concept is clicked. For a value: the step that produced it, its inputs and the relevant concepts. For a concept: the glossary entry. Content inside is itself interactive: clicking replaces the content and pushes onto a navigation stack with a back button. Position and size persist for the session. When it opens on a value or a word that it would cover, it slides below it (or above) so that what it explains stays visible.
 
 ### 8.3 Practice mode
 A switch in the page header (`Explication` / `Entraînement`). In practice mode the output zone shows questions with inline answer fields and inline corrections; there is no separate screen. Structure: checkpoint questions first; a wrong answer decomposes into its steps, asked one at a time, until the student is back on track (the practice stepper shows progress; the next question unlocks once the current one is answered, corrected or worked through). Marking: any mathematically valid row operation, pivot choice or method step is correct; when it differs from the reference, the correction adds a note naming what the course method would do and why. Final values (determinant, solution, statistic, decision) must be equal. A `Nouvel exercice` button generates a problem at the chosen level. Every `solver` and `data` page has practice mode; `visual` pages do not.
+
+An answer the engine cannot read (empty, incomplete, a matrix left blank) is not an attempt: it is tagged `Réponse à revoir` with what is wrong, never `Incorrect`, and is not counted.
 
 Answer widgets: matrix grid, row-operation field (accepts `L2 <- 2L2 - 3L1`, `L₂ ← 2L₂ − 3L₁` and close variants), expression field, number field, choice buttons, cell selection in a displayed matrix or table.
 
@@ -332,7 +334,7 @@ All values live in `design/tokens.css`, which is the authority: the values below
 | Surface (cards, zones) | `#FFFFFF` | `#2C2C2E` |
 | Sidebar | `#ECECF0` | `#232325` |
 | Border (hairline) | black at 8 % | white at 10 % |
-| Text primary / secondary / tertiary | `#1D1D1F` / `#6E6E73` / `#8E8E93` | `#F5F5F7` / `#A1A1A6` / `#8E8E93` |
+| Text primary / secondary / tertiary | `#1D1D1F` / `#66666C` / `#6A6A70` | `#F5F5F7` / `#A8A8AE` / `#9D9DA3` |
 | Brand blue | `#2563EB` | `#60A5FA` |
 | Success / warning / danger | `#16A34A` / `#D97706` / `#DC2626` | `#4ADE80` / `#FBBF24` / `#F87171` |
 
@@ -380,7 +382,7 @@ One matrix input and one matrix display exist, used everywhere (v1 had five copi
 
 - Designed for 1920×1080. Fully usable at a 1280×680 viewport (a 1080p laptop at 150 % scaling). Minimum window 1100×640.
 - `Esc` closes the topmost open element (popover, palette, inspector, dialog, side sheet). If nothing is open, it asks `Retour au menu ?`; confirming goes home.
-- `Tab` moves between fields as usual. When no field has focus, `Tab` folds or unfolds the sidebar. `Ctrl+B` does so everywhere.
+- `Tab` moves between fields as usual. When no field has focus, `Tab` folds or unfolds the sidebar. `Ctrl+B` does so everywhere. So that this never traps keyboard use: a page that opens with nothing focused gives the keyboard to its first text field in view; `Tab` on the last control goes back to the first one (and `Shift+Tab` the other way) instead of leaving focus on the page; `Shift+Tab` with nothing focused enters the page from its end.
 - `Ctrl+K` search, `Ctrl+Entrée` run the page's main action, `Ctrl+D` favourite, `Alt+←` / `Alt+→` back and forward. On macOS, `Cmd` replaces `Ctrl`.
 - Everything is reachable by keyboard, with visible focus.
 
@@ -388,6 +390,7 @@ One matrix input and one matrix display exist, used everywhere (v1 had five copi
 
 - No user-facing string in code, Python or TypeScript. All strings live in `app/locales/fr/`, referenced by key, including every word of every narration token. Enforced by lint (§13.3).
 - Mathematical notation is produced by the core printer (§6.5), locale-aware from the start.
+- French typography is applied when the strings are loaded (`frenchSpaces` in `app/src/i18n`), outside `$mathematics$`: the space before `:` and inside `« »` is non-breaking, and the one before `; ? !` is a narrow non-breaking space. Locale and content files are written with plain spaces. A test that matches such a text with a regular expression writes `\s` for that space.
 - The French is written for students: direct, second person plural avoided in favour of « on », sentence case, no exclamation marks.
 - **Course material never enters the repository or the app.** `reference/courses/` and `reference/digests/` are git-ignored. App texts, glossary entries and built-in examples are original wording and original data. Fixtures derived from course examples or real tests live in the git-ignored `reference/fixtures/` and are used by local tests only; committed tests use original examples.
 

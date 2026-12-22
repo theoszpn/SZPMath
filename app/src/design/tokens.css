@@ -116,7 +116,7 @@
   --color-border-strong: rgb(0 0 0 / 18%);
   --color-text: #1d1d1f;
   --color-text-secondary: #66666c;
-  --color-text-tertiary: #7c7c82;
+  --color-text-tertiary: #6a6a70; /* small labels and hints: still 4.5:1 on the sidebar */
   --color-scrim: rgb(0 0 0 / 28%);
 
   --color-brand: #2563eb;
@@ -195,7 +195,7 @@
   --color-border-strong: rgb(255 255 255 / 20%);
   --color-text: #f5f5f7;
   --color-text-secondary: #a8a8ae;
-  --color-text-tertiary: #86868c;
+  --color-text-tertiary: #9d9da3; /* 4.5:1 on a raised surface */
   --color-scrim: rgb(0 0 0 / 50%);
 
   --color-brand: #6ea8fe;

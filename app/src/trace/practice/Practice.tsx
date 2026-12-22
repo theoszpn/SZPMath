@@ -49,6 +49,8 @@ interface Progress {
   guided?: boolean;
   solved?: boolean;
   firstTry?: boolean;
+  /** The engine could not read the answer (empty, malformed): it is not an attempt and is not called wrong. */
+  unreadable?: boolean;
 }
 
 const TONE = { correct: "success", "valid-alternative": "success", incorrect: "danger" } as const;
@@ -123,6 +125,11 @@ export function Practice({ page, pageKey, trace, context, statement, matrixShape
 
   const validate = async (question: Question) => {
     const current = state(question.id);
+    // A matrix left blank is not an answer: the engine would read its empty cells as zeros.
+    if (question.answerType === "matrix" && !(current.answer.matrix ?? []).some((row) => row.some((cell) => cell.trim() !== ""))) {
+      update(question.id, { unreadable: true, verdict: { verdict: "incorrect", noteKey: "practice.answer.blank", params: {} } });
+      return;
+    }
     update(question.id, { checking: true });
     let verdict: Verdict;
     try {
@@ -130,11 +137,11 @@ export function Practice({ page, pageKey, trace, context, statement, matrixShape
     } catch (error) {
       // An answer the engine cannot read is not an attempt: say what is wrong and let the student fix it.
       const unreadable = error instanceof EngineRequestError && error.error.kind === "invalid-input";
-      update(question.id, { checking: false, verdict: { verdict: "incorrect", noteKey: unreadable ? error.error.messageKey : "page.error.title", params: unreadable ? error.error.params : {} } });
+      update(question.id, { checking: false, unreadable: true, verdict: { verdict: "incorrect", noteKey: unreadable ? error.error.messageKey : "page.error.title", params: unreadable ? error.error.params : {} } });
       return;
     }
     const solved = verdict.verdict !== "incorrect";
-    update(question.id, { checking: false, verdict, attempts: current.attempts + 1, solved: current.solved || solved, firstTry: current.attempts === 0 ? solved : current.firstTry });
+    update(question.id, { checking: false, unreadable: false, verdict, attempts: current.attempts + 1, solved: current.solved || solved, firstTry: current.attempts === 0 ? solved : current.firstTry });
     const concepts = trace.steps.find((s) => s.id === question.stepId)?.concepts ?? [];
     void addAttempt({ page: pageKey, kind: question.kind, concepts, verdict: verdict.verdict, helped: Boolean(current.helped), first: current.attempts === 0 });
   };
@@ -185,8 +192,8 @@ export function Practice({ page, pageKey, trace, context, statement, matrixShape
             </>
           )}
           {current.verdict && !current.guided && (
-            <div className={styles.feedback} data-verdict={current.verdict.verdict} role="status">
-              <Tag tone={TONE[current.verdict.verdict]}>{t(`practice.verdict.${current.verdict.verdict}`)}</Tag>
+            <div className={styles.feedback} data-verdict={current.verdict.verdict} data-unreadable={current.unreadable || undefined} role="status">
+              <Tag tone={current.unreadable ? "warning" : TONE[current.verdict.verdict]}>{t(current.unreadable ? "practice.verdict.unreadable" : `practice.verdict.${current.verdict.verdict}`)}</Tag>
               {current.verdict.noteKey && (
                 <span>
                   <NoteText noteKey={current.verdict.noteKey} params={current.verdict.params} />
