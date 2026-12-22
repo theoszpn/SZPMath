@@ -7,7 +7,7 @@ import { Button, IconButton } from "../../../components/Button";
 import { Pinned } from "../../../components/charts/Pinned";
 import { PlaneChart, type PlaneWindow } from "../../../components/charts/Plane";
 import { EmptyState, Progress, Skeleton } from "../../../components/Feedback";
-import { TextField } from "../../../components/Field";
+import { Field, TextField } from "../../../components/Field";
 import { ExpressionField } from "../../../components/math/ExpressionField";
 import type { PageEntry } from "../../../curriculum/registry";
 import type { Trace } from "../../../engine/protocol";
@@ -104,15 +104,16 @@ export default function TraceurPage({ page }: { page: PageEntry }) {
         {[BOUNDS.slice(0, 2), BOUNDS.slice(2)].map((pair) => (
           <div key={pair[0]} className={styles.inputRow}>
             {pair.map((key) => (
-              <TextField
-                key={key}
-                mono
-                value={input[key]}
-                invalid={state.status === "invalid" && state.field === key}
-                aria-label={t(`tc.input.${key}`)}
-                placeholder={t(`tc.input.${key}`)}
-                onChange={(next) => change({ [key]: next })}
-              />
+              <Field key={key} label={t(`tc.input.${key}`)}>
+                <TextField
+                  mono
+                  value={input[key]}
+                  invalid={state.status === "invalid" && state.field === key}
+                  aria-label={t(`tc.input.${key}`)}
+                  placeholder={key.startsWith("y") ? t("tc.input.auto.placeholder") : undefined}
+                  onChange={(next) => change({ [key]: next })}
+                />
+              </Field>
             ))}
           </div>
         ))}

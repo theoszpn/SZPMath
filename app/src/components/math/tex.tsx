@@ -99,9 +99,13 @@ export function ValueChip(props: { latex: string; valueId: string; onClick?: Val
 
 /** A clickable key word: opens its glossary entry. */
 export function ConceptLink(props: { conceptId: string; children: React.ReactNode; onClick?: (conceptId: string, element: HTMLElement) => void }) {
+  // The button is an atomic inline: the word joiner keeps the punctuation that follows on its line.
   return (
-    <button type="button" className={styles.concept} data-concept={props.conceptId} onClick={(event) => props.onClick?.(props.conceptId, event.currentTarget)}>
-      {props.children}
-    </button>
+    <>
+      <button type="button" className={styles.concept} data-concept={props.conceptId} onClick={(event) => props.onClick?.(props.conceptId, event.currentTarget)}>
+        {props.children}
+      </button>
+      {"\u2060"}
+    </>
   );
 }

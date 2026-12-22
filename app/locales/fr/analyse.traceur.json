@@ -9,6 +9,7 @@
   "tc.input.xmax": "x maximum",
   "tc.input.ymin": "y minimum",
   "tc.input.ymax": "y maximum",
+  "tc.input.auto.placeholder": "automatique",
   "tc.input.auto": "Laissez y vide pour un cadrage automatique.",
   "tc.input.examples": "Exemples",
   "tc.error.empty": "Saisissez au moins une fonction.",
