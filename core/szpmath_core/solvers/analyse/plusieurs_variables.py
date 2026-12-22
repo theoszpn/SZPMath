@@ -169,7 +169,7 @@ def solve(input: dict, options: dict) -> dict:
     needed = _conditions(f)
     space = rf"\mathbb{{R}}^{{{len(variables)}}}"
     if needed:
-        written_ = r" \ \text{ et }\  ".join(f"{to_latex(e)} {r} 0" for e, r in needed).replace(r"\text{ et }", r",")
+        written_ = r",\ ".join(f"{to_latex(e)} {r} 0" for e, r in needed)
         step.add(paragraph("pv.domain.conditions"))
         step.add(math(rf"D_f = \left\{{ {args} \in {space} \mid {written_} \right\}}"))
     else:

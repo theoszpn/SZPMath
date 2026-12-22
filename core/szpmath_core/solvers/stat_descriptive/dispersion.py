@@ -18,7 +18,7 @@ from ...methods.kept import plain as _plain
 from ...methods.serie import Serie, class_latex
 from ...parsing import parse_number
 from ...trace.charts import box
-from ...trace.figures import cell, table
+from ...trace.figures import cell, table, words
 from ...trace.model import Step, Trace, callout, math, paragraph, plain, result, tex, text, val
 
 PAGE = "dispersion"
@@ -115,7 +115,7 @@ def _working_table(trace: Trace, serie: Serie, dec: Decimals) -> tuple[Stat, Rat
         written = _weighted_latex(serie.counts, [shown(v) for v in serie.values])
         totals.append((value, dec.value(step, value, "sum", rf"{name} = {written} {dec.tail(value)}")))
     empty = [cell("")] if serie.classes else []
-    rows.append([cell(r"\text{Total}"), *empty, cell(str(serie.n)), *[cell(trace.ref(vid)) for _, vid in totals]])
+    rows.append([words("sd.total"), *empty, cell(str(serie.n)), *[cell(trace.ref(vid)) for _, vid in totals]])
     step.add(table(head, rows, [{"row": len(rows) - 1, "role": "result"}]), paragraph("dp.table.totals"))
     return mean, totals[2][0]
 

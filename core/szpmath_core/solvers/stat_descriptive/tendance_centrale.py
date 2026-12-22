@@ -17,7 +17,7 @@ from ...methods.kept import Kept
 from ...methods.kept import plain as _plain
 from ...methods.serie import Serie, class_latex
 from ...parsing import parse_number
-from ...trace.figures import cell, table
+from ...trace.figures import cell, table, words
 from ...trace.model import Step, Trace, callout, math, paragraph, plain, result, tex, text, val
 
 PAGE = "tendance-centrale"
@@ -85,7 +85,7 @@ def _working_table(trace: Trace, serie: Serie, dec: Decimals) -> Step:
     weighted = serie.weighted(lambda v: v)
     total_id = dec.value(step, weighted, "sum", rf"\sum n_i {mark} = {total([dec.exact(v * c) for v, c in zip(serie.values, serie.counts, strict=True)])} = {dec.exact(weighted)}", style="exact")
     empty = [cell("")] if serie.classes else []
-    rows.append([cell(r"\text{Total}"), *empty, cell(str(serie.n)), cell(""), cell(""), cell(trace.ref(total_id))])
+    rows.append([words("sd.total"), *empty, cell(str(serie.n)), cell(""), cell(""), cell(trace.ref(total_id))])
     step.add(table(head, rows, [{"row": len(rows) - 1, "role": "result"}]))
     return step
 

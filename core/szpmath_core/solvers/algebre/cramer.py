@@ -67,15 +67,6 @@ def _numerator(i: int) -> str:
     return rf"D_{{{i + 1}}}"
 
 
-def _insert_before_minors(step: Step, *blocks: dict) -> None:
-    """The sentence announcing the minors closes a step; what concerns the whole determinant goes before it."""
-    last = step.blocks[-1] if step.blocks else None
-    if last and last.get("type") == "paragraph" and last["text"]["key"] == "det.minors.below":
-        step.blocks[len(step.blocks) - 1 : len(step.blocks) - 1] = list(blocks)
-    else:
-        step.add(*blocks)
-
-
 # ---------------------------------------------------------------------------
 # The solver
 # ---------------------------------------------------------------------------
@@ -147,14 +138,20 @@ def solve(input: dict, options: dict) -> dict:
         # The quotient is already written as it will stay (numbers in lowest terms, or a parameter that does not simplify).
         lowest_terms = (di.is_Integer and total.is_Integer and x.is_Rational and x.q != 1 and (x.p, x.q) == (di, total)) or to_latex(x) == written
         derivation = rf"{unknown} = \frac{{{to_latex(di)}}}{{{to_latex(total)}}}" + ("" if lowest_terms else rf" = {to_latex(x)}")
-        x_value = step.value(x, "result", derivation=derivation, concepts=("systeme-de-cramer",))
+        # With minors to read (order 3 and more) the detail comes first: the quotient closes the step as an open sub-step,
+        # after the folded minors, instead of sitting before them.
+        detailed = bool(step.blocks) and step.blocks[-1].get("type") == "paragraph" and step.blocks[-1]["text"]["key"] == "det.minors.below"
+        target = step.child("cramer.quotient") if detailed else step
+        if detailed:
+            target.title = text("cramer.step.quotient", x=tex(unknown), D=tex(name))
+        x_value = target.value(x, "result", derivation=derivation, concepts=("systeme-de-cramer",))
         fraction = rf"\frac{{{trace.ref(di_value)}}}{{{trace.ref(d_value)}}}"
         symbolic = rf"{unknown} = \frac{{{name}}}{{D}}"
         if lowest_terms:
             line = math(rf"{symbolic} = {trace.ref(x_value)}", [di_value, d_value, x_value])
         else:
             line = math(rf"{symbolic} = {fraction} = {trace.ref(x_value)}", [di_value, d_value, x_value])
-        _insert_before_minors(step, paragraph("cramer.Di.quotient", x=tex(unknown), D=tex(name)), line)
+        target.add(paragraph("cramer.Di.quotient", x=tex(unknown), D=tex(name)), line)
 
         steps.append(step)
         numerators.append(di)

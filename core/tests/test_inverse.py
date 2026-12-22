@@ -261,3 +261,25 @@ def test_the_page_is_registered_with_the_engine():
     trace = api.solve(page.PAGE, {"matrix": ORDER2, "method": "comatrice"}, OPTIONS)
     assert trace["page"] == "inverse"
     assert api.solve(page.PAGE, {"matrix": ORDER2}, OPTIONS)["input"]["method"] == "comatrice"
+
+
+def _all_latex(node):
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key in ("latex", "derivation") and isinstance(value, str):
+                yield value
+            else:
+                yield from _all_latex(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from _all_latex(value)
+
+
+def test_a_determinant_of_one_drops_the_factor_and_says_why():
+    trace = solve(INTEGER_INVERSE)
+    assert not [text for text in _all_latex(trace) if r"\frac{1}{1}" in text]
+    keys = [block["text"]["key"] for step in trace["steps"] for block in step["blocks"] if block["type"] == "paragraph"]
+    assert "inverse.divide.unit" in keys and "inverse.divide.simplify" not in keys
+    # another determinant keeps the factor and the sentence about simplifying
+    other = [block["text"]["key"] for step in solve(FRACTIONS)["steps"] for block in step["blocks"] if block["type"] == "paragraph"]
+    assert "inverse.divide.simplify" in other and "inverse.divide.unit" not in other

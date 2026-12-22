@@ -151,7 +151,7 @@ def _statistic_step(trace: Trace, problem: Problem, dec: Decimals):
 
 def _claim(problem: Problem, dec: Decimals, reject: bool) -> dict:
     key = f"tc.claim.{problem.param}.{problem.side}.{'reject' if reject else 'keep'}"
-    return result(key, "rejected" if reject else "result", ref=tex(dec.exact(problem.ref)))
+    return result(key, "result", ref=tex(dec.exact(problem.ref)))
 
 
 @register(PAGE)

@@ -1,5 +1,6 @@
 {
   "ld.action": "Étudier la loi",
+  "ld.input.generated": "Les données de l'exercice sont dans l'énoncé : à vous de reconnaître la loi.",
   "ld.input.law": "Loi étudiée",
   "ld.law.bernoulli": "Bernoulli",
   "ld.law.binomiale": "Binomiale",

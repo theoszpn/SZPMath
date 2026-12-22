@@ -192,7 +192,7 @@ def _substituted(expr: Expr, syms: list[Symbol], values: list[Expr]) -> str:
         return "0"
     tokens = {s: Symbol("qq" + chr(97 + i)) for i, s in enumerate(syms)}
     terms: list[tuple[Expr, dict]] = []
-    for term in expr.as_ordered_terms():
+    for term in _ordered_terms(expr, syms):
         coefficient, rest = term.as_independent(*syms, as_Add=False)
         powers = {k: v for k, v in rest.as_powers_dict().items() if k != 1}
         if not coefficient.is_number or any(k not in syms or not isinstance(v, Integer) for k, v in powers.items()):
@@ -230,9 +230,31 @@ def _column(entries: list[Expr]) -> str:
     return matrix_latex([[e] for e in entries])
 
 
+def _ordered_terms(expr: Expr, syms: list[Symbol]) -> list[Expr]:
+    """The terms of a sum in the order of the declared variables (`x + t`, not `t + x`), the constant last."""
+    def key(term: Expr) -> tuple[int, int]:
+        positions = [i for i, s in enumerate(syms) if term.has(s)]
+        return (positions[0] if positions else len(syms), -len(positions))
+    return sorted(list(expr.args) if expr.is_Add else [expr], key=key)
+
+
+def _written(expr: Expr, syms: list[Symbol]) -> str:
+    """LaTeX of `expr` with its terms in the order of the declared variables."""
+    terms = _ordered_terms(expr, syms)
+    out = ""
+    for index, term in enumerate(terms):
+        negative = term.could_extract_minus_sign()
+        body = to_latex(-term if negative else term)
+        if index == 0:
+            out = ("-" if negative else "") + body
+        else:
+            out += (" - " if negative else " + ") + body
+    return out
+
+
 def _equation_latex(study: Study, i: int) -> str:
     left, right = study.sides[i]
-    return rf"{to_latex(left)} = {to_latex(right)}"
+    return rf"{_written(left, study.syms)} = {_written(right, study.syms)}"
 
 
 def _set_latex(study: Study) -> str:
@@ -307,14 +329,14 @@ def _linear_sum_step(trace: Trace, phase: str, study: Study) -> Step:
     step.add(paragraph("sousespaces.sum.hypothesis"))
     for f in active:
         f_v = f.xreplace(dict(zip(u, v, strict=True)))
-        step.add(math(rf"{to_latex(f)} = 0 \qquad {to_latex(f_v)} = 0"))
+        step.add(math(rf"{_written(f, u)} = 0 \qquad {_written(f_v, v)} = 0"))
     total = [a + b for a, b in zip(u, v, strict=True)]
     step.add(paragraph("sousespaces.sum.compute"), math(rf"u + v = {_column(u)} + {_column(v)} = {_column(total)}"))
     for f in active:
         f_v = f.xreplace(dict(zip(u, v, strict=True)))
         zero = step.value(Integer(0), "sousespaces.side", derivation=r"0 + 0 = 0")
         step.add(
-            math(rf"{_substituted(f, u, total)} = {par(f)} + {par(f_v)} = 0 + 0 = {trace.ref(zero)}", [zero]),
+            math(rf"{_substituted(f, u, total)} = \left({_written(f, u)}\right) + \left({_written(f_v, v)}\right) = 0 + 0 = {trace.ref(zero)}", [zero]),
         )
     step.add(paragraph("sousespaces.sum.holds"))
     return step
@@ -334,11 +356,11 @@ def _linear_scalar_step(trace: Trace, phase: str, study: Study) -> Step:
         return step
     step.add(paragraph("sousespaces.scalar.hypothesis"))
     for f in active:
-        step.add(math(rf"{to_latex(f)} = 0"))
+        step.add(math(rf"{_written(f, list(study.syms))} = 0"))
     step.add(paragraph("sousespaces.scalar.compute"), math(rf"\lambda u = \lambda {_column(u)} = {_column(scaled)}"))
     for f in active:
         zero = step.value(Integer(0), "sousespaces.side", derivation=r"\lambda \times 0 = 0")
-        step.add(math(rf"{_substituted(f, u, scaled)} = \lambda {par(f)} = \lambda \times 0 = {trace.ref(zero)}", [zero]))
+        step.add(math(rf"{_substituted(f, u, scaled)} = \lambda \left({_written(f, u)}\right) = \lambda \times 0 = {trace.ref(zero)}", [zero]))
     step.add(paragraph("sousespaces.scalar.holds"))
     return step
 

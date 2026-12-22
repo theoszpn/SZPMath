@@ -85,3 +85,14 @@ test("a worded situation is part of the statement of a practice exercise", async
   await expect(page.getByTestId("practice").locator("[data-question]").first()).toBeVisible();
   await expectStatement(page);
 });
+
+test("a generated situation does not show the formula choices in the form", async ({ page }) => {
+  await page.getByRole("radiogroup", { name: "Mode" }).getByText("Entraînement").click();
+  await page.getByText("Plus difficile").click();
+  await page.getByTestId("new-exercise").click();
+  await expect(page.getByTestId("practice").locator("[data-question]").first()).toBeVisible();
+  await expect(page.getByText("Les données de l'exercice sont dans l'énoncé")).toBeVisible();
+  await expect(page.getByText("Que voulez-vous compter ?")).toHaveCount(0);
+  await expect(page.getByText("Un même objet peut-il être choisi plusieurs fois ?")).toHaveCount(0);
+  await expect(page.getByText("L'ordre des objets choisis compte-t-il ?")).toHaveCount(0);
+});

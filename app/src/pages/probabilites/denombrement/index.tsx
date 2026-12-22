@@ -39,30 +39,36 @@ export default function DenombrementPage({ page }: { page: PageEntry }) {
       examples={examples as { id: string; name: string; input: Input }[]}
       actionLabel={t("dn.action")}
       remember={remember}
-      form={({ input, set, invalidField }) => (
+      form={({ input, set, invalidField }) => {
+        const generated = input.situation !== "";
+        return (
         <>
+          {generated && <p className={styles.inputHint}>{t("dn.input.generated")}</p>}
+          {!generated && (
           <div className={styles.inputGroup}>
             <span className={styles.inputLabel}>{t("dn.input.task")}</span>
             <RadioGroup<Task> name="dn-task" label={t("dn.input.task")} value={input.task} onChange={(task) => set({ task, situation: "" })} options={TASKS.map((task) => ({ value: task, label: t(`dn.task.${task}`) }))} />
           </div>
+          )}
           <div className={styles.inputRow}>
             <NumberField mono prefix={<InlineMath latex="n =" />} value={input.n} invalid={invalidField === "n"} aria-label={t("dn.input.n")} onChange={(n) => set({ n, situation: "" })} />
             {input.task !== "factorielle" && <NumberField mono prefix={<InlineMath latex="k =" />} value={input.k} invalid={invalidField === "k"} aria-label={t("dn.input.k")} onChange={(k) => set({ k, situation: "" })} />}
           </div>
-          {(input.task === "arrangements" || input.task === "combinaisons" || input.task === "guide") && (
+          {!generated && (input.task === "arrangements" || input.task === "combinaisons" || input.task === "guide") && (
             <div className={styles.inputGroup}>
               <span className={styles.inputLabel}>{t("dn.input.repetition")}</span>
               <Segmented<Flag> label={t("dn.input.repetition")} value={input.repetition} onChange={(repetition) => set({ repetition, situation: "" })} options={flags} />
             </div>
           )}
-          {input.task === "guide" && (
+          {!generated && input.task === "guide" && (
             <div className={styles.inputGroup}>
               <span className={styles.inputLabel}>{t("dn.input.ordered")}</span>
               <Segmented<Flag> label={t("dn.input.ordered")} value={input.ordered} onChange={(ordered) => set({ ordered, situation: "" })} options={flags} />
             </div>
           )}
         </>
-      )}
+        );
+      }}
       practice={{}}
     />
   );

@@ -329,7 +329,7 @@ def _statistic_step(trace: Trace, problem: Problem, dec: Decimals):
 
 
 def _claim(problem: Problem, reject: bool) -> dict:
-    return result(f"de.claim.{problem.design}.{problem.side}.{'reject' if reject else 'keep'}", "rejected" if reject else "result")
+    return result(f"de.claim.{problem.design}.{problem.side}.{'reject' if reject else 'keep'}", "result")
 
 
 def _statement(problem: Problem, dec: Decimals) -> list[dict]:

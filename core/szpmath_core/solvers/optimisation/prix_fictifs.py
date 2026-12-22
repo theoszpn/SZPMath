@@ -433,7 +433,7 @@ def _solve_resolve(trace: Trace, data: Sensitivity, rounding: int, locale: str) 
         slack = item.c - value if item.sign == "<=" else value - item.c
         unit = _price(problem, geometry, n)
         slack_id = prices_step.value(slack, "slack", derivation=(f"{to_latex(item.c)} - {par(value)}" if item.sign == "<=" else f"{to_latex(value)} - {par(item.c)}") + f" = {to_latex(slack)}")
-        why = (rf"\text{{marge}} = {to_latex(slack)} > 0 \ \Longrightarrow\ " if slack != 0 else rf"\frac{{\Delta {name[0]}}}{{\Delta b}} = ") + to_latex(unit)
+        why = (rf"s = {to_latex(slack)} > 0 \ \Longrightarrow\ " if slack != 0 else rf"\frac{{\Delta {name[0]}}}{{\Delta b}} = ") + to_latex(unit)
         price_ids[n] = prices_step.value(unit, "pf_price", derivation=why)
         rows.append([cell(rf"{item.name} :\ {_constraint_latex(problem, item)}"), cell(trace.ref(slack_id)), cell(trace.ref(price_ids[n]))])
         if n == data.index:

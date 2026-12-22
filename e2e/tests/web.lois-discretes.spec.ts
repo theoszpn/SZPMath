@@ -82,3 +82,12 @@ test("the statement of a practice exercise shows the law and the event, or the s
   await expectStatement(page);
   await expect(page.getByTestId("practice").locator('[class*="_statement_"]')).toContainText("P(");
 });
+
+test("a generated exercise does not show the law or its parameters in the form", async ({ page }) => {
+  await page.getByRole("radiogroup", { name: "Mode" }).getByText("Entraînement").click();
+  await page.getByTestId("new-exercise").click();
+  await expect(page.getByTestId("practice").locator('[data-question="model"]')).toBeVisible();
+  await expect(page.getByText("Les données de l'exercice sont dans l'énoncé")).toBeVisible();
+  await expect(page.getByText("Loi étudiée")).toHaveCount(0);
+  await expect(page.getByRole("textbox", { name: /probabilité de succès|moyenne de la loi/ })).toHaveCount(0);
+});

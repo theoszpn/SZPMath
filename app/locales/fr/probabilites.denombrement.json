@@ -1,5 +1,6 @@
 {
   "dn.action": "Compter",
+  "dn.input.generated": "Les données de l'exercice sont dans l'énoncé : à vous de trouver la formule.",
   "dn.input.task": "Que voulez-vous compter ?",
   "dn.task.factorielle": "Une factorielle",
   "dn.task.combinaisons": "Des combinaisons",

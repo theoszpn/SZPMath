@@ -227,13 +227,17 @@ def _by_cofactors(trace: Trace, grid: Grid, det: Expr) -> dict:
     divide.title = text("inverse.step.divide")
     divide.concept("matrice-inversible", "determinant")
     inverse_rows = _inverse(grid.rows)
-    derivations = [[rf"\frac{{1}}{{{to_latex(det)}}}{TIMES}{par(tcom.rows[i][j])} = {to_latex(inverse_rows[i][j])}" for j in range(n)] for i in range(n)]
+    unit = det == 1  # dividing by 1 changes nothing: the factor is not written, and the page says why
+    derivations = [[(rf"{par(tcom.rows[i][j])} = " if unit else rf"\frac{{1}}{{{to_latex(det)}}}{TIMES}{par(tcom.rows[i][j])} = ") + to_latex(inverse_rows[i][j]) for j in range(n)] for i in range(n)]
     inverse = Grid.produced(divide, inverse_rows, "inverse", derivations)
     divide.add(
         paragraph("inverse.divide.intro"),
         math(r"A^{-1} = \frac{1}{\det(A)}\,{}^t\mathrm{com}(A)"),
-        matrices(r"A^{-1} =", rf"\frac{{1}}{{{trace.ref(det_id)}}}", tcom.item(), "=", inverse.item()),
-        paragraph("inverse.divide.simplify"),
+        *(
+            [paragraph("inverse.divide.unit", det=val(det_id)), matrices(r"A^{-1} =", tcom.item(), "=", inverse.item())]
+            if unit
+            else [matrices(r"A^{-1} =", rf"\frac{{1}}{{{trace.ref(det_id)}}}", tcom.item(), "=", inverse.item()), paragraph("inverse.divide.simplify")]
+        ),
     )
     info["inverse"] = inverse
     info["inverse_step"] = divide.id

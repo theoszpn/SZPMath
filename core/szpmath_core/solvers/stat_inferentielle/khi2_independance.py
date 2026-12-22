@@ -269,7 +269,7 @@ def solve(input: dict, options: dict) -> dict:
         step.add(callout("remark", "ki.cramer.keep"))
 
     claim = f"ki.claim.{kind}.{'reject' if decision.reject else 'keep'}"
-    trace.conclusion = [ts.conclusion_lead(decision), result(claim, "rejected" if decision.reject else "result")]
+    trace.conclusion = [ts.conclusion_lead(decision), result(claim, "result")]
     if small_left:
         trace.conclusion.append(callout("warning", "ki.condition.stuck.conclusion"))
     trace.summary = {

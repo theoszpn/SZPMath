@@ -282,7 +282,7 @@ def solve(input: dict, options: dict) -> dict:
     step.add(paragraph("an.f.r2"), math(rf"R^2 {dec.shown(trace, r2_id)}", [r2_id]), callout("remark", "an.f.r2.note"))
 
     decision = ts.explain_decision(trace, dec, problem.law, stat, stat_id, problem.alpha, "gt", statistic_name="f")
-    trace.conclusion = [ts.conclusion_lead(decision), result(f"an.claim.{'reject' if decision.reject else 'keep'}", "rejected" if decision.reject else "result")]
+    trace.conclusion = [ts.conclusion_lead(decision), result(f"an.claim.{'reject' if decision.reject else 'keep'}", "result")]
     trace.conclusion.append(callout("remark", "an.posthoc" if decision.reject else "an.keep.note"))
     trace.summary = {
         "k": k, "n": n, "sce_inter": _plain(inter), "sce_intra": _plain(intra), "sce_total": _plain(total), "df": [df_inter, df_intra],

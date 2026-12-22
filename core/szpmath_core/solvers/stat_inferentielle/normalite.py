@@ -16,7 +16,7 @@ from ...methods import tests as ts
 from ...methods.decimales import Decimals
 from ...methods.kept import plain as _plain
 from ...methods.serie import Serie
-from ...trace.model import Trace, callout, math, paragraph, result, text
+from ...trace.model import Trace, callout, math, paragraph, result, tex, text
 
 PAGE = "normalite"
 SMALL = 30
@@ -50,7 +50,7 @@ def solve(input: dict, options: dict) -> dict:
     step = trace.step("no.hypotheses", "model")
     step.title = text("no.step.hypotheses")
     step.concept("test-de-normalite", "hypothese-nulle", "hypothese-alternative")
-    step.add(paragraph("no.hyp.intro"), math(r"\begin{cases} H_0 : \text{la population est normale} \\ H_1 : \text{la population n'est pas normale} \end{cases}"),
+    step.add(paragraph("no.hyp.intro"), paragraph("no.hyp.h0", h=tex("H_0")), paragraph("no.hyp.h1", h=tex("H_1")),
              paragraph("no.hyp.idea"))
     step.add(series.diagram(serie))
     if serie.n < SMALL:
@@ -113,7 +113,7 @@ def solve(input: dict, options: dict) -> dict:
     decision = ts.explain_decision(trace, dec, LAW, jb, jb_id, alpha, "gt", statistic_name=r"\mathrm{JB}")
     closed = exp(-jb / 2)
     decision.steps["pvalue"].add(paragraph("no.pvalue.closed"), math(rf"p = e^{{-\mathrm{{JB}}/2}} \approx e^{{-{dec.rounded(jb / 2)[0]}}} {dec.tail(closed)}"))
-    trace.conclusion = [ts.conclusion_lead(decision), result("no.claim.reject" if decision.reject else "no.claim.keep", "rejected" if decision.reject else "result")]
+    trace.conclusion = [ts.conclusion_lead(decision), result("no.claim.reject" if decision.reject else "no.claim.keep", "result")]
     if serie.n < SMALL:
         trace.conclusion.append(callout("warning", "no.condition.small.conclusion"))
     trace.summary = {

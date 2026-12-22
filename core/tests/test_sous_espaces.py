@@ -347,3 +347,21 @@ def test_the_exact_values_use_no_floats():
     trace = solve({"n": 3, "equations": ["x/2 + y = 3z/4"]})
     assert trace["summary"]["subspace"] is True
     assert all(isinstance(sympify(c), (Integer, Rational)) for vector in trace["summary"]["basis"] for c in vector)
+
+
+def _math_lines(node):
+    if isinstance(node, dict):
+        if node.get("type") == "math":
+            yield node["latex"]
+        for value in node.values():
+            yield from _math_lines(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from _math_lines(value)
+
+
+def test_typed_equations_are_echoed_in_the_order_of_the_declared_variables():
+    lines = list(_math_lines(page.solve(SPACE4, OPTIONS)))
+    assert any(r"x + t = y" in line for line in lines)
+    assert not [line for line in lines if r"t + x" in line]
+    assert any(r"z = 2 x - t" in line for line in lines)

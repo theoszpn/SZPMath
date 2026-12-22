@@ -212,15 +212,24 @@ def rejection_plot(law: NullLaw, criticals: list[Expr], statistic: Expr, side: s
     """The density of the statistic under `H_0`, the zone de rejet shaded, the critical values and the observed statistic marked."""
     c = [float(N(value, 20)) for value in criticals]
     s = float(N(statistic, 20))
+    # The window follows the critical values, not the statistic: a statistic far out would squeeze the curve against
+    # the vertical axis. It is then drawn at the edge of the window with an arrow after its name.
     if law.symmetric:
-        reach = max(4.2, abs(s) + 1, *(abs(v) + 1 for v in c))
+        reach = max(4.2, 1.4 * max(abs(v) for v in c))
         lo, hi = -reach, reach
         start = lo
     else:
         mean = law.df[0] if law.kind == "khi2" else 1.0
         spread = _math.sqrt(2 * law.df[0]) if law.kind == "khi2" else 1.5
-        start, hi = 0.0, max(mean + 5 * spread, s * 1.15, c[-1] * 1.5)
+        start, hi = 0.0, max(mean + 5 * spread, c[-1] * 1.5)
         lo = -0.08 * hi  # room on the left of the vertical axis for its numbers
+    margin = 0.04 * (hi - lo)
+    far = ""
+    if s > hi - margin:
+        far = r" \to"
+    elif s < lo + margin and law.symmetric:
+        far = r" \leftarrow"
+    shown = min(max(s, lo + margin), hi - margin) if law.symmetric else min(max(s, 0.0), hi - margin)
     xs = [start + (hi - start) * i / (CURVE_POINTS - 1) for i in range(CURVE_POINTS)]
     ys = [law.density(x) for x in xs]
     diverges = not law.symmetric and law.df[0] < 2
@@ -246,7 +255,7 @@ def rejection_plot(law: NullLaw, criticals: list[Expr], statistic: Expr, side: s
         region = [(lo, 0.0), *tail(lo, c[0]), (c[0], 0.0), (c[1], 0.0), *tail(c[1], hi), (hi, 0.0)]
     points = [{"x": value, "y": 0.0, "role": "vertex", "label": label, **({"value": critical_ids[i]} if critical_ids else {})}
               for i, (value, label) in enumerate(zip(c, _plot_labels(law, side)))]
-    points.append({"x": min(max(s, lo), hi), "y": 0.0, "role": "point", "label": f"{label}_obs", **({"value": statistic_id} if statistic_id else {})})
+    points.append({"x": shown, "y": 0.0, "role": "point", "label": f"{label}_obs{far}", **({"value": statistic_id} if statistic_id else {})})
     return plot("ts.chart.zone", window, "x", "f(x)", curves=[{"branches": [clipped], "role": "main"}], region=region, points=points)
 
 
@@ -370,7 +379,7 @@ def explain_decision(trace: Trace, dec: Decimals, law: NullLaw, statistic: Expr,
 def conclusion_lead(decision: Decision) -> dict:
     """The decision as a sentence, before the page's conclusion in context."""
     if decision.reject:
-        return result("ts.conclusion.reject", "rejected", alpha=val(decision.alpha_id))
+        return result("ts.conclusion.reject", "result", alpha=val(decision.alpha_id))
     return result("ts.conclusion.keep", alpha=val(decision.alpha_id))
 
 

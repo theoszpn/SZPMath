@@ -7,6 +7,8 @@
   "no.phase.statistic": "La statistique de Jarque-Bera",
   "no.step.hypotheses": "Ce que l'on teste",
   "no.hyp.intro": "Le [[test de normalité|test-de-normalite]] de Jarque-Bera compare la forme de la série à celle d'une [[loi normale|loi-normale]] : l'[[hypothèse nulle|hypothese-nulle]] dit que la population est normale, l'[[hypothèse alternative|hypothese-alternative]] qu'elle ne l'est pas.",
+  "no.hyp.h0": "{{h}} : la population est normale.",
+  "no.hyp.h1": "{{h}} : la population n'est pas normale.",
   "no.hyp.idea": "Une loi normale est parfaitement symétrique (asymétrie nulle) et d'aplatissement égal à 3. Le test mesure l'écart de la série à ces deux valeurs.",
   "no.condition.small": "Avec moins de 30 observations, la loi de la statistique sous $H_0$ n'est qu'approchée : le test est peu puissant et son résultat à prendre avec réserve.",
   "no.condition.small.conclusion": "L'échantillon est petit : cette conclusion est à prendre avec réserve.",

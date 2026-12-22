@@ -1,4 +1,5 @@
 {
+  "sd.total": "Total",
   "sd.input.mode": "Forme des données",
   "sd.input.mode.brute": "Série brute",
   "sd.input.mode.effectifs": "Valeurs et effectifs",

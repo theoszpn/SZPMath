@@ -21,7 +21,7 @@ from ...methods.decimales import Decimals, grade
 from ...methods.descriptive import columns
 from ...parsing import parse_number, parse_table
 from ...trace.figures import cell, table, words
-from ...trace.model import Trace, callout, math, paragraph, plain, result, text, val
+from ...trace.model import Trace, callout, math, paragraph, plain, result, tex, text, val
 
 PAGE = "matrice-confusion"
 MODES = ("effectifs", "classes", "probabilites")
@@ -176,7 +176,7 @@ def solve(input: dict, options: dict) -> dict:
     baseline_step.add(paragraph("mc.baseline.tie" if baseline["tie"] else f"mc.baseline.intro{baseline['class']}", ones=plain(baseline["ones"]), zeros=plain(baseline["zeros"])))
     top = max(baseline["ones"], baseline["zeros"])
     naive_id = dec.value(baseline_step, baseline["accuracy"], "metric", rf"\frac{{{top}}}{{{n}}} {dec.tail(baseline['accuracy'], True)}", final=True, concepts=("modele-naif",))
-    baseline_step.add(math(rf"\text{{exactitude}} = \frac{{{top}}}{{{n}}} {dec.shown(trace, naive_id)}", [naive_id]))
+    baseline_step.add(paragraph("mc.baseline.accuracy", fraction=tex(rf"\frac{{{top}}}{{{n}}}"), naive=val(naive_id)))
     accuracy = metrics["exactitude"]
     verdict = "better" if accuracy.value > baseline["accuracy"] else "same" if accuracy.value == baseline["accuracy"] else "worse"
     baseline_step.add(paragraph(f"mc.baseline.{verdict}", model=val(accuracy.id), naive=val(naive_id)))

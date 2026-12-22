@@ -20,7 +20,7 @@ from ...methods.decimales import Decimals
 from ...methods.kept import plain as _plain
 from ...parsing import parse_number
 from ...trace.charts import bars
-from ...trace.figures import cell, table
+from ...trace.figures import cell, table, words
 from ...trace.model import Trace, callout, math, paragraph, plain, result, tex, text
 
 PAGE = "khi2-adequation"
@@ -242,7 +242,7 @@ def solve(input: dict, options: dict) -> dict:
         p_ids.append(p_id)
         e_ids.append(e_id)
         rows.append([cell(problem.label(i)), cell(str(o)), cell(trace.ref(p_id)), cell(trace.ref(e_id))])
-    rows.append([cell(r"\text{Total}"), cell(str(problem.total)), cell("1"), cell(trace.ref(dec.value(step, problem.total, "ka_expected", rf"\sum E_i = {problem.total}", style="exact")))])
+    rows.append([words("ka.total"), cell(str(problem.total)), cell("1"), cell(trace.ref(dec.value(step, problem.total, "ka_expected", rf"\sum E_i = {problem.total}", style="exact")))])
     step.add(table([cell("x_i"), cell("n_i"), cell("p_i"), cell("E_i = n p_i")], rows, [{"row": len(rows) - 1, "role": "result"}]))
     step.add(bars("ka.chart.compare", list(enumerate(problem.observed)), labels=[_plain_label(problem, i) for i in range(k)], x_key="ka.axis.class", y_key="ka.axis.count",
                   compare=[float(e.evalf(15)) for e in problem.expected], series_keys=["ka.chart.observed", "ka.chart.expected"]))
@@ -289,7 +289,7 @@ def solve(input: dict, options: dict) -> dict:
     chi2 = problem.statistic
     sum_text = " + ".join(trace.ref(t) for t in term_ids)
     chi_id = dec.value(step, chi2, "ts_statistic", rf"\chi^2_{{obs}} = {sum_text} {dec.tail(chi2)}", concepts=("statistique-du-khi2",))
-    rows.append([cell(r"\text{Total}"), cell(str(problem.total)), cell(""), cell(trace.ref(chi_id))])
+    rows.append([words("ka.total"), cell(str(problem.total)), cell(""), cell(trace.ref(chi_id))])
     step.add(table([cell("x_i"), cell("n_i"), cell("E_i"), cell(r"\frac{(n_i - E_i)^2}{E_i}")], rows, [{"row": len(rows) - 1, "role": "result"}]))
     step.add(paragraph("ka.statistic.value"), math(rf"\chi^2_{{obs}} {dec.shown(trace, chi_id)}", [chi_id]))
     stat_step = step
@@ -305,7 +305,7 @@ def solve(input: dict, options: dict) -> dict:
 
     decision = ts.explain_decision(trace, dec, problem.law_null, chi2, chi_id, problem.alpha, "gt", statistic_name=r"\chi^2")
     claim = f"ka.claim.{problem.law}.{'reject' if decision.reject else 'keep'}"
-    trace.conclusion = [ts.conclusion_lead(decision), result(claim, "rejected" if decision.reject else "result")]
+    trace.conclusion = [ts.conclusion_lead(decision), result(claim, "result")]
     if small_left:
         trace.conclusion.append(callout("warning", "ka.condition.stuck.conclusion"))
     trace.summary = {

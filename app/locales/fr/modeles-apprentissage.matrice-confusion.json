@@ -46,6 +46,7 @@
  "mc.baseline.intro0": "La classe 0 est la plus fréquente ({{zeros}} observations contre {{ones}}). Le [[modèle naïf|modele-naif]] répond toujours 0 :",
  "mc.baseline.intro1": "La classe 1 est la plus fréquente ({{ones}} observations contre {{zeros}}). Le [[modèle naïf|modele-naif]] répond toujours 1 :",
  "mc.baseline.tie": "Les deux classes sont aussi fréquentes ({{ones}} observations chacune). Le [[modèle naïf|modele-naif]], qui répond toujours la même classe, a raison une fois sur deux :",
+ "mc.baseline.accuracy": "[[Exactitude|exactitude]] du modèle naïf : {{fraction}}, soit {{naive}}.",
  "mc.baseline.better": "L'exactitude du modèle, {{model}}, dépasse celle du modèle naïf, {{naive}}.",
  "mc.baseline.same": "L'exactitude du modèle, {{model}}, n'est pas meilleure que celle du modèle naïf, {{naive}}.",
  "mc.baseline.worse": "L'exactitude du modèle, {{model}}, est inférieure à celle du modèle naïf, {{naive}}.",

@@ -97,7 +97,7 @@ def test_the_trace_shows_both_rules_and_the_drawing():
     assert kinds == ["tc.model", "tc.hypotheses", "tc.statistic", "ts.risk", "ts.critical", "ts.pvalue"]
     drawings = [b for s in trace["steps"] for b in s["blocks"] if b["type"] == "plot"]
     assert len(drawings) == 1 and drawings[0]["region"] and len(drawings[0]["points"]) == 3
-    assert trace["conclusion"][0]["tone"] == "rejected"
+    assert trace["conclusion"][0]["tone"] == "result"  # a rejection of H0 is a result, not an error
     assert [q["id"] for q in trace["questions"]] == ["statistic", "critical", "pvalue", "decision"]
     for question in trace["questions"]:
         assert question["stepId"] in {s["id"] for s in trace["steps"]}
@@ -204,3 +204,24 @@ def test_the_drawing_exists_for_every_law(law):
     side = law.allowed_sides[0]
     drawing = ts.rejection_plot(law, law.critical(Rational(1, 20), side), Rational(3, 2), side)
     assert drawing["type"] == "plot" and drawing["curves"][0]["branches"][0] and drawing["region"]
+
+
+@pytest.mark.parametrize("law", [ts.NullLaw("normal"), ts.NullLaw("khi2", (3,)), ts.NullLaw("fisher", (4, 12))])
+def test_a_statistic_far_out_does_not_stretch_the_window(law):
+    side = law.allowed_sides[-1]
+    criticals = law.critical(Rational(1, 20), side)
+    near = ts.rejection_plot(law, criticals, Rational(3, 2), side)
+    far = ts.rejection_plot(law, criticals, Rational(400), side)
+    assert far["window"] == near["window"]
+    marker = far["points"][-1]
+    assert near["window"]["x"][0] <= marker["x"] <= near["window"]["x"][1]
+    assert marker["label"].endswith(r"\to")
+    assert not near["points"][-1]["label"].endswith(r"\to")
+    assert sum(1 for point in far["points"] if point["x"] <= marker["x"]) >= 1
+
+
+def test_a_rejection_is_a_result_not_an_error():
+    trace = solve(JARS)
+    assert trace["summary"]["reject"] is True
+    tones = [block["tone"] for block in trace["conclusion"] if block["type"] == "result"]
+    assert tones and set(tones) == {"result"}

@@ -76,7 +76,10 @@ def test_known_values_and_the_stacked_fraction():
     first = next(step for step in trace["steps"] if step["kind"] == "cramer.unknown")
     shown = next(block for block in first["blocks"] if block["type"] == "matrices")["items"][1]
     assert {"col": 0, "role": "changed"} in shown["highlight"]["cols"]
-    assert all(trace["steps"][int(c[1:]) - 1]["collapsed"] for c in first["children"])
+    children = [trace["steps"][int(c[1:]) - 1] for c in first["children"]]
+    # The detail of the minors comes first, the quotient closes the step as an open sub-step.
+    assert children[-1]["kind"] == "cramer.quotient" and not children[-1].get("collapsed")
+    assert all(child["collapsed"] for child in children[:-1]) and len(children) > 1
 
 
 def test_the_entries_of_d_i_keep_the_ids_of_the_right_hand_sides():

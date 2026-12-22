@@ -324,7 +324,7 @@ def _solutions_of(step: Step, variable: Symbol, expr: Expr) -> list[Expr]:
     _, roots = _real_solutions([expr], (variable,))
     values = [r[0] for r in roots]
     if values:
-        step.add(math(r" \quad\text{ou}\quad ".join(f"{v} = {to_latex(r)}" for r in values)))
+        step.add(paragraph("sc.system.roots", count=plain(len(values)), list=tex(r",\ \ ".join(f"{v} = {to_latex(r)}" for r in values))))
     else:
         step.add(paragraph("sc.system.no_root", variable=tex(v)))
     if any(f.as_poly(variable).degree() == 2 and Poly(f, variable).discriminant() < 0 for f, _ in factor_list(expr)[1] if f.has(variable)):

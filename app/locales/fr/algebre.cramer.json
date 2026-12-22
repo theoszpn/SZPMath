@@ -13,6 +13,7 @@
   "cramer.decision.no": "Le déterminant $D$ vaut {{D}}. Il est nul : le système n'est pas un [[système de Cramer|systeme-de-cramer]], et les formules de Cramer ne s'appliquent pas.",
   "cramer.decision.parameter": "Le déterminant $D$ dépend d'un paramètre : {{D}}. Le système est un [[système de Cramer|systeme-de-cramer]] pour les valeurs du paramètre qui n'annulent pas $D$. C'est le cas que l'on suppose dans la suite.",
   "cramer.Di.replace": "Pour obtenir {{D}}, on remplace dans $D$ la colonne {{col}} par la colonne $b$ des seconds membres, puis on calcule ce déterminant.",
+  "cramer.step.quotient": "Le quotient {{D}} / D, soit {{x}}",
   "cramer.Di.quotient": "L'inconnue {{x}} est le quotient de {{D}} par $D$ ; on simplifie la fraction quand c'est possible.",
   "cramer.conclusion": "Le système est de Cramer : son unique solution est {{solution}}.",
   "cramer.conclusion.parameter": "Pour les valeurs du paramètre qui n'annulent pas $D$, le système est de Cramer et son unique solution est {{solution}}.",

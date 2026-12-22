@@ -38,15 +38,20 @@ export default function LoisDiscretesPage({ page }: { page: PageEntry }) {
       remember={remember}
       form={({ input, set, invalidField }) => (
         <>
+          {input.situation !== "" && <p className={styles.inputHint}>{t("ld.input.generated")}</p>}
+          {input.situation === "" && (
           <div className={styles.inputGroup}>
             <span className={styles.inputLabel}>{t("ld.input.law")}</span>
             <RadioGroup<Law> name="ld-law" label={t("ld.input.law")} value={input.law} onChange={(law) => set({ law, situation: "" })} options={LAWS.map((law) => ({ value: law, label: t(`ld.law.${law}`) }))} />
           </div>
+          )}
+          {input.situation === "" && (
           <div className={styles.inputRow}>
             {input.law === "binomiale" && <NumberField mono prefix={<InlineMath latex="n =" />} value={input.n} invalid={invalidField === "n"} aria-label={t("ld.input.n")} onChange={(n) => set({ n, situation: "" })} />}
             {input.law !== "poisson" && <NumberField mono prefix={<InlineMath latex="p =" />} value={input.p} invalid={invalidField === "p"} aria-label={t("ld.input.p")} onChange={(p) => set({ p, situation: "" })} />}
             {input.law === "poisson" && <NumberField mono prefix={<InlineMath latex="\lambda =" />} value={input.lam} invalid={invalidField === "lam"} aria-label={t("ld.input.lam")} onChange={(lam) => set({ lam, situation: "" })} />}
           </div>
+          )}
           <div className={styles.inputGroup}>
             <span className={styles.inputLabel}>{t("ld.input.event")}</span>
             <div className={styles.inputRow}>

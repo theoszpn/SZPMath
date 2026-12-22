@@ -16,7 +16,7 @@ from ...methods.decimales import Decimals
 from ...methods.descriptive import Stat, number, total
 from ...methods.kept import plain as _plain
 from ...methods.serie import Serie, class_latex
-from ...trace.figures import cell, table
+from ...trace.figures import cell, table, words
 from ...trace.model import Step, Trace, callout, math, paragraph, result, text, val
 
 PAGE = "forme"
@@ -79,7 +79,7 @@ def _working_table(trace: Trace, serie: Serie, dec: Decimals, mean: Stat) -> Ste
             vid = dec.value(step, term, "fo_term", rf"{count} \times {_powered(dec, gap, k)} {dec.tail(term)}")
             row.append(cell(trace.ref(vid)))
         rows.append(row)
-    totals = [cell(r"\text{Total}")] + ([cell("")] if serie.classes else []) + [cell(str(serie.n)), cell("")]
+    totals = [words("sd.total")] + ([cell("")] if serie.classes else []) + [cell(str(serie.n)), cell("")]
     for k in (2, 3, 4):
         amount = serie.weighted(lambda v, k=k: (v - mean.value) ** k)
         terms = total([dec.rounded(c * (v - mean.value) ** k)[0] for v, c in zip(serie.values, serie.counts, strict=True)])

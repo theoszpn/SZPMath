@@ -40,6 +40,8 @@
   "sc.system.substitute": "On remplace dans l'équation {{equation}} :",
   "sc.system.back": "On revient à l'autre variable :",
   "sc.system.back_each": "Pour chaque solution, on revient à l'autre variable :",
+  "sc.system.roots": "Les solutions sont : {{list}}.",
+  "sc.system.roots.one": "La solution est : {{list}}.",
   "sc.system.no_root": "Cette équation en {{variable}} n'a pas de solution réelle.",
   "sc.system.no_real_factor": "Un facteur du second degré dont le discriminant est négatif ne s'annule jamais : il ne donne aucune solution.",
   "sc.system.factor": "On factorise chacune des deux équations :",

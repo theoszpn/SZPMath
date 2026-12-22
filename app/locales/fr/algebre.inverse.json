@@ -36,6 +36,7 @@
   "inverse.transpose.intro": "Il faut ensuite [[transposer|transposee]] la comatrice : ses lignes deviennent ses colonnes.",
   "inverse.transpose.warning": "Oublier cette transposition est l'erreur la plus courante : l'inverse obtenu serait faux en général.",
   "inverse.divide.intro": "L'[[inverse|matrice-inversible]] s'obtient en divisant la transposée de la comatrice par le [[déterminant|determinant]] de $A$.",
+  "inverse.divide.unit": "Ici le déterminant vaut {{det}} : diviser par 1 ne change rien, donc l'inverse est exactement la transposée de la comatrice.",
   "inverse.divide.simplify": "On simplifie chaque fraction obtenue, sans passer par des valeurs décimales approchées : le résultat reste exact.",
   "inverse.check.intro": "Pour vérifier, on multiplie $A$ par $A^{-1}$ : on doit retrouver la [[matrice identité|matrice-identite]].",
   "inverse.check.ok": "Le produit est bien la matrice identité : l'inverse est correct.",
