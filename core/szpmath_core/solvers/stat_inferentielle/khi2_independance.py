@@ -47,6 +47,8 @@ class Problem:
         return raw
 
     def _read(self, data: object) -> None:
+        if data is None:  # nothing typed yet
+            data = []
         if not isinstance(data, list) or not all(isinstance(row, list) for row in data):
             raise InvalidInput("table.error.shape", field="table")
         grid = [[str(c if c is not None else "").strip() for c in row] for row in data]

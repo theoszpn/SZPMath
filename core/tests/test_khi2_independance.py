@@ -122,3 +122,9 @@ def test_generate_is_reproducible_and_solvable_at_three_levels():
         a = page.generate(level, 4)
         assert a == page.generate(level, 4) and a != page.generate(level, 5)
         assert len(solve(a)["questions"]) == 4
+
+
+def test_an_untouched_table_is_a_size_error_not_a_shape_error():
+    with pytest.raises(InvalidInput) as error:
+        page.solve({"kind": "independence", "alpha": "0,05"}, {"locale": "fr", "rounding": 2, "precision": 4})
+    assert error.value.message_key == "ki.error.size"

@@ -64,3 +64,20 @@ test("a new exercise and the formula sheet", async ({ page }) => {
   await page.getByRole("button", { name: "Formulaire" }).click();
   await expect(page.getByTestId("formula-sheet")).toContainText("Effectifs et distance");
 });
+
+test("observed and expected counts are one chart with a legend; no segment overflows; the curve's numbers fit", async ({ page }) => {
+  await example(page, "Un dé équilibré ?");
+  await expect(explanation(page).locator('[data-chart="bars"]')).toHaveCount(1);
+  await expect(explanation(page).locator('[data-chart="bars"]')).toContainText("Effectifs théoriques");
+  const overflowing = await page.getByRole("radiogroup", { name: "Loi à tester" }).evaluate((group) => [...group.querySelectorAll("button, label")].filter((el) => el.scrollWidth > el.clientWidth).length);
+  expect(overflowing).toBe(0);
+  const clipped = await page.locator("svg", { has: page.locator("text") }).evaluateAll((svgs) =>
+    svgs.flatMap((svg) => [...svg.querySelectorAll("text")].filter((text) => text.getBoundingClientRect().left < svg.getBoundingClientRect().left - 0.5).map((text) => text.textContent)));
+  expect(clipped).toEqual([]);
+});
+
+test("nothing typed yet: the page says what to type", async ({ page }) => {
+  await page.keyboard.press("Control+Enter");
+  await page.getByRole("button", { name: "Tester l'adéquation" }).click();
+  await expect(page.getByText("Saisissez au moins deux modalités").first()).toBeVisible();
+});

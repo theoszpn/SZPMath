@@ -134,3 +134,17 @@ def test_generate_is_reproducible_and_solvable_at_three_levels():
 def test_poisson_probability_formula():
     problem = page.Problem(BREAKS)
     assert problem.probs[2] == exp(-Rational(3, 2)) * Rational(3, 2) ** 2 / factorial(2)
+
+
+def test_observed_and_expected_share_one_chart_and_one_scale():
+    trace = solve(DIE)
+    charts = [b for s in trace["steps"] for b in s["blocks"] if b["type"] == "chart"]
+    assert len(charts) == 1 and charts[0]["kind"] == "bars"
+    assert charts[0]["compare"] == [20.0] * 6 and charts[0]["seriesKeys"] == ["ka.chart.observed", "ka.chart.expected"]
+
+
+def test_an_untouched_table_is_asked_for_by_name():
+    for law in ("uniform", "poisson"):
+        with pytest.raises(InvalidInput) as error:
+            page.solve({"law": law, "alpha": "0,05", "lambda": "2"}, OPTIONS)
+        assert error.value.message_key == "ka.error.few"

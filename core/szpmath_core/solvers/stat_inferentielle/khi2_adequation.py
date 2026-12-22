@@ -82,6 +82,8 @@ class Problem:
             self.probs = self._numeric_probs(k)
 
     def _rows(self, data: object, width: int, field: str, qualitative: bool) -> list[list]:
+        if data is None:  # nothing typed yet
+            data = []
         if not isinstance(data, list) or not all(isinstance(row, list) for row in data):
             raise InvalidInput("table.error.shape", field=field)
         cells = []
@@ -90,9 +92,9 @@ class Problem:
             if any(texts):
                 cells.append((r, texts))
         if len(cells) < 2:
-            raise InvalidInput("table.error.too_few", field=field, params={"min": "2"})
+            raise InvalidInput("ka.error.few", field=field)
         if len(cells) > MAX_ROWS:
-            raise InvalidInput("table.error.too_many", field=field, params={"max": str(MAX_ROWS)})
+            raise InvalidInput("ka.error.many", field=field, params={"max": str(MAX_ROWS)})
         out = []
         for r, texts in cells:
             if len(texts) != width:

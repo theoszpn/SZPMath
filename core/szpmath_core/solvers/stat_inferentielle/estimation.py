@@ -291,7 +291,8 @@ def _interval_plot(problem: Problem, theta: Expr, low: Expr, high: Expr, est_id:
     region = [(a, -0.12), (b, -0.12), (b, 0.12), (a, 0.12)]
     points = [{"x": a, "y": 0.0, "role": "vertex", "label": "a", "value": low_id}, {"x": b, "y": 0.0, "role": "vertex", "label": "b", "value": high_id},
               {"x": c, "y": 0.0, "role": "point", "label": "θ̂", "value": est_id}]
-    return plot("es.chart.interval", {"x": (lo, hi), "y": (-0.6, 0.6)}, "θ", "", region=region, points=points)
+    axis = {"mean": "m", "proportion": "p", "poisson": "λ", "exponential": "α", "variance": "σ²"}[problem.param]
+    return plot("es.chart.interval", {"x": (lo, hi), "y": (-0.6, 0.6)}, axis, "", region=region, points=points)
 
 
 @register_check(PAGE)

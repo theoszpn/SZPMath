@@ -70,3 +70,16 @@ test("a new exercise and the formula sheet", async ({ page }) => {
   await page.getByRole("button", { name: "Formulaire" }).click();
   await expect(page.getByTestId("formula-sheet")).toContainText("Quantiles usuels");
 });
+
+test("the parameter is a list and every summary value has a visible label", async ({ page }) => {
+  await expect(page.getByRole("combobox", { name: "Paramètre à estimer" })).toBeVisible();
+  await expect(page.getByText("Taille de l'échantillon n", { exact: true })).toBeVisible();
+  await expect(page.getByText("Moyenne observée", { exact: true })).toBeVisible();
+  await page.getByRole("combobox", { name: "Paramètre à estimer" }).selectOption({ label: "Une proportion" });
+  await expect(page.getByPlaceholder("ex. 0,35 ou 7/20")).toBeVisible();
+});
+
+test("the interval drawing is a number line named after the parameter", async ({ page }) => {
+  await example(page, "Le poids moyen de colis");
+  await expect(explanation(page).locator("svg text", { hasText: /^m$/ })).toHaveCount(1);
+});

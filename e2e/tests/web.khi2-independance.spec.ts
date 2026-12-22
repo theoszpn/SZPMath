@@ -64,3 +64,24 @@ test("a new exercise and the formula sheet", async ({ page }) => {
   await page.getByRole("button", { name: "Formulaire" }).click();
   await expect(page.getByTestId("formula-sheet")).toContainText("Intensité du lien");
 });
+
+test("a wide table scrolls by itself: focusing the last column does not move the form", async ({ page }) => {
+  await example(page, "Moyen de paiement et âge");
+  const table = page.getByRole("table").first();
+  await table.getByRole("textbox").nth(6).focus(); // first row, last column
+  const shifted = await page.getByRole("button", { name: "Tester l'indépendance" }).evaluate((button) => {
+    let el: HTMLElement | null = button;
+    while (el && el.scrollWidth <= el.clientWidth) el = el.parentElement;
+    return el ? el.scrollLeft : 0;
+  });
+  expect(shifted).toBe(0);
+});
+
+test("nothing typed yet: the page says what to type, and the curve's numbers are not clipped", async ({ page }) => {
+  await page.getByRole("button", { name: "Tester l'indépendance" }).click();
+  await expect(page.getByText("au moins deux lignes et deux colonnes").first()).toBeVisible();
+  await example(page, "Moyen de paiement et âge");
+  const clipped = await page.locator("svg", { has: page.locator("text") }).evaluateAll((svgs) =>
+    svgs.flatMap((svg) => [...svg.querySelectorAll("text")].filter((text) => text.getBoundingClientRect().left < svg.getBoundingClientRect().left - 0.5).map((text) => text.textContent)));
+  expect(clipped).toEqual([]);
+});
