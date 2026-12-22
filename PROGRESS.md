@@ -9,6 +9,7 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 - **Current milestone:** M10 — Statistique inférentielle is **done** (2026-12-22, closing run below). M9 — Probabilités is **done** (2026-12-22): `denombrement`, `variable-discrete`, `lois-discretes`, `lois-continues`, `khi2-student-fisher`, `moyenne-echantillon`; full suites and packaged app run. Before it, M8 (Statistique descriptive, 2026-12-16).
 - **Next:** M11 — the shell items are built (see "What M11 built"); what remains is the version bump to 2.0.0, the release notes and the tag. The engine stays usable without the interface (SPEC §6.1b, the future SZP connector).
 - **M11 (finish): everything but the release is built** (2026-12-22, see "What M11 built"); what remains is the version bump to 2.0.0, the release notes and the tag.
+- **UI/UX pass, remaining shared-layer defects (2026-12-22): done** — see the section of that name: pinned drawing beside the text, data table, segmented control, drawn decision tree (`tree` block), constraint colours, order of folded details.
 - **UI/UX pass, Algèbre and shell (2026-12-22): done** — see "UI/UX pass: Algèbre and shell"; shared-layer changes other pages meet are listed there.
 - **Lagrange backlog (2026-12-22): done** — substitution method, KKT conditions (Hors programme), collision-aware labels on the plane drawing, wrapping of long expansions and scrolling tables; see "What the Lagrange backlog built".
 - **Later, in this order:** M9 and M10 (year 1), M11. The backlog item "restyle `transformations`" is done (2026-12-22, see "What the restyle of `transformations` built").
@@ -371,11 +372,11 @@ Method: an automated audit (every example of the 16 pages, both themes, 1280×68
 
 **Shared-layer defects not fixed (owner: `ux-algebre-shell`)**
 - (Done by `ux-algebre-shell` meanwhile: `frenchSpaces()` in `i18n/index.ts` adds the non-breaking spaces; the explanation width at 1920 is kept as the reading width.)
-- Seen, not fixed: the pinned drawing (`--pinned-height: 32vh` plus its legend, an author setting that can be switched off in Réglages) takes about 40 % of a 1280×680 window on `programmation-lineaire`, `prix-fictifs`, `lagrange`, `traceur`, `etude-fonction`.
-- Chart labels `M₀`/`M₁` of the gradient-descent path sit on the path line; the left axis tick « 0,5 » is clipped on `descente-gradient-2d`.
-- Constraint lines of `programmation-lineaire` and `prix-fictifs` share one colour (told apart by their labels `D₁`, `D₂` only).
-- The action row (`InputActions`) wraps « Effacer » onto its own line when the main button label is long (`sans-contrainte`, `points-critiques` at 1280).
-- The sidebar scroll container and the panel separator are tab stops without a visible focus ring; Tab cycles back to them at the end of the page.
+- Seen, not fixed: the pinned drawing (`--pinned-height: 32vh` plus its legend, an author setting that can be switched off in Réglages) takes about 40 % of a 1280×680 window on `programmation-lineaire`, `prix-fictifs`, `lagrange`, `traceur`, `etude-fonction`. **Done** (see « remaining shared-layer defects »).
+- Chart labels `M₀`/`M₁` of the gradient-descent path sit on the path line; the left axis tick « 0,5 » is clipped on `descente-gradient-2d`. **Done** (see « remaining shared-layer defects »).
+- Constraint lines of `programmation-lineaire` and `prix-fictifs` share one colour (told apart by their labels `D₁`, `D₂` only). **Done** (see « remaining shared-layer defects »).
+- The action row (`InputActions`) wraps « Effacer » onto its own line when the main button label is long (`sans-contrainte`, `points-critiques` at 1280). **Done** (see « remaining shared-layer defects »).
+- The sidebar scroll container and the panel separator are tab stops without a visible focus ring; Tab cycles back to them at the end of the page. **Done** (see « remaining shared-layer defects »).
 
 **Not verified:** the packaged desktop app; a screenshot review of every example (only the first example of each page was captured, the others went through the overflow audit).
 
@@ -389,14 +390,14 @@ Audited the nine pages (all examples, both themes, 1280×680 and 1920×1080: ove
 - French typography, every string of the app: non-breaking space before `:` and `»`, narrow one before `;` `?` `!`, after `«`, applied once at load in `app/src/i18n` outside `$…$` (the locale files had plain spaces everywhere, so a line could start with a lone `:`). Tests: `app/tests/typography.test.ts`, `web.arbres-decision.spec.ts`; the whole Chromium web suite (316) passed with it.
 
 **Decisions**
-- `arbres-decision` has no drawn tree: the "Écrire l'arbre" step is a table of nodes (test, counts, impurity, class) and the prediction path is spelled out. A drawing would be a new block type (shared layer, SPEC §6.3); left out.
+- `arbres-decision` has no drawn tree: the "Écrire l'arbre" step is a table of nodes (test, counts, impurity, class) and the prediction path is spelled out. A drawing would be a new block type (shared layer, SPEC §6.3); left out. **Done since:** the tree is drawn (a `tree` block), see « remaining shared-layer defects ».
 - Row limits (12 for `regression-multiple` and `arbres-decision`, 15, 20, 30, 40 elsewhere) are kept: they are solver limits, now announced in the interface.
 
 **Shared-layer defects not fixed** (owner: ux-algebre-shell)
 - `app/src/shell/App.tsx` (Shortcuts): Tab with nothing focused folds the sidebar, and a page loaded fresh has nothing focused, so a keyboard user cannot reach the page by Tab (each Tab toggles the sidebar again) until they click a field. Visible on every page.
 - The resize separator between input and explanation takes Tab focus but shows no focus ring.
 - `--color-text-tertiary` (#7c7c82 on white, 4.15:1) and some secondary text on tinted chips (3.99:1) are under 4.5:1 in the light theme (field prefixes such as "x =", chips holding values); the dark theme tertiary is 3.95:1.
-- At 1280×680 with the sidebar open the input column is ~430 px: a three-variable table scrolls horizontally inside its box (works, but cramped).
+- At 1280×680 with the sidebar open the input column is ~430 px: a three-variable table scrolls horizontally inside its box (works, but cramped). **Done** (see « remaining shared-layer defects »).
 
 **Not verified**: the desktop (Electron) build of these pages; Escape-closes-panels and Ctrl+Entrée beyond what the existing specs cover; screenshots of `docs/pages/` were not re-captured (no page-level look changed).
 
@@ -426,13 +427,13 @@ Scope: the ten `algebre` pages, the shell (sidebar, top bar, pill bar, search, s
 **Print/export** checked on Pivot de Gauss (PDF, three A4 pages): steps are not cut across pages, colours and highlights print, margins come from the desktop shell.
 
 **Seen, not fixed:**
-- Explanations keep a reading width (about 650 px) at 1920×1080, which leaves the right half of the card empty: kept as designed.
-- On a solver page whose main button has a long label (`Diagonaliser pas à pas`), `Effacer` goes alone to a second line at the default input width.
-- Transformations: the legend swatches for the two grids look alike (dark pills); the kept-direction dashed line touches the `f(e₁)` label when the direction is the x-axis; the list of examples has no button look until hovered.
+- Explanations keep a reading width (about 650 px) at 1920×1080, which leaves the right half of the card empty: kept as designed. **Done** (see « remaining shared-layer defects »).
+- On a solver page whose main button has a long label (`Diagonaliser pas à pas`), `Effacer` goes alone to a second line at the default input width. **Done** (see « remaining shared-layer defects »).
+- Transformations: the legend swatches for the two grids look alike (dark pills); the kept-direction dashed line touches the `f(e₁)` label when the direction is the x-axis; the list of examples has no button look until hovered. **Done** (see « remaining shared-layer defects »).
 - Sous-espaces: typed equations are echoed with their terms reordered (`x + t = y` becomes `t + x = y`). **Done** (see « remaining solver-side defects »).
 - Inverse: with a determinant of 1 the formula still shows `1/1 ×`. Cramer: the detail of the minors comes after the quotient `xᵢ = Dᵢ/D` of the same step. **Done.**
-- Folded sub-steps are listed after all the blocks of their step, so a kernel basis is read before the elimination that gives it (shared renderer order).
-- Gallery: two formula cards scroll sideways at 1280 px, and long token names are cut with an ellipsis.
+- Folded sub-steps are listed after all the blocks of their step, so a kernel basis is read before the elimination that gives it (shared renderer order). **Done** (see « remaining shared-layer defects »).
+- Gallery: two formula cards scroll sideways at 1280 px, and long token names are cut with an ellipsis. **Done** (see « remaining shared-layer defects »).
 
 **Checks at the end (2026-12-22):** `typecheck`, `lint`, `unit` (40), `core:lint`, `build` pass; core tests 1273 passed (run after the solver changes); full `e2e:web` on both browsers: 721 passed, 1 skipped (the WebKit image export, skipped before this pass); after the last rebase the shell, UX, Gauss, inverse, diagonalisation, transformations and finish specs were run again on both browsers (131 passed). `docs/pages/` re-captured for the ten Algèbre pages and `docs/gallery/` for both themes.
 
@@ -460,7 +461,42 @@ Scope: the ten `algebre` pages, the shell (sidebar, top bar, pill bar, search, s
 
 **Checks:** `npm run test` (core 1287, ruff, typecheck, lints, 40 unit) and `npm run build` pass; the web specs of the 20 pages touched, 262 tests in Chromium and WebKit, pass.
 
+## UI/UX pass: remaining shared-layer defects (2026-12-22)
+
+Scope: the shared-layer items the four UI/UX sessions listed as seen, not fixed or not verified, plus two items of the rejection drawing handed over by the solver-side session. Tests: `e2e/tests/web.ux-shared.spec.ts` (17 tests, one or more per item), `web.arbres-decision.spec.ts`, `web.tests-conformite.spec.ts`, `core/tests/test_trace_layout.py`, `test_arbres_decision.py`.
+
+**Fixed**
+- *Pinned drawing* (`Explanation.tsx`, `Pinned.tsx`): on an explanation at least 1000 px wide the drawing has its own column beside the text (as wide as the column, up to 720 px, as long as it fits in the height); below that it stays above the text, limited to `clamp(144px, 30vh, 300px)` with its legend beside it instead of under it, and a button folds it to one line (« Graphique »). With several drawings (`programmation-lineaire`, `moyenne-echantillon`) the one shown is that of the step being read, and two arrows go from one to the other (« 1 / 2 »). Numbers and names are sized by a container query on the width of the drawing, no longer by the height of the window. A `plot` may say `pin: false`: the decision curve of the tests and the interval of `estimation` stay in their step. Printing and export put every drawing back in its step. The setting in Réglages is unchanged.
+- *Wide windows*: sentences, titles and call-outs keep the 78ch measure; tables, matrices, formulas and charts may use the width there is (charts up to 640 px).
+- *Input zone*: « Exemples » and « Effacer » stay together (they go to the next line as a pair); the buttons that run the page are sticky at the bottom of the form, so they are in view however long the form is.
+- *`Segmented`*: one Tab stop per group, arrow keys, Home and End move the choice; a label can no longer leave its segment.
+- *`DataTableInput`*: rows scroll inside a box of `min(46vh, 420px)` under sticky headings; columns share the width and shrink before the box scrolls sideways (three or four variables fit at 1280; ANOVA and khi-deux tables too); Left and Right arrows move between cells at the ends of the text; the remove buttons are out of the Tab order and Ctrl+Suppr removes the row from a cell; each cell is described by the heading of its column (`aria-describedby`); a refused cell is located under the table (« À corriger : ligne 3, colonne y_i »).
+- *Charts*: bars and histograms keep 8 % of room above the tallest bar; statistical charts show their title; names of points avoid the arrows of a path (`M₀`, `M₁`); the numbers of the y axis are written inside the drawing when they would be cut on the left; each constraint line has its own colour (six, in a fixed order, checked with a colour-blindness validator on both surfaces), shared with its name and its legend entry; the shaded zone of a drawing can have a legend entry (`regionKey`: « Zone de rejet »); names of points and lines are written a size larger.
+- *Renderer order*: a child step can say where it belongs (`after`, set by `step.child(kind, here=True)`); the elimination nested in another page's step (`explain_system`: kernel, eigenspaces, families, subspaces) is now read before what is deduced from it. Two sentences that said « plus bas » / « à la fin de cette étape » say « ci-dessous ».
+- *Focus*: zones that scroll (sidebar, both panes, plain pages, glossary list, table box, tree) draw their focus ring inside themselves.
+- *Gallery*: no formula card scrolls at 1280 px; token names are written whole; a tree specimen.
+- *Transformations*: the two grid samples differ in colour and thickness; the name of a vector moves aside when a kept direction runs along it; the examples are bordered buttons on wrapping lines.
+- *A drawn decision tree*: new `tree` block (schema, `protocol.ts`, `BlockView`, `components/math/TreeDisplay.tsx`, SPEC §6.3). `arbres-decision` draws the tree under its table of nodes and again in the prediction step with the path marked; impurities are clickable values.
+- *Audit of the 53 pages* (`audit.mjs`, every example, both themes, 1280×680 and 1920×1080): no console error, nothing leaves the window or overflows its container. What still scrolls does so inside its own box: wide result tables on a few pages at 1280, one long matrix formula of `diagonalisation`. `contrast.mjs` on the pages with the new colours and the tree: nothing under AA.
+
+**Checks at the end:** `npm run build` passes; full `e2e:web` on the final build: Chromium 383 passed, WebKit 382 passed and 1 skipped (the image export, skipped before); `npm run test` passes (core 1293 passed, ruff, type check, the three lints, 40 unit tests). `docs/pages/` (51 solver pages, both themes) and `docs/gallery/` re-captured.
+
+**Still not fixed, with the reason**
+- At 1920×1080 a page without a drawing still has an empty right part beside its sentences: the reading measure is kept on purpose; only wide blocks use the room.
+- Beside a pinned drawing the text column is 78ch wide, so a very wide table there still scrolls in its box.
+- `web.familles-vecteurs.spec.ts` « a new exercise and the formula sheet » failed once in WebKit while other work was loading the machine, and passed alone and in the next complete run: a timing flake, not looked into further.
+
+**Not verified:** the packaged desktop app and `e2e:desktop`; a PDF export of a page with two drawings was not opened (the code path is the one of an unpinned page, which the specs cover); captures were looked at for about fifteen pages, the others went through the audit only.
+
 ## Decisions for the author to review
+
+- 2026-12-22 (shared layer): **the pinned drawing sits beside the text on a wide window** and above it, foldable, on a small one. With several drawings it follows the step being read. The decision curve of a test is no longer pinned: it stays in the step of the decision (it was shown over the hypotheses, before anything was computed). The button reads « Épingler le graphique » (no longer « en haut »).
+- 2026-12-22 (shared layer): the main button of a form and « Exemples » / « Effacer » **stay visible at the bottom of the form** while it is scrolled.
+- 2026-12-22 (shared layer): in a data table, Tab no longer stops on the crosses that remove a row; from the keyboard a row is removed with Ctrl+Suppr in one of its cells (said in the tooltip of the cross). A table longer than about eight rows scrolls inside its box.
+- 2026-12-22 (shared layer): constraint lines are blue, orange, green, violet, pink, dark green, in that order (a seventh would be grey); the dashed level line stays amber. Names on the drawing take the colour of their line.
+- 2026-12-22 (shared layer): the decision tree is drawn with « oui » on the left branch and « non » on the right; leaves are rounded; the path of a prediction is blue. The table of nodes is kept above it.
+- 2026-12-22 (shared layer): statistical charts now show their title above them (it was only read by screen readers).
+- 2026-12-22 (shared layer): two gallery formulas were shortened so that their cards do not scroll (the determinant expansion without its signs `(-1)^{i+j}`, the binomial law without its variance).
 
 - 2026-12-22 (UI/UX pass, shell): **`Tab` still folds the sidebar when nothing has focus** (your shortcut, SPEC §9.7), but it trapped keyboard use: after the last control focus fell on the page and Tab then only folded and unfolded the sidebar. Kept the shortcut and removed the trap: Tab on the last control goes back to the first, a page opens with the keyboard in its first field, Shift+Tab enters from the end. On the home page (no field) the first Tab still folds the sidebar; Ctrl+K or Shift+Tab gets in. The simpler alternative is to drop the Tab shortcut and keep only Ctrl+B: say so if you prefer it.
 - 2026-12-22 (UI/UX pass, shell): the small grey text (section titles of the sidebar, hints) is darker in the light theme and lighter in the dark theme, to reach the 4.5:1 contrast of normal text. The hierarchy between secondary and tertiary text is slighter than before.
@@ -617,11 +653,11 @@ Scope: the 5 `stat-descriptive`, 6 `probabilites` and 7 `stat-inferentielle` pag
 - Plain-text field labels, full wording kept in the aria-label.
 
 **Shared-layer defects not fixed (for `ux-algebre-shell`)**
-1. `Segmented` (`components/Choice.tsx`): fixed equal-width columns with `nowrap`, so a long label overflows silently; each segment is its own Tab stop (no roving arrow keys) — visible on every form.
-2. `DataTableInput`: no height cap, so with 20–40 rows « Calculer / Exemples / Effacer » fall below the fold at 1280×680; Tab goes cell → remove button (~80 stops for 40 rows), no arrow navigation; cell aria-label is « Cellule r, c » without the column name; the solve error gives no row/column.
-3. Pinned figure (`Explanation.tsx`, `Pinned.tsx`): pins the first `plot` block, which on the test and khi-deux pages is the final decision curve, stuck at the top (~230 px at 1280×680) while earlier steps are read; small at 1920×1080 with an empty area to its right; its text size depends on window height (needs a container query).
-4. `BarChart`: y-axis ends exactly at the tallest bar (no headroom); statistical charts have no visible title (`title` is only an aria-label).
-5. Explanation column capped near 650 px on wide screens, charts left-aligned in it.
+1. `Segmented` (`components/Choice.tsx`): fixed equal-width columns with `nowrap`, so a long label overflows silently; each segment is its own Tab stop (no roving arrow keys) — visible on every form. **Done** (see « remaining shared-layer defects »).
+2. `DataTableInput`: no height cap, so with 20–40 rows « Calculer / Exemples / Effacer » fall below the fold at 1280×680; Tab goes cell → remove button (~80 stops for 40 rows), no arrow navigation; cell aria-label is « Cellule r, c » without the column name; the solve error gives no row/column. **Done** (see « remaining shared-layer defects »).
+3. Pinned figure (`Explanation.tsx`, `Pinned.tsx`): pins the first `plot` block, which on the test and khi-deux pages is the final decision curve, stuck at the top (~230 px at 1280×680) while earlier steps are read; small at 1920×1080 with an empty area to its right; its text size depends on window height (needs a container query). **Done** (see « remaining shared-layer defects »).
+4. `BarChart`: y-axis ends exactly at the tallest bar (no headroom); statistical charts have no visible title (`title` is only an aria-label). **Done** (see « remaining shared-layer defects »).
+5. Explanation column capped near 650 px on wide screens, charts left-aligned in it. **Done** (see « remaining shared-layer defects »).
 6. On a generated exercise the form still shows the answer (law preselected in `lois-discretes`, flags in `denombrement`). **Done** (page level).
 7. The rejection plot (`methods/tests.py`) has small labels « c » and no legend entry for the rejection zone; with large statistics the curve is squeezed to the left; « on rejette H₀ » uses the error red in callouts. **Window and tone done; label size and legend entry left to the shared layer.**
 8. French words inside `\text{…}` remain in solvers of other modules (limites, optimisation…). **Done**, with a test.

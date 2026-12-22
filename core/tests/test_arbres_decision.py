@@ -3,6 +3,7 @@ practice checks and generator. Data are original."""
 
 import json
 import math
+from itertools import pairwise
 
 import pytest
 from conftest import ROOT, assert_valid_trace
@@ -106,7 +107,7 @@ def test_the_tree_is_drawn_and_the_prediction_path_is_marked():
     # The marked nodes of the second drawing are a path from the root to a leaf.
     marked = [node for node in followed["nodes"] if node.get("marked")]
     assert marked[0]["parent"] is None and marked[-1]["leaf"]
-    assert all(child["parent"] == parent["id"] for parent, child in zip(marked, marked[1:], strict=False))
+    assert all(child["parent"] == parent["id"] for parent, child in pairwise(marked))
     assert [step["kind"] for step in trace["steps"] if any(block["type"] == "tree" for block in step["blocks"])] == ["ad.tree", "ad.prediction"]
 
 
