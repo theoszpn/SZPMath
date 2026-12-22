@@ -267,6 +267,20 @@ def mean_value(step: Step, dec: Decimals, serie: Serie, *, concepts: tuple[str, 
     return Stat(dec.value(step, value, "mean", derivation, final=True, concepts=concepts), value)
 
 
+def _mean_body(dec: Decimals, serie: Serie) -> str:
+    """`\\bar x = \\frac{sum}{n}`: the sum written term by term, then added up (a long series keeps only the general formula)."""
+    if len(serie.values) > 12:
+        return r"\bar x"
+    weighted = sum((v * c for v, c in zip(serie.values, serie.counts, strict=True)), Integer(0))
+    body = rf"\bar x = \frac{{{_sum(serie, lambda v: number(dec, v))}}}{{{serie.n}}}"
+    return body + (rf" = \frac{{{dec.exact(weighted)}}}{{{serie.n}}}" if len(serie.values) > 1 else "")
+
+
+def mean_line(trace: Trace, dec: Decimals, serie: Serie, mean: Stat) -> dict:
+    """The mean as displayed: the substitution in the formula, then its value (clickable)."""
+    return math(rf"{_mean_body(dec, serie)} {dec.shown(trace, mean.id)}", [mean.id])
+
+
 def mean_formula(serie: Serie) -> str:
     """The general formula that goes with the series."""
     if serie.mode == "brute":

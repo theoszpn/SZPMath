@@ -89,7 +89,7 @@ def _working_table(trace: Trace, serie: Serie, dec: Decimals) -> tuple[Stat, Rat
     step = _new_step(trace, "table", "spread", "moyenne", "effectif")
     step.add(paragraph(f"dp.table.mean.{serie.mode}"), math(series.mean_formula(serie)))
     mean = series.mean_value(step, dec, serie)
-    step.add(_equals(trace, dec, r"\bar x", mean))
+    step.add(series.mean_line(trace, dec, serie, mean))
     mark = "c_i" if serie.classes else "x_i"
     m = mean.value
     head = [cell(r"\left]a_i ; b_i\right]")] if serie.classes else []

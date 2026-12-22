@@ -144,7 +144,7 @@ def solve(input: dict, options: dict) -> dict:
     step.concept("moyenne")
     step.add(paragraph(f"tc.mean.{serie.mode}"), math(series.mean_formula(serie)))
     mean = series.mean_value(step, dec, serie)
-    step.add(math(rf"\bar x {dec.shown(trace, mean.id)}", [mean.id]))
+    step.add(series.mean_line(trace, dec, serie, mean))
     if serie.classes:
         step.add(callout("remark", "tc.mean.approx"))
     mean_step = step
@@ -162,10 +162,11 @@ def solve(input: dict, options: dict) -> dict:
     else:
         value, dropped = cut
         kept = serie.expanded()[dropped : serie.n - dropped]
-        derivation = rf"\bar x_t = \frac{{{total([number(dec, v) for v in kept])}}}{{{len(kept)}}} {dec.tail(value, True)}"
+        body = rf"\bar x_t = \frac{{{total([number(dec, v) for v in kept])}}}{{{len(kept)}}}"
+        derivation = f"{body} {dec.tail(value, True)}"
         trimmed = Stat(dec.value(step, value, "mean", derivation, final=True, concepts=("moyenne-tronquee",)), value)
         step.add(paragraph("tc.trimmed.intro", percent=tex(dec.exact(percent)), dropped=plain(dropped), count=plain(dropped), kept=plain(len(kept))),
-                 math(rf"\bar x_t {dec.shown(trace, trimmed.id)}", [trimmed.id]))
+                 math(rf"{body} {dec.shown(trace, trimmed.id)}", [trimmed.id]))
         if dropped == 0:
             step.add(callout("remark", "tc.trimmed.nothing"))
 
@@ -178,9 +179,10 @@ def solve(input: dict, options: dict) -> dict:
         step.add(callout("remark", "tc.positive"))
     else:
         factors = total([rf"{dec.exact(v)}^{{{c}}}" if c > 1 else dec.exact(v) for v, c in zip(serie.values, serie.counts, strict=True)]).replace(" + ", r" \times ")
-        derivation = rf"\bar x_g = \sqrt[{serie.n}]{{{factors}}} {dec.tail(value, True)}"
+        body = rf"\bar x_g = \sqrt[{serie.n}]{{{factors}}}"
+        derivation = f"{body} {dec.tail(value, True)}"
         geometric = Stat(dec.value(step, value, "mean", derivation, final=True, concepts=("moyenne-geometrique",)), value)
-        step.add(paragraph("tc.geometric.intro"), math(rf"\bar x_g = \sqrt[n]{{\prod {mark}^{{n_i}}}} {dec.shown(trace, geometric.id)}", [geometric.id]),
+        step.add(paragraph("tc.geometric.intro"), math(rf"\bar x_g = \sqrt[n]{{\prod {mark}^{{n_i}}}}"), math(rf"{body} {dec.shown(trace, geometric.id)}", [geometric.id]),
                  callout("tip", "tc.geometric.rates"))
 
     step = trace.step("tc.harmonic", "others")
@@ -192,9 +194,10 @@ def solve(input: dict, options: dict) -> dict:
         step.add(callout("remark", "tc.positive"))
     else:
         parts = total([rf"\frac{{{c}}}{{{dec.exact(v)}}}" for v, c in zip(serie.values, serie.counts, strict=True)])
-        derivation = rf"\bar x_h = \frac{{{serie.n}}}{{{parts}}} {dec.tail(value, True)}"
+        body = rf"\bar x_h = \frac{{{serie.n}}}{{{parts}}}"
+        derivation = f"{body} {dec.tail(value, True)}"
         harmonic = Stat(dec.value(step, value, "mean", derivation, final=True, concepts=("moyenne-harmonique",)), value)
-        step.add(paragraph("tc.harmonic.intro"), math(rf"\bar x_h = \frac{{n}}{{\sum \frac{{n_i}}{{{mark}}}}} {dec.shown(trace, harmonic.id)}", [harmonic.id]))
+        step.add(paragraph("tc.harmonic.intro"), math(rf"\bar x_h = \frac{{n}}{{\sum \frac{{n_i}}{{{mark}}}}}"), math(rf"{body} {dec.shown(trace, harmonic.id)}", [harmonic.id]))
 
     # ----- reading -----
     step = trace.step("tc.reading", "others")

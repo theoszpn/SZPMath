@@ -174,7 +174,7 @@ def solve(input: dict, options: dict) -> dict:
         step.add(paragraph("fo.mean.values"))
     step.add(math(series.mean_formula(serie)))
     mean = series.mean_value(step, dec, serie)
-    step.add(math(rf"\bar x {dec.shown(trace, mean.id)}", [mean.id]))
+    step.add(series.mean_line(trace, dec, serie, mean))
 
     step = trace.step("fo.median", "centre")
     step.title = text("fo.step.median")

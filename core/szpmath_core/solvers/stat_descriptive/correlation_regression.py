@@ -15,7 +15,7 @@ from sympy import Abs, Expr, Integer, N, Rational, exp, log, sqrt
 from ...api import register, register_check, register_generate
 from ...errors import InvalidInput
 from ...methods import serie
-from ...methods.decimales import Decimals, grade
+from ...methods.decimales import APPROX, Decimals, grade
 from ...methods.descriptive import TIMES, number, total
 from ...methods.kept import Kept
 from ...methods.quantiles import StudentPValue, StudentQuantile
@@ -148,6 +148,15 @@ def _signed(dec: Decimals, value: Expr) -> str:
     return f"{'-' if negative else '+'} {dec.exact(-value if negative else value)}"
 
 
+def _decimal_line(dec: Decimals, fit: Fit) -> str | None:
+    """The line written with its coefficients rounded, when an exact one is a fraction (`y \\approx 1,32\\,x + 5,02`)."""
+    if not (isinstance(fit.a, Rational) and isinstance(fit.b, Rational)) or (dec.rounded(fit.a, True)[1] and dec.rounded(fit.b, True)[1]):
+        return None
+    b = N(fit.b, 30)
+    sign = "-" if b < 0 else "+"
+    return rf"y {APPROX} {dec.rounded(fit.a, True)[0]}\,x {sign} {dec.rounded(abs(fit.b), True)[0]}"
+
+
 def _equation(dec: Decimals, model: str, fit: Fit) -> str:
     if model == "lineaire":
         return rf"y = {dec.exact(fit.a)}\,x {_signed(dec, fit.b)}"
@@ -179,6 +188,12 @@ def _drawing(problem: Problem, model: str, fit: Fit) -> dict:
 
 def _add(step: Step, dec: Decimals, value: Expr, role: str, derivation: str, *concepts: str) -> str:
     return dec.value(step, value, role, derivation, final=True, concepts=concepts)
+
+
+def _shown(trace: Trace, step: Step, dec: Decimals, value: Expr, role: str, body: str, *concepts: str) -> tuple[str, dict]:
+    """A value with its computation: the inspector gets `body = ...`, the page the same computation ending on the clickable value."""
+    value_id = dec.value(step, value, role, f"{body} {dec.tail(value, True)}", final=True, concepts=concepts)
+    return value_id, math(f"{body} {dec.shown(trace, value_id)}", [value_id])
 
 
 # ---------------------------------------------------------------------------
@@ -236,29 +251,28 @@ def solve(input: dict, options: dict) -> dict:
 
     names = {"x": r"\bar x", "y": r"\bar y", "xy": r"\overline{xy}", "x2": r"\overline{x^2}", "y2": r"\overline{y^2}"}
     means = {name: sum(values, Integer(0)) / n for name, values in columns.items()}
-    mean_ids = {name: _add(step, dec, means[name], "mean",
-                           rf"{names[name]} = \frac{{{dec.exact(sum(columns[name], Integer(0)))}}}{{{n}}} {dec.tail(means[name], True)}", "moyenne")
-                for name in columns}
     step.add(paragraph("cr.means.intro"))
+    mean_ids = {}
     for name in columns:
-        step.add(math(rf"{names[name]} {dec.shown(trace, mean_ids[name])}", [mean_ids[name]]))
+        mean_ids[name], block = _shown(trace, step, dec, means[name], "mean", rf"{names[name]} = \frac{{{dec.exact(sum(columns[name], Integer(0)))}}}{{{n}}}", "moyenne")
+        step.add(block)
     step.add(paragraph("cr.means.std"))
     for letter, value, mean, square in (("x", linear.vx, linear.mx, "x2"), ("y", linear.vy, linear.my, "y2")):
         v = _plain_value(value)
-        vid = _add(step, dec, v, "variance", rf"V_{letter} = \overline{{{letter}^2}} - \bar {letter}^2 = {dec.exact(means[square])} - {number(dec, means[letter])}^2 {dec.tail(v, True)}", "variance")
-        s = sqrt(v)
-        sid = _add(step, dec, s, "std", rf"\sigma_{letter} = \sqrt{{V_{letter}}} = \sqrt{{{dec.exact(v)}}} {dec.tail(s, True)}", "ecart-type")
-        step.add(math(rf"V_{letter} {dec.shown(trace, vid)} \qquad \sigma_{letter} {dec.shown(trace, sid)}", [vid, sid]))
+        vid, block = _shown(trace, step, dec, v, "variance", rf"V_{letter} = \overline{{{letter}^2}} - \bar {letter}^2 = {dec.exact(means[square])} - {number(dec, means[letter])}^2", "variance")
+        step.add(block)
+        _, block = _shown(trace, step, dec, sqrt(v), "std", rf"\sigma_{letter} = \sqrt{{V_{letter}}} = \sqrt{{{dec.exact(v)}}}", "ecart-type")
+        step.add(block)
 
     # ----- covariance -----
     cov = _plain_value(linear.cov)
     step = trace.step("cr.covariance", phase)
     step.title = text("cr.step.covariance")
     step.concept("covariance")
-    cov_id = _add(step, dec, cov, "covariance",
-                  rf"C_{{xy}} = \overline{{xy}} - \bar x\,\bar y = {dec.exact(means['xy'])} - {number(dec, means['x'])}{TIMES}{number(dec, means['y'])} {dec.tail(cov, True)}", "covariance")
+    cov_id, block = _shown(trace, step, dec, cov, "covariance",
+                           rf"C_{{xy}} = \overline{{xy}} - \bar x\,\bar y = {dec.exact(means['xy'])} - {number(dec, means['x'])}{TIMES}{number(dec, means['y'])}", "covariance")
     sign = "up" if cov > 0 else "down" if cov < 0 else "none"
-    step.add(paragraph("cr.covariance.intro"), math(rf"C_{{xy}} = \overline{{xy}} - \bar x\,\bar y {dec.shown(trace, cov_id)}", [cov_id]), paragraph(f"cr.covariance.{sign}"))
+    step.add(paragraph("cr.covariance.intro"), block, paragraph(f"cr.covariance.{sign}"))
     questions.append({"id": "cov", "kind": "cr.cov", "stepId": step.id, "answerType": "number", "prompt": text("cr.q.cov"), "decomposes": False})
 
     if linear.a is None:
@@ -277,18 +291,18 @@ def solve(input: dict, options: dict) -> dict:
         step.concept("coefficient-de-correlation", "coefficient-de-determination", "causalite")
         vx, vy = _plain_value(linear.vx), _plain_value(linear.vy)
         r2 = cov**2 / (vx * vy)
-        rid = _add(step, dec, r, "correlation",
-                   rf"R_{{xy}} = \frac{{C_{{xy}}}}{{\sigma_x\,\sigma_y}} = \frac{{{dec.exact(cov)}}}{{\sqrt{{{dec.exact(vx)}}}{TIMES}\sqrt{{{dec.exact(vy)}}}}} {dec.tail(r, True)}", "coefficient-de-correlation")
-        r2_id = _add(step, dec, r2, "r2", rf"R_{{xy}}^2 = \frac{{C_{{xy}}^2}}{{V_x V_y}} {dec.tail(r2, True)}", "coefficient-de-determination")
+        rid, r_block = _shown(trace, step, dec, r, "correlation",
+                              rf"R_{{xy}} = \frac{{C_{{xy}}}}{{\sigma_x\,\sigma_y}} = \frac{{{dec.exact(cov)}}}{{\sqrt{{{dec.exact(vx)}}}{TIMES}\sqrt{{{dec.exact(vy)}}}}}", "coefficient-de-correlation")
+        r2_id, r2_block = _shown(trace, step, dec, r2, "r2", rf"R_{{xy}}^2 = \frac{{C_{{xy}}^2}}{{V_x V_y}} = \frac{{{number(dec, cov)}^2}}{{{dec.exact(vx)}{TIMES}{dec.exact(vy)}}}", "coefficient-de-determination")
         percent = 100 * r2
         percent_id = _add(step, dec, percent, "r2", rf"100 \times R_{{xy}}^2 {dec.tail(percent, True)}", "coefficient-de-determination")
         strong = r2 >= STRONG**2
         direction = "none" if cov == 0 else ("up" if cov > 0 else "down")
         step.add(
             paragraph("cr.correlation.intro"),
-            math(rf"R_{{xy}} = \frac{{C_{{xy}}}}{{\sigma_x\,\sigma_y}} {dec.shown(trace, rid)}", [rid]),
+            r_block,
             paragraph(f"cr.correlation.{'perfect' if r2 == 1 else 'strong' if strong else 'weak'}.{direction}" if direction != "none" else "cr.correlation.none", r=val(rid)),
-            math(rf"R_{{xy}}^2 {dec.shown(trace, r2_id)}", [r2_id]),
+            r2_block,
             paragraph("cr.correlation.determination", percent=val(percent_id)),
             callout("warning", "cr.correlation.causality"),
         )
@@ -314,14 +328,14 @@ def solve(input: dict, options: dict) -> dict:
             step.add(callout("remark", "cr.test.perfect"))
         else:
             t = r * sqrt(df) / sqrt(1 - r2)
-            t_id = _add(step, dec, t, "t_statistic",
-                        rf"t = \frac{{R\,\sqrt{{n-2}}}}{{\sqrt{{1-R^2}}}} = \frac{{{dec.exact(r)}{TIMES}\sqrt{{{n - 2}}}}}{{\sqrt{{1-{number(dec, r2)}}}}} {dec.tail(t, True)}", "test-de-student")
+            t_id, t_block = _shown(trace, step, dec, t, "t_statistic",
+                                   rf"t = \frac{{{dec.exact(r)}{TIMES}\sqrt{{{n - 2}}}}}{{\sqrt{{1-{number(dec, r2)}}}}}", "test-de-student")
             square = r2 * df / (1 - r2)
             rejected = bool(N(square - critical**2, 40) >= 0)
             p = StudentPValue(square, df)
             four = Decimals({"rounding": 4})
             p_id = four.value(step, p, "cr_pvalue", final=True, concepts=("test-de-correlation",))
-            step.add(math(rf"t {dec.shown(trace, t_id)}", [t_id]),
+            step.add(t_block,
                      paragraph("cr.test.critical", df=plain(n - 2), quantile=val(q_id)),
                      paragraph("cr.test.reject" if rejected else "cr.test.keep", t=val(t_id), quantile=val(q_id)))
             if N(p, 20) < Rational(1, 10000):
@@ -339,14 +353,15 @@ def solve(input: dict, options: dict) -> dict:
     step.title = text("cr.step.line")
     step.concept("droite-de-regression", "moindres-carres", "point-moyen")
     vx = _plain_value(linear.vx)
-    a_id = _add(step, dec, a, "model_coefficient", rf"a = \frac{{C_{{xy}}}}{{\sigma_x^2}} = \frac{{{dec.exact(cov)}}}{{{dec.exact(vx)}}} {dec.tail(a, True)}", "droite-de-regression")
-    b_id = _add(step, dec, b, "model_coefficient", rf"b = \bar y - a\,\bar x = {dec.exact(means['y'])} - {number(dec, a)}{TIMES}{number(dec, means['x'])} {dec.tail(b, True)}", "droite-de-regression")
+    a_id, a_block = _shown(trace, step, dec, a, "model_coefficient", rf"a = \frac{{C_{{xy}}}}{{\sigma_x^2}} = \frac{{{dec.exact(cov)}}}{{{dec.exact(vx)}}}", "droite-de-regression")
+    b_id, b_block = _shown(trace, step, dec, b, "model_coefficient", rf"b = \bar y - a\,\bar x = {dec.exact(means['y'])} - {number(dec, a)}{TIMES}{number(dec, means['x'])}", "droite-de-regression")
     equation = _equation(dec, "lineaire", linear)
     step.add(
         paragraph("cr.line.intro"),
-        math(rf"a = \frac{{C_{{xy}}}}{{\sigma_x^2}} {dec.shown(trace, a_id)}", [a_id]),
-        math(rf"b = \bar y - a\,\bar x {dec.shown(trace, b_id)}", [b_id]),
+        a_block,
+        b_block,
         math(equation),
+        *([math(decimal)] if (decimal := _decimal_line(dec, linear)) else []),
         paragraph("cr.line.point", x=val(mean_ids["x"]), y=val(mean_ids["y"])),
         _drawing(problem, "lineaire", linear),
     )
@@ -442,7 +457,8 @@ def solve(input: dict, options: dict) -> dict:
         # A forecast through logarithms is only referred to: writing it out whole would be slow.
         trace.summary["prediction"] = str(value) if value.is_Rational else prediction_id
 
-    blocks = [result("cr.conclusion", equation=tex(_equation(dec, model, fit)))]
+    written = (_decimal_line(dec, fit) if model == "lineaire" else None) or _equation(dec, model, fit)
+    blocks = [result("cr.conclusion", equation=tex(written))]
     if r is not None:
         blocks.append(paragraph("cr.conclusion.correlation", r=val(rid), r2=val(r2_id)))
         blocks.append(paragraph("cr.conclusion.significant" if rejected else "cr.conclusion.not_significant"))
