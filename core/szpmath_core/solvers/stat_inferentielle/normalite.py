@@ -103,16 +103,16 @@ def solve(input: dict, options: dict) -> dict:
     stat_step.concept("statistique-de-test", "loi-khi2")
     jb = statistic(serie)
     stat_step.add(paragraph("no.stat.intro"),
-                  math(r"JB = \frac{n}{6}\left(S^2 + \frac{(K - 3)^2}{4}\right)"), callout("remark", "no.stat.k"))
+                  math(r"\mathrm{JB} = \frac{n}{6}\left(S^2 + \frac{(K - 3)^2}{4}\right)"), callout("remark", "no.stat.k"))
     jb_id = dec.value(stat_step, jb, "ts_statistic",
-                      rf"JB = \frac{{{serie.n}}}{{6}}\left(\left({trace.ref(s_id)}\right)^2 + \frac{{\left({trace.ref(k_id)} - 3\right)^2}}{{4}}\right) {dec.tail(jb)}",
+                      rf"\mathrm{{JB}} = \frac{{{serie.n}}}{{6}}\left(\left({trace.ref(s_id)}\right)^2 + \frac{{\left({trace.ref(k_id)} - 3\right)^2}}{{4}}\right) {dec.tail(jb)}",
                       concepts=("statistique-de-test",))
-    stat_step.add(paragraph("no.stat.value"), math(rf"JB {dec.shown(trace, jb_id)}", [jb_id]), paragraph("no.stat.law"),
+    stat_step.add(paragraph("no.stat.value"), math(rf"\mathrm{{JB}} {dec.shown(trace, jb_id)}", [jb_id]), paragraph("no.stat.law"),
                   math(r"P(\chi^2(2) \ge x) = e^{-x/2}"))
 
-    decision = ts.explain_decision(trace, dec, LAW, jb, jb_id, alpha, "gt", statistic_name="JB")
+    decision = ts.explain_decision(trace, dec, LAW, jb, jb_id, alpha, "gt", statistic_name=r"\mathrm{JB}")
     closed = exp(-jb / 2)
-    decision.steps["pvalue"].add(paragraph("no.pvalue.closed"), math(rf"p = e^{{-JB/2}} = e^{{-{dec.exact(jb / 2)}}} {dec.tail(closed)}"))
+    decision.steps["pvalue"].add(paragraph("no.pvalue.closed"), math(rf"p = e^{{-\mathrm{{JB}}/2}} \approx e^{{-{dec.rounded(jb / 2)[0]}}} {dec.tail(closed)}"))
     trace.conclusion = [ts.conclusion_lead(decision), result("no.claim.reject" if decision.reject else "no.claim.keep", "rejected" if decision.reject else "result")]
     if serie.n < SMALL:
         trace.conclusion.append(callout("warning", "no.condition.small.conclusion"))

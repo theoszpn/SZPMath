@@ -1,8 +1,8 @@
 {
   "de.action": "Comparer les échantillons",
   "de.input.design": "Comparaison",
-  "de.design.independent": "Deux moyennes (échantillons indépendants)",
-  "de.design.paired": "Deux moyennes (échantillons appariés)",
+  "de.design.independent": "Deux moyennes, échantillons indépendants",
+  "de.design.paired": "Deux moyennes, échantillons appariés",
   "de.design.proportions": "Deux proportions",
   "de.design.variances": "Deux variances",
   "de.input.source": "Données",
@@ -129,5 +129,16 @@
   "role.de_mean": "Moyenne d'un échantillon",
   "role.de_sd": "Écart-type d'un échantillon",
   "role.de_pooled": "Variance commune",
-  "role.de_phat": "Proportion commune"
+  "role.de_phat": "Proportion commune",
+  "de.group.1": "Premier échantillon",
+  "de.group.2": "Second échantillon",
+  "de.group.paired": "Différences D = X − Y de chaque paire",
+  "de.label.n": "Taille n",
+  "de.label.m": "Moyenne",
+  "de.label.s": "Écart-type s",
+  "de.label.k": "Succès k",
+  "de.label.alpha": "Seuil α",
+  "de.input.hint.paired": "Une paire par ligne : la valeur x et la valeur y du même individu.",
+  "de.givens": "Les données de l'énoncé :",
+  "de.givens.series": "Les observations des deux échantillons :"
 }

@@ -1,9 +1,9 @@
 // Test de normalité (Jarque-Bera): a series against the normal law.
 import examples from "../../../../content/fr/examples/normalite.json";
-import { NumberField } from "../../../components/Field";
+import { Field, NumberField } from "../../../components/Field";
 import type { PageEntry } from "../../../curriculum/registry";
 import { t } from "../../../i18n";
-import styles from "../../../trace/Trace.module.css";
+import form from "../Form.module.css";
 import { isBlankSeries, rememberSeries, SeriesField, SERIES_SHARED, type SeriesInput } from "../../SeriesField";
 import { SolverPage } from "../../SolverPage";
 
@@ -23,11 +23,10 @@ export default function NormalitePage({ page }: { page: PageEntry }) {
       form={({ input, set, invalidField }) => (
         <>
           <SeriesField input={input} set={set} invalidField={invalidField} />
-          <div className={styles.inputGroup}>
-            <span className={styles.inputLabel}>{t("no.input.alpha")}</span>
-            <div className={styles.inputRow}>
-              <NumberField mono value={input.alpha} invalid={invalidField === "alpha"} aria-label={t("no.input.alpha")} placeholder={t("no.placeholder.alpha")} onChange={(alpha) => set({ alpha })} />
-            </div>
+          <div className={form.fields}>
+            <Field label={t("no.input.alpha")}>
+              <NumberField mono className={form.full} value={input.alpha} invalid={invalidField === "alpha"} aria-label={t("no.input.alpha")} placeholder={t("no.placeholder.alpha")} onChange={(alpha) => set({ alpha })} />
+            </Field>
           </div>
         </>
       )}

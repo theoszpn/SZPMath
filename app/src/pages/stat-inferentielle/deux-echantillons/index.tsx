@@ -1,10 +1,12 @@
 // Comparaison de deux échantillons: two means (independent or paired), two proportions, two variances.
 import examples from "../../../../content/fr/examples/deux-echantillons.json";
 import { Segmented } from "../../../components/Choice";
-import { NumberField } from "../../../components/Field";
+import type { ReactNode } from "react";
+import { Field, NumberField, Select } from "../../../components/Field";
 import type { PageEntry } from "../../../curriculum/registry";
 import { t } from "../../../i18n";
 import styles from "../../../trace/Trace.module.css";
+import form from "../Form.module.css";
 import { DataTableField } from "../../DataTableField";
 import { SolverPage } from "../../SolverPage";
 
@@ -51,16 +53,32 @@ export default function DeuxEchantillonsPage({ page }: { page: PageEntry }) {
       actionLabel={t("de.action")}
       remember={remember}
       form={({ input, set, invalidField }) => {
-        const field = (key: keyof Input, label: string, placeholder: string) => (
-          <NumberField key={key} mono value={String(input[key] ?? "")} invalid={invalidField === key} aria-label={label} placeholder={placeholder} onChange={(value) => set({ [key]: value } as Partial<Input>)} />
+        const field = (key: keyof Input, label: string, aria: string, placeholder: string) => (
+          <Field key={key} label={label}>
+            <NumberField mono className={form.full} value={String(input[key] ?? "")} invalid={invalidField === key} aria-label={aria} placeholder={placeholder} onChange={(value) => set({ [key]: value } as Partial<Input>)} />
+          </Field>
         );
+        const group = (title: string, ...fields: ReactNode[]) => (
+          <div className={styles.inputGroup} key={title}>
+            <span className={styles.inputLabel}>{title}</span>
+            <div className={form.fields}>{fields}</div>
+          </div>
+        );
+        const n = (k: "n1" | "n2", aria: string) => field(k, t("de.label.n"), aria, t("de.placeholder.n"));
+        const m = (k: "m1" | "m2", aria: string, label = t("de.label.m")) => field(k, label, aria, t("de.placeholder.m"));
+        const sd = (k: "s1" | "s2", aria: string) => field(k, t("de.label.s"), aria, t("de.placeholder.s"));
+        const kk = (k: "k1" | "k2", aria: string) => field(k, t("de.label.k"), aria, t("de.placeholder.k"));
         const series = input.source === "series" && input.design !== "proportions";
         return (
           <>
-            <div className={styles.inputGroup}>
-              <span className={styles.inputLabel}>{t("de.input.design")}</span>
-              <Segmented<Design> label={t("de.input.design")} value={input.design} onChange={(design) => set({ design, ...(design === "proportions" ? { source: "summary" as Source } : {}) })} options={DESIGNS.map((design) => ({ value: design, label: t(`de.design.${design}`) }))} />
-            </div>
+            <Field label={t("de.input.design")}>
+              <Select<Design>
+                label={t("de.input.design")}
+                value={input.design}
+                onChange={(design) => set({ design, ...(design === "proportions" ? { source: "summary" as Source } : {}) })}
+                options={DESIGNS.map((design) => ({ value: design, label: t(`de.design.${design}`) }))}
+              />
+            </Field>
             {input.design !== "proportions" && (
               <div className={styles.inputGroup}>
                 <span className={styles.inputLabel}>{t("de.input.source")}</span>
@@ -68,23 +86,31 @@ export default function DeuxEchantillonsPage({ page }: { page: PageEntry }) {
               </div>
             )}
             {series ? (
-              <DataTableField field="table" label={t(input.design === "paired" ? "de.input.data.paired" : "de.input.data")} hint={t("de.input.hint")} columns={COLUMNS} rows={rowsOf(input)} onChange={(table) => set({ table })} minRows={2} maxRows={60} invalidField={invalidField} />
+              <DataTableField field="table" label={t(input.design === "paired" ? "de.input.data.paired" : "de.input.data")} hint={t(input.design === "paired" ? "de.input.hint.paired" : "de.input.hint")} columns={COLUMNS} rows={rowsOf(input)} onChange={(table) => set({ table })} minRows={2} maxRows={60} invalidField={invalidField} />
             ) : (
-              <div className={styles.inputRow}>
-                {input.design === "independent" && [field("n1", t("de.input.n1"), t("de.placeholder.n")), field("m1", t("de.input.m1"), t("de.placeholder.m")), field("s1", t("de.input.s1"), t("de.placeholder.s")),
-                  field("n2", t("de.input.n2"), t("de.placeholder.n")), field("m2", t("de.input.m2"), t("de.placeholder.m")), field("s2", t("de.input.s2"), t("de.placeholder.s"))]}
-                {input.design === "paired" && [field("n1", t("de.input.n.paired"), t("de.placeholder.n")), field("m1", t("de.input.md"), t("de.placeholder.m")), field("s1", t("de.input.sd"), t("de.placeholder.s"))]}
-                {input.design === "proportions" && [field("n1", t("de.input.n1"), t("de.placeholder.n")), field("k1", t("de.input.k1"), t("de.placeholder.k")),
-                  field("n2", t("de.input.n2"), t("de.placeholder.n")), field("k2", t("de.input.k2"), t("de.placeholder.k"))]}
-                {input.design === "variances" && [field("n1", t("de.input.n1"), t("de.placeholder.n")), field("s1", t("de.input.s1"), t("de.placeholder.s")),
-                  field("n2", t("de.input.n2"), t("de.placeholder.n")), field("s2", t("de.input.s2"), t("de.placeholder.s"))]}
-              </div>
+              <>
+                {input.design === "independent" && [
+                  group(t("de.group.1"), n("n1", t("de.input.n1")), m("m1", t("de.input.m1")), sd("s1", t("de.input.s1"))),
+                  group(t("de.group.2"), n("n2", t("de.input.n2")), m("m2", t("de.input.m2")), sd("s2", t("de.input.s2"))),
+                ]}
+                {input.design === "paired" && group(t("de.group.paired"), n("n1", t("de.input.n.paired")), m("m1", t("de.input.md")), sd("s1", t("de.input.sd")))}
+                {input.design === "proportions" && [
+                  group(t("de.group.1"), n("n1", t("de.input.n1")), kk("k1", t("de.input.k1"))),
+                  group(t("de.group.2"), n("n2", t("de.input.n2")), kk("k2", t("de.input.k2"))),
+                ]}
+                {input.design === "variances" && [
+                  group(t("de.group.1"), n("n1", t("de.input.n1")), sd("s1", t("de.input.s1"))),
+                  group(t("de.group.2"), n("n2", t("de.input.n2")), sd("s2", t("de.input.s2"))),
+                ]}
+              </>
             )}
             <div className={styles.inputGroup}>
               <span className={styles.inputLabel}>{t("de.input.side")}</span>
-              <div className={styles.inputRow}>
-                <Segmented<Side> label={t("de.input.side")} value={input.side} onChange={(side) => set({ side })} options={SIDES.map((side) => ({ value: side, label: t(`de.side.${side}`) }))} />
-                <NumberField mono value={input.alpha} invalid={invalidField === "alpha"} aria-label={t("de.input.alpha")} placeholder={t("de.placeholder.alpha")} onChange={(alpha) => set({ alpha })} />
+              <Segmented<Side> label={t("de.input.side")} value={input.side} onChange={(side) => set({ side })} options={SIDES.map((side) => ({ value: side, label: t(`de.side.${side}`) }))} />
+              <div className={form.fields}>
+                <Field label={t("de.label.alpha")}>
+                  <NumberField mono className={form.full} value={input.alpha} invalid={invalidField === "alpha"} aria-label={t("de.input.alpha")} placeholder={t("de.placeholder.alpha")} onChange={(alpha) => set({ alpha })} />
+                </Field>
               </div>
             </div>
           </>

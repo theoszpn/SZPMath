@@ -144,8 +144,8 @@ def _statistic_step(trace: Trace, problem: Problem, dec: Decimals):
     step.add(paragraph("tc.stat.se"), math(rf"\sigma_0 {dec.shown(trace, se_id)}", [se_id]))
     stat = problem.statistic
     name = letter.lower()
-    stat_id = dec.value(step, stat, "ts_statistic", rf"{name}_{{obs}} = \frac{{{dec.exact(problem.xbar)} - {dec.exact(problem.ref)}}}{{{trace.ref(se_id)}}} {dec.tail(stat)}", concepts=("statistique-de-test",))
-    step.add(paragraph("tc.stat.value"), math(rf"{name}_{{obs}} {dec.shown(trace, stat_id)}", [stat_id]))
+    stat_id = dec.value(step, stat, "ts_statistic", rf"{name}_{{\mathrm{{obs}}}} = \frac{{{dec.exact(problem.xbar)} - {dec.exact(problem.ref)}}}{{{trace.ref(se_id)}}} {dec.tail(stat)}", concepts=("statistique-de-test",))
+    step.add(paragraph("tc.stat.value"), math(rf"{name}_{{\mathrm{{obs}}}} {dec.shown(trace, stat_id)}", [stat_id]))
     return step, stat_id, name
 
 
@@ -159,6 +159,10 @@ def solve(input: dict, options: dict) -> dict:
     problem = Problem(input)
     dec = Decimals(options)
     trace = Trace(PAGE, _echo(input), options.get("locale", "fr"))
+    spread = [("s" if problem.kind == "sample" else r"\sigma", dec.exact(problem.spread))] if problem.param == "mean" else []
+    center = {"mean": r"\bar x", "proportion": r"\hat p", "poisson": r"\bar x"}[problem.param]
+    given = [("n", str(problem.n)), (center, dec.exact(problem.xbar)), *spread, (f"{SYMBOLS[problem.param]}_0", dec.exact(problem.ref)), (r"\alpha", dec.exact(problem.alpha))]
+    trace.intro.extend([paragraph("tc.givens"), ts.givens(given)])
     trace.phase("model", "tc.phase.model")
     _model_step(trace, problem, dec)
     _hypotheses_step(trace, problem, dec)

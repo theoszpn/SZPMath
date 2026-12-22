@@ -1,10 +1,11 @@
 // Tests de conformité: a mean, a proportion or a Poisson intensity against a reference value, two- or one-sided.
 import examples from "../../../../content/fr/examples/tests-conformite.json";
 import { Segmented } from "../../../components/Choice";
-import { NumberField } from "../../../components/Field";
+import { Field, NumberField } from "../../../components/Field";
 import type { PageEntry } from "../../../curriculum/registry";
 import { t } from "../../../i18n";
 import styles from "../../../trace/Trace.module.css";
+import form from "../Form.module.css";
 import { SolverPage } from "../../SolverPage";
 
 type Param = "mean" | "proportion" | "poisson";
@@ -38,35 +39,38 @@ export default function TestsConformitePage({ page }: { page: PageEntry }) {
       examples={examples as { id: string; name: string; input: Input }[]}
       actionLabel={t("tc.action")}
       remember={remember}
-      form={({ input, set, invalidField }) => (
-        <>
-          <div className={styles.inputGroup}>
-            <span className={styles.inputLabel}>{t("tc.input.param")}</span>
-            <Segmented<Param> label={t("tc.input.param")} value={input.param} onChange={(param) => set({ param })} options={PARAMS.map((param) => ({ value: param, label: t(`tc.param.${param}`) }))} />
-          </div>
-          <div className={styles.inputRow}>
-            <NumberField mono value={input.n} invalid={invalidField === "n"} aria-label={t("tc.input.n")} placeholder={t("tc.placeholder.n")} onChange={(n) => set({ n })} />
-            <NumberField mono value={input.xbar} invalid={invalidField === "xbar"} aria-label={t(`tc.input.xbar.${input.param}`)} placeholder={t("tc.placeholder.xbar")} onChange={(xbar) => set({ xbar })} />
-            <NumberField mono value={input.ref} invalid={invalidField === "ref"} aria-label={t(`tc.input.ref.${input.param}`)} placeholder={t("tc.placeholder.ref")} onChange={(ref) => set({ ref })} />
-          </div>
-          {input.param === "mean" && (
+      form={({ input, set, invalidField }) => {
+        const number = (name: "n" | "xbar" | "ref" | "s" | "alpha", label: string, aria: string, placeholder: string) => (
+          <Field label={label}>
+            <NumberField mono className={form.full} value={input[name]} invalid={invalidField === name} aria-label={aria} placeholder={placeholder} onChange={(value) => set({ [name]: value })} />
+          </Field>
+        );
+        return (
+          <>
             <div className={styles.inputGroup}>
-              <span className={styles.inputLabel}>{t("tc.input.kind")}</span>
-              <div className={styles.inputRow}>
+              <span className={styles.inputLabel}>{t("tc.input.param")}</span>
+              <Segmented<Param> label={t("tc.input.param")} value={input.param} onChange={(param) => set({ param })} options={PARAMS.map((param) => ({ value: param, label: t(`tc.param.${param}`) }))} />
+            </div>
+            <div className={form.fields}>
+              {number("n", t("tc.label.n"), t("tc.input.n"), t("tc.placeholder.n"))}
+              {number("xbar", t(`tc.label.xbar.${input.param}`), t(`tc.input.xbar.${input.param}`), t(`tc.placeholder.xbar.${input.param}`))}
+              {number("ref", t(`tc.label.ref.${input.param}`), t(`tc.input.ref.${input.param}`), t(`tc.placeholder.ref.${input.param}`))}
+            </div>
+            {input.param === "mean" && (
+              <div className={styles.inputGroup}>
+                <span className={styles.inputLabel}>{t("tc.input.kind")}</span>
                 <Segmented<Kind> label={t("tc.input.kind")} value={input.kind} onChange={(kind) => set({ kind })} options={KINDS.map((kind) => ({ value: kind, label: t(`tc.kind.${kind}`) }))} />
-                <NumberField mono value={input.s} invalid={invalidField === "s"} aria-label={t("tc.input.s")} placeholder={t("tc.placeholder.s")} onChange={(s) => set({ s })} />
+                <div className={form.fields}>{number("s", t(`tc.label.s.${input.kind}`), t("tc.input.s"), t("tc.placeholder.s"))}</div>
               </div>
-            </div>
-          )}
-          <div className={styles.inputGroup}>
-            <span className={styles.inputLabel}>{t("tc.input.side")}</span>
-            <div className={styles.inputRow}>
+            )}
+            <div className={styles.inputGroup}>
+              <span className={styles.inputLabel}>{t("tc.input.side")}</span>
               <Segmented<Side> label={t("tc.input.side")} value={input.side} onChange={(side) => set({ side })} options={SIDES.map((side) => ({ value: side, label: t(`tc.side.${side}`) }))} />
-              <NumberField mono value={input.alpha} invalid={invalidField === "alpha"} aria-label={t("tc.input.alpha")} placeholder={t("tc.placeholder.alpha")} onChange={(alpha) => set({ alpha })} />
+              <div className={form.fields}>{number("alpha", t("tc.label.alpha"), t("tc.input.alpha"), t("tc.placeholder.alpha"))}</div>
             </div>
-          </div>
-        </>
-      )}
+          </>
+        );
+      }}
       practice={{}}
     />
   );

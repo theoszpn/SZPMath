@@ -27,7 +27,7 @@ from sympy import Abs, Expr, Integer, N, Rational
 
 from ..errors import InvalidInput
 from ..parsing import parse_number
-from ..trace.figures import plot
+from ..trace.figures import cell, plot, table
 from ..trace.model import Step, Trace, callout, math, paragraph, result, text, val
 from . import probabilites as pb
 from . import serie as series
@@ -61,6 +61,11 @@ def hypotheses(parameter: str, reference: str, side: str) -> tuple[str, str]:
     """`H_0` and `H_1` in LaTeX: `m = m_0` against `m \\ne m_0`, `<` or `>`."""
     relation = {"two": r"\ne", "lt": "<", "gt": ">"}[side]
     return rf"H_0 : {parameter} = {reference}", rf"H_1 : {parameter} {relation} {reference}"
+
+
+def givens(items: list[tuple[str, str]]) -> dict:
+    """The data of the problem as a one-row table (LaTeX heading, written value): the statement of a practice exercise."""
+    return table([cell(head) for head, _ in items], [[cell(value) for _, value in items]])
 
 
 # ---------- the law of the statistic under H_0 ----------
@@ -186,8 +191,11 @@ class NullLaw:
             n = k[0]
             log = _math.lgamma((n + 1) / 2) - _math.lgamma(n / 2) - 0.5 * _math.log(n * _math.pi)
             return _math.exp(log - (n + 1) / 2 * _math.log1p(x * x / n))
-        if x <= 0:
+        if x < 0:
             return 0.0
+        if x == 0:  # the value at the origin: infinite below two degrees of freedom (the drawing clips it)
+            first = k[0]
+            return _math.inf if first < 2 else {2: 0.5 if self.kind == "khi2" else 1.0}.get(first, 0.0)
         if self.kind == "khi2":
             half = k[0] / 2
             return _math.exp((half - 1) * _math.log(x) - x / 2 - half * _math.log(2) - _math.lgamma(half))
@@ -199,21 +207,28 @@ class NullLaw:
 # ---------- the drawing of the zone de rejet ----------
 
 
-def rejection_plot(law: NullLaw, criticals: list[Expr], statistic: Expr, side: str, *, statistic_id: str | None = None, critical_ids: list[str] | None = None) -> dict:
+def rejection_plot(law: NullLaw, criticals: list[Expr], statistic: Expr, side: str, *, statistic_id: str | None = None, critical_ids: list[str] | None = None,
+                   label: str = "") -> dict:
     """The density of the statistic under `H_0`, the zone de rejet shaded, the critical values and the observed statistic marked."""
     c = [float(N(value, 20)) for value in criticals]
     s = float(N(statistic, 20))
     if law.symmetric:
         reach = max(4.2, abs(s) + 1, *(abs(v) + 1 for v in c))
         lo, hi = -reach, reach
+        start = lo
     else:
         mean = law.df[0] if law.kind == "khi2" else 1.0
         spread = _math.sqrt(2 * law.df[0]) if law.kind == "khi2" else 1.5
-        lo, hi = 0.0, max(mean + 5 * spread, s * 1.15, c[-1] * 1.5)
-    xs = [lo + (hi - lo) * i / (CURVE_POINTS - 1) for i in range(CURVE_POINTS)]
+        start, hi = 0.0, max(mean + 5 * spread, s * 1.15, c[-1] * 1.5)
+        lo = -0.08 * hi  # room on the left of the vertical axis for its numbers
+    xs = [start + (hi - start) * i / (CURVE_POINTS - 1) for i in range(CURVE_POINTS)]
     ys = [law.density(x) for x in xs]
-    floor = max(ys[len(ys) // 20 :], default=1.0)
-    top = min(max(ys[len(ys) // 20 :]) if not law.symmetric else max(ys), 3 * floor) * 1.15
+    diverges = not law.symmetric and law.df[0] < 2
+    if diverges:  # the density grows without bound at the origin: clip it above the rest of the curve
+        floor = max(ys[len(ys) // 20 :], default=1.0)
+        top = min(max(ys[len(ys) // 20 :]), 3 * floor) * 1.15
+    else:
+        top = max(ys) * 1.15
     clipped = [(x, min(y, top)) for x, y in zip(xs, ys)]
     window = {"x": (lo, hi), "y": (-0.1 * top, top * 1.1)}
 
@@ -231,7 +246,7 @@ def rejection_plot(law: NullLaw, criticals: list[Expr], statistic: Expr, side: s
         region = [(lo, 0.0), *tail(lo, c[0]), (c[0], 0.0), (c[1], 0.0), *tail(c[1], hi), (hi, 0.0)]
     points = [{"x": value, "y": 0.0, "role": "vertex", "label": label, **({"value": critical_ids[i]} if critical_ids else {})}
               for i, (value, label) in enumerate(zip(c, _plot_labels(law, side)))]
-    points.append({"x": min(max(s, lo), hi), "y": 0.0, "role": "point", "label": "obs", **({"value": statistic_id} if statistic_id else {})})
+    points.append({"x": min(max(s, lo), hi), "y": 0.0, "role": "point", "label": f"{label}_obs", **({"value": statistic_id} if statistic_id else {})})
     return plot("ts.chart.zone", window, "x", "f(x)", curves=[{"branches": [clipped], "role": "main"}], region=region, points=points)
 
 
@@ -320,7 +335,8 @@ def explain_decision(trace: Trace, dec: Decimals, law: NullLaw, statistic: Expr,
         test = rf"{statistic_name} = {trace.ref(statistic_id)} \quad {relation} \quad {trace.ref(critical_ids[0])}"
     critical.add(math(test, [statistic_id, *critical_ids]))
     critical.add(paragraph("ts.critical.reject" if by_critical else "ts.critical.keep"))
-    critical.add(rejection_plot(law, criticals, statistic, side, statistic_id=statistic_id, critical_ids=critical_ids))
+    plain = {r"\chi^2": "χ²", r"\mathrm{JB}": "JB"}.get(statistic_name, statistic_name)
+    critical.add(rejection_plot(law, criticals, statistic, side, statistic_id=statistic_id, critical_ids=critical_ids, label=plain))
 
     # the rule by the p-value
     pstep = trace.step("ts.pvalue", phase)
@@ -328,8 +344,8 @@ def explain_decision(trace: Trace, dec: Decimals, law: NullLaw, statistic: Expr,
     pstep.concept("p-valeur")
     pstep.add(paragraph("ts.pvalue.intro"))
     p = law.p_value(statistic, side)
-    observed = rf"\lvert {statistic_name}_{{obs}} \rvert" if side == "two" else rf"{statistic_name}_{{obs}}"
-    definition = {"two": rf"p = 2 \min\left(P({variable} \le {statistic_name}_{{obs}}),\, P({variable} \ge {statistic_name}_{{obs}})\right)" if asym else rf"p = P(\lvert {variable} \rvert \ge {observed})", "gt": rf"p = P({variable} \ge {observed})", "lt": rf"p = P({variable} \le {observed})"}[side]
+    observed = rf"\lvert {statistic_name}_{{\mathrm{{obs}}}} \rvert" if side == "two" else rf"{statistic_name}_{{\mathrm{{obs}}}}"
+    definition = {"two": rf"p = 2 \min\left(P({variable} \le {statistic_name}_{{\mathrm{{obs}}}}),\, P({variable} \ge {statistic_name}_{{\mathrm{{obs}}}})\right)" if asym else rf"p = P(\lvert {variable} \rvert \ge {observed})", "gt": rf"p = P({variable} \ge {observed})", "lt": rf"p = P({variable} \le {observed})"}[side]
     pstep.add(math(definition))
     if asym:
         pstep.add(callout("remark", "ts.pvalue.twotails"))

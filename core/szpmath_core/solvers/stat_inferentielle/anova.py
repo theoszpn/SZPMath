@@ -172,6 +172,13 @@ def solve(input: dict, options: dict) -> dict:
     trace = Trace(PAGE, _echo(input), options.get("locale", "fr"))
     k, n = problem.k, problem.n
     groups = problem.groups
+    if problem.mode == "series":  # the statement of a practice exercise: the observations, one column per group
+        height = max(g.n for g in groups)
+        rows = [[cell(dec.exact(g.values[i]) if i < g.n else "") for g in groups] for i in range(height)]
+        trace.intro.extend([paragraph("an.givens.series"), table([cell(rf"G_{{{problem.names[j] + 1}}}") for j in range(k)], rows)])
+    else:
+        rows = [[cell(f"G_{{{problem.names[j] + 1}}}"), cell(str(g.n)), cell(dec.exact(g.mean)), cell(dec.exact(g.variance))] for j, g in enumerate(groups)]
+        trace.intro.extend([paragraph("an.givens.summary"), table([cell(""), cell("n_j"), cell(r"\bar x_j"), cell("V_j")], rows)])
 
     trace.phase("model", "an.phase.model")
     step = trace.step("an.model", "model")
@@ -206,42 +213,42 @@ def solve(input: dict, options: dict) -> dict:
     inter_step = step
     step.title = text("an.step.inter")
     step.concept("somme-des-carres-inter", "variabilite-expliquee")
-    step.add(paragraph("an.inter.intro"), math(r"SCE_{inter} = \sum_{j=1}^{k} n_j \, (\bar x_j - \bar x)^2"))
+    step.add(paragraph("an.inter.intro"), math(r"\mathrm{SCE}_{\mathrm{inter}} = \sum_{j=1}^{k} n_j \, (\bar x_j - \bar x)^2"))
     terms = " + ".join(rf"{g.n} \, ({trace.ref(mean_ids[j])} - {trace.ref(grand_id)})^2" for j, g in enumerate(groups))
     inter = problem.sce_inter
-    inter_id = dec.value(step, inter, "an_sce", rf"SCE_{{inter}} = {terms} {dec.tail(inter)}", concepts=("somme-des-carres-inter",))
-    step.add(math(rf"SCE_{{inter}} {dec.shown(trace, inter_id)}", [inter_id]))
+    inter_id = dec.value(step, inter, "an_sce", rf"\mathrm{{SCE}}_{{\mathrm{{inter}}}} = {terms} {dec.tail(inter)}", concepts=("somme-des-carres-inter",))
+    step.add(math(rf"\mathrm{{SCE}}_{{\mathrm{{inter}}}} {dec.shown(trace, inter_id)}", [inter_id]))
 
     step = trace.step("an.intra", "sums")
     intra_step = step
     step.title = text("an.step.intra")
     step.concept("somme-des-carres-intra", "variabilite-residuelle")
-    step.add(paragraph("an.intra.intro"), math(r"SCE_{intra} = \sum_{j=1}^{k} \sum_{i=1}^{n_j} (x_{ij} - \bar x_j)^2 = \sum_{j=1}^{k} n_j V_j"))
+    step.add(paragraph("an.intra.intro"), math(r"\mathrm{SCE}_{\mathrm{intra}} = \sum_{j=1}^{k} \sum_{i=1}^{n_j} (x_{ij} - \bar x_j)^2 = \sum_{j=1}^{k} n_j V_j"))
     group_ids = []
     for j, g in enumerate(groups):
         if g.values:
             derivation = rf"{_deviations(g.values, g.mean, dec)} {dec.tail(g.sce)}"
         else:
             derivation = rf"{g.n} \times {dec.exact(g.variance)} {dec.tail(g.sce)}"
-        group_ids.append(dec.value(step, g.sce, "an_sce", rf"SCE_{{{j + 1}}} = {derivation}", concepts=("somme-des-carres-intra",)))
+        group_ids.append(dec.value(step, g.sce, "an_sce", rf"\mathrm{{SCE}}_{{{j + 1}}} = {derivation}", concepts=("somme-des-carres-intra",)))
     intra = problem.sce_intra
-    intra_id = dec.value(step, intra, "an_sce", rf"SCE_{{intra}} = {' + '.join(trace.ref(i) for i in group_ids)} {dec.tail(intra)}", concepts=("somme-des-carres-intra",))
-    step.add(paragraph("an.intra.groups"), *[math(rf"SCE_{{{j + 1}}} {dec.shown(trace, gid)}", [gid]) for j, gid in enumerate(group_ids)])
-    step.add(math(rf"SCE_{{intra}} {dec.shown(trace, intra_id)}", [intra_id]))
+    intra_id = dec.value(step, intra, "an_sce", rf"\mathrm{{SCE}}_{{\mathrm{{intra}}}} = {' + '.join(trace.ref(i) for i in group_ids)} {dec.tail(intra)}", concepts=("somme-des-carres-intra",))
+    step.add(paragraph("an.intra.groups"), *[math(rf"\mathrm{{SCE}}_{{{j + 1}}} {dec.shown(trace, gid)}", [gid]) for j, gid in enumerate(group_ids)])
+    step.add(math(rf"\mathrm{{SCE}}_{{\mathrm{{intra}}}} {dec.shown(trace, intra_id)}", [intra_id]))
 
     step = trace.step("an.total", "sums")
     step.title = text("an.step.total")
     step.concept("somme-des-carres-totale")
     total = problem.sce_total
     if problem.mode == "series":
-        step.add(paragraph("an.total.intro"), math(r"SCE_{tot} = \sum_{j,i} (x_{ij} - \bar x)^2"))
-        total_id = dec.value(step, total, "an_sce", rf"SCE_{{tot}} = \sum_{{j,i}} (x_{{ij}} - {trace.ref(grand_id)})^2 {dec.tail(total)}", concepts=("somme-des-carres-totale",))
-        step.add(math(rf"SCE_{{tot}} {dec.shown(trace, total_id)}", [total_id]), paragraph("an.total.check"),
-                 math(rf"SCE_{{inter}} + SCE_{{intra}} = {trace.ref(inter_id)} + {trace.ref(intra_id)} {dec.tail(inter + intra)}", [inter_id, intra_id]))
+        step.add(paragraph("an.total.intro"), math(r"\mathrm{SCE}_{\mathrm{tot}} = \sum_{j,i} (x_{ij} - \bar x)^2"))
+        total_id = dec.value(step, total, "an_sce", rf"\mathrm{{SCE}}_{{\mathrm{{tot}}}} = \sum_{{j,i}} (x_{{ij}} - {trace.ref(grand_id)})^2 {dec.tail(total)}", concepts=("somme-des-carres-totale",))
+        step.add(math(rf"\mathrm{{SCE}}_{{\mathrm{{tot}}}} {dec.shown(trace, total_id)}", [total_id]), paragraph("an.total.check"),
+                 math(rf"\mathrm{{SCE}}_{{\mathrm{{inter}}}} + \mathrm{{SCE}}_{{\mathrm{{intra}}}} = {trace.ref(inter_id)} + {trace.ref(intra_id)} {dec.tail(inter + intra)}", [inter_id, intra_id]))
     else:
-        step.add(paragraph("an.total.summary"), math(r"SCE_{tot} = SCE_{inter} + SCE_{intra}"))
-        total_id = dec.value(step, total, "an_sce", rf"SCE_{{tot}} = {trace.ref(inter_id)} + {trace.ref(intra_id)} {dec.tail(total)}", concepts=("somme-des-carres-totale",))
-        step.add(math(rf"SCE_{{tot}} {dec.shown(trace, total_id)}", [total_id]))
+        step.add(paragraph("an.total.summary"), math(r"\mathrm{SCE}_{\mathrm{tot}} = \mathrm{SCE}_{\mathrm{inter}} + \mathrm{SCE}_{\mathrm{intra}}"))
+        total_id = dec.value(step, total, "an_sce", rf"\mathrm{{SCE}}_{{\mathrm{{tot}}}} = {trace.ref(inter_id)} + {trace.ref(intra_id)} {dec.tail(total)}", concepts=("somme-des-carres-totale",))
+        step.add(math(rf"\mathrm{{SCE}}_{{\mathrm{{tot}}}} {dec.shown(trace, total_id)}", [total_id]))
 
     trace.phase("statistic", "an.phase.statistic")
     step = trace.step("an.table", "statistic")
@@ -253,11 +260,11 @@ def solve(input: dict, options: dict) -> dict:
     d1_id = dec.value(step, Integer(df_inter), "an_df", rf"k - 1 = {k} - 1 = {df_inter}", style="exact", concepts=("degres-de-liberte",))
     d2_id = dec.value(step, Integer(df_intra), "an_df", rf"n - k = {n} - {k} = {df_intra}", style="exact", concepts=("degres-de-liberte",))
     cm1, cm2 = problem.cm_inter, problem.cm_intra
-    cm1_id = dec.value(step, cm1, "an_cm", rf"CM_{{inter}} = \frac{{{trace.ref(inter_id)}}}{{{trace.ref(d1_id)}}} {dec.tail(cm1)}", concepts=("carre-moyen",))
-    cm2_id = dec.value(step, cm2, "an_cm", rf"CM_{{intra}} = \frac{{{trace.ref(intra_id)}}}{{{trace.ref(d2_id)}}} {dec.tail(cm2)}", concepts=("carre-moyen",))
-    head = [words("an.tab.source"), cell("SCE"), cell("ddl"), words("an.tab.cm"), cell("F")]
+    cm1_id = dec.value(step, cm1, "an_cm", rf"\mathrm{{CM}}_{{\mathrm{{inter}}}} = \frac{{{trace.ref(inter_id)}}}{{{trace.ref(d1_id)}}} {dec.tail(cm1)}", concepts=("carre-moyen",))
+    cm2_id = dec.value(step, cm2, "an_cm", rf"\mathrm{{CM}}_{{\mathrm{{intra}}}} = \frac{{{trace.ref(intra_id)}}}{{{trace.ref(d2_id)}}} {dec.tail(cm2)}", concepts=("carre-moyen",))
+    head = [words("an.tab.source"), cell(r"\mathrm{SCE}"), cell(r"\mathrm{ddl}"), words("an.tab.cm"), cell("F")]
     stat = problem.statistic
-    stat_id = dec.value(step, stat, "ts_statistic", rf"f_{{obs}} = \frac{{{trace.ref(cm1_id)}}}{{{trace.ref(cm2_id)}}} {dec.tail(stat)}", concepts=("statistique-de-test",))
+    stat_id = dec.value(step, stat, "ts_statistic", rf"f_{{\mathrm{{obs}}}} = \frac{{{trace.ref(cm1_id)}}}{{{trace.ref(cm2_id)}}} {dec.tail(stat)}", concepts=("statistique-de-test",))
     rows = [
         [words("an.tab.inter"), cell(trace.ref(inter_id)), cell(trace.ref(d1_id)), cell(trace.ref(cm1_id)), cell(trace.ref(stat_id))],
         [words("an.tab.intra"), cell(trace.ref(intra_id)), cell(trace.ref(d2_id)), cell(trace.ref(cm2_id)), cell(r"\;")],
@@ -268,8 +275,8 @@ def solve(input: dict, options: dict) -> dict:
     step = trace.step("an.f", "statistic")
     step.title = text("an.step.f")
     step.concept("statistique-de-test", "loi-fisher")
-    step.add(paragraph("an.f.intro", law=tex(problem.law.law_latex)), math(r"F = \frac{CM_{inter}}{CM_{intra}} \sim \mathcal{F}(k - 1\,;\, n - k)"),
-             math(rf"f_{{obs}} {dec.shown(trace, stat_id)}", [stat_id]))
+    step.add(paragraph("an.f.intro", law=tex(problem.law.law_latex)), math(r"F = \frac{\mathrm{CM}_{\mathrm{inter}}}{\mathrm{CM}_{\mathrm{intra}}} \sim \mathcal{F}(k - 1\,;\, n - k)"),
+             math(rf"f_{{\mathrm{{obs}}}} {dec.shown(trace, stat_id)}", [stat_id]))
     r2 = problem.r2
     r2_id = dec.value(step, r2, "an_r2", rf"R^2 = \frac{{{trace.ref(inter_id)}}}{{{trace.ref(total_id)}}} {dec.tail(r2)}", concepts=("coefficient-de-determination",))
     step.add(paragraph("an.f.r2"), math(rf"R^2 {dec.shown(trace, r2_id)}", [r2_id]), callout("remark", "an.f.r2.note"))

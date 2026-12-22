@@ -1,12 +1,12 @@
 {
   "an.action": "Analyser la variance",
   "an.input.mode": "Données",
-  "an.mode.series": "Valeurs de chaque groupe",
-  "an.mode.summary": "Effectif, moyenne et variance par groupe",
+  "an.mode.series": "Valeurs saisies",
+  "an.mode.summary": "Résumé par groupe",
   "an.input.data": "Observations (une colonne par groupe)",
   "an.input.hint": "Deux à six groupes, au moins deux valeurs chacun. Les colonnes peuvent avoir des longueurs différentes ; une colonne vide est ignorée.",
-  "an.input.summary": "Résumé des groupes (une ligne par groupe)",
-  "an.input.summary.hint": "La variance de chaque groupe est celle du cours, de diviseur $n_j$.",
+  "an.input.summary": "Résumé des groupes (une ligne par groupe : effectif, moyenne, variance)",
+  "an.input.summary.hint": "La variance de chaque groupe est celle du cours : le diviseur est l'effectif du groupe, pas l'effectif moins un.",
   "an.input.alpha": "Seuil α",
   "an.placeholder.alpha": "ex. 0,05",
   "an.error.mode": "Ce mode de saisie n'est pas reconnu.",
@@ -71,5 +71,7 @@
   "role.an_sce": "Somme de carrés",
   "role.an_df": "Degrés de liberté",
   "role.an_cm": "Carré moyen",
-  "role.an_r2": "Part de variabilité expliquée"
+  "role.an_r2": "Part de variabilité expliquée",
+  "an.givens.series": "Les observations de chaque groupe :",
+  "an.givens.summary": "L'effectif, la moyenne et la variance de chaque groupe :"
 }

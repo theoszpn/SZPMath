@@ -18,6 +18,7 @@ from ...methods import tests as ts
 from ...methods.decimales import Decimals
 from ...methods.kept import plain as _plain
 from ...parsing import parse_number
+from ...trace.figures import cell, table
 from ...trace.model import Trace, callout, math, paragraph, plain, result, tex, text
 
 PAGE = "deux-echantillons"
@@ -315,15 +316,15 @@ def _statistic_step(trace: Trace, problem: Problem, dec: Decimals):
         step.concept("loi-fisher")
         step.add(math(r"F = \frac{S_1^2}{S_2^2} \sim \mathcal{F}(n_1 - 1\,;\, n_2 - 1)"), paragraph("de.stat.variances.order"), callout("warning", "de.stat.variances.normality"))
         stat = problem.statistic
-        stat_id = dec.value(step, stat, "ts_statistic", rf"f_{{obs}} = \frac{{{ex(problem.s1)}^2}}{{{ex(problem.s2)}^2}} {dec.tail(stat)}", concepts=("statistique-de-test",))
-        step.add(paragraph("de.stat.value"), math(rf"f_{{obs}} {dec.shown(trace, stat_id)}", [stat_id]))
+        stat_id = dec.value(step, stat, "ts_statistic", rf"f_{{\mathrm{{obs}}}} = \frac{{{ex(problem.s1)}^2}}{{{ex(problem.s2)}^2}} {dec.tail(stat)}", concepts=("statistique-de-test",))
+        step.add(paragraph("de.stat.value"), math(rf"f_{{\mathrm{{obs}}}} {dec.shown(trace, stat_id)}", [stat_id]))
         return step, None, stat_id, "f"
     se = problem.se
     se_id = dec.value(step, se, "ts_se", rf"{inside} {dec.tail(se)}", concepts=("ecart-type-moyenne",))
     step.add(paragraph("de.stat.se"), math(rf"\sigma_0 {dec.shown(trace, se_id)}", [se_id]))
     stat = problem.statistic
-    stat_id = dec.value(step, stat, "ts_statistic", rf"{name}_{{obs}} = \frac{{{numerator}}}{{{trace.ref(se_id)}}} {dec.tail(stat)}", concepts=("statistique-de-test",))
-    step.add(paragraph("de.stat.value"), math(rf"{name}_{{obs}} {dec.shown(trace, stat_id)}", [stat_id]))
+    stat_id = dec.value(step, stat, "ts_statistic", rf"{name}_{{\mathrm{{obs}}}} = \frac{{{numerator}}}{{{trace.ref(se_id)}}} {dec.tail(stat)}", concepts=("statistique-de-test",))
+    step.add(paragraph("de.stat.value"), math(rf"{name}_{{\mathrm{{obs}}}} {dec.shown(trace, stat_id)}", [stat_id]))
     return step, se_id, stat_id, name
 
 
@@ -331,11 +332,28 @@ def _claim(problem: Problem, reject: bool) -> dict:
     return result(f"de.claim.{problem.design}.{problem.side}.{'reject' if reject else 'keep'}", "rejected" if reject else "result")
 
 
+def _statement(problem: Problem, dec: Decimals) -> list[dict]:
+    """The data of the exercise: the typed series, or the summary values with the risk."""
+    if problem.source == "series":
+        a, b = problem.samples
+        rows = [[cell(dec.exact(a[i]) if i < len(a) else ""), cell(dec.exact(b[i]) if i < len(b) else "")] for i in range(max(len(a), len(b)))]
+        return [paragraph("de.givens.series"), table([cell("x_i"), cell("y_i")], rows)]
+    ex = dec.exact
+    given = {
+        "independent": [("n_1", str(problem.n1)), (r"\bar x_1", ex(problem.m1)), ("s_1", ex(problem.s1)), ("n_2", str(problem.n2)), (r"\bar x_2", ex(problem.m2)), ("s_2", ex(problem.s2))],
+        "paired": [("n", str(problem.n1)), (r"\bar d", ex(problem.m1)), ("s_d", ex(problem.s1))],
+        "proportions": [("n_1", str(problem.n1)), ("k_1", str(problem.k1)), ("n_2", str(problem.n2)), ("k_2", str(problem.k2))],
+        "variances": [("n_1", str(problem.n1)), ("s_1", ex(problem.s1)), ("n_2", str(problem.n2)), ("s_2", ex(problem.s2))],
+    }[problem.design]
+    return [paragraph("de.givens"), ts.givens([*given, (r"\alpha", ex(problem.alpha))])]
+
+
 @register(PAGE)
 def solve(input: dict, options: dict) -> dict:
     problem = Problem(input)
     dec = Decimals(options)
     trace = Trace(PAGE, _echo(input), options.get("locale", "fr"))
+    trace.intro.extend(_statement(problem, dec))
     trace.phase("model", "de.phase.model")
     if problem.source == "series":
         _series_step(trace, problem, dec)
