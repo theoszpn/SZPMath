@@ -268,7 +268,7 @@ def _hypotheses_step(trace: Trace, problem: Problem, dec: Decimals):
     left, right = SYMBOLS[problem.design]
     h0, h1 = ts.hypotheses(left, right, problem.side)
     step.add(paragraph(f"de.hyp.intro.{problem.design}"), math(rf"\begin{{cases}} {h0} \\ {h1} \end{{cases}}"))
-    step.add(paragraph(f"de.hyp.side.{problem.side}"), callout("remark", "de.hyp.asymmetry"))
+    step.add(paragraph("de.hyp.side.two" if problem.side == "two" else f"de.hyp.side.{problem.design}.{problem.side}"), callout("remark", "de.hyp.asymmetry"))
     return step
 
 
