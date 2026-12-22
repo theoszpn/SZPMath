@@ -242,9 +242,8 @@ def solve(input: dict, options: dict) -> dict:
         rows.append([cell(problem.label(i)), cell(str(o)), cell(trace.ref(p_id)), cell(trace.ref(e_id))])
     rows.append([cell(r"\text{Total}"), cell(str(problem.total)), cell("1"), cell(trace.ref(dec.value(step, problem.total, "ka_expected", rf"\sum E_i = {problem.total}", style="exact")))])
     step.add(table([cell("x_i"), cell("n_i"), cell("p_i"), cell("E_i = n p_i")], rows, [{"row": len(rows) - 1, "role": "result"}]))
-    step.add(bars("ka.chart.observed", list(enumerate(problem.observed)), labels=[_plain_label(problem, i) for i in range(k)], x_key="ka.axis.class", y_key="ka.axis.count"))
-    step.add(bars("ka.chart.expected", [(i, float(e.evalf(15))) for i, e in enumerate(problem.expected)], labels=[_plain_label(problem, i) for i in range(k)],
-                  x_key="ka.axis.class", y_key="ka.axis.count"))
+    step.add(bars("ka.chart.compare", list(enumerate(problem.observed)), labels=[_plain_label(problem, i) for i in range(k)], x_key="ka.axis.class", y_key="ka.axis.count",
+                  compare=[float(e.evalf(15)) for e in problem.expected], series_keys=["ka.chart.observed", "ka.chart.expected"]))
 
     groups, merges = problem.groups()
     observed, expected = problem.merged()

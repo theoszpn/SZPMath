@@ -1,7 +1,7 @@
 // Estimation: a point estimate and a confidence interval, from summary values or from a series.
 import examples from "../../../../content/fr/examples/estimation.json";
 import { Segmented } from "../../../components/Choice";
-import { NumberField } from "../../../components/Field";
+import { Field, NumberField, Select } from "../../../components/Field";
 import type { PageEntry } from "../../../curriculum/registry";
 import { t } from "../../../i18n";
 import styles from "../../../trace/Trace.module.css";
@@ -34,7 +34,7 @@ export default function EstimationPage({ page }: { page: PageEntry }) {
         <>
           <div className={styles.inputGroup}>
             <span className={styles.inputLabel}>{t("es.input.param")}</span>
-            <Segmented<Param> label={t("es.input.param")} value={input.param} onChange={(param) => set({ param })} options={PARAMS.map((param) => ({ value: param, label: t(`es.param.${param}`) }))} />
+            <Select<Param> label={t("es.input.param")} value={input.param} onChange={(param) => set({ param })} options={PARAMS.map((param) => ({ value: param, label: t(`es.param.${param}`) }))} />
           </div>
           <div className={styles.inputGroup}>
             <span className={styles.inputLabel}>{t("es.input.source")}</span>
@@ -44,12 +44,18 @@ export default function EstimationPage({ page }: { page: PageEntry }) {
             <SeriesField input={input} set={set} invalidField={invalidField} />
           ) : (
             <div className={styles.inputRow}>
-              <NumberField mono value={input.n} invalid={invalidField === "n"} aria-label={t("es.input.n")} placeholder={t("es.placeholder.n")} onChange={(n) => set({ n })} />
+              <Field label={t("es.input.n")}>
+                <NumberField mono value={input.n} invalid={invalidField === "n"} aria-label={t("es.input.n")} placeholder={t("es.placeholder.n")} onChange={(n) => set({ n })} />
+              </Field>
               {input.param !== "variance" && (
-                <NumberField mono value={input.xbar} invalid={invalidField === "xbar"} aria-label={t(`es.input.xbar.${input.param}`)} placeholder={t("es.placeholder.xbar")} onChange={(xbar) => set({ xbar })} />
+                <Field label={t(`es.input.xbar.${input.param}`)}>
+                  <NumberField mono value={input.xbar} invalid={invalidField === "xbar"} aria-label={t(`es.input.xbar.${input.param}`)} placeholder={t(`es.placeholder.xbar.${input.param}`)} onChange={(xbar) => set({ xbar })} />
+                </Field>
               )}
               {(input.param === "mean" || input.param === "variance") && (
-                <NumberField mono value={input.vx} invalid={invalidField === "vx"} aria-label={t("es.input.vx")} placeholder={t("es.placeholder.vx")} onChange={(vx) => set({ vx })} />
+                <Field label={t("es.input.vx")}>
+                  <NumberField mono value={input.vx} invalid={invalidField === "vx"} aria-label={t("es.input.vx")} placeholder={t("es.placeholder.vx")} onChange={(vx) => set({ vx })} />
+                </Field>
               )}
             </div>
           )}
