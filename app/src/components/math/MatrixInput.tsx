@@ -32,6 +32,8 @@ export interface MatrixInputProps {
   augmented?: number;
   /** LaTeX above the columns. */
   colHeads?: string[];
+  /** A colour name for each column (`data-tone`), e.g. the colour of the basis vector it is the image of. */
+  colTones?: string[];
   resizable?: boolean;
   /** Keeps as many coefficient columns as rows. */
   square?: boolean;
@@ -123,7 +125,7 @@ function resize(value: string[][], rows: number, cols: number): string[][] {
   return Array.from({ length: rows }, (_, r) => Array.from({ length: cols }, (_, c) => value[r]?.[c] ?? ""));
 }
 
-export function MatrixInput({ value, onChange, augmented = 0, colHeads, resizable = true, square = false, minRows = 1, maxRows = 6, minCols = 1, maxCols = 7, invalid, label }: MatrixInputProps) {
+export function MatrixInput({ value, onChange, augmented = 0, colHeads, colTones, resizable = true, square = false, minRows = 1, maxRows = 6, minCols = 1, maxCols = 7, invalid, label }: MatrixInputProps) {
   const rows = value.length;
   const cols = value[0]?.length ?? 0;
   const split = augmented > 0 ? cols - augmented : -1;
@@ -170,7 +172,7 @@ export function MatrixInput({ value, onChange, augmented = 0, colHeads, resizabl
       {colHeads && (
         <div className={styles.heads} style={template}>
           {colHeads.map((head, c) => (
-            <span key={c} style={{ gridColumn: column(c) }}><InlineMath latex={head} /></span>
+            <span key={c} style={{ gridColumn: column(c) }} data-tone={colTones?.[c]}><InlineMath latex={head} /></span>
           ))}
         </div>
       )}
@@ -182,6 +184,7 @@ export function MatrixInput({ value, onChange, augmented = 0, colHeads, resizabl
             <input
               key={`${r},${c}`}
               data-cell={`${r},${c}`}
+              data-tone={colTones?.[c]}
               className={styles.cellInput}
               style={{ gridColumn: column(c), gridRow: r + 1 }}
               value={cell}

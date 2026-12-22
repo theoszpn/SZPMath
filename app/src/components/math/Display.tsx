@@ -24,6 +24,8 @@ export interface MatrixDisplayProps {
   rowNotes?: (string | null)[];
   /** LaTeX above each column, e.g. the unknowns. */
   colHeads?: string[];
+  /** A colour name for each column (`data-tone`), e.g. the colour of the basis vector it is the image of. */
+  colTones?: readonly string[] | undefined;
   onCellClick?: (row: number, col: number) => void;
   size?: "m" | "s";
   /** Vertical bars instead of parentheses: the writing of a determinant. */
@@ -47,7 +49,7 @@ function visualLength(latex: string): number {
     .replace(/\\[a-zA-Z]+|[{}_^\s]/g, "").length;
 }
 
-export function MatrixDisplay({ rows, augmented = 0, highlight, rowNotes, colHeads, onCellClick, size = "m", delimiter = "paren" }: MatrixDisplayProps) {
+export function MatrixDisplay({ rows, augmented = 0, highlight, rowNotes, colHeads, colTones, onCellClick, size = "m", delimiter = "paren" }: MatrixDisplayProps) {
   const cols = rows[0]?.length ?? 0;
   const split = augmented > 0 ? cols - augmented : -1;
   // Each column is as wide as its own longest entry needs, and never narrower than a cell.
@@ -75,6 +77,7 @@ export function MatrixDisplay({ rows, augmented = 0, highlight, rowNotes, colHea
                     role="cell"
                     className={cx(styles.cell, c === split && styles.afterBar, onCellClick && styles.clickable)}
                     data-role={role}
+                    data-tone={colTones?.[c]}
                     onClick={onCellClick ? () => onCellClick(r, c) : undefined}
                     dangerouslySetInnerHTML={{ __html: tex(cell) }}
                   />

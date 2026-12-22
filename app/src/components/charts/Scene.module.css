@@ -1,3 +1,4 @@
+/* The canvas is dark in both themes: its colours are the --scene-* and --basis-* tokens. */
 .scene {
   display: flex;
   flex-direction: column;
@@ -8,11 +9,12 @@
 .frame {
   position: relative;
   width: 100%;
-  height: min(58vh, calc(var(--space-12) * 11));
+  height: min(58vh, calc(var(--space-12) * 12));
   min-height: calc(var(--space-12) * 6);
-  border: var(--hairline) solid var(--color-border);
-  border-radius: var(--radius-m);
-  background: var(--color-surface);
+  border: var(--hairline) solid var(--scene-border);
+  border-radius: var(--radius-l);
+  background: radial-gradient(circle at 50% 45%, var(--scene-bg-lift), var(--scene-bg) 75%);
+  color: var(--scene-text);
   overflow: hidden;
 }
 
@@ -33,14 +35,48 @@
   cursor: grabbing;
 }
 
+/* ---------- Grids ---------- */
+.grid {
+  stroke-width: var(--hairline);
+  fill: none;
+}
+
+.grid-before {
+  stroke: var(--scene-grid-before);
+}
+
+.grid-before.main {
+  stroke: var(--scene-axis);
+}
+
+.grid-after {
+  stroke: var(--scene-grid-after);
+}
+
+.grid-after.main {
+  stroke: var(--scene-grid-after-main);
+  stroke-width: var(--stroke-icon);
+}
+
+/* ---------- Segments and arrows ---------- */
 .line {
+  stroke: currentcolor;
   stroke-width: var(--stroke-icon);
   stroke-linecap: round;
   fill: none;
 }
 
 .bold {
-  stroke-width: calc(var(--stroke-icon) * 1.8);
+  stroke-width: calc(var(--stroke-icon) * 2.2);
+}
+
+.bold line,
+.bold .head {
+  filter: drop-shadow(0 0 var(--space-1) color-mix(in srgb, currentcolor 55%, transparent));
+}
+
+.thin {
+  stroke-width: var(--hairline);
 }
 
 .dashed line {
@@ -49,93 +85,139 @@
 
 .head {
   stroke: none;
+  fill: currentcolor;
 }
 
 .label {
-  stroke: none;
-  font-size: var(--text-ui);
+  fill: currentcolor;
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  paint-order: stroke;
+  stroke: var(--scene-bg);
+  stroke-width: var(--space-1);
+  stroke-linejoin: round;
 }
 
-.line-grid {
-  stroke: var(--color-border-strong);
-  stroke-width: var(--hairline);
+.tone-axis {
+  color: var(--scene-axis);
 }
 
-.line-axis {
-  stroke: var(--color-text-secondary);
+.tone-ghost {
+  color: var(--scene-ghost);
 }
 
-.line-axis .head,
-.line-axis .label {
-  fill: var(--color-text-secondary);
+.tone-shape {
+  color: var(--scene-shape);
 }
 
-.line-before {
-  stroke: var(--color-text-tertiary);
+.tone-direction {
+  color: var(--scene-direction);
 }
 
-.line-before .head,
-.line-before .label {
-  fill: var(--color-text-tertiary);
+.tone-result {
+  color: var(--scene-result);
 }
 
-.line-after {
-  stroke: var(--accent);
+.tone-basis-1 {
+  color: var(--basis-1);
 }
 
-.line-after .head,
-.line-after .label {
-  fill: var(--accent-ink);
+.tone-basis-2 {
+  color: var(--basis-2);
 }
 
-.line-direction {
-  stroke: var(--hl-pivot);
+.tone-basis-3 {
+  color: var(--basis-3);
 }
 
-.line-direction .head,
-.line-direction .label {
-  fill: var(--hl-pivot);
-}
-
-.line-path {
-  stroke: var(--color-text-secondary);
-}
-
-.line-path .head,
-.line-path .label {
-  fill: var(--color-text-secondary);
-}
-
-.line-result {
-  stroke: var(--color-success);
-}
-
-.line-result .head,
-.line-result .label {
-  fill: var(--color-success);
-}
-
+/* ---------- Faces ---------- */
 .face {
   stroke: none;
 }
 
-.face-before {
-  fill: var(--color-fill-hover);
+.face-area {
+  fill: var(--scene-area);
 }
 
-.face-after {
-  fill: var(--accent-tint-strong);
+.face-flipped {
+  fill: var(--scene-flipped);
 }
 
-.face-grid,
-.face-axis,
-.face-direction,
-.face-path {
-  fill: none;
+.hatch line {
+  stroke: var(--scene-flipped);
+  stroke-width: var(--stroke-icon);
+  stroke-opacity: 0.55;
 }
 
-.face-result {
-  fill: var(--tint-success);
+/* ---------- Handles ---------- */
+.handle {
+  cursor: grab;
+  outline: none;
+}
+
+.handle[data-held] {
+  cursor: grabbing;
+}
+
+.reach {
+  fill: currentcolor;
+  fill-opacity: 0;
+  transition: fill-opacity var(--dur-fast) var(--ease-out);
+}
+
+.handle:hover .reach,
+.handle[data-held] .reach {
+  fill-opacity: 0.22;
+}
+
+.handle:focus-visible .reach {
+  fill-opacity: 0.22;
+  stroke: var(--scene-text);
+  stroke-width: var(--stroke-icon);
+}
+
+.knob {
+  fill: var(--scene-bg);
+  stroke: currentcolor;
+  stroke-width: calc(var(--stroke-icon) * 2);
+}
+
+/* ---------- Labels written on the drawing ---------- */
+.note {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-0);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-s);
+  background: var(--scene-note);
+  color: var(--scene-text);
+  font-size: var(--text-ui);
+  line-height: var(--line-tight);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.note[data-hidden] {
+  opacity: 0;
+}
+
+.corner {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  color: var(--scene-text);
+  font-size: var(--text-ui);
+  border-radius: var(--radius-s);
+  background: var(--scene-note);
+  pointer-events: none;
 }
 
 .hint {
@@ -143,6 +225,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
+  min-height: var(--control-s);
   color: var(--color-text-secondary);
   font-size: var(--text-caption);
 }

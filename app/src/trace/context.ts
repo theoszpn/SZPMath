@@ -9,6 +9,8 @@ export interface TraceContextValue {
   display: SystemDisplay;
   /** Smaller matrices, for the inspector. */
   compact?: boolean;
+  /** A colour name per column for the square matrices of that order written in parentheses (the `transformations` page). */
+  columnTones?: readonly string[];
   onValue?: (valueId: string) => void;
   onConcept?: (conceptId: string) => void;
 }

@@ -135,6 +135,30 @@
   --hl-result: #15803d;
   --hl-rejected: #d92d20;
 
+  /* The canvas of a scene (plane or space under a matrix): dark in both themes. */
+  --scene-bg: #0b1020;
+  --scene-bg-lift: #172040;
+  --scene-border: rgb(255 255 255 / 12%);
+  --scene-text: #eef1fb;
+  --scene-note: rgb(11 16 32 / 78%);
+  --scene-grid-before: rgb(255 255 255 / 9%);
+  --scene-axis: rgb(255 255 255 / 30%);
+  --scene-grid-after: rgb(130 160 255 / 46%);
+  --scene-grid-after-main: rgb(170 190 255 / 95%);
+  --scene-ghost: rgb(255 255 255 / 42%);
+  --scene-shape: #b9c6ff;
+  --scene-area: #8ea6ff;
+  --scene-flipped: #ffd43b;
+  --scene-direction: #f5f5f7;
+  --scene-result: #a9e34b;
+  /* One fixed colour per basis vector: on the canvas, and as ink on the matching matrix column. */
+  --basis-1: #ffa24a;
+  --basis-2: #35d0ba;
+  --basis-3: #ff7eb6;
+  --basis-1-ink: #b45309;
+  --basis-2-ink: #0f766e;
+  --basis-3-ink: #be185d;
+
   --mix-ink: black;
   --mix-solid: #1d1d1f;
   --ink-amount: 22%;
@@ -184,6 +208,11 @@
   --hl-changed: #a8a8ae;
   --hl-result: #4ade80;
   --hl-rejected: #ff6b5e;
+
+  --scene-border: rgb(255 255 255 / 16%);
+  --basis-1-ink: #ffa24a;
+  --basis-2-ink: #35d0ba;
+  --basis-3-ink: #ff7eb6;
 
   --mix-ink: white;
   --mix-solid: #1c1c1e;
@@ -260,6 +289,10 @@
   --hl-changed-bg: color-mix(in srgb, var(--hl-changed) 12%, transparent);
   --hl-result-bg: color-mix(in srgb, var(--hl-result) 16%, transparent);
   --hl-rejected-bg: color-mix(in srgb, var(--hl-rejected) 14%, transparent);
+
+  --basis-1-tint: color-mix(in srgb, var(--basis-1-ink) var(--tint-amount), transparent);
+  --basis-2-tint: color-mix(in srgb, var(--basis-2-ink) var(--tint-amount), transparent);
+  --basis-3-tint: color-mix(in srgb, var(--basis-3-ink) var(--tint-amount), transparent);
 
   /* Third and fourth curve of a drawing with several functions. */
   --curve-third: var(--color-success);

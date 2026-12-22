@@ -144,6 +144,19 @@
   transition: background var(--dur-base) var(--ease-out);
 }
 
+/* A column that stands for a basis vector carries that vector's colour (see Scene). */
+.cell[data-tone="basis-1"] {
+  color: var(--basis-1-ink);
+}
+
+.cell[data-tone="basis-2"] {
+  color: var(--basis-2-ink);
+}
+
+.cell[data-tone="basis-3"] {
+  color: var(--basis-3-ink);
+}
+
 .afterBar {
   box-shadow: calc(-1 * var(--hairline)) 0 0 var(--color-text-secondary);
   border-top-left-radius: 0;

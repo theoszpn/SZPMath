@@ -31,23 +31,44 @@
   gap: var(--space-2);
 }
 
+/* A sample of a line of the drawing, on the dark of its canvas. */
 .swatch {
-  width: var(--space-4);
-  height: 0;
-  border-top: calc(var(--stroke-icon) * 1.8) solid var(--color-text-tertiary);
+  display: inline-grid;
+  align-items: center;
+  width: var(--space-6);
+  height: var(--space-3);
+  padding: 0 var(--space-1);
+  border-radius: var(--space-1);
+  background: var(--scene-bg);
 }
 
-.swatch[data-tone="after"] {
-  border-color: var(--accent);
+.swatch::after {
+  content: "";
+  border-top: var(--stroke-icon) solid var(--scene-axis);
 }
 
-.swatch[data-tone="direction"] {
-  border-color: var(--hl-pivot);
+.swatch[data-tone="after"]::after {
+  border-color: var(--scene-grid-after-main);
+}
+
+.swatch[data-tone="direction"]::after {
+  border-color: var(--scene-direction);
   border-top-style: dashed;
 }
 
-.swatch[data-tone="result"] {
-  border-color: var(--color-success);
+/* Written on the drawing when the map reverses orientation. */
+.flipped {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--scene-flipped);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-semibold);
+}
+
+.flipped svg {
+  width: var(--icon-s);
+  height: var(--icon-s);
 }
 
 .readout {
@@ -68,6 +89,22 @@
   gap: var(--space-2);
   font-size: var(--text-ui);
   font-variant-numeric: tabular-nums;
+}
+
+.sliderRow [data-tone] {
+  font-weight: var(--weight-semibold);
+}
+
+.sliderRow [data-tone="basis-1"] {
+  color: var(--basis-1-ink);
+}
+
+.sliderRow [data-tone="basis-2"] {
+  color: var(--basis-2-ink);
+}
+
+.sliderRow [data-tone="basis-3"] {
+  color: var(--basis-3-ink);
 }
 
 .examples {

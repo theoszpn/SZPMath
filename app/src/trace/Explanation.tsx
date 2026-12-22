@@ -19,7 +19,7 @@ import styles from "./Trace.module.css";
 const PinnedDrawing = createContext<{ block: Block | undefined; pinned: boolean }>({ block: undefined, pinned: false });
 
 export function BlockView({ block }: { block: Block }) {
-  const { display, compact, onValue } = useTrace();
+  const { display, compact, onValue, columnTones } = useTrace();
   const drawing = useContext(PinnedDrawing);
   switch (block.type) {
     case "paragraph":
@@ -63,6 +63,7 @@ export function BlockView({ block }: { block: Block }) {
                 delimiter={item.delimiter}
                 augmented={item.augmented}
                 highlight={item.highlight}
+                colTones={item.delimiter !== "bars" && !item.augmented && item.rows.length === columnTones?.length && item.rows[0]?.length === columnTones.length ? columnTones : undefined}
                 size={compact ? "s" : "m"}
                 onCellClick={
                   onValue && item.cellValues
