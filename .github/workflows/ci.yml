@@ -24,9 +24,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # macOS 14, also Apple Silicon: on 2026-12-22 four `macos-latest` jobs out of five were
-        # cancelled after waiting 15 minutes for a runner (GitHub capacity). The release workflow keeps `macos-latest`.
-        os: [windows-latest, macos-14]
+        # macOS 15, also Apple Silicon: on 2026-12-22 `macos-latest` jobs were cancelled five times out of six
+        # after waiting 15 minutes for a runner (GitHub capacity), and `macos-14` no longer exists.
+        # The release workflow keeps `macos-latest`.
+        os: [windows-latest, macos-15]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
