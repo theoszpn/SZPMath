@@ -80,7 +80,7 @@ export const PAGES: PageEntry[] = [
   page("probabilites", "moyenne-echantillon", { ready: true }),
 
   page("stat-inferentielle", "estimation", { type: "data" }),
-  page("stat-inferentielle", "tests-conformite", { type: "data" }),
+  page("stat-inferentielle", "tests-conformite", { ready: true }),
   page("stat-inferentielle", "deux-echantillons", { type: "data" }),
   page("stat-inferentielle", "normalite", { type: "data" }),
   page("stat-inferentielle", "khi2-adequation", { type: "data" }),

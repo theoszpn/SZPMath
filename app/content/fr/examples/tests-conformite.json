@@ -1,0 +1,22 @@
+[
+  {
+    "id": "pots",
+    "name": "Des pots de confiture",
+    "input": { "param": "mean", "n": "64", "xbar": "248,1", "s": "6,4", "ref": "250", "kind": "sample", "alpha": "0,05", "side": "two" }
+  },
+  {
+    "id": "defauts",
+    "name": "Un taux de défauts",
+    "input": { "param": "proportion", "n": "400", "xbar": "26/400", "s": "", "ref": "0,05", "kind": "sample", "alpha": "0,05", "side": "two" }
+  },
+  {
+    "id": "appels",
+    "name": "Les appels d'un standard",
+    "input": { "param": "poisson", "n": "50", "xbar": "4,6", "s": "", "ref": "4", "kind": "sample", "alpha": "0,05", "side": "gt" }
+  },
+  {
+    "id": "petit",
+    "name": "Un petit échantillon (Student)",
+    "input": { "param": "mean", "n": "12", "xbar": "14,8", "s": "2,1", "ref": "16", "kind": "sample", "alpha": "0,05", "side": "two" }
+  }
+]
