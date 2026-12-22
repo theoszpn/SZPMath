@@ -8,7 +8,7 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 
 - **Current milestone:** M9 — Probabilités is **done** (2026-12-22): `denombrement`, `variable-discrete`, `lois-discretes`, `lois-continues`, `khi2-student-fisher`, `moyenne-echantillon`; full suites and packaged app run. Before it, M8 (Statistique descriptive, 2026-12-16).
 - **Next:** M10 — Statistique inférentielle: all seven pages are built (2026-12-22, sessions A, B, C; 53 of 53 pages `ready: true`). A final session runs the full suites (core, web on both browsers, packaged app) for M10 and closes the milestone; then M11 and releases (not started). `v2.0.0-beta.2` (both year-2 modules) contains neither M6, M7, M8, M9 nor M10.
-- **Later, in this order:** M9 and M10 (year 1), M11. Backlog after the exams: restyle `transformations` (dark canvas in both themes, faint original grid under a bright transformed grid, one fixed colour per basis vector shared with the matrix columns, the unit square filled with its area written inside, autoplay when the matrix changes; then dragging the basis vectors; a real 3D engine only if the restyled 3D still disappoints).
+- **Later, in this order:** M9 and M10 (year 1), M11. The backlog item "restyle `transformations`" is done (2026-12-22, see "What the restyle of `transformations` built").
 - **Released:** `v2.0.0-beta.2` (pre-release, 2026-12-16, both year-2 modules complete; `beta.1` was 2026-12-12). To release again: bump the version (`npm version <v> --workspaces --include-workspace-root --no-git-tag-version`), write `docs/releases/v<v>.md`, commit, push, then push the tag `v<v>`.
 - **Waiting on the author:** four convention questions of MA were asked on 2026-12-12 and the work went on with the defaults (see the log below, "MA, defaults"). An answer that differs changes `methods/decimales.py` or one page, not the structure.
 
@@ -310,6 +310,22 @@ A third session is not needed unless `deux-echantillons` runs long: split `anova
 3. One-sided tests: the course teaches only two-sided tests, one-sided ones come from the notebooks; the page offers both (default two-sided). Fine?
 4. A small sample (`n ≤ 30`) with an estimated standard deviation uses Student `n − 1` degrees of freedom (course: only large samples). The typed standard deviation is then read as the corrected `s`. Fine, or keep the normal law and warn only?
 5. Decision styles: always both (valeur critique and p-valeur). Fine, or a switch?
+
+## What the restyle of `transformations` built (2026-12-22)
+
+- **`Scene` (shared, `components/charts/`)** is redrawn on a canvas that is dark in both themes; its colours are the new `--scene-*` and `--basis-1..3` tokens (with `--basis-j-ink` and `--basis-j-tint` for the same colour as ink on the page surface). New inputs: `grids` (the scene draws the lines needed to cover the canvas), `labels` (HTML written at a point of the drawing), `corner`, and `handles` with `onHandleMove` (2D: drag or arrow keys; the scale is frozen while a handle is held and eases to its new value afterwards). In 3D: slight perspective, faces shaded by how they face the viewer, shapes painted from the farthest. Segment tones are now `axis`, `ghost`, `shape`, `direction`, `result`, `basis-1..3`.
+- **Column colours**: `MatrixInput` and `MatrixDisplay` take `colTones` and put `data-tone` on their cells; `TraceContext.columnTones` colours the square matrices of that order written in parentheses in an explanation. Only `transformations` uses them.
+- **Page**: the animation (identity to matrix, cubic ease, 1.8 s) plays by itself when the matrix changes from the form, counted in `data-autoplays` on `[data-testid="visual"]` for the tests; play / pause / replay and the scrubber; nothing moves under reduced motion. A matrix set by dragging is drawn at once from the dragged values while the engine catches up, and is not animated. The area label and the kept directions wait for the engine's answer.
+- **Checked**: `typecheck`, `lint`, `unit`, `build`; `web.transformations.spec.ts` (7 tests) and `web.shell.spec.ts` in Chromium and WebKit; screenshots at 1280×680 and 1920×1080 in both themes, 2D and 3D, the combination mode, a frame in the middle of the animation. **Not run**: the full `e2e:web` suite, the core tests (no Python changed), the desktop suite; the other pages that use `MatrixInput` / `MatrixDisplay` were not re-captured (the new property is optional and unused there). The run was made before rebasing on M10 session C's commit, which touches none of these files.
+
+## Decisions for the author to review
+
+- 2026-12-22 (`transformations`): **the 3D view stays our own SVG drawing; no 3D engine was added.** Restyled (dark canvas, coloured vectors, shaded translucent cube, perspective), it reads well on screenshots, and it keeps the bundle small and the scene testable. To revisit if it still disappoints in use.
+- 2026-12-22 (`transformations`): colours are orange for `e₁`, teal for `e₂`, pink for `e₃` (an orange / teal pair stays distinct for colour-blind readers); the transformed grid and the filled square are blue; a reversed orientation turns the fill yellow and hatched, with the words « orientation inversée » in the corner.
+- 2026-12-22 (`transformations`): a dragged vector lands on halves (written `3/2` in the matrix) and coefficients set by dragging stay within ±8. The keyboard alternative is Tab to a vector's tip, then the arrow keys.
+- 2026-12-22 (`transformations`): the label in the square reads « aire = d » with the engine's exact determinant, written `|d|` when it is negative (the page does not compute the absolute value itself). In 3D the volume is written in the corner of the canvas, not inside the cube, where it hid the vectors. The label is hidden during the animation: an intermediate area would be a number computed by the page.
+- 2026-12-22 (`transformations`): in the explanation only the matrix `A` takes the column colours; the line `f(e₁) = …, f(e₂) = …` is LaTeX produced by the solver and stays uncoloured (colouring it needs a change in `core/`, left out while M10 was writing there).
+- 2026-12-22 (`transformations`): the button reads « Lire », « Pause » or « Rejouer »; the legend names the two grids (« Quadrillage de départ », « Quadrillage transformé »).
 
 ## Open problems
 
