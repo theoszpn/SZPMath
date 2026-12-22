@@ -193,7 +193,10 @@ def _add(step: Step, dec: Decimals, value: Expr, role: str, derivation: str, *co
 def _shown(trace: Trace, step: Step, dec: Decimals, value: Expr, role: str, body: str, *concepts: str) -> tuple[str, dict]:
     """A value with its computation: the inspector gets `body = ...`, the page the same computation ending on the clickable value."""
     value_id = dec.value(step, value, role, f"{body} {dec.tail(value, True)}", final=True, concepts=concepts)
-    return value_id, math(f"{body} {dec.shown(trace, value_id)}", [value_id])
+    # A fraction that is not a short decimal is reduced before it is rounded: `\\frac{15357/49}{388/49} = \\frac{15357}{388} \\approx 39,58`.
+    reduced = dec.exact(value) if isinstance(value, Rational) and not dec.rounded(value, True)[1] else None
+    middle = f" = {reduced}" if reduced and reduced not in body else ""
+    return value_id, math(f"{body}{middle} {dec.shown(trace, value_id)}", [value_id])
 
 
 # ---------------------------------------------------------------------------
