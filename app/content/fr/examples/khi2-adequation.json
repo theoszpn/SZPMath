@@ -1,0 +1,6 @@
+[
+ {"id": "de", "name": "Un dé équilibré ?", "input": {"law": "uniform", "alpha": "0,05", "uniform": [["1", "17"], ["2", "24"], ["3", "19"], ["4", "28"], ["5", "15"], ["6", "17"]]}},
+ {"id": "couleurs", "name": "Des couleurs de bonbons", "input": {"law": "proportions", "alpha": "0,05", "proportions": [["Rouge", "46", "0,3"], ["Vert", "28", "0,25"], ["Jaune", "23", "0,25"], ["Bleu", "14", "0,2"]]}},
+ {"id": "pannes", "name": "Des pannes par semaine", "input": {"law": "poisson", "alpha": "0,05", "lambda": "1,5", "poisson": [["0", "21"], ["1", "34"], ["2", "26"], ["3", "12"], ["4", "5"], ["5", "2"]]}},
+ {"id": "pieces", "name": "Des pièces défectueuses", "input": {"law": "binomial", "alpha": "0,05", "n": "4", "p": "0,25", "binomial": [["0", "31"], ["1", "40"], ["2", "22"], ["3", "6"], ["4", "1"]]}}
+]

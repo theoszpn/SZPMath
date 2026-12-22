@@ -1,0 +1,26 @@
+{
+  "test-d-adequation": {
+    "term": "Test d'adéquation du khi-deux",
+    "module": "stat-inferentielle",
+    "short": "Un test qui décide si la répartition observée d'une variable suit une loi donnée.",
+    "detail": "On compare les effectifs observés $n_i$ aux effectifs théoriques $n\\, p_i$ par la distance du khi-deux. Sous $H_0$, elle suit une loi du khi-deux à $k - 1$ degrés de liberté, et on rejette si elle est trop grande.",
+    "example": "Un dé est-il équilibré ? On le lance 120 fois et l'on compare les effectifs des six faces à 20.",
+    "related": ["effectif-theorique", "statistique-du-khi2", "loi-khi2"]
+  },
+  "effectif-theorique": {
+    "term": "Effectif théorique",
+    "module": "stat-inferentielle",
+    "short": "L'effectif que l'on attendrait dans une modalité si $H_0$ était vraie.",
+    "detail": "Pour un test d'adéquation, $E_i = n\\, p_i$. Pour un test d'indépendance, $E_{ij} = \\frac{n_{i\\cdot}\\, n_{\\cdot j}}{n}$. Chacun doit valoir au moins 5 : sinon on regroupe des modalités.",
+    "example": "Sur 120 lancers d'un dé équilibré, chaque face est attendue 20 fois.",
+    "related": ["effectif", "statistique-du-khi2"]
+  },
+  "statistique-du-khi2": {
+    "term": "Distance du khi-deux",
+    "module": "stat-inferentielle",
+    "short": "La somme des écarts au carré entre effectifs observés et théoriques, chacun rapporté à l'effectif théorique.",
+    "detail": "$\\chi^2 = \\sum \\frac{(O - E)^2}{E}$. Elle vaut 0 quand les effectifs observés sont exactement les effectifs théoriques, et croît avec l'écart.",
+    "example": "Observé 25 pour 20 attendus : contribution $\\frac{25}{20} = 1,25$.",
+    "related": ["effectif-theorique", "loi-khi2", "degres-de-liberte"]
+  }
+}

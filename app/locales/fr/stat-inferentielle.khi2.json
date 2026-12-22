@@ -1,0 +1,9 @@
+{
+  "role.ka_prob": "Probabilité sous H₀",
+  "role.ka_expected": "Effectif théorique",
+  "role.ka_term": "Contribution au khi-deux",
+  "role.ka_df": "Degrés de liberté",
+  "kh.check.chi2.nodivide": "Vous avez additionné les carrés des écarts sans diviser chacun par l'effectif théorique $E_i$.",
+  "kh.check.chi2.observed": "Chaque carré d'écart se divise par l'effectif théorique $E_i$, pas par l'effectif observé.",
+  "kh.check.unknown": "Cette question n'est pas reconnue."
+}

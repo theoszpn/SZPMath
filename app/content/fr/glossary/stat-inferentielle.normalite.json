@@ -1,0 +1,10 @@
+{
+  "test-de-normalite": {
+    "term": "Test de normalité",
+    "module": "stat-inferentielle",
+    "short": "Un test qui décide si une série peut provenir d'une population normale.",
+    "detail": "Le test de Jarque-Bera compare l'asymétrie et l'aplatissement de la série à ceux d'une loi normale (0 et 3) ; sa statistique suit à peu près une loi du khi-deux à 2 degrés de liberté. Ne pas rejeter $H_0$ ne prouve pas la normalité.",
+    "example": "Des temps d'attente très étalés vers la droite donnent une asymétrie élevée : la normalité est rejetée.",
+    "related": ["asymetrie", "aplatissement", "loi-normale", "loi-khi2"]
+  }
+}

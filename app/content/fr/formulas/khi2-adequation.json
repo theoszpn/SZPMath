@@ -1,0 +1,28 @@
+{
+ "title": "Formulaire du khi-deux d'adéquation",
+ "sections": [
+  {
+   "title": "Effectifs et distance",
+   "rows": [
+    {"label": "[[Effectif théorique|effectif-theorique]]", "formula": "E_i = n\\, p_i \\quad (\\ge 5)"},
+    {"label": "[[Distance du khi-deux|statistique-du-khi2]]", "formula": "\\chi^2 = \\sum_{i=1}^{k} \\frac{(n_i - E_i)^2}{E_i}"},
+    {"label": "[[Degrés de liberté|degres-de-liberte]]", "formula": "\\nu = k - 1 \\ (\\text{moins un par paramètre estimé})"}
+   ]
+  },
+  {
+   "title": "Décision",
+   "rows": [
+    {"label": "Sous $H_0$", "formula": "\\chi^2 \\sim \\chi^2(k - 1)"},
+    {"label": "[[p-valeur|p-valeur]]", "formula": "p = P\\left(\\chi^2(k-1) \\ge \\chi^2_{obs}\\right)"},
+    {"label": "Rejet", "formula": "\\chi^2_{obs} > t_{\\alpha, k-1} \\iff p < \\alpha"}
+   ]
+  },
+  {
+   "title": "Lois usuelles",
+   "rows": [
+    {"label": "[[Binomiale|loi-binomiale]]", "formula": "P(X = x) = \\binom{n}{x} p^x (1-p)^{n-x}"},
+    {"label": "[[Poisson|loi-poisson]]", "formula": "P(X = x) = e^{-\\lambda}\\frac{\\lambda^x}{x!}"}
+   ]
+  }
+ ]
+}
