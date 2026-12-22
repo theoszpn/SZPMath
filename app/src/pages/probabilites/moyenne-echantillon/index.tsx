@@ -36,9 +36,12 @@ export default function MoyenneEchantillonPage({ page }: { page: PageEntry }) {
       remember={remember}
       form={({ input, set, invalidField }) => (
         <>
-          <div className={styles.inputRow}>
-            <NumberField mono prefix={<InlineMath latex="m =" />} value={input.m} invalid={invalidField === "m"} aria-label={t("me.input.m")} placeholder={t("me.placeholder.m")} onChange={(m) => set({ m })} />
-            <NumberField mono prefix={<InlineMath latex="n =" />} value={input.n} invalid={invalidField === "n"} aria-label={t("me.input.n")} placeholder={t("me.placeholder.n")} onChange={(n) => set({ n })} />
+          <div className={styles.inputGroup}>
+            <span className={styles.inputLabel}>{t("me.input.population")}</span>
+            <div className={styles.inputRow}>
+              <NumberField mono prefix={<InlineMath latex="m =" />} value={input.m} invalid={invalidField === "m"} aria-label={t("me.input.m")} placeholder={t("me.placeholder.m")} onChange={(m) => set({ m })} />
+              <NumberField mono prefix={<InlineMath latex="n =" />} value={input.n} invalid={invalidField === "n"} aria-label={t("me.input.n")} placeholder={t("me.placeholder.n")} onChange={(n) => set({ n })} />
+            </div>
           </div>
           <div className={styles.inputGroup}>
             <span className={styles.inputLabel}>{t("me.input.kind")}</span>

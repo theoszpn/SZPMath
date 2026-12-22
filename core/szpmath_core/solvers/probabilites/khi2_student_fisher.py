@@ -171,7 +171,7 @@ def _definition_step(trace: Trace, problem: Problem, dec: Decimals):
     step.add(paragraph(f"ksf.definition.{law}", law=tex(rf"X \sim {problem.notation(dec)}")))
     if law == "khi2":
         step.add(math(rf"X = Z_1^2 + Z_2^2 + \dots + Z_{{{problem.k}}}^2 \qquad Z_i \sim \mathcal{{N}}(0\,;\,1)"))
-        step.add(callout("remark", "ksf.khi2.mean", mean=tex(rf"E(X) = {problem.k} \qquad V(X) = {2 * problem.k}")))
+        step.add(callout("remark", "ksf.khi2.mean", mean=tex(rf"E(X) = {problem.k}"), variance=tex(rf"V(X) = {2 * problem.k}")))
     elif law == "student":
         step.add(math(rf"T = \frac{{Z}}{{\sqrt{{U / {problem.k}}}}} \qquad Z \sim \mathcal{{N}}(0\,;\,1), \; U \sim \chi^2({problem.k})"))
         step.add(callout("remark", "ksf.student.symmetry"))

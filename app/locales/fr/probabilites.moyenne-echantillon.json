@@ -31,7 +31,7 @@
   "me.condition.small": "Ici $n$ vaut {{n}} : la condition n'est pas remplie.",
   "me.condition.warning": "L'approximation normale n'est plus garantie. Le résultat n'est valable que si la population elle-même suit une loi normale ; on poursuit le calcul à cette condition.",
   "me.step.law": "La loi de la moyenne d'échantillon",
-  "me.law.intro": "Pour $n$ variables indépendantes de même loi, d'espérance $m$ et d'écart-type $\\sigma$, la moyenne a la même espérance, mais sa variance est divisée par $n$ : elle fluctue moins que chaque variable. Son écart-type [[écart-type de la moyenne|ecart-type-moyenne]] mesure cette fluctuation.",
+  "me.law.intro": "Pour $n$ variables indépendantes de même loi, d'espérance $m$ et d'écart-type $\\sigma$, la moyenne a la même espérance, mais sa variance est divisée par $n$ : elle fluctue moins que chaque variable. Cette fluctuation se mesure par l'[[écart-type de la moyenne|ecart-type-moyenne]].",
   "me.law.result": "Par le théorème limite central, on peut donc écrire {{law}}.",
   "me.step.reduce": "Centrer et réduire",
   "me.reduce.intro": "On se ramène à la [[loi normale centrée réduite|loi-normale-centree-reduite]] en [[centrant et réduisant|centrer-reduire]] avec l'écart-type de la moyenne, pas celui de la population.",
@@ -66,5 +66,6 @@
   "me.check.probability": "Ramenez-vous à $\\Phi$ : $P(Z \\le z) = \\Phi(z)$.",
   "me.check.probability.complement": "Vous avez donné la probabilité de l'événement contraire.",
   "me.check.table": "Votre réponse correspond à la lecture de la table, avec $z$ arrondi à deux décimales : elle est acceptée.",
-  "me.check.unknown": "Cette question n'est pas reconnue."
+  "me.check.unknown": "Cette question n'est pas reconnue.",
+  "me.input.population": "Population et échantillon"
 }

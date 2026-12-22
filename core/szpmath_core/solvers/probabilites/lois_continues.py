@@ -259,9 +259,11 @@ def _normal_event(trace: Trace, problem: Problem, dec: Decimals, event: pb.Event
     reduce_step.concept("centrer-reduire", "loi-normale-centree-reduite")
     reduce_step.add(paragraph("lc.reduce.intro"), math(r"Z = \frac{X - m}{\sigma} \sim \mathcal{N}(0\,;\,1)"))
     zs = []
-    for x in bounds:
+    for i, x in enumerate(bounds):
         z_id, z = pb.reduce_value(trace, dec, reduce_step, x, problem.m, problem.sigma)
-        reduce_step.add(math(rf"z {dec.shown(trace, z_id)}", [z_id]))
+        # Each bound is named with its own value, so that the two results of an interval are not confused.
+        index = f"_{i + 1}" if len(bounds) > 1 else ""
+        reduce_step.add(math(rf"x{index} = {dec.exact(x)} \quad\Rightarrow\quad z{index} {dec.shown(trace, z_id)}", [z_id]))
         zs.append((z_id, z))
     reduce_step.add(callout("tip", "lc.reduce.table"))
     phi_step = trace.step("lc.phi", "event")

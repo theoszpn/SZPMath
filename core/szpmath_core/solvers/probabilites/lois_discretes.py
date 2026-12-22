@@ -160,7 +160,7 @@ def solve(input: dict, options: dict) -> dict:
     model.add(paragraph(f"ld.model.{law}"))
     if law == "geometrique":
         model.add(callout("hors-programme", "ld.hp.geometrique"))
-    if law in ("binomiale", "bernoulli"):
+    if law == "binomiale":
         model.add(callout("warning", "ld.model.replacement"))
     if law == "poisson":
         model.add(callout("remark", "ld.model.poisson.note"))

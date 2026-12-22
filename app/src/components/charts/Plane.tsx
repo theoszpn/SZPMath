@@ -327,7 +327,7 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
           <g key={`ty${v}`}>
             <line className={styles.axis} x1={axisX - 4} x2={axisX} y1={sy(v)} y2={sy(v)} />
             {/* On the left edge of the window the margin is too narrow for the numbers: they are written inside the drawing. */}
-            <text className={styles.tick} x={onEdge ? axisX + 8 : axisX - 8} y={sy(v)} dy="0.32em" textAnchor={onEdge ? "start" : "end"}>{formatNumber(v, 3)}</text>
+            <text className={styles.tick} data-inside={onEdge || undefined} x={onEdge ? axisX + 8 : axisX - 8} y={sy(v)} dy="0.32em" textAnchor={onEdge ? "start" : "end"}>{formatNumber(v, 3)}</text>
           </g>
         ))}
         <text className={styles.label} x={W - M.right} y={axisY - 8} textAnchor="end"><Name text={xLabel} /></text>

@@ -38,6 +38,14 @@
   font-variant-numeric: tabular-nums;
 }
 
+.tick[data-inside] {
+  /* Written over the drawing: a halo of the background keeps the numbers readable where the curve passes. */
+  paint-order: stroke;
+  stroke: var(--color-surface);
+  stroke-width: var(--space-3);
+  stroke-linejoin: round;
+}
+
 .tick {
   fill: var(--color-text-secondary);
   font-size: var(--text-caption);

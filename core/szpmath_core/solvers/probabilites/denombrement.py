@@ -139,7 +139,7 @@ def _combination(trace: Trace, phase: str, n: int, k: int, *, name: str = "C") -
         link.title = text("dn.step.binomial")
         link.collapsed = True
         link.concept("loi-binomiale-coefficient")
-        link.add(paragraph("dn.binomial.text", coefficient=tex(rf"\binom{{{n}}}{{{k}}}"), n=tex(str(n)), k=tex(str(k))), math(rf"P(X = {k}) = \binom{{{n}}}{{{k}}} p^{{{k}}} (1-p)^{{{n - k}}} \qquad X \sim \mathcal{{B}}({n}, p)"))
+        link.add(paragraph("dn.binomial.text", coefficient=tex(rf"\binom{{{n}}}{{{k}}}"), n=tex(str(n)), k=tex(str(k))), math(rf"P(X = {k}) = \binom{{{n}}}{{{k}}} p^{{{k}}} (1-p)^{{{n - k}}} \qquad X \sim \mathcal{{B}}({n}\,;\,p)"))
     return value_id, value
 
 

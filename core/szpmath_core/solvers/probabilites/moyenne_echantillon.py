@@ -177,11 +177,12 @@ def _event_steps(trace: Trace, problem: Problem, dec: Decimals, event: pb.Event,
     reduce_step.concept("centrer-reduire", "loi-normale-centree-reduite")
     reduce_step.add(paragraph("me.reduce.intro"), math(rf"Z = \frac{{{NAME} - m}}{{\sigma / \sqrt{{n}}}} \approx \mathcal{{N}}(0\,;\,1)"))
     zs = []
-    for x in bounds:
+    for i, x in enumerate(bounds):
         z = problem.z(x)
         derivation = rf"z = \frac{{{dec.exact(x)} - {pb.number(dec, problem.m)}}}{{{dec.exact(problem.se)}}} {dec.tail(z, True)}"
         z_id = dec.value(reduce_step, z, "pb_z", derivation, final=True, concepts=("centrer-reduire",))
-        reduce_step.add(math(rf"z {dec.shown(trace, z_id)}", [z_id]))
+        index = f"_{i + 1}" if len(bounds) > 1 else ""
+        reduce_step.add(math(rf"{NAME}{index} = {dec.exact(x)} \quad\Rightarrow\quad z{index} {dec.shown(trace, z_id)}", [z_id]))
         zs.append((z_id, z))
     reduce_step.add(callout("tip", "me.reduce.table"))
     phi_step = trace.step("me.phi", "event")

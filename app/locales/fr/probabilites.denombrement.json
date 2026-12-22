@@ -19,7 +19,7 @@
   "dn.factorial.intro": "La [[factorielle|factorielle]] de {{n}} est le produit des entiers de 1 à {{n}} : c'est le nombre de façons de ranger {{n}} objets dans un ordre.",
   "dn.factorial.zero": "Par convention, $0! = 1$ : il n'y a qu'une façon de ranger zéro objet.",
   "dn.factorial.one": "Il n'y a qu'une façon de ranger un seul objet.",
-  "dn.factorial.orders": "Avec {{n}} objets distincts, il y a autant de rangements possibles que la valeur de $n!$.",
+  "dn.factorial.orders": "Avec {{n}} objets distincts, le nombre de rangements possibles est donc $n!$.",
   "dn.step.combination": "Le nombre de combinaisons",
   "dn.combination.intro": "Une [[combinaison|combinaison]] de {{k}} objets parmi {{n}} est un choix de {{k}} objets sans tenir compte de l'ordre. On les compte par $\\binom{n}{k}$.",
   "dn.combination.cancel": "On simplifie : {{big}} figure en haut et en bas, il reste le produit des {{count}} plus grands facteurs au numérateur et la factorielle de {{count}} au dénominateur.",

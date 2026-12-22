@@ -26,7 +26,7 @@
   "ksf.definition.khi2": "Si $Z_1, \\dots, Z_k$ sont des variables normales centrées réduites [[indépendantes|independance]], la somme de leurs carrés suit la [[loi du khi-deux|loi-khi2]] à $k$ [[degrés de liberté|degres-de-liberte]]. Ici : {{law}}.",
   "ksf.definition.student": "Si $Z$ est normale centrée réduite et $U$ suit une [[loi du khi-deux|loi-khi2]] à $k$ [[degrés de liberté|degres-de-liberte]], indépendantes, le rapport de $Z$ à la racine de $U / k$ suit la [[loi de Student|loi-student]]. Ici : {{law}}.",
   "ksf.definition.fisher": "Le rapport de deux variables du khi-deux indépendantes, chacune divisée par ses [[degrés de liberté|degres-de-liberte]], suit la [[loi de Fisher|loi-fisher]]. Ici : {{law}}.",
-  "ksf.khi2.mean": "Cette loi n'a que des valeurs positives. {{mean}} (le premier est l'espérance, le second la variance).",
+  "ksf.khi2.mean": "Cette loi n'a que des valeurs positives. Son espérance est {{mean}} et sa variance {{variance}}.",
   "ksf.student.symmetry": "La loi de Student est symétrique autour de 0 : $P(T \\le -t) = P(T \\ge t)$, donc le quantile de gauche est l'opposé de celui de droite.",
   "ksf.fisher.order": "L'ordre compte : le premier nombre ({{d1}}) est celui du numérateur, le second ({{d2}}) celui du dénominateur. Échanger les deux donne une autre loi.",
   "ksf.step.probability": "La probabilité",
