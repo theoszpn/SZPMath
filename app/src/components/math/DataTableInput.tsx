@@ -1,6 +1,6 @@
 // The one data table input: raw series, value-count tables, classes, paired data.
 import { Plus, X } from "lucide-react";
-import { useRef, type ClipboardEvent, type KeyboardEvent } from "react";
+import { useEffect, useRef, type ClipboardEvent, type KeyboardEvent } from "react";
 import { t } from "../../i18n";
 import { Button, IconButton } from "../Button";
 import { InlineMath } from "./tex";
@@ -30,6 +30,13 @@ export function DataTableInput({ columns, rows, onChange, minRows = 1, maxRows =
   const body = useRef<HTMLTableSectionElement>(null);
   const width = columns.length;
   const blank = () => Array.from({ length: width }, () => "");
+  // A refused cell can be far from the button that ran the engine: bring it into view (after the page has shown its message).
+  const refused = invalid ? [...invalid][0] : undefined;
+  useEffect(() => {
+    if (!refused) return;
+    const timer = window.setTimeout(() => body.current?.querySelector<HTMLInputElement>(`[data-cell="${refused}"]`)?.scrollIntoView({ block: "center", inline: "nearest" }), 0);
+    return () => window.clearTimeout(timer);
+  }, [refused]);
   const focus = (r: number, c: number) => body.current?.querySelector<HTMLInputElement>(`[data-cell="${r},${c}"]`)?.focus();
   const setCell = (r: number, c: number, text: string) => onChange(rows.map((row, i) => (i === r ? row.map((cell, j) => (j === c ? text : cell)) : row)));
 

@@ -20,7 +20,9 @@ export function ConceptView({ id, onConcept }: { id: string; onConcept: (id: str
   if (!entry) return null;
   return (
     <div className={styles.inspect} data-testid="concept-view">
-      <p className={styles.inspectShort}>{entry.short}</p>
+      <div className={styles.inspectShort}>
+        <ContentText source={entry.short} />
+      </div>
       <ContentText source={entry.detail} />
       <span className={styles.inspectLabel}>{t("inspector.concept.example")}</span>
       <div className={styles.inspectExample}>
