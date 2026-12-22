@@ -19,6 +19,7 @@
   "ts.critical.reject": "La statistique observée est dans la [[zone de rejet|zone-de-rejet]] : on rejette $H_0$.",
   "ts.critical.keep": "La statistique observée n'est pas dans la zone de rejet : on ne rejette pas $H_0$.",
   "ts.chart.legend": "Sur la figure, la zone ombrée est la zone de rejet, les points blancs sont les valeurs critiques et le point noir est la statistique observée.",
+  "ts.chart.rejection": "Zone de rejet",
   "ts.chart.zone": "Zone de rejet, valeurs critiques et statistique observée",
   "ts.step.pvalue": "Décision par la p-valeur",
   "ts.pvalue.intro": "La [[p-valeur|p-valeur]] est la probabilité, si $H_0$ est vraie, d'obtenir une statistique au moins aussi extrême que celle observée. Plus elle est petite, plus l'échantillon est surprenant sous $H_0$. On rejette $H_0$ si elle est plus petite que le seuil $\\alpha$.",

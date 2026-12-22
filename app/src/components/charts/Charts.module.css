@@ -341,7 +341,7 @@
 
 .lineLabel {
   fill: var(--accent-ink);
-  font-size: var(--text-caption);
+  font-size: var(--text-ui);
   font-weight: var(--weight-medium);
 }
 
@@ -384,7 +384,7 @@
 
 .pointLabel {
   fill: var(--color-text);
-  font-size: var(--text-caption);
+  font-size: var(--text-ui);
   font-weight: var(--weight-medium);
 }
 

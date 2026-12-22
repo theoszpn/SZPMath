@@ -256,7 +256,7 @@ def rejection_plot(law: NullLaw, criticals: list[Expr], statistic: Expr, side: s
     points = [{"x": value, "y": 0.0, "role": "vertex", "label": label, **({"value": critical_ids[i]} if critical_ids else {})}
               for i, (value, label) in enumerate(zip(c, _plot_labels(law, side)))]
     points.append({"x": shown, "y": 0.0, "role": "point", "label": f"{label}_obs{far}", **({"value": statistic_id} if statistic_id else {})})
-    return plot("ts.chart.zone", window, "x", "f(x)", curves=[{"branches": [clipped], "role": "main"}], region=region, points=points)
+    return plot("ts.chart.zone", window, "x", "f(x)", curves=[{"branches": [clipped], "role": "main"}], region=region, points=points, pin=False, region_key="ts.chart.rejection")
 
 
 def _critical_labels(side: str) -> list[str]:

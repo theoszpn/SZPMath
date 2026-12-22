@@ -106,3 +106,15 @@ test("the drawing names the observed statistic and the critical values", async (
   await expect(explanation(page)).toContainText("la zone ombrée est la zone de rejet");
 });
 
+
+test("the rejection drawing stays in its step, names its shaded zone and writes its critical values large enough", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 680 });
+  await example(page, "Des pots de confiture");
+  // The decision curve belongs to the step of the decision: it is not pinned over the earlier steps.
+  await expect(page.getByTestId("pinned-slot")).toHaveCount(0);
+  const figure = explanation(page).locator('[data-kind="ts.critical"]').getByTestId("plane");
+  await expect(figure.getByTestId("plane-legend").locator('[data-legend="region"]')).toHaveText("Zone de rejet");
+  const name = figure.locator("svg [data-point] text").first();
+  await name.scrollIntoViewIfNeeded();
+  expect(await name.evaluate((node) => parseFloat(getComputedStyle(node).fontSize) * (node.ownerSVGElement!.getBoundingClientRect().width / 560))).toBeGreaterThanOrEqual(11.5);
+});
