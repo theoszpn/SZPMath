@@ -370,8 +370,8 @@ Method: an automated audit (every example of the 16 pages, both themes, 1280×68
 **Decisions:** the Lagrange method change re-solves only when the form is not blank (a page-level `szp:run` event, no change to `SolverPage`); « égal à » after « avec u(x) » is kept (usual spoken French in a course).
 
 **Shared-layer defects not fixed (owner: `ux-algebre-shell`)**
-- No non-breaking space before `:` `;` `?` `!` `»` (and after `«`): zero U+00A0 in `app/locales/fr`, so these can start a line. Fix once in `i18n/index.ts` (`t`, `template`), skipping `$…$`. (Message sent to the shell session.)
-- The pinned drawing (`--pinned-height: 32vh` plus its legend) takes about 40 % of a 1280×680 window, and the explanation column stays about 650 px wide at 1920×1080 with a wide empty area on the right.
+- (Done by `ux-algebre-shell` meanwhile: `frenchSpaces()` in `i18n/index.ts` adds the non-breaking spaces; the explanation width at 1920 is kept as the reading width.)
+- Seen, not fixed: the pinned drawing (`--pinned-height: 32vh` plus its legend, an author setting that can be switched off in Réglages) takes about 40 % of a 1280×680 window on `programmation-lineaire`, `prix-fictifs`, `lagrange`, `traceur`, `etude-fonction`.
 - Chart labels `M₀`/`M₁` of the gradient-descent path sit on the path line; the left axis tick « 0,5 » is clipped on `descente-gradient-2d`.
 - Constraint lines of `programmation-lineaire` and `prix-fictifs` share one colour (told apart by their labels `D₁`, `D₂` only).
 - The action row (`InputActions`) wraps « Effacer » onto its own line when the main button label is long (`sans-contrainte`, `points-critiques` at 1280).
