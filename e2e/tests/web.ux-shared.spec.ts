@@ -170,11 +170,17 @@ test.describe("the data table", () => {
     await example(page, "modeles-apprentissage/regression-logistique", "Une variable, seuil 0,5");
     const table = page.getByRole("table", { name: "Données" });
     const cell = (r: number, c: number) => table.locator(`[data-cell="${r},${c}"]`);
+    // The caret is placed directly: Home and End do not move it in a field on macOS.
+    const caret = (r: number, c: number, at: "start" | "end") =>
+      cell(r, c).evaluate((node: HTMLInputElement, where) => {
+        const index = where === "start" ? 0 : node.value.length;
+        node.setSelectionRange(index, index);
+      }, at);
     await cell(1, 0).focus();
-    await page.keyboard.press("End");
+    await caret(1, 0, "end");
     await page.keyboard.press("ArrowRight");
     await expect(cell(1, 1)).toBeFocused();
-    await page.keyboard.press("Home");
+    await caret(1, 1, "start");
     await page.keyboard.press("ArrowLeft");
     await expect(cell(1, 0)).toBeFocused();
     await page.keyboard.press("ArrowDown");

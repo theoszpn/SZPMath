@@ -244,8 +244,8 @@
 /* Columns share the width there is, down to a width that still shows a number; below it the box scrolls. */
 .dataTable table {
   table-layout: fixed;
-  width: calc(var(--columns) * var(--cell) * 2.25 + 2 * var(--space-8));
-  max-width: 100%;
+  /* One declaration, not a width and a max-width: WebKit does not apply a max-width to a table. */
+  width: min(100%, calc(var(--columns) * var(--cell) * 2.25 + 2 * var(--space-8)));
   min-width: calc(var(--columns) * var(--cell) * 1.5 + 2 * var(--space-8));
   border-collapse: separate;
   border-spacing: 0;
