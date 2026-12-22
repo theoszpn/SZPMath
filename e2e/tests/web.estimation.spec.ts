@@ -45,19 +45,22 @@ test("a level of 1 is refused inline", async ({ page }) => {
   await expect(page.getByText("compris strictement entre 0 et 1").first()).toBeVisible();
 });
 
-test("practice: the half-width given as a bound, then the right interval", async ({ page }) => {
+test("practice: the estimate, then a quantile read at the wrong level, then right", async ({ page }) => {
   await example(page, "Le poids moyen de colis");
   await page.getByRole("radiogroup", { name: "Mode" }).getByText("Entraînement").click();
-  const interval = page.getByTestId("practice").locator('[data-question="interval"]');
-  const boxes = interval.getByRole("textbox");
-  await boxes.nth(0).fill("0,6533");
-  await boxes.nth(1).fill("0,6533");
-  await interval.getByTestId("validate").click();
-  await expect(interval.locator("[data-verdict=incorrect]")).toContainText("demi-largeur");
-  await boxes.nth(0).fill("11,7467");
-  await boxes.nth(1).fill("13,0533");
-  await interval.getByTestId("validate").click();
-  await expect(interval.locator("[data-verdict=correct]")).toBeVisible();
+  const practice = page.getByTestId("practice");
+  const estimate = practice.locator('[data-question="estimate"]');
+  await estimate.getByRole("textbox").fill("12,4");
+  await estimate.getByTestId("validate").click();
+  await expect(estimate.locator("[data-verdict=correct]")).toBeVisible();
+  await practice.getByRole("button", { name: "Suivant" }).click();
+  const quantile = practice.locator('[data-question="quantile"]');
+  await quantile.getByRole("textbox").fill("1,6449");
+  await quantile.getByTestId("validate").click();
+  await expect(quantile.locator("[data-verdict=incorrect]")).toContainText("niveau");
+  await quantile.getByRole("textbox").fill("1,96");
+  await quantile.getByTestId("validate").click();
+  await expect(quantile.locator("[data-verdict=correct]")).toBeVisible();
 });
 
 test("a new exercise and the formula sheet", async ({ page }) => {

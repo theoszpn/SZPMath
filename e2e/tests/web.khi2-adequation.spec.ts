@@ -32,7 +32,7 @@ test("a die: the whole déroulement, a key word and a value open the inspector",
 
 test("small expected counts are merged and the count of classes drops", async ({ page }) => {
   await example(page, "Des pannes par semaine");
-  await expect(explanation(page)).toContainText("on regroupe");
+  await expect(explanation(page)).toContainText("On regroupe");
   await expect(explanation(page)).toContainText("Après regroupement");
   await example(page, "Des couleurs de bonbons");
   await expect(explanation(page)).toContainText("on peut affirmer que la répartition ne suit pas les proportions annoncées");
@@ -45,16 +45,16 @@ test("proportions that do not sum to 1 are refused inline", async ({ page }) => 
   await expect(page.getByText("pour somme exactement 1").first()).toBeVisible();
 });
 
-test("practice: the degrees of freedom answered with k, then right", async ({ page }) => {
+test("practice: the observed count given as the expected one, then right", async ({ page }) => {
   await example(page, "Un dé équilibré ?");
   await page.getByRole("radiogroup", { name: "Mode" }).getByText("Entraînement").click();
-  const df = page.getByTestId("practice").locator('[data-question="df"]');
-  await df.getByRole("textbox").fill("6");
-  await df.getByTestId("validate").click();
-  await expect(df.locator("[data-verdict=incorrect]")).toContainText("on retire 1");
-  await df.getByRole("textbox").fill("5");
-  await df.getByTestId("validate").click();
-  await expect(df.locator("[data-verdict=correct]")).toBeVisible();
+  const expected = page.getByTestId("practice").locator('[data-question="expected"]');
+  await expected.getByRole("textbox").fill("17");
+  await expected.getByTestId("validate").click();
+  await expect(expected.locator("[data-verdict=incorrect]")).toContainText("l'effectif observé");
+  await expected.getByRole("textbox").fill("20");
+  await expected.getByTestId("validate").click();
+  await expect(expected.locator("[data-verdict=correct]")).toBeVisible();
 });
 
 test("a new exercise and the formula sheet", async ({ page }) => {

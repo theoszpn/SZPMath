@@ -43,16 +43,16 @@ test("an unreadable risk is refused inline", async ({ page }) => {
   await expect(page.getByText("au plus égal à 0,5").first()).toBeVisible();
 });
 
-test("practice: a wrong decision, then right", async ({ page }) => {
+test("practice: the skewness with the wrong sign, then right", async ({ page }) => {
   await example(page, "Des délais très étalés");
   await page.getByRole("radiogroup", { name: "Mode" }).getByText("Entraînement").click();
-  const decision = page.getByTestId("practice").locator('[data-question="decision"]');
-  await decision.locator('[data-option="keep"]').click();
-  await decision.getByTestId("validate").click();
-  await expect(decision.locator("[data-verdict=incorrect]")).toBeVisible();
-  await decision.locator('[data-option="reject"]').click();
-  await decision.getByTestId("validate").click();
-  await expect(decision.locator("[data-verdict=correct]")).toBeVisible();
+  const skew = page.getByTestId("practice").locator('[data-question="skewness"]');
+  await skew.getByRole("textbox").fill("-2,51");
+  await skew.getByTestId("validate").click();
+  await expect(skew.locator("[data-verdict=incorrect]")).toContainText("Le signe compte");
+  await skew.getByRole("textbox").fill("2,51");
+  await skew.getByTestId("validate").click();
+  await expect(skew.locator("[data-verdict=correct]")).toBeVisible();
 });
 
 test("a new exercise and the formula sheet", async ({ page }) => {

@@ -18,7 +18,8 @@ interface Input {
 const KINDS: Kind[] = ["independence", "homogeneity"];
 const COLUMNS = ["a", "b", "c", "d", "e", "f", "g"].map((key, i) => ({ key, head: i === 0 ? "\\;" : `y_{${i}}` }));
 const blank = () => Array.from({ length: 4 }, () => Array.from({ length: COLUMNS.length }, () => ""));
-const rowsOf = (input: Input) => input.table ?? blank();
+// An example (or pasted data) may be narrower than the table: pad it so every column stays editable.
+const rowsOf = (input: Input) => (input.table ?? blank()).map((row) => Array.from({ length: COLUMNS.length }, (_, c) => row[c] ?? ""));
 const isBlank = (input: Input) => rowsOf(input).every((row) => row.every((cell) => cell.trim() === ""));
 const remember = (input: Input) => [{ type: "table" as const, value: rowsOf(input) }];
 

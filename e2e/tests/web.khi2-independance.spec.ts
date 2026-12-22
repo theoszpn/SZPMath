@@ -45,16 +45,16 @@ test("a negative count is refused inline", async ({ page }) => {
   await expect(page.getByText("entier positif ou nul").first()).toBeVisible();
 });
 
-test("practice: the degrees of freedom as cells minus one, then right", async ({ page }) => {
-  await example(page, "Moyen de paiement et âge");
+test("practice: the observed count given as the expected one, then right", async ({ page }) => {
+  await example(page, "Un traitement et la guérison");
   await page.getByRole("radiogroup", { name: "Mode" }).getByText("Entraînement").click();
-  const df = page.getByTestId("practice").locator('[data-question="df"]');
-  await df.getByRole("textbox").fill("8");
-  await df.getByTestId("validate").click();
-  await expect(df.locator("[data-verdict=incorrect]")).toContainText("cela vaut pour l'adéquation");
-  await df.getByRole("textbox").fill("4");
-  await df.getByTestId("validate").click();
-  await expect(df.locator("[data-verdict=correct]")).toBeVisible();
+  const expected = page.getByTestId("practice").locator('[data-question="expected"]');
+  await expected.getByRole("textbox").fill("46");
+  await expected.getByTestId("validate").click();
+  await expect(expected.locator("[data-verdict=incorrect]")).toContainText("recopié l'effectif observé");
+  await expected.getByRole("textbox").fill("42");
+  await expected.getByTestId("validate").click();
+  await expect(expected.locator("[data-verdict=correct]")).toBeVisible();
 });
 
 test("a new exercise and the formula sheet", async ({ page }) => {
