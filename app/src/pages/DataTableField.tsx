@@ -67,7 +67,7 @@ export function DataTableField({ field, invalidField, hint, ...input }: DataTabl
         />
       </span>
       <DataTableInput {...input} invalid={invalidCell ? new Set([invalidCell]) : undefined} />
-      {hint && <span className={styles.inputLabel}>{hint}</span>}
+      {hint && <span className={styles.inputHint}>{hint}</span>}
     </div>
   );
 }

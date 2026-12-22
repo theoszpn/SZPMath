@@ -118,6 +118,11 @@
   color: var(--color-text-secondary);
 }
 
+.inputHint {
+  font-size: var(--text-caption);
+  color: var(--color-text-secondary);
+}
+
 .inputRow {
   display: flex;
   flex-wrap: wrap;
