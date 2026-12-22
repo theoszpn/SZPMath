@@ -135,6 +135,11 @@
   color: var(--ink-danger);
 }
 
+.inputHint {
+  font-size: var(--text-caption);
+  color: var(--color-text-secondary);
+}
+
 .hint {
   min-height: calc(var(--text-body) * var(--line-body));
   color: var(--color-text-secondary);
