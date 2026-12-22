@@ -48,7 +48,10 @@ function visualLength(latex: string): number {
     .replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, (_, top: string, bottom: string) => (top.length >= bottom.length ? top : bottom))
     // A radical sign and a named operator take room of their own.
     .replace(/\\sqrt/g, "√√")
-    .replace(/\\[a-zA-Z]+|[{}_^\s]/g, "").length;
+    // Commands that only arrange what they hold take no room; any other one (a Greek letter, an operator) is one sign.
+    .replace(/\\(left|right|big|Big|displaystyle|textstyle|mathrm|mathbf|mathit|text|operatorname|quad|qquad)(?![a-zA-Z])/g, "")
+    .replace(/\\[a-zA-Z]+/g, "x")
+    .replace(/\\.|[{}_^\s]/g, "").length;
 }
 
 export function MatrixDisplay({ rows, augmented = 0, highlight, rowNotes, colHeads, colTones, onCellClick, size = "m", delimiter = "paren" }: MatrixDisplayProps) {
