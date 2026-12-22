@@ -16,6 +16,7 @@ import { Callout, DataTableDisplay, MatrixDisplay, ResultBox, RuleBox, SystemDis
 import { ExpressionField, RowOperationField } from "../components/math/ExpressionField";
 import { MatrixInput, VectorInput } from "../components/math/MatrixInput";
 import { ConceptLink, InlineMath, MathBlock, ValueChip } from "../components/math/tex";
+import { TreeDisplay } from "../components/math/TreeDisplay";
 import { PracticeStepper } from "../components/PracticeStepper";
 import { Card, Dialog, Popover, SideSheet, SplitPane, Tag, Toast } from "../components/Surface";
 import { MODULES, moduleTitleKey, pagesOf, type ModuleId } from "../curriculum/registry";
@@ -60,12 +61,12 @@ const FORMULAS: [string, string][] = [
   ["Dérivée d'un quotient", "f'(x)=\\frac{u'v-uv'}{v^2}=\\frac{2x\\,e^{x}-x^2e^{x}}{\\left(e^{x}\\right)^2}=\\frac{x(2-x)}{e^{x}}"],
   ["Limite par factorisation", "\\lim_{x\\to 2}\\frac{x^2-4}{x-2}=\\lim_{x\\to 2}\\frac{(x-2)(x+2)}{x-2}=\\lim_{x\\to 2}(x+2)=4"],
   ["Intégrale", "\\int_0^2 3e^{-x}\\,\\mathrm{d}x=\\Big[-3e^{-x}\\Big]_0^2=3-\\frac{3}{e^2}"],
-  ["Développement d'un déterminant", "\\begin{vmatrix}2&1&-1\\\\1&3&2\\\\4&0&1\\end{vmatrix}=(-1)^{3+1}\\times4\\times\\begin{vmatrix}1&-1\\\\3&2\\end{vmatrix}+(-1)^{3+3}\\times1\\times\\begin{vmatrix}2&1\\\\1&3\\end{vmatrix}=25"],
+  ["Développement d'un déterminant", "\\begin{vmatrix}2&1&-1\\\\1&3&2\\\\4&0&1\\end{vmatrix}=4\\times\\begin{vmatrix}1&-1\\\\3&2\\end{vmatrix}+1\\times\\begin{vmatrix}2&1\\\\1&3\\end{vmatrix}=25"],
   ["Sous-espace propre", "E_2(A)=\\left\\{\\begin{pmatrix}-2x_2\\\\x_2\\end{pmatrix},\\ x_2\\in\\mathbb{R}\\right\\}=\\left\\{x_2\\begin{pmatrix}-2\\\\1\\end{pmatrix},\\ x_2\\in\\mathbb{R}\\right\\}"],
   ["Gradient et hessienne", "\\nabla f(x,y)=\\begin{pmatrix}2x+2y-12\\\\2x+4y-16\\end{pmatrix}\\qquad H_f=\\begin{pmatrix}2&2\\\\2&4\\end{pmatrix}"],
   ["Fonction par morceaux", "f(x)=\\begin{cases}x^2+1&\\text{si }x<1\\\\2x&\\text{si }x\\geq 1\\end{cases}"],
   ["Variance (formule de Koenig)", "V_x=\\frac1n\\sum_{i=1}^{k}n_i x_i^2-\\bar x^{\\,2}=\\frac{2013}{16}-\\left(\\frac{179}{16}\\right)^2"],
-  ["Loi binomiale", "P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}\\qquad E(X)=np\\qquad V(X)=np(1-p)"],
+  ["Loi binomiale", "P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}\\qquad E(X)=np"],
   ["Loi normale centrée réduite", "P(X\\leq 190)=P\\!\\left(\\frac{X-175}{15}\\leq\\frac{190-175}{15}\\right)=\\Phi(1)\\approx 0{,}8413"],
   ["Intervalle de confiance", "\\left[\\,\\bar x-t_\\beta\\sqrt{\\frac{V_x}{n}}\\ ;\\ \\bar x+t_\\beta\\sqrt{\\frac{V_x}{n}}\\,\\right]"],
   ["Khi-deux d'indépendance", "d^2=\\sum_{i,j}\\frac{(n_{ij}-e_{ij})^2}{e_{ij}}\\qquad e_{ij}=\\frac{n_{i\\cdot}\\times n_{\\cdot j}}{n}"],
@@ -214,6 +215,18 @@ export function Gallery() {
             funcLabel="f(x)"
             points={[{ x: "-\\infty", mark: "bound", value: "+\\infty" }, { x: "0", mark: "zero", value: "0" }, { x: "1", mark: "forbidden", left: "+\\infty", right: "-\\infty" }, { x: "+\\infty", mark: "bound", value: "0" }]}
             intervals={[{ sign: "-", shape: "down" }, { sign: "+", shape: "up" }, { sign: "+", shape: "up" }]}
+          />
+        </Row>
+        <Row label="Arbre" top>
+          <TreeDisplay
+            label="Arbre de décision"
+            nodes={[
+              { id: "N", parent: null, name: <InlineMath latex="N" />, lines: [<InlineMath key="t" latex="x_1 \\leq 4{,}5\\ ?" />, <InlineMath key="c" latex="(4\\,;\\,4)" />], leaf: false, marked: true },
+              { id: "N1", parent: "N", name: <InlineMath latex="N_1" />, branch: "oui", lines: [<InlineMath key="c" latex="(4\\,;\\,0)" />, "A"], leaf: true },
+              { id: "N2", parent: "N", name: <InlineMath latex="N_2" />, branch: "non", lines: [<InlineMath key="t" latex="x_2 \\leq 2 \\ ?" />, <InlineMath key="c" latex="(0\\,;\\,4)" />], leaf: false, marked: true },
+              { id: "N21", parent: "N2", name: <InlineMath latex="N_{21}" />, branch: "oui", lines: [<InlineMath key="c" latex="(0\\,;\\,1)" />, "B"], leaf: true },
+              { id: "N22", parent: "N2", name: <InlineMath latex="N_{22}" />, branch: "non", lines: [<InlineMath key="c" latex="(0\\,;\\,3)" />, "B"], leaf: true, marked: true },
+            ]}
           />
         </Row>
         <Row label="Tableau" top>

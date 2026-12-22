@@ -128,8 +128,30 @@ export interface ChartBlock {
   curve?: [number, number][];
 }
 
+/** A drawn tree (a decision tree): boxes joined by branches, from the root down. */
+export interface TreeBlock {
+  type: "tree";
+  titleKey: string;
+  /** A parent is listed before its children; children are drawn from left to right in the order of the list. */
+  nodes: {
+    id: string;
+    /** `null` for the root. */
+    parent: string | null;
+    /** LaTeX of the name of the node. */
+    name: string;
+    /** What is written on the branch that leads to this node. */
+    branch?: TableCell;
+    /** The lines of the box: notation (values inside are clickable) or words of the locale. */
+    lines: TableCell[];
+    leaf: boolean;
+    /** On the path that is being followed (a prediction). */
+    marked?: boolean;
+  }[];
+}
+
 export type Block =
   | ChartBlock
+  | TreeBlock
   | { type: "paragraph"; text: TextRef }
   | { type: "math"; latex: string; valueRefs: string[] }
   | { type: "callout"; tone: "remark" | "alternative" | "warning" | "tip" | "hors-programme"; text: TextRef }

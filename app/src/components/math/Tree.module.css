@@ -1,0 +1,156 @@
+/* A drawn tree. Branches are borders of the list items: a vertical piece above each node and a
+   horizontal piece towards its parent. */
+.tree {
+  max-width: 100%;
+  margin: var(--space-3) 0;
+  padding: var(--space-2) 0;
+  overflow-x: auto;
+  --branch: var(--color-border-strong);
+  --branch-height: var(--space-8);
+}
+
+.root,
+.children {
+  display: flex;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.root {
+  width: max-content;
+}
+
+/* Children share the width equally: the line that joins two of them then turns exactly under their parent. */
+.children {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding-top: var(--space-4);
+}
+
+/* From a node down to the line that joins its children. */
+.children::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: var(--space-4);
+  border-left: var(--stroke-icon) solid var(--branch);
+}
+
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 var(--space-2);
+}
+
+.children > .item {
+  padding-top: var(--branch-height);
+}
+
+.children > .item::before,
+.children > .item::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: var(--branch-height);
+  border-top: var(--stroke-icon) solid var(--branch);
+}
+
+.children > .item::before {
+  right: 50%;
+}
+
+.children > .item::after {
+  left: 50%;
+  border-left: var(--stroke-icon) solid var(--branch);
+}
+
+.children > .item:first-child::before,
+.children > .item:last-child::after {
+  border-top-color: transparent;
+}
+
+/* The path being followed: its branches and its boxes take the accent. */
+.children[data-marked]::before,
+.children > .item[data-marked]::before,
+.children > .item[data-marked]::after {
+  border-color: var(--accent);
+  border-width: var(--space-0);
+}
+
+.children > .item[data-marked]:first-child::before,
+.children > .item[data-marked]:last-child::after {
+  border-top-color: transparent;
+}
+
+.children > .item[data-marked]::before {
+  border-left-width: 0;
+}
+
+.branch {
+  position: absolute;
+  top: calc(var(--branch-height) / 2);
+  left: 50%;
+  z-index: 1;
+  padding: 0 var(--space-1);
+  transform: translate(-50%, -50%);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: var(--text-caption);
+  line-height: var(--line-tight);
+  white-space: nowrap;
+}
+
+.item[data-marked] > .branch {
+  color: var(--accent-ink);
+  font-weight: var(--weight-semibold);
+}
+
+.node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-0);
+  min-width: calc(var(--cell) * 2);
+  padding: var(--space-2) var(--space-3);
+  border: var(--hairline) solid var(--color-border-strong);
+  border-radius: var(--radius-m);
+  background: var(--color-surface-raised);
+  font-size: var(--text-ui);
+  line-height: var(--line-tight);
+  white-space: nowrap;
+}
+
+.node[data-leaf] {
+  border-radius: var(--radius-full);
+  padding: var(--space-2) var(--space-5);
+  background: var(--color-fill);
+}
+
+.node[data-marked] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 var(--hairline) var(--accent);
+  background: var(--accent-tint);
+}
+
+.name {
+  color: var(--color-text-secondary);
+  font-size: var(--text-caption);
+}
+
+.line {
+  display: block;
+}
+
+@media print {
+  .tree {
+    overflow: visible;
+  }
+}

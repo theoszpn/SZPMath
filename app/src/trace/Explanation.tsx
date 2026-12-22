@@ -9,6 +9,7 @@ import { Pinned } from "../components/charts/Pinned";
 import { PlaneChart } from "../components/charts/Plane";
 import { Callout, DataTableDisplay, MatrixDisplay, ResultBox, RuleBox, SystemDisplay, VariationTable } from "../components/math/Display";
 import { InlineMath, MathBlock } from "../components/math/tex";
+import { TreeDisplay } from "../components/math/TreeDisplay";
 import { ChartView } from "../components/charts/ChartView";
 import { Tag } from "../components/Surface";
 import type { Block, Step, TableCell, Trace } from "../engine/protocol";
@@ -184,6 +185,15 @@ export function BlockView({ block }: { block: Block }) {
     case "table": {
       const cell = (content: TableCell) => ("latex" in content ? <InlineMath latex={content.latex} onValueClick={onValue ? (id) => onValue(id) : undefined} /> : <RichText text={content.text} />);
       return <DataTableDisplay align="start" columns={block.head.map(cell)} rows={block.rows.map((row) => row.map(cell))} highlight={block.highlight} />;
+    }
+    case "tree": {
+      const cell = (content: TableCell) => ("latex" in content ? <InlineMath latex={content.latex} onValueClick={onValue ? (id) => onValue(id) : undefined} /> : <RichText text={content.text} />);
+      return (
+        <TreeDisplay
+          label={t(block.titleKey)}
+          nodes={block.nodes.map((node) => ({ id: node.id, parent: node.parent, name: <InlineMath latex={node.name} />, branch: node.branch && cell(node.branch), lines: node.lines.map(cell), leaf: node.leaf, marked: node.marked }))}
+        />
+      );
     }
     case "variation-table":
       return <VariationTable variable={block.variable} signLabel={block.signLabel} funcLabel={block.funcLabel} points={block.points} intervals={block.intervals} onValueClick={onValue} />;

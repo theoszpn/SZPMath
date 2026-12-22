@@ -1,5 +1,6 @@
 // Captures a solver page with one of its examples solved, as the window shows it, for visual review.
-// Usage: node e2e/tools/look.mjs <out-dir> <name>=<route without leading slash>[!<example number>][@dark][@rail][@WxH][@step:<n>][@unpinned] ...
+// Usage: node e2e/tools/look.mjs <out-dir> <name>=<route without leading slash>[!<example number>][@dark][@rail][@WxH][@step:<n>][@unpinned][@tall] ...
+//   @tall grows the window until the whole explanation shows.
 //   @step:4 scrolls the fourth numbered step to the top of the explanation before the capture.
 import { chromium } from "@playwright/test";
 import { mkdirSync } from "node:fs";
@@ -38,6 +39,11 @@ for (const spec of shots) {
       steps[Number(n) - 1]?.scrollIntoView({ block: "start" });
     }, step);
     await page.waitForTimeout(400);
+  }
+  if (flags.includes("tall")) {
+    const extra = await page.evaluate(() => Math.max(0, ...[...document.querySelectorAll("*")].map((el) => (getComputedStyle(el).overflowY === "auto" ? el.scrollHeight - el.clientHeight : 0))));
+    await page.setViewportSize({ width, height: Math.min(height + extra, 9000) });
+    await page.waitForTimeout(300);
   }
   await page.screenshot({ path: path.join(outDir, `${name}.png`) });
   await context.close();

@@ -70,3 +70,24 @@ test("French punctuation is typeset with non-breaking spaces", async ({ page }) 
   expect(text).toMatch(/[\u00a0\u202f][:;]/);
   expect(text).not.toMatch(/[a-zé] [:;?!]/);
 });
+
+test("the tree is drawn, its values can be inspected and the path of a prediction is marked", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 680 });
+  await example(page, "Un arbre à deux variables");
+  const drawn = explanation(page).locator('[data-kind="ad.tree"]').getByTestId("tree");
+  await expect(drawn).toBeVisible();
+  await expect(drawn.locator("[data-node]")).toHaveCount(await explanation(page).locator('[data-kind="ad.tree"] tbody tr').count());
+  await expect(drawn.locator("[data-marked]")).toHaveCount(0);
+  await expect(drawn).toContainText("oui");
+  await expect(drawn).toContainText("non");
+  // A wide tree scrolls in its own box: the explanation and the window do not.
+  const over = await page.evaluate(() => [document.documentElement, document.querySelector('[data-testid="explanation"]')!].map((node) => node.scrollWidth - node.clientWidth));
+  expect(Math.max(...over)).toBeLessThanOrEqual(1);
+  const followed = explanation(page).locator('[data-kind="ad.prediction"]').getByTestId("tree");
+  const path = followed.locator("[data-node][data-marked]");
+  expect(await path.count()).toBeGreaterThanOrEqual(2);
+  await expect(path.first()).toHaveAttribute("data-node", "N");
+  await expect(path.last()).toHaveAttribute("data-leaf", "true");
+  await drawn.locator("[data-v]").first().click();
+  await expect(page.getByRole("complementary", { name: "Inspecteur" })).toBeVisible();
+});

@@ -81,3 +81,35 @@ def test_generate_is_reproducible_and_solvable(level):
         exercise = page.generate(level, seed)
         assert exercise == page.generate(level, seed)
         assert solve(exercise)["questions"][0]["id"] == "root"
+
+
+def _trees(trace):
+    return [block for step in trace["steps"] for block in step["blocks"] if block["type"] == "tree"]
+
+
+def test_the_tree_is_drawn_and_the_prediction_path_is_marked():
+    trace = solve(XOR)
+    plain, followed = _trees(trace)
+    summary = {node["name"]: node for node in trace["summary"]["nodes"]}
+    # Same nodes as the table of nodes, a parent before its children, one root.
+    assert [node["id"] for node in plain["nodes"]] == list(summary)
+    assert [node["parent"] for node in plain["nodes"]].count(None) == 1
+    seen = set()
+    for node in plain["nodes"]:
+        assert node["parent"] is None or node["parent"] in seen
+        assert node["leaf"] == (summary[node["id"]]["test"] is None)
+        assert ("branch" in node) == (node["parent"] is not None)
+        seen.add(node["id"])
+    # Each box gives its impurity as a value that can be inspected.
+    assert all(any("htmlData{v=" in line.get("latex", "") for line in node["lines"]) for node in plain["nodes"])
+    assert not any(node.get("marked") for node in plain["nodes"])
+    # The marked nodes of the second drawing are a path from the root to a leaf.
+    marked = [node for node in followed["nodes"] if node.get("marked")]
+    assert marked[0]["parent"] is None and marked[-1]["leaf"]
+    assert all(child["parent"] == parent["id"] for parent, child in zip(marked, marked[1:], strict=False))
+    assert [step["kind"] for step in trace["steps"] if any(block["type"] == "tree" for block in step["blocks"])] == ["ad.tree", "ad.prediction"]
+
+
+def test_no_observation_no_marked_path_and_a_separation_has_no_tree():
+    assert len(_trees(solve(FLAT))) == 1
+    assert _trees(solve(SPLIT)) == []

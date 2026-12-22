@@ -809,6 +809,66 @@
       "kind",
       "titleKey"
      ]
+    },
+    {
+     "properties": {
+      "type": {
+       "const": "tree"
+      },
+      "titleKey": {
+       "type": "string"
+      },
+      "nodes": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "object",
+        "required": [
+         "id",
+         "parent",
+         "name",
+         "lines",
+         "leaf"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "parent": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "name": {
+          "type": "string"
+         },
+         "branch": {
+          "$ref": "#/$defs/cell"
+         },
+         "lines": {
+          "type": "array",
+          "items": {
+           "$ref": "#/$defs/cell"
+          }
+         },
+         "leaf": {
+          "type": "boolean"
+         },
+         "marked": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     },
+     "required": [
+      "type",
+      "titleKey",
+      "nodes"
+     ],
+     "additionalProperties": false
     }
    ]
   },

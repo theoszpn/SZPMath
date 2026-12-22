@@ -22,6 +22,7 @@ from ...methods.decimales import Decimals, grade
 from ...methods.descriptive import TIMES
 from ...parsing import parse_number
 from ...trace.figures import cell, table, words
+from ...trace.figures import tree as drawn_tree
 from ...trace.model import Step, Trace, callout, math, paragraph, plain, result, tex, text, val
 
 PAGE = "arbres-decision"
@@ -360,6 +361,32 @@ def _child_name(split: int, child: int, splits: int) -> str:
     return f"N_{{{child + 1}}}" if splits == 1 else f"N_{{{split + 1}{child + 1}}}"
 
 
+def _drawing(trace: Trace, problem: Problem, dec: Decimals, tree: Node, impurity_ids: dict[str, str], path: list[Node]) -> dict:
+    """The tree as a drawing: each node with its test or its class, its counts and its impurity; the
+    branches say whether the test holds; the nodes of `path` (a prediction) are marked."""
+    names, symbol = _names(problem), _symbol(problem.criterion)
+    nodes: list[dict] = []
+
+    def visit(node: Node, parent: Node | None, branch: str | None) -> None:
+        majority = [problem.classes[k] for k, c in enumerate(node.counts) if c == max(node.counts)]
+        lines = [cell(_listed(node.counts)), cell(rf"{symbol} = {trace.ref(impurity_ids[node.name])}")]
+        if node.split:
+            lines.insert(0, cell(rf"{names[node.split.variable]} \leq {dec.exact(node.split.threshold)}\ ?"))
+        else:
+            lines.append(cell(_label(majority[0])) if len(majority) == 1 else words("ad.tree.tie"))
+        entry: dict = {"id": node.name, "parent": parent.name if parent else None, "name": node.name, "lines": lines, "leaf": node.split is None}
+        if branch:
+            entry["branch"] = words(branch)
+        if any(node is other for other in path):
+            entry["marked"] = True
+        nodes.append(entry)
+        for child, word in zip(node.children, ("ad.tree.yes", "ad.tree.no"), strict=False):
+            visit(child, node, word)
+
+    visit(tree, None, None)
+    return drawn_tree("ad.tree.title", nodes)
+
+
 def _tree(trace: Trace, dec: Decimals, problem: Problem) -> None:
     criterion, names, symbol = problem.criterion, _names(problem), _symbol(problem.criterion)
     n = len(problem.xs)
@@ -443,7 +470,9 @@ def _tree(trace: Trace, dec: Decimals, problem: Problem) -> None:
             leaves.append(node)
         rows.append([cell(node.name), test, cell(_listed(node.counts)), cell(trace.ref(impurity_ids[node.name])), verdict])
     step.add(paragraph("ad.tree.intro", classes=tex(classes)),
-             table([words("ad.head.node"), words("ad.head.test"), words("ad.head.counts"), words("ad.head.impurity"), words("ad.head.verdict")], rows))
+             table([words("ad.head.node"), words("ad.head.test"), words("ad.head.counts"), words("ad.head.impurity"), words("ad.head.verdict")], rows),
+             paragraph("ad.tree.drawn"),
+             _drawing(trace, problem, dec, tree, impurity_ids, []))
     for reason in dict.fromkeys(leaf.stop for leaf in leaves):
         step.add(paragraph(f"ad.tree.stop.{reason}"))
 
@@ -457,6 +486,7 @@ def _tree(trace: Trace, dec: Decimals, problem: Problem) -> None:
         path, majority = _leaf(problem, tree)
         given = r",\ ".join(rf"{name} = {dec.exact(v)}" for name, v in zip(names, problem.observation, strict=True))
         step.add(paragraph("ad.prediction.intro", point=tex(given)))
+        step.add(_drawing(trace, problem, dec, tree, impurity_ids, path))
         for node, child in pairwise(path):
             split = node.split
             sign = r"\leq" if child is node.children[0] else ">"

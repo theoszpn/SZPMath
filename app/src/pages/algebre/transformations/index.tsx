@@ -283,7 +283,7 @@ export default function TransformationsPage({ page }: { page: PageEntry }) {
           {examples
             .filter((example) => example.input.dimension === input.dimension)
             .map((example) => (
-              <button key={example.id} type="button" className={styles.exampleItem} onClick={() => change(example.input as Input)}>
+              <button key={example.id} type="button" className={`${styles.exampleItem} ${styles.exampleChoice}`} onClick={() => change(example.input as Input)}>
                 {example.name}
               </button>
             ))}

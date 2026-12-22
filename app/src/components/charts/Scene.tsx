@@ -74,6 +74,8 @@ export interface SceneProps {
 
 const START = { yaw: -0.65, pitch: 0.42 };
 const ARROW = 10;
+/** How far from a dashed line a name is written when the line passes where the name would be. */
+const LABEL_CLEAR = 16;
 const HANDLE = 7;
 const HANDLE_REACH = 15;
 const GRID_LINES = 24;
@@ -266,8 +268,17 @@ export function Scene({ dimension, extent, segments, polygons = [], grids = [], 
               const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
               if (!segment.label || length === 0) return null;
               const [ux, uy] = [(to[0] - from[0]) / length, (to[1] - from[1]) / length];
+              // A dashed line that goes on along the vector (a kept direction on its axis) would run through the name: it moves aside.
+              const along = strokes.some((other) => {
+                if (!other.segment.dashed || other.segment === segment) return false;
+                const [dx, dy] = [other.to[0] - other.from[0], other.to[1] - other.from[1]];
+                const span = Math.hypot(dx, dy) || 1;
+                const apart = Math.abs((to[0] - other.from[0]) * dy - (to[1] - other.from[1]) * dx) / span;
+                return Math.abs(ux * dy - uy * dx) / span < 0.2 && apart < LABEL_CLEAR;
+              });
+              const aside = along ? LABEL_CLEAR : 6;
               return (
-                <text key={`n${key}`} className={cx(styles.label, styles[`tone-${segment.tone}`])} x={to[0] + ux * 22 - uy * 6} y={to[1] + uy * 22 + ux * 6} textAnchor={ux < -0.3 ? "end" : ux > 0.3 ? "start" : "middle"} dominantBaseline="middle">
+                <text key={`n${key}`} className={cx(styles.label, styles[`tone-${segment.tone}`])} x={to[0] + ux * (along ? 10 : 22) - uy * aside} y={to[1] + uy * (along ? 10 : 22) + ux * aside} textAnchor={ux < -0.3 ? "end" : ux > 0.3 ? "start" : "middle"} dominantBaseline="middle">
                   {segment.label}
                 </text>
               );

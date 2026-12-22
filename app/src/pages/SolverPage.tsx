@@ -146,7 +146,7 @@ export function SolverPage<I extends object>(props: SolverPageProps<I>) {
           <NoteText noteKey={state.messageKey} params={state.params} />
         </span>
       )}
-      <div className={styles.inputRow}>
+      <div className={`${styles.inputRow} ${styles.actionRow}`}>
         <Button variant="primary" size="l" icon={<Play />} loading={state.status === "running"} disabled={engineStatus !== "ready"} onClick={() => run()} data-testid="solve">
           {props.actionLabel}
         </Button>

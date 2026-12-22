@@ -1,6 +1,7 @@
-"""Tables and drawings of the plane inside a trace (SPEC §6.3).
+"""Tables, trees and drawings of the plane inside a trace (SPEC §6.3).
 
-A `table` block has cells of notation or of words; a `plot` block describes a drawing of the
+A `table` block has cells of notation or of words; a `tree` block is a tree of boxes with the
+same kinds of cells; a `plot` block describes a drawing of the
 plane: a shaded region, straight lines, level curves, arrows and points. Positions in a plot
 are screen geometry: they are sent as decimal numbers, computed from the exact values, and
 are never read back as results.
@@ -23,6 +24,17 @@ def cell(latex: str) -> dict:
 def words(key: str, **params: dict) -> dict:
     """A cell of words: a sentence of the locale."""
     return {"text": text(key, **params)}
+
+
+def tree(title_key: str, nodes: list[dict]) -> dict:
+    """A drawn tree, from the root down.
+
+    nodes   `{"id", "parent": id or None, "name": LaTeX, "lines": [cell(...) | words(...)], "leaf": bool,
+            "branch"?: cell or words written on the branch that leads to the node, "marked"?: True on the
+            path being followed}`; a parent comes before its children, which are drawn left to right
+            in the order of the list
+    """
+    return {"type": "tree", "titleKey": title_key, "nodes": nodes}
 
 
 def table(head: list[dict], rows: list[list[dict]], highlight: list[dict] | None = None) -> dict:

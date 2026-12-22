@@ -204,6 +204,16 @@
   gap: var(--space-2);
 }
 
+/* The buttons that run the page stay at the bottom of the form's zone, however long the form is. */
+.actionRow {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin: 0 calc(-1 * var(--space-1));
+  padding: var(--space-2) var(--space-1);
+  background: var(--color-window);
+}
+
 .inputRowRest {
   display: inline-flex;
   align-items: center;
@@ -234,6 +244,14 @@
   background: transparent;
   text-align: left;
   white-space: nowrap;
+}
+
+/* In a page (not in a menu) the examples are a list of choices: each one looks like a button at rest too. */
+.exampleChoice {
+  width: auto;
+  border: var(--hairline) solid var(--color-border-strong);
+  background: var(--color-surface);
+  font-size: var(--text-ui);
 }
 
 .exampleItem:hover,
