@@ -15,7 +15,7 @@
     "module": "stat-descriptive",
     "short": "La racine n-ième du produit de n valeurs positives.",
     "detail": "$\\bar x_g = \\sqrt[n]{x_1 \\times \\dots \\times x_n}$. Elle sert aux taux d'évolution successifs, appliqués aux coefficients multiplicateurs.",
-    "example": "Une hausse de $50\\,\\%$ puis une baisse de $50\\,\\%$ : $\\sqrt{1{,}5 \\times 0{,}5} \\approx 0{,}87$, soit $-13\\,\\%$ en moyenne.",
+    "example": "Une hausse de $50\\,\\%$ puis une baisse de $50\\,\\%$ : $\\sqrt{1{,}5 \\times 0{,}5} \\approx 0{,}87$, soit $-13\\,\\%$ en moyenne.",
     "related": [
       "moyenne",
       "moyenne-harmonique"

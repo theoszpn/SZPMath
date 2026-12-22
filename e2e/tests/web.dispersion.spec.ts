@@ -57,3 +57,9 @@ test("a refused percentage is named", async ({ page }) => {
   await page.getByTestId("solve").click();
   await expect(page.getByRole("alert")).toContainText("La part remplacée");
 });
+
+test("the box plot labels its outlier", async ({ page }) => {
+  await example(page, "Des temps de trajet");
+  const ticks = await explanation(page).locator('[data-chart="box"] text').allTextContents();
+  expect(ticks).toContain("58");
+});

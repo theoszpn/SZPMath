@@ -52,3 +52,12 @@ test("a bad cell is named", async ({ page }) => {
   await expect(page.getByRole("alert")).toBeVisible();
   await expect(table.getByLabel("Ligne 2, colonne 2", { exact: true })).toHaveAttribute("aria-invalid", "true");
 });
+
+test("each statistic shows its computation before its value, and the conclusion writes the line in decimals", async ({ page }) => {
+  await example(page, "Révisions et note");
+  const html = await explanation(page).innerHTML();
+  for (const written of ["\\frac{34}{7}", "\\frac{80}{7}", "\\frac{169}{128}"]) expect(html).toContain(written);
+  expect(html).toContain("\\approx 1{,}32");
+  const loose = await explanation(page).evaluate((el) => (el as HTMLElement).innerText.match(/[^\s] [;:?!»%]/g));
+  expect(loose).toBeNull();
+});

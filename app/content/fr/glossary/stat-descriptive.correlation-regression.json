@@ -36,7 +36,7 @@
   "module": "stat-descriptive",
   "short": "Le test qui dit si la corrélation observée sur un échantillon s'explique par le seul hasard.",
   "detail": "On teste $H_0 : r = 0$ avec $t = \\frac{R\\sqrt{n-2}}{\\sqrt{1-R^2}}$, qui suit sous $H_0$ une loi de Student à $n - 2$ degrés de liberté.",
-  "example": "Avec $n = 5$ et $R = 0{,}5$, $t = 1$ : la corrélation n'est pas significative.",
+  "example": "Avec $n = 5$ et $R = 0{,}5$, $t = 1$ : la corrélation n'est pas significative.",
   "related": [
    "test-de-student",
    "hypothese-nulle",

@@ -43,7 +43,7 @@
     "term": "Diagramme circulaire",
     "module": "stat-descriptive",
     "short": "Un disque découpé en secteurs dont les angles sont proportionnels aux fréquences.",
-    "detail": "$\\theta_i = f_i \\times 360^\\circ$ : il montre la part de chaque modalité dans l'ensemble.",
+    "detail": "$\\theta_i = f_i \\times 360^\\circ$ : il montre la part de chaque modalité dans l'ensemble.",
     "example": "Une fréquence de $25\\,\\%$ donne un secteur de $90^\\circ$.",
     "related": ["diagramme-a-bandes", "frequence"]
   },

@@ -70,3 +70,14 @@ test("a bad cell is named, the data follow to the next visit, and a new exercise
   await page.getByRole("button", { name: "Formulaire" }).click();
   await expect(page.getByTestId("formula-sheet")).toContainText("Densité de fréquence");
 });
+
+test("the button says Calculer, French punctuation keeps its non-breaking space, a count axis has whole ticks, the mean shows its sum", async ({ page }) => {
+  await expect(page.getByTestId("solve")).toHaveText("Calculer");
+  await example(page, "Une série de notes");
+  const loose = await explanation(page).evaluate((el) => (el as HTMLElement).innerText.match(/[^\s] [;:?!»%]/g));
+  expect(loose).toBeNull();
+  const bars = explanation(page).locator('[data-chart="bars"]').first();
+  const ticks = await bars.locator("text").allTextContents();
+  expect(ticks.filter((tick) => tick.includes(","))).toEqual([]);
+  expect(await explanation(page).locator('[data-kind="tc.mean"]').innerHTML()).toContain("\\frac{128}{11}");
+});

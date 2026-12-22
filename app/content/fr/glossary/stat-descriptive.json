@@ -14,7 +14,7 @@
     "term": "Effectif",
     "module": "stat-descriptive",
     "short": "Le nombre d'individus qui prennent une valeur, ou qui tombent dans une classe.",
-    "detail": "On le note $n_i$ ; la somme des effectifs est l'effectif total $n$.",
+    "detail": "On le note $n_i$ ; la somme des effectifs est l'effectif total $n$.",
     "example": "Si la note $12$ apparaît trois fois, son effectif est $3$.",
     "related": [
       "frequence",
@@ -47,7 +47,7 @@
     "term": "Classe",
     "module": "stat-descriptive",
     "short": "Un intervalle dans lequel on regroupe les valeurs d'un caractère continu.",
-    "detail": "On la note $]a_i ; b_i]$ ; son amplitude est $b_i - a_i$ et son centre $c_i = \\frac{a_i + b_i}{2}$. Les calculs sur des données groupées remplacent chaque valeur par le centre de sa classe : ce sont des approximations.",
+    "detail": "On la note $]a_i ; b_i]$ ; son amplitude est $b_i - a_i$ et son centre $c_i = \\frac{a_i + b_i}{2}$. Les calculs sur des données groupées remplacent chaque valeur par le centre de sa classe : ce sont des approximations.",
     "example": "La classe $]10 ; 20]$ a pour centre $15$ et pour amplitude $10$.",
     "related": [
       "densite-de-frequence",
@@ -92,7 +92,7 @@
     "module": "stat-descriptive",
     "short": "Les trois valeurs $Q_1$, $Q_2$, $Q_3$ qui partagent la série ordonnée en quatre.",
     "detail": "Cette application suit la méthode « médiane des moitiés » : $Q_1$ est la médiane de la première moitié, $Q_3$ celle de la seconde ; si $n$ est impair, la médiane n'appartient à aucune moitié. D'autres définitions existent (rang, interpolation des logiciels) et peuvent donner des valeurs légèrement différentes. $Q_2$ est la [[médiane|mediane]].",
-    "example": "Pour $1, 3, 4, 6, 9, 10$ : $Q_1 = 3$ et $Q_3 = 9$.",
+    "example": "Pour $1, 3, 4, 6, 9, 10$ : $Q_1 = 3$ et $Q_3 = 9$.",
     "related": [
       "mediane",
       "ecart-interquartile"
@@ -103,7 +103,7 @@
     "module": "stat-descriptive",
     "short": "Des rectangles accolés sur les classes, d'aire proportionnelle à l'effectif.",
     "detail": "La hauteur est la [[densité de fréquence|densite-de-frequence]] quand les amplitudes diffèrent ; sinon l'effectif convient.",
-    "example": "Deux classes d'effectifs égaux, d'amplitudes $5$ et $10$ : la première est deux fois plus haute.",
+    "example": "Deux classes d'effectifs égaux, d'amplitudes $5$ et $10$ : la première est deux fois plus haute.",
     "related": [
       "densite-de-frequence",
       "classe"
@@ -113,7 +113,7 @@
     "term": "Écart interquartile",
     "module": "stat-descriptive",
     "short": "La différence entre le troisième et le premier quartile.",
-    "detail": "$IQR = Q_3 - Q_1$ : il mesure la dispersion de la moitié centrale des observations et ignore les valeurs extrêmes. $[Q_1 ; Q_3]$ est l'intervalle interquartile.",
+    "detail": "$IQR = Q_3 - Q_1$ : il mesure la dispersion de la moitié centrale des observations et ignore les valeurs extrêmes. $[Q_1 ; Q_3]$ est l'intervalle interquartile.",
     "example": "Avec $Q_1 = 4$ et $Q_3 = 10$, l'écart interquartile vaut $6$.",
     "related": [
       "quartile"

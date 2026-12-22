@@ -26,7 +26,7 @@
     "term": "Coefficient d'aplatissement",
     "module": "stat-descriptive",
     "short": "Un nombre sans unité qui compare le pic et les queues d'une distribution à ceux d'une loi normale.",
-    "detail": "Excès d'aplatissement : $\\gamma_2 = \\frac{m_4}{\\sigma^4} - 3$, nul pour une loi normale. Au-dessus de $2$ : leptokurtique ; au-dessous de $-2$ : platykurtique ; entre les deux : mésokurtique.",
+    "detail": "Excès d'aplatissement : $\\gamma_2 = \\frac{m_4}{\\sigma^4} - 3$, nul pour une loi normale. Au-dessus de $2$ : leptokurtique ; au-dessous de $-2$ : platykurtique ; entre les deux : mésokurtique.",
     "example": "Une série dont presque toutes les valeurs sont au centre, avec quelques valeurs très éloignées, a un excès positif.",
     "related": [
       "moment-centre",
