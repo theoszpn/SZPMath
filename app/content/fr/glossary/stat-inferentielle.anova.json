@@ -50,7 +50,7 @@
     "module": "stat-inferentielle",
     "short": "Une somme de carrés divisée par ses degrés de liberté.",
     "detail": "$\\mathrm{CM}_{\\mathrm{inter}} = \\mathrm{SCE}_{\\mathrm{inter}} / (k - 1)$ et $\\mathrm{CM}_{\\mathrm{intra}} = \\mathrm{SCE}_{\\mathrm{intra}} / (n - k)$. Le carré moyen intra estime la variance commune des populations.",
-    "example": "$\\mathrm{SCE}_{\\mathrm{inter}} = 30$ avec $k = 3$ : $\\mathrm{CM}_{\\mathrm{inter}} = 15$.",
+    "example": "$\\mathrm{SCE}_{\\mathrm{inter}} = 30$ avec $k = 3$ : $\\mathrm{CM}_{\\mathrm{inter}} = 15$.",
     "related": [
       "analyse-de-la-variance",
       "degres-de-liberte"
@@ -72,7 +72,7 @@
     "module": "stat-inferentielle",
     "short": "La part de la variabilité des valeurs qui s'explique par l'appartenance à un groupe.",
     "detail": "C'est $\\mathrm{SCE}_{\\mathrm{inter}}$. Rapportée à $\\mathrm{SCE}_{\\mathrm{tot}}$, elle donne le $R^2$ de l'analyse de la variance.",
-    "example": "Si $R^2 = 0,4$, 40 % de la variabilité tient aux groupes.",
+    "example": "Si $R^2 = 0,4$, 40 % de la variabilité tient aux groupes.",
     "related": [
       "somme-des-carres-inter",
       "variabilite-residuelle"
@@ -82,7 +82,7 @@
     "term": "Variabilité résiduelle",
     "module": "stat-inferentielle",
     "short": "La part de la variabilité que l'appartenance au groupe n'explique pas.",
-    "detail": "C'est $\\mathrm{SCE}_{\\mathrm{intra}}$ : l'écart de chaque valeur à la moyenne de son groupe.",
+    "detail": "C'est $\\mathrm{SCE}_{\\mathrm{intra}}$ : l'écart de chaque valeur à la moyenne de son groupe.",
     "example": "Deux pains de la même recette ne lèvent pas exactement pareil : c'est la variabilité résiduelle.",
     "related": [
       "somme-des-carres-intra",

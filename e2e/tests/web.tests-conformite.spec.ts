@@ -103,5 +103,6 @@ test("the drawing names the observed statistic and the critical values", async (
   const drawing = explanation(page).getByTestId("plane");
   await expect(drawing.locator("[data-point]")).toHaveCount(3);
   await expect(drawing).toContainText("zobs");
+  await expect(explanation(page)).toContainText("la zone ombrée est la zone de rejet");
 });
 

@@ -27,7 +27,7 @@
     "module": "stat-inferentielle",
     "short": "L'estimation de la variance commune à deux populations, calculée avec les deux échantillons réunis.",
     "detail": "$S_p^2 = \\frac{(n_1 - 1) S_1^2 + (n_2 - 1) S_2^2}{n_1 + n_2 - 2}$. C'est une moyenne des deux variances corrigées, pondérée par leurs degrés de liberté.",
-    "example": "Avec $n_1 = 10$, $s_1^2 = 4$, $n_2 = 12$, $s_2^2 = 5$ : $S_p^2 = (9 \\times 4 + 11 \\times 5) / 20 = 4,55$.",
+    "example": "Avec $n_1 = 10$, $s_1^2 = 4$, $n_2 = 12$, $s_2^2 = 5$ : $S_p^2 = (9 \\times 4 + 11 \\times 5) / 20 = 4,55$.",
     "related": [
       "variance-corrigee",
       "loi-student"

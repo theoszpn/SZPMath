@@ -2,9 +2,9 @@
   "hypothese-alternative": {
     "term": "Hypothèse alternative",
     "module": "stat-inferentielle",
-    "short": "L'affirmation que l'on cherche à établir, notée $H_1$ : ce qui est vrai si l'on rejette $H_0$.",
+    "short": "L'affirmation que l'on cherche à établir, notée $H_1$ : ce qui est vrai si l'on rejette $H_0$.",
     "detail": "Elle est bilatérale ($\\neq$) quand on ne présume pas du sens de l'écart, unilatérale ($<$ ou $>$) quand on cherche un écart dans un sens précis. On la choisit avant de regarder les données.",
-    "example": "$H_0 : m = 250$ contre $H_1 : m < 250$ : on soupçonne que les sachets sont trop légers.",
+    "example": "$H_0 : m = 250$ contre $H_1 : m < 250$ : on soupçonne que les sachets sont trop légers.",
     "related": [
       "hypothese-nulle",
       "test-unilateral-bilateral"
@@ -48,8 +48,8 @@
     "term": "Zone de rejet",
     "module": "stat-inferentielle",
     "short": "L'ensemble des valeurs de la statistique pour lesquelles on rejette $H_0$.",
-    "detail": "Elle est construite pour que sa probabilité sous $H_0$ soit égale à $\\alpha$ ; ses bornes sont les valeurs critiques. Si la statistique observée y tombe, on rejette $H_0$.",
-    "example": "Test bilatéral à 5 % : on rejette si $|z| \\ge 1,96$.",
+    "detail": "Elle est construite pour que sa probabilité sous $H_0$ soit égale à $\\alpha$ ; ses bornes sont les valeurs critiques. Si la statistique observée y tombe, on rejette $H_0$.",
+    "example": "Test bilatéral à 5 % : on rejette si $|z| \\ge 1,96$.",
     "related": [
       "valeur-critique",
       "risque-premiere-espece",
@@ -71,8 +71,8 @@
     "term": "p-valeur",
     "module": "stat-inferentielle",
     "short": "La probabilité, sous $H_0$, d'obtenir une statistique au moins aussi extrême que celle observée.",
-    "detail": "On rejette $H_0$ quand la p-valeur est plus petite que le seuil $\\alpha$ ; c'est la même décision que par la valeur critique. Ce n'est pas la probabilité que $H_0$ soit vraie.",
-    "example": "$z = 2,23$ en bilatéral : $p = 0,0257$, donc rejet à 5 %, pas à 1 %.",
+    "detail": "On rejette $H_0$ quand la p-valeur est plus petite que le seuil $\\alpha$ ; c'est la même décision que par la valeur critique. Ce n'est pas la probabilité que $H_0$ soit vraie.",
+    "example": "$z = 2,23$ en bilatéral : $p = 0,0257$, donc rejet à 5 %, pas à 1 %.",
     "related": [
       "valeur-critique",
       "risque-premiere-espece"
