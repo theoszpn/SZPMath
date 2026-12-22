@@ -6,8 +6,8 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 
 **Order changed by the author on 2026-12-11:** the year-2 modules come before the rest of year 1, because the class has exams on them. Optimisation first, then Modèles d'apprentissage, then M6 to M10. Token budget is tight: follow the "Sessions and tokens" rules in `CLAUDE.md`.
 
-- **Current milestone:** M8 — Statistique descriptive is **done** (2026-12-16): `tableaux-graphiques`, `tendance-centrale`, `dispersion`, `forme`, `correlation-regression`, the shared data input and the `chart` block. The Analyse module and both year-2 modules are complete too.
-- **Next:** M9 — Probabilités, sessions A and B done (shared layer; `variable-discrete`, `denombrement`, `lois-discretes`, `lois-continues`); session C built `moyenne-echantillon` and `khi2-student-fisher`; the full M9 run (all suites, packaged app) is next. `v2.0.0-beta.2` (both year-2 modules) contains neither M6, M7 nor M8.
+- **Current milestone:** M9 — Probabilités is **done** (2026-12-22): `denombrement`, `variable-discrete`, `lois-discretes`, `lois-continues`, `khi2-student-fisher`, `moyenne-echantillon`; full suites and packaged app run. Before it, M8 (Statistique descriptive, 2026-12-16).
+- **Next:** M10 — Statistique inférentielle, to start only on the author's go. `v2.0.0-beta.2` (both year-2 modules) contains neither M6, M7, M8 nor M9.
 - **Later, in this order:** M9 and M10 (year 1), M11. Backlog after the exams: restyle `transformations` (dark canvas in both themes, faint original grid under a bright transformed grid, one fixed colour per basis vector shared with the matrix columns, the unit square filled with its area written inside, autoplay when the matrix changes; then dragging the basis vectors; a real 3D engine only if the restyled 3D still disappoints).
 - **Released:** `v2.0.0-beta.2` (pre-release, 2026-12-16, both year-2 modules complete; `beta.1` was 2026-12-12). To release again: bump the version (`npm version <v> --workspaces --include-workspace-root --no-git-tag-version`), write `docs/releases/v<v>.md`, commit, push, then push the tag `v<v>`.
 - **Waiting on the author:** four convention questions of MA were asked on 2026-12-12 and the work went on with the defaults (see the log below, "MA, defaults"). An answer that differs changes `methods/decimales.py` or one page, not the structure.
@@ -27,7 +27,7 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 | M6 Analyse A | done 2026-12-16 | Five pages (one visual, `traceur`, with pan, zoom and readout); full suites and packaged app run |
 | M7 Analyse B | done 2026-12-16 | Five pages; full suites and packaged app run |
 | M8 Statistique descriptive | done | 2026-12-16 |
-| M9 Probabilités | in progress | Session A done 2026-12-21 (shared layer, `variable-discrete`); session B done 2026-12-22 (`denombrement`, `lois-discretes`, `lois-continues`, `NormalQuantile`, normal helpers); session C done 2026-12-22 (`moyenne-echantillon`, `khi2-student-fisher`, Khi2/Student/Fisher distribution functions); remaining: the full suites run |
+| M9 Probabilités | done 2026-12-22 | Six pages (sessions A–C); full suites and packaged app run in session D |
 | M10 Statistique inférentielle | not started | |
 | M11 Finish | not started | |
 
@@ -77,12 +77,12 @@ Status: `—` not started, `core` solver done, `ui` page done, `done` contract a
 | stat-descriptive | dispersion | built |
 | stat-descriptive | forme | built |
 | stat-descriptive | correlation-regression | built |
-| probabilites | denombrement | built (M9 B), focused checks green |
-| probabilites | variable-discrete | built |
-| probabilites | lois-discretes | built (M9 B), focused checks green |
-| probabilites | lois-continues | built (M9 B), focused checks green |
-| probabilites | khi2-student-fisher | built (M9 C), focused checks green |
-| probabilites | moyenne-echantillon | built (M9 C), focused checks green |
+| probabilites | denombrement | done |
+| probabilites | variable-discrete | done |
+| probabilites | lois-discretes | done |
+| probabilites | lois-continues | done |
+| probabilites | khi2-student-fisher | done |
+| probabilites | moyenne-echantillon | done |
 | stat-inferentielle | estimation | — |
 | stat-inferentielle | tests-conformite | — |
 | stat-inferentielle | deux-echantillons | — |
@@ -243,6 +243,8 @@ Common to all: read `CLAUDE.md` "How to add a page", copy `variable-discrete` (e
 **Recommendation: two build sessions** on a cheaper model, in this order: (1) `denombrement` + `lois-discretes` + `lois-continues` (the normal helpers are factored here; `lois-continues` includes the new `NormalQuantile`), (2) `moyenne-echantillon` + `khi2-student-fisher` (reuse the normal helpers; special functions). Each session then runs only its focused tests; the full suites once at the end of M9.
 
 ## Open problems
+
+- M9 closing run (2026-12-22): `npm run test` green (1108 core tests in 352 s, ruff, typecheck, lints 4606 strings / 254 concepts, 10 unit tests); web e2e 507 passed, 1 skipped, 2 failed on the first run (510 runs over Chromium and WebKit; the failures were one test per browser; 55.6 min). The two failures were one stale test in `web.programmation-lineaire.spec.ts`, which used `denombrement` as its example of a page « en construction »: it now uses `stat-inferentielle/anova` (M10 will need to change it again when `anova` is built). Rerun of that file: 16 passed on both browsers. Packaged app: build, `pack` and `e2e:desktop` passed (1 test, 34 s). The two known flaky hypothesis tests did not fail in this run; nothing was changed in them. No screenshots taken.
 
 - At the end of M9 session A (2026-12-22): the whole core suite passed once (1009 tests, before the model page's tests were added); in the last run two hypothesis tests of untouched pages failed on rare examples, not related to M9: `test_programmation_lineaire.py::test_agrees_with_sympy_on_random_programmes` (max `2y` with `2x+2y<=12`, `2x+2y<=0`, `x+y>=6`: the page says infeasible, SymPy's `lpmax` answers optimal, which looks like a defect of SymPy's reference; the page is right since the constraints contradict) and `test_regression_logistique.py::test_any_data_agree_with_the_definitions` (betas `[2, 5]`, rows `[(0,0),(5,0)]`: loss 14,563464 vs 14,563443, a tolerance issue at large `z`, the page keeps `exp` exact). Both examples are now in the local hypothesis database. Fix or tighten those tests before the M9 full run.
 - At the end of M8 (2026-12-17): `npm run test` green (1007 core tests), web suite on both browsers 445 passed, 1 skipped, packaged app rebuilt and its test passed on Windows.

@@ -129,8 +129,8 @@ test("a new exercise, the formula sheet, and the module in the shell", async ({ 
   await page.getByRole("button", { name: "Formulaire" }).click();
   await expect(page.getByTestId("formula-sheet")).toContainText("Méthode des sommets");
   await page.keyboard.press("Escape");
-  await page.goto(`${ORIGIN}/#/m/probabilites/denombrement`);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Dénombrement");
+  await page.goto(`${ORIGIN}/#/m/stat-inferentielle/anova`);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("ANOVA");
   await expect(page.getByText("Cette page est en construction")).toBeVisible();
 });
 
