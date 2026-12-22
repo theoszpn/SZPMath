@@ -33,7 +33,7 @@ CONSTANT = problem("x^2 + y^2", "x^2 + y^2 = 1", positive=False)
 NONE = problem("x + y", "x - y = 1", positive=False)
 HARD = problem("x^4 + y^4 + x*y", "x^3 + y^3 + x = 1", positive=False)
 EXAMPLES = json.loads((Path(__file__).resolve().parents[2] / "app/content/fr/examples/lagrange.json").read_text(encoding="utf-8"))
-ALL = [SQUARES, BUDGET, BOX, CIRCLE, CUBE, ROOT, LOG, ELLIPSE, SPHERE, CONSTANT, NONE, HARD, *[e["input"] for e in EXAMPLES]]
+ALL = [SQUARES, BUDGET, BOX, CIRCLE, CUBE, ROOT, LOG, ELLIPSE, SPHERE, CONSTANT, NONE, HARD, *[e["input"] for e in EXAMPLES if "method" not in e["input"]]]
 
 
 def solve(input):

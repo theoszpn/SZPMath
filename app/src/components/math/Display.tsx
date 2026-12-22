@@ -222,6 +222,7 @@ export interface DataTableDisplayProps {
 export function DataTableDisplay({ columns, rows, footer, highlight, align = "end" }: DataTableDisplayProps) {
   const role = (r: number, c: number) => highlight?.find((h) => h.row === r && (h.col === undefined || h.col === c))?.role;
   return (
+    <div className={styles.tableScroll}>
     <table className={styles.table} data-align={align}>
       <thead>
         <tr>{columns.map((column, c) => (typeof column === "string" ? <th key={c} dangerouslySetInnerHTML={{ __html: tex(column) }} /> : <th key={c}>{column}</th>))}</tr>
@@ -239,6 +240,7 @@ export function DataTableDisplay({ columns, rows, footer, highlight, align = "en
         </tfoot>
       )}
     </table>
+    </div>
   );
 }
 

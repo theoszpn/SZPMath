@@ -1,0 +1,26 @@
+{
+  "conditions-kkt": {
+    "term": "Conditions de Karush-Kuhn-Tucker",
+    "module": "optimisation",
+    "short": "Hors programme. Les conditions que doit vérifier un optimum sous des contraintes d'inégalité : gradients compensés, multiplicateurs positifs, complémentarité.",
+    "detail": "Pour minimiser $f$ sous $g_i \\leq c_i$, on pose $\\mathcal{L} = f + \\sum \\mu_i (g_i - c_i)$. Un optimum vérifie : $\\nabla \\mathcal{L} = 0$, $\\mu_i \\geq 0$, $\\mu_i (g_i - c_i) = 0$ et $g_i \\leq c_i$. Pour un maximum, on prend $\\mathcal{L} = f - \\sum \\mu_i (g_i - c_i)$ avec les mêmes conditions.\n\nLe signe imposé aux multiplicateurs est la différence avec le [[lagrangien|lagrangien]] d'une contrainte d'égalité, où $\\lambda$ peut avoir n'importe quel signe. En pratique, on étudie chaque choix de [[contraintes actives|contrainte-active]], on garde les points qui respectent toutes les conditions, et on compare leurs valeurs.\n\nCes conditions sont nécessaires sous une hypothèse de régularité ; elles sont suffisantes quand la fonction est convexe (minimum) ou concave (maximum) et que les contraintes sont convexes.",
+    "example": "Minimiser $x^2 + y^2$ sous $x + y \\geq 2$, c'est-à-dire $-x - y \\leq -2$. Si la contrainte est active : $2x - \\mu = 0$, $2y - \\mu = 0$, $x + y = 2$, d'où $(1\\,;\\,1)$ et $\\mu = 2 \\geq 0$ : le point est retenu, la valeur est $2$.",
+    "related": ["contrainte-active", "complementarite", "lagrangien", "multiplicateur-de-lagrange"]
+  },
+  "contrainte-active": {
+    "term": "Contrainte active",
+    "module": "optimisation",
+    "short": "Une contrainte d'inégalité vérifiée avec égalité au point étudié : le point est sur sa frontière.",
+    "detail": "Pour $g(x, y) \\leq c$, la contrainte est active en un point quand $g(x, y) = c$, et inactive quand $g(x, y) < c$. Une contrainte inactive ne gêne pas localement : elle n'intervient pas, et son multiplicateur est nul. Une contrainte active agit comme une contrainte d'égalité, avec un multiplicateur qui ne doit pas être négatif.",
+    "example": "Pour $x^2 + y^2 \\leq 25$, le point $(3\\,;\\,4)$ est sur le cercle : la contrainte y est active. Le point $(1\\,;\\,1)$ est à l'intérieur du disque : elle y est inactive.",
+    "related": ["conditions-kkt", "complementarite", "contrainte"]
+  },
+  "complementarite": {
+    "term": "Complémentarité",
+    "module": "optimisation",
+    "short": "La condition μ (g − c) = 0 : pour chaque contrainte, ou bien elle est active, ou bien son multiplicateur est nul.",
+    "detail": "Le produit $\\mu_i (g_i - c_i)$ est nul quand l'un de ses facteurs l'est. Si la contrainte $i$ n'est pas active, $g_i - c_i \\neq 0$ et il faut $\\mu_i = 0$. Si $\\mu_i > 0$, il faut $g_i = c_i$ : la contrainte est active. C'est cette condition qui conduit à étudier les cas « active » et « inactive » un par un.",
+    "example": "Avec deux contraintes, il y a $2^2 = 4$ cas : aucune active, la première seule, la seconde seule, les deux.",
+    "related": ["conditions-kkt", "contrainte-active"]
+  }
+}

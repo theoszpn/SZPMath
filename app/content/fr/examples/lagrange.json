@@ -2,21 +2,107 @@
   {
     "id": "squares",
     "name": "Somme de carrés sous une contrainte linéaire",
-    "input": { "f": "x^2 + y^2", "constraint": "3x + 4y = 25", "convention": "plus", "positive": false }
+    "input": {
+      "f": "x^2 + y^2",
+      "constraint": "3x + 4y = 25",
+      "convention": "plus",
+      "positive": false
+    }
   },
   {
     "id": "budget",
     "name": "Produit maximal avec un budget",
-    "input": { "f": "x*y", "constraint": "2x + 5y = 40", "convention": "plus", "positive": true }
+    "input": {
+      "f": "x*y",
+      "constraint": "2x + 5y = 40",
+      "convention": "plus",
+      "positive": true
+    }
   },
   {
     "id": "box",
     "name": "Boîte sans couvercle de volume imposé",
-    "input": { "f": "x*y + 2x*z + 2y*z", "constraint": "x*y*z = 32", "convention": "plus", "positive": true }
+    "input": {
+      "f": "x*y + 2x*z + 2y*z",
+      "constraint": "x*y*z = 32",
+      "convention": "plus",
+      "positive": true
+    }
   },
   {
     "id": "circle",
     "name": "Deux points critiques sur un cercle",
-    "input": { "f": "3x + 4y", "constraint": "x^2 + y^2 = 25", "convention": "minus", "positive": false }
+    "input": {
+      "f": "3x + 4y",
+      "constraint": "x^2 + y^2 = 25",
+      "convention": "minus",
+      "positive": false
+    }
+  },
+  {
+    "id": "sub-enclos",
+    "name": "Substitution : un enclos le long d'un mur",
+    "input": {
+      "f": "x*y",
+      "constraint": "2x + y = 40",
+      "convention": "plus",
+      "positive": true,
+      "method": "substitution"
+    }
+  },
+  {
+    "id": "sub-produit",
+    "name": "Substitution : somme minimale pour un produit imposé",
+    "input": {
+      "f": "x + y",
+      "constraint": "x*y = 36",
+      "convention": "plus",
+      "positive": true,
+      "method": "substitution"
+    }
+  },
+  {
+    "id": "sub-cercle",
+    "name": "Substitution impossible : un cercle",
+    "input": {
+      "f": "3x + 4y",
+      "constraint": "x^2 + y^2 = 25",
+      "convention": "plus",
+      "positive": false,
+      "method": "substitution"
+    }
+  },
+  {
+    "id": "kkt-disque",
+    "name": "Hors programme : un disque comme contrainte",
+    "input": {
+      "f": "(x - 6)^2 + (y - 8)^2",
+      "constraint": "x^2 + y^2 <= 25",
+      "constraint2": "",
+      "goal": "min",
+      "method": "kkt"
+    }
+  },
+  {
+    "id": "kkt-deux",
+    "name": "Hors programme : une contrainte active, une inactive",
+    "input": {
+      "f": "(x - 3)^2 + (y - 1)^2",
+      "constraint": "x + y <= 2",
+      "constraint2": "x >= 0",
+      "goal": "min",
+      "method": "kkt"
+    }
+  },
+  {
+    "id": "kkt-coin",
+    "name": "Hors programme : un coin du domaine",
+    "input": {
+      "f": "3x + 4y",
+      "constraint": "x^2 + y^2 <= 25",
+      "constraint2": "x <= 0",
+      "goal": "max",
+      "method": "kkt"
+    }
   }
 ]

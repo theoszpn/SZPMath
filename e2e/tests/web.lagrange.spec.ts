@@ -122,3 +122,82 @@ test("a new exercise and the formula sheet", async ({ page }) => {
   await page.getByRole("button", { name: "Formulaire" }).click();
   await expect(page.getByTestId("formula-sheet")).toContainText("La méthode");
 });
+
+test("the substitution method solves an example and says why a circle is refused", async ({ page }) => {
+  await example(page, "Substitution : un enclos le long d'un mur");
+  await expect(explanation(page).getByRole("heading", { name: /Exprimer/ })).toBeVisible();
+  for (const title of ["Remplacer dans la fonction à optimiser", "Dériver et chercher les points critiques", "Étudier le signe de la dérivée seconde"]) {
+    await expect(explanation(page).getByRole("heading", { name: title })).toBeVisible();
+  }
+  await expect(explanation(page)).toContainText("une dérivée seconde négative");
+  await expect(explanation(page).getByTestId("plane")).toHaveCount(1);
+  await expect(conclusion(page)).toContainText("200");
+  await expect(conclusion(page)).toContainText("maximum sous la contrainte");
+  await explanation(page).locator('[data-kind="lag.sub_value"] [data-v]').first().click();
+  await expect(page.getByRole("complementary", { name: "Inspecteur" }).getByTestId("value-view")).toContainText("Calcul");
+
+  await example(page, "Substitution impossible : un cercle");
+  await expect(explanation(page)).toContainText("La contrainte ne donne pas une seule expression");
+  await expect(explanation(page)).toContainText("choisissez cette méthode pour ce problème");
+  await expect(conclusion(page)).toContainText("n'est pas proposée");
+});
+
+test("the substitution practice asks for the reduced function", async ({ page }) => {
+  await example(page, "Substitution : somme minimale pour un produit imposé");
+  await page.getByRole("radiogroup", { name: "Mode" }).getByText("Entraînement").click();
+  const reduced = page.getByTestId("practice").locator('[data-question="reduced"]');
+  await reduced.getByRole("textbox").fill("x + 36");
+  await reduced.getByTestId("validate").click();
+  await expect(reduced.locator("[data-verdict=incorrect]")).toContainText("Remplacez la variable isolée");
+  await reduced.getByRole("textbox").fill("x + 36/x");
+  await reduced.getByTestId("validate").click();
+  await expect(reduced.locator("[data-verdict=correct]")).toBeVisible();
+});
+
+test("the KKT conditions are outside the course: one active and one inactive constraint", async ({ page }) => {
+  await example(page, "Hors programme : une contrainte active, une inactive");
+  await expect(page.getByText("Hors programme").first()).toBeVisible();
+  await expect(explanation(page)).toContainText("ne figurent pas dans le cours");
+  await expect(explanation(page).locator('[data-kind="lag.kkt_case"]')).toHaveCount(4);
+  await expect(explanation(page)).toContainText("la contrainte est respectée");
+  await expect(explanation(page)).toContainText("il n'est pas négatif");
+  await expect(explanation(page).getByTestId("plane").locator("[data-point]")).toHaveCount(1);
+  await expect(conclusion(page)).toContainText("Le minimum");
+  await expect(conclusion(page)).toContainText("Contraintes actives");
+
+  await example(page, "Hors programme : un coin du domaine");
+  await expect(explanation(page)).toContainText("il est négatif, ce qui est interdit");
+  await expect(explanation(page)).toContainText("elle est violée");
+  await expect(conclusion(page)).toContainText("Le maximum");
+});
+
+test("KKT: the inspector opens on a multiplier and on a key word, and practice marks the multipliers", async ({ page }) => {
+  await example(page, "Hors programme : une contrainte active, une inactive");
+  const inspector = page.getByRole("complementary", { name: "Inspecteur" });
+  await explanation(page).locator('[data-kind="lag.kkt_case"] [data-v]').first().click();
+  await expect(inspector.getByTestId("value-view")).toContainText("Calcul");
+  await explanation(page).locator('[data-concept="conditions-kkt"]').first().click();
+  await expect(inspector.getByTestId("concept-view")).toContainText("complémentarité");
+  await page.getByRole("radiogroup", { name: "Mode" }).getByText("Entraînement").click();
+  const practice = page.getByTestId("practice");
+  const active = practice.locator('[data-question="active"]');
+  await active.locator('[data-option="1"]').click();
+  await active.getByTestId("validate").click();
+  await expect(active.locator("[data-verdict=correct]")).toBeVisible();
+  await practice.getByRole("button", { name: "Suivant" }).click();
+});
+
+test("KKT: an equality constraint is explained", async ({ page }) => {
+  await page.getByRole("radiogroup", { name: "Méthode" }).getByText("Inégalités (KKT)").click();
+  await page.getByLabel("Fonction à optimiser", { exact: true }).fill("x*y");
+  await page.getByLabel("Première contrainte d'inégalité", { exact: true }).fill("x + y = 4");
+  await page.getByTestId("solve").click();
+  await expect(page.getByRole("alert")).toContainText("inégalités");
+});
+
+test("a new exercise follows the chosen method", async ({ page }) => {
+  await page.getByRole("radiogroup", { name: "Méthode" }).getByText("Inégalités (KKT)").click();
+  await page.getByRole("radiogroup", { name: "Mode" }).getByText("Entraînement").click();
+  await page.getByTestId("new-exercise").click();
+  await expect(page.getByTestId("practice").locator('[data-question="active"]')).toBeVisible();
+});

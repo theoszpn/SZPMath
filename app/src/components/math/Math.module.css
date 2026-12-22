@@ -13,6 +13,16 @@
   margin: 0;
 }
 
+/* A formula too wide for its container, set in text mode so that it can break after = + −. */
+.wrapped :global(.katex) {
+  font-size: 1.21em;
+  white-space: normal;
+}
+
+.wrapped :global(.katex-html) {
+  white-space: normal;
+}
+
 .start,
 .start :global(.katex-display),
 .start :global(.katex-display > .katex) {
@@ -317,6 +327,12 @@
 }
 
 /* ---------- Data table ---------- */
+/* A wide table scrolls inside its own box instead of pushing the page wider. */
+.tableScroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 .table {
   margin: var(--space-3) 0;
   border-collapse: separate;

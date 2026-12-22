@@ -2,7 +2,7 @@
 // that is the only trusted command, and it is what makes a value clickable.
 import katex from "katex";
 import "katex/dist/katex.min.css";
-import type { MouseEvent } from "react";
+import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { cx } from "../cx";
 import styles from "./Math.module.css";
 
@@ -44,12 +44,42 @@ export function InlineMath(props: { latex: string; onValueClick?: ValueClick; cl
   );
 }
 
+/**
+ * A displayed formula. It is set in display mode; when it is wider than its container it is set again
+ * in text mode, which KaTeX can break after `=`, `+` and `−`, so a long expansion wraps on several lines.
+ * What cannot be broken (one wide matrix) still scrolls inside the block.
+ */
 export function MathBlock(props: { latex: string; onValueClick?: ValueClick; align?: "center" | "start" }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [wrapped, setWrapped] = useState(false);
+  const width = useRef(0);
+
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    setWrapped(false);
+    width.current = element.clientWidth;
+    const observer = new ResizeObserver(() => {
+      if (element.clientWidth !== width.current) {
+        width.current = element.clientWidth;
+        setWrapped(false);
+      }
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [props.latex]);
+
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (element && !wrapped && element.scrollWidth > element.clientWidth + 1) setWrapped(true);
+  });
+
   return (
     <div
-      className={cx(styles.block, props.align === "start" && styles.start, props.onValueClick && styles.interactive)}
+      ref={ref}
+      className={cx(styles.block, wrapped && styles.wrapped, props.align === "start" && styles.start, props.onValueClick && styles.interactive)}
       onClick={valueHandler(props.onValueClick)}
-      dangerouslySetInnerHTML={{ __html: tex(props.latex, true) }}
+      dangerouslySetInnerHTML={{ __html: tex(props.latex, !wrapped) }}
     />
   );
 }

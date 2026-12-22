@@ -139,3 +139,26 @@ test("a new exercise, and the formula sheet", async ({ page }) => {
   await expect(page.getByTestId("formula-sheet")).toContainText("Équations normales");
   await page.keyboard.press("Escape");
 });
+
+test("an expansion with three-digit entries wraps or scrolls inside the explanation", async ({ page }) => {
+  await example(page, "Deux variables, coefficients entiers");
+  const table = page.getByRole("table", { name: "Données" });
+  const data = [[512, 230, 640], [430, 310, 720], [388, 415, 650], [601, 255, 810], [475, 380, 790], [540, 290, 760]];
+  for (const [r, row] of data.entries()) for (const [c, value] of row.entries()) await table.getByLabel(`Ligne ${r + 1}, colonne ${c + 1}`, { exact: true }).fill(String(value));
+  await page.keyboard.press("Control+Enter");
+  const determinant = explanation(page).locator('[data-kind="inv.determinant"]');
+  await expect(determinant).toContainText("92990677275");
+  await determinant.scrollIntoViewIfNeeded();
+  // Neither the explanation nor the page is pushed wider than its box, and a long line breaks instead of being cut.
+  const widths = await page.evaluate(() => {
+    const box = document.querySelector<HTMLElement>('[data-testid="explanation"]')!;
+    const page = document.documentElement;
+    return { explanation: box.scrollWidth - box.clientWidth, page: page.scrollWidth - page.clientWidth };
+  });
+  expect(widths.explanation).toBeLessThanOrEqual(1);
+  expect(widths.page).toBeLessThanOrEqual(1);
+  const lines = determinant.locator("[class*=wrapped]");
+  await expect(lines.first()).toBeVisible();
+  const clipped = await lines.evaluateAll((elements) => elements.filter((e) => e.scrollWidth > e.clientWidth + 1).length);
+  expect(clipped).toBe(0);
+});

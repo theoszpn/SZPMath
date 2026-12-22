@@ -10,6 +10,7 @@ import { useStore } from "../../state/store";
 import { IconButton } from "../Button";
 import { InlineMath } from "../math/tex";
 import styles from "./Charts.module.css";
+import { labelSize, placeAlong, placeAround, type Box, type Placed } from "./placement";
 
 const W = 560;
 const H = 400;
@@ -245,6 +246,34 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
     change(next);
   };
 
+  // Names are placed one after the other, each away from what is already there: the points,
+  // the names of the axes, then the names of the points, then those of the lines.
+  const bounds: Box = { x: M.left, y: M.top, w: W - M.left - M.right, h: H - M.top - M.bottom };
+  const xName = labelSize(xLabel);
+  const yName = labelSize(yLabel);
+  const taken: Box[] = [
+    { x: W - M.right - xName.w, y: axisY - 8 - xName.h + 3, w: xName.w, h: xName.h },
+    { x: axisX + 8, y: M.top + 4 - xName.h + 3, w: yName.w, h: yName.h },
+    ...points.map((p): Box => ({ x: sx(p.x) - 7, y: sy(p.y) - 7, w: 14, h: 14 })),
+  ];
+  const pointNames = new Map<number, Placed>();
+  points.forEach((point, i) => {
+    if (!point.label) return;
+    const placed = placeAround(sx(point.x), sy(point.y), point.label, taken, bounds);
+    taken.push(placed.box);
+    pointNames.set(i, placed);
+  });
+  const lineNames = new Map<number, Placed>();
+  lines.forEach((line, i) => {
+    const ends = visible(line.a, line.b, line.c, window.x, window.y);
+    if (!ends || !line.label) return;
+    const [from, to] = ends;
+    const placed = placeAlong([sx(from[0]), sy(from[1])], [sx(to[0]), sy(to[1])], line.label, taken, bounds);
+    taken.push(placed.box);
+    lineNames.set(i, placed);
+  });
+  const textAt = (placed: Placed) => ({ x: placed.anchor === "end" ? placed.box.x + placed.box.w - 2 : placed.box.x + 2, y: placed.baseline, textAnchor: placed.anchor });
+
   const legend = [...curves, ...lines].filter((entry) => entry.latex);
   const press = (id: string) => (event: KeyboardEvent<SVGGElement>) => {
     if (event.key === "Enter" || event.key === " ") {
@@ -302,13 +331,11 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
             const ends = visible(line.a, line.b, line.c, window.x, window.y);
             if (!ends) return null;
             const [from, to] = ends;
-            // The name sits near the upper end, a little inside the drawing.
-            const lx = sx(from[0] + 0.08 * (to[0] - from[0])) + 8;
-            const ly = sy(from[1] + 0.08 * (to[1] - from[1])) - 6;
+            const name = lineNames.get(i);
             return (
               <g key={i}>
                 <line className={styles.planeLine} data-role={line.role} x1={sx(from[0])} y1={sy(from[1])} x2={sx(to[0])} y2={sy(to[1])} />
-                {line.label && <text className={styles.lineLabel} x={lx} y={ly}><Name text={line.label} /></text>}
+                {name && line.label && <text className={styles.lineLabel} {...textAt(name)}><Name text={line.label} /></text>}
               </g>
             );
           })}
@@ -330,7 +357,7 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
           const mark = (
             <>
               <circle className={styles.vertex} data-role={point.role} cx={sx(point.x)} cy={sy(point.y)} r={point.role === "optimum" ? 5 : 4} />
-              {point.label && <text className={styles.pointLabel} x={sx(point.x) + 8} y={sy(point.y) - 8}><Name text={point.label} /></text>}
+              {point.label && pointNames.has(i) && <text className={styles.pointLabel} {...textAt(pointNames.get(i)!)}><Name text={point.label} /></text>}
             </>
           );
           return value && onPointClick ? (

@@ -93,3 +93,15 @@ test("a new exercise and the formula sheet", async ({ page }) => {
   await page.getByRole("button", { name: "Formulaire" }).click();
   await expect(page.getByTestId("formula-sheet")).toContainText("Ce qui simplifie le calcul");
 });
+
+test("a long expansion stays inside the explanation", async ({ page }) => {
+  const matrix = page.getByRole("grid", { name: "Matrice A" });
+  for (const [i, value] of ["512", "230", "640", "430", "310", "720", "388", "415", "650"].entries()) await matrix.getByRole("textbox").nth(i).fill(value);
+  await page.keyboard.press("Control+Enter");
+  await expect(explanation(page)).toContainText("Le déterminant de");
+  const excess = await page.evaluate(() => {
+    const box = document.querySelector<HTMLElement>('[data-testid="explanation"]')!;
+    return Math.max(box.scrollWidth - box.clientWidth, document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  });
+  expect(excess).toBeLessThanOrEqual(1);
+});

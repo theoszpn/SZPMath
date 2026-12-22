@@ -1,0 +1,10 @@
+{
+  "substitution": {
+    "term": "Substitution",
+    "module": "optimisation",
+    "short": "Remplacer une variable par son expression tirée de la contrainte, pour optimiser une fonction d'une seule variable.",
+    "detail": "Sous une [[contrainte|contrainte]] $g(x, y) = c$, on exprime une variable avec l'autre quand c'est possible sans ambiguïté, par exemple $y = h(x)$. On remplace dans la [[fonction objectif|fonction-objectif]] : $\\varphi(x) = f(x, h(x))$ ne dépend plus que de $x$ et n'a plus de contrainte. On cherche ses [[points critiques|point-critique]], on étudie le signe de la [[dérivée seconde|derivee-seconde]], puis on retrouve $y = h(x)$.\n\nLa méthode ne s'applique que si la contrainte donne une seule expression : $x^2 + y^2 = 25$ donne deux branches pour $y$ (une racine positive et une négative), ce qui oblige à les traiter séparément. Le lagrangien évite cette difficulté.",
+    "example": "Pour maximiser $xy$ sous $x + y = 10$ : $y = 10 - x$, donc $\\varphi(x) = x(10 - x) = 10x - x^2$. Sa dérivée $10 - 2x$ s'annule en $x = 5$, la dérivée seconde vaut $-2 < 0$ : c'est un maximum, atteint en $(5\\,;\\,5)$ avec la valeur $25$.",
+    "related": ["contrainte", "point-critique", "lagrangien"]
+  }
+}

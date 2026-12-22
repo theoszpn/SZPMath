@@ -575,7 +575,18 @@ def _explain_multiplier(trace: Trace, phase: str, problem: Problem, analysis: An
 
 @register(PAGE)
 def solve(input: dict, options: dict) -> dict:
+    method = input.get("method", "lagrange")
+    if method == "kkt":
+        from . import lagrange_kkt
+
+        return lagrange_kkt.solve(input, options)
     problem = _parse(input)
+    if method == "substitution":
+        from . import lagrange_substitution
+
+        return lagrange_substitution.solve(problem, input, options)
+    if method != "lagrange":
+        raise InvalidInput("lag.error.method", field="method")
     analysis = _analyse(problem)
     locale = options.get("locale", "fr")
     places = int(options.get("rounding", 2))
@@ -772,6 +783,14 @@ def _expression(problem: Problem, text_: str, field: str) -> Expr:
 @register_check(PAGE)
 def check(kind: str, answer: dict, context: dict) -> dict:
     """Marks an answer: `correct`, `valid-alternative` (accepted, with a note), or `incorrect`."""
+    if kind.startswith("lag.kkt_"):
+        from . import lagrange_kkt
+
+        return lagrange_kkt.check(kind, answer, context)
+    if kind.startswith("lag.sub_"):
+        from . import lagrange_substitution
+
+        return lagrange_substitution.check(kind, answer, context)
     problem = _parse(context)
     variables, lam = problem.variables, _lambda()
 
@@ -832,10 +851,40 @@ def _term(coefficient: int, body: str) -> str:
     return body if coefficient == 1 else f"{coefficient}{body}"
 
 
+def _alternatives(level: int, rng: random.Random) -> dict:
+    """The same level of exercise for the substitution (two variables) and the KKT conditions (outside the course)."""
+    if level <= 2:
+        substitution = None  # the linear constraint of the Lagrange exercise is solved for a variable as it stands
+    else:
+        m, n, q = rng.randint(1, 3), rng.randint(1, 3), rng.randint(1, 2)
+        substitution = {"f": f"{_term(m * m, 'x')} + {_term(n * n, 'y')}", "constraint": f"x*y = {(m * n * q) ** 2}", "positive": True}
+    if level <= 1:
+        a, b = rng.randint(1, 5), rng.randint(1, 5)
+        c = a + b + rng.choice((-4, -2, 2, 4)) if rng.random() < 0.5 else a + b + rng.randint(2, 6)
+        kkt = {"f": f"(x - {a})^2 + (y - {b})^2", "constraint": f"x + y <= {c}", "constraint2": "", "goal": "min"}
+    elif level == 2:
+        p = rng.randint(2, 8)
+        q = rng.choice((-1, 0, 1, 2, p))
+        kkt = {"f": "x^2 + y^2", "constraint": f"x + y >= {p}", "constraint2": f"x >= {q}", "goal": "min"}
+    else:
+        p, q, r = rng.choice(((3, 4, 5), (4, 3, 5), (5, 12, 13), (6, 8, 10), (8, 6, 10)))
+        bound = rng.choice(("x <= 0", f"x <= {r}"))
+        kkt = {"f": f"{p}x + {q}y", "constraint": f"x^2 + y^2 <= {r * r}", "constraint2": bound, "goal": "max"}
+    out: dict = {"kkt": kkt}
+    if substitution:
+        out["substitution"] = substitution
+    return out
+
+
 @register_generate(PAGE)
 def generate(level: int, seed: int) -> dict:
     """Original data with a whole optimum: squares (1), a product (2), three symmetric variables (3)."""
     rng = random.Random(seed)
+    own = _generate(level, rng)
+    return {**own, "alternatives": _alternatives(level, random.Random(seed + 1))}
+
+
+def _generate(level: int, rng: random.Random) -> dict:
     if level <= 1:
         a, b = rng.randint(1, 3), rng.randint(1, 3)
         p, q = rng.randint(1, 4), rng.randint(1, 4)
