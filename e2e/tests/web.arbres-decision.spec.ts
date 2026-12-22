@@ -66,8 +66,11 @@ test("French punctuation is typeset with non-breaking spaces", async ({ page }) 
   await page.getByRole("button", { name: "Exemples" }).click();
   await page.getByRole("button", { name: "Un arbre à deux variables", exact: true }).click();
   await expect(page.getByTestId("explanation")).toBeVisible();
+  // The explanation is filled step by step: wait for a sentence with a colon before reading the whole text
+  // (read at once, it held only the data table on a slow CI runner).
+  await expect(page.getByTestId("explanation")).toContainText(/[\u00a0\u202f][:;]/);
+  await expect(page.getByTestId("explanation").locator("[data-step]").last()).toBeVisible();
   const text = await page.getByTestId("explanation").evaluate((element) => (element as HTMLElement).innerText);
-  expect(text).toMatch(/[\u00a0\u202f][:;]/);
   expect(text).not.toMatch(/[a-zé] [:;?!]/);
 });
 

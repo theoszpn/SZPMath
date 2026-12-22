@@ -26,7 +26,7 @@ jobs:
       matrix:
         # macOS 15, also Apple Silicon: on 2026-12-22 `macos-latest` jobs were cancelled five times out of six
         # after waiting 15 minutes for a runner (GitHub capacity), and `macos-14` no longer exists.
-        # The release workflow keeps `macos-latest`.
+        # The release workflow uses the same image.
         os: [windows-latest, macos-15]
     runs-on: ${{ matrix.os }}
     steps:

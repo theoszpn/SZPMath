@@ -1,7 +1,8 @@
 name: Release
 
 # Pushing a tag `v2…` builds the Windows installer and the macOS disk image and publishes
-# them as a GitHub release. A tag with a suffix (`v2.0.0-beta.1`) is published as a pre-release.
+# them as a GitHub release. A tag with a suffix (`v2.0.0-beta.1`) is published as a pre-release;
+# a tag without one (`v2.0.0`) is a full release, marked as the latest.
 # The notes are read from docs/releases/<tag>.md.
 on:
   push:
@@ -12,7 +13,8 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        os: [windows-latest, macos-latest]
+        # macOS 15 (Apple Silicon), as in ci.yml: `macos-latest` jobs were often cancelled for want of a runner.
+        os: [windows-latest, macos-15]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -54,7 +56,9 @@ jobs:
         with:
           name: SZPMath ${{ github.ref_name }}
           body_path: docs/releases/${{ github.ref_name }}.md
+          draft: false
           prerelease: ${{ contains(github.ref_name, '-') }}
+          make_latest: ${{ !contains(github.ref_name, '-') }}
           fail_on_unmatched_files: true
           files: |
             installers/SZPMath-*.exe

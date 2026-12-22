@@ -3,7 +3,7 @@
 // Usage: node e2e/tools/audit.mjs <out-dir> [--themes=light,dark] [--sizes=1280x680,1920x1080] [--shots] [--steps=examples,inspector,formulas,practice] <route> ...
 //   a route is written without its leading slash (m/algebre/determinant, galerie, accueil)
 import { chromium } from "@playwright/test";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const args = process.argv.slice(2);
@@ -66,6 +66,9 @@ function detect() {
 }
 
 const report = [];
+// The report is written as it grows: a run that stops halfway keeps what it found.
+const reportFile = path.join(outDir, "report.txt");
+writeFileSync(reportFile, "");
 const browser = await chromium.launch();
 for (const route of routes) {
   for (const theme of themes) {
@@ -78,7 +81,10 @@ for (const route of routes) {
       const page = await context.newPage();
       const tag = `${route.replace(/\//g, "_")}.${theme}.${width}`;
       const log = (state, lines) => {
-        for (const line of lines) report.push(`${tag} [${state}] ${line}`);
+        for (const line of lines) {
+          report.push(`${tag} [${state}] ${line}`);
+          appendFileSync(reportFile, `${tag} [${state}] ${line}\n`);
+        }
       };
       page.on("pageerror", (error) => log("error", [`page error: ${error.message}`]));
       page.on("console", (message) => message.type() === "error" && log("error", [`console: ${message.text()}`]));
@@ -95,6 +101,7 @@ for (const route of routes) {
         await page.screenshot({ path: path.join(outDir, `${tag}.${state}.png`) });
         if (tall) await page.setViewportSize({ width, height });
       };
+      try {
       await page.goto(`${origin}/#/${route === "accueil" ? "" : route}`);
       await page.waitForSelector('html[data-engine="ready"]', { timeout: 90_000 });
       await page.waitForTimeout(600);
@@ -123,14 +130,14 @@ for (const route of routes) {
           await check(`example-${i + 1}`, { tall: true });
         }
         if (names.length && steps.includes("inspector")) {
-          const anyButton = page.getByTestId("explanation").locator("[data-v]").first();
+          const anyButton = page.getByTestId("explanation").locator("[data-v]:visible").first();
           if (await anyButton.count()) {
             await anyButton.click();
             await check("inspector-value");
             await page.keyboard.press("Escape");
             if (await page.getByRole("complementary", { name: "Inspecteur" }).count()) log("inspector-value", ["Escape does not close the inspector"]);
           }
-          const concept = page.getByTestId("explanation").locator("[data-concept]").first();
+          const concept = page.getByTestId("explanation").locator("[data-concept]:visible").first();
           if (await concept.count()) {
             await concept.click();
             await check("inspector-concept");
@@ -163,10 +170,13 @@ for (const route of routes) {
       } else if (!solver) {
         await check("page", { tall: true });
       }
+      } catch (error) {
+        // One page that cannot be walked must not lose the others.
+        log("audit", [`AUDIT STOPPED: ${String(error.message).split("\n")[0]}`]);
+      }
       await context.close();
     }
   }
 }
 await browser.close();
-writeFileSync(path.join(outDir, "report.txt"), report.join("\n") + "\n");
 console.log(report.join("\n") || "nothing found");

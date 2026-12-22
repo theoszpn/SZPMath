@@ -1,6 +1,6 @@
 {
   "name": "@szpmath/desktop",
-  "version": "2.0.0-beta.2",
+  "version": "2.0.0",
   "private": true,
   "description": "SZPMath desktop shell",
   "author": "Théo Szappanyos",

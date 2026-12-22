@@ -172,6 +172,7 @@ export function App() {
       const state = engine.getState();
       document.documentElement.dataset["engine"] = state.status;
       if (state.status === "ready") document.documentElement.dataset["engineReadyMs"] = String(state.timings.readyMs);
+      if (state.status === "failed") document.documentElement.dataset["engineDetail"] = state.detail;
     };
     mirror();
     const unsubscribe = engine.subscribe(mirror);

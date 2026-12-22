@@ -3,7 +3,12 @@ import { expect, type Page } from "@playwright/test";
 
 /** Waits for the engine and returns its start-up time in milliseconds. */
 export async function engineReady(page: Page): Promise<number> {
-  await expect(page.locator("html")).toHaveAttribute("data-engine", "ready", { timeout: 90_000 });
+  const html = page.locator("html");
+  // A failed start is reported at once with its cause, instead of a 90 s wait for a state that cannot come.
+  await expect(html).toHaveAttribute("data-engine", /^(ready|failed)$/, { timeout: 90_000 });
+  if ((await html.getAttribute("data-engine")) === "failed") {
+    throw new Error(`the engine failed to start: ${(await html.getAttribute("data-engine-detail")) ?? "no detail"}`);
+  }
   return Number(await page.locator("html").getAttribute("data-engine-ready-ms"));
 }
 
