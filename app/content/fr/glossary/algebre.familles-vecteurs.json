@@ -84,7 +84,7 @@
     "term": "Rang d'une famille",
     "module": "algebre",
     "short": "La dimension de l'espace engendré par la famille : le nombre de vecteurs indépendants qu'elle contient.",
-    "detail": "Le rang de la famille $(u_1, \\dots, u_p)$ est la [[dimension|dimension]] du [[sous-espace engendré|sous-espace-engendre]] par ces vecteurs. On le lit sur le système de la combinaison nulle échelonné : c'est le nombre de pivots.\n\nLe rang est au plus égal au nombre de vecteurs et à la dimension de l'espace. Il est égal au nombre de vecteurs exactement lorsque la famille est libre, et à la dimension de l'espace exactement lorsqu'elle est génératrice. Les vecteurs des colonnes qui contiennent un pivot forment une famille libre extraite de la famille.",
+    "detail": "Le rang de la famille $(u_1, \\dots, u_p)$ est la [[dimension|dimension]] du [[sous-espace engendré|sous-espace-engendre]] par ces vecteurs. On le lit sur le système de la combinaison nulle échelonné : c'est le nombre de pivots.\n\nLe rang est au plus égal au nombre de vecteurs et à la dimension de l'espace. Il est égal au nombre de vecteurs exactement lorsque la famille est libre, et à la dimension de l'espace exactement lorsqu'elle est génératrice. Les vecteurs des colonnes qui contiennent un pivot forment une famille libre extraite de la famille.\n\nPour une application linéaire, le rang est la dimension de son image : c'est le rang de la famille des colonnes de sa matrice.",
     "example": "La famille $\\left(\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}, \\begin{pmatrix} 2 \\\\ 4 \\end{pmatrix}, \\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix}\\right)$ a 3 vecteurs mais son rang est 2 : le deuxième vecteur est le double du premier.",
     "related": [
       "famille-libre",

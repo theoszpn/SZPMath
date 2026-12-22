@@ -207,11 +207,15 @@ def _multiply(trace: Trace, step: Step, left: Grid, right: Grid, lname: str, rna
     return out
 
 
-def _intro(trace: Trace, problem: Problem, a: Grid) -> None:
+def _intro(trace: Trace, problem: Problem, a: Grid, other: tuple[str, Grid] | None) -> None:
+    """`other` is the second datum of the task (u or P): practice shows the intro's displays as its statement."""
     n, p = problem.n, problem.p
+    data: list[str | dict] = ["A =", a.item()]
+    if other:
+        data += [rf"\qquad {other[0]} =", other[1].item()]
     trace.intro = [
         paragraph(f"applin.intro.{problem.task}"),
-        matrices("A =", a.item()),
+        matrices(*data),
         paragraph("applin.intro.size", n=plain(n), p=plain(p), source=_space(n), target=_space(p)),
     ]
 
@@ -233,26 +237,30 @@ def solve(input: dict, options: dict) -> dict:
     problem = _read(input)
     trace = Trace(PAGE, _echo(problem, input), options.get("locale", "fr"))
     a = Grid.from_input(trace, problem.rows, "entry")
-    _intro(trace, problem, a)
     if problem.task == "image-vecteur":
-        _image_of_vector(trace, problem, a)
+        assert problem.vector is not None
+        u = Grid.from_input(trace, [[c] for c in problem.vector], "entry")
+        _intro(trace, problem, a, ("u", u))
+        _image_of_vector(trace, problem, a, u)
     elif problem.task == "noyau-image":
+        _intro(trace, problem, a, None)
         _study(trace, problem, a)
     else:
-        _change_of_basis(trace, problem, a)
+        assert problem.basis is not None
+        p_grid = Grid.from_input(trace, problem.basis, "entry")
+        _intro(trace, problem, a, ("P", p_grid))
+        _change_of_basis(trace, problem, a, p_grid)
     return trace.to_dict()
 
 
 # ----- Task 1: the image of a vector ----------------------------------------
 
-def _image_of_vector(trace: Trace, problem: Problem, a: Grid) -> None:
-    assert problem.vector is not None
+def _image_of_vector(trace: Trace, problem: Problem, a: Grid, u: Grid) -> None:
     phase = trace.phase("image", "applin.phase.image_vector")
     step = trace.step("applin.image_vector", phase)
     step.title = text("applin.step.image_vector")
     step.concept("application-lineaire", "produit-matriciel")
-    u = Grid.from_input(trace, [[c] for c in problem.vector], "entry")
-    step.add(paragraph("applin.image_vector.how"), matrices("u =", u.item()), paragraph("applin.image_vector.product"))
+    step.add(paragraph("applin.image_vector.how"), paragraph("applin.image_vector.product"))
     out = _multiply(trace, step, a, u, "A", "u", open_first=True)
     image = [row[0] for row in out.rows]
     trace.conclusion = [result("applin.conclusion.image_vector", expr=tex(r"f(u) = " + _column_latex(image)))]
@@ -277,7 +285,7 @@ def _study(trace: Trace, problem: Problem, a: Grid) -> None:
     zeros = _column_latex([Integer(0)] * p)
     kernel.add(
         paragraph("applin.kernel.definition"),
-        matrices("A", a.item(), _column_latex(unknowns), "=", zeros),
+        matrices(a.item(), _column_latex(unknowns), "=", zeros),
         paragraph("applin.kernel.system"),
     )
     found = explain_system(trace, [[*row, Integer(0)] for row in a.rows], parent=kernel, unknowns=unknowns, collapsed=True)
@@ -289,7 +297,7 @@ def _study(trace: Trace, problem: Problem, a: Grid) -> None:
     coordinates = [expressions[j] if j in principal else unknowns[j] for j in range(n)]
     vectors = [[diff(coordinates[j], unknowns[s]) if j in principal else Integer(1 if j == s else 0) for j in range(n)] for s in secondary]
 
-    kernel.add(paragraph("applin.kernel.elimination", count=plain(rank)))
+    kernel.add(paragraph("applin.kernel.elimination", count=plain(rank)) if rank else paragraph("applin.kernel.elimination.none"))
     dim_id = kernel.value(Integer(dim), "dimension", derivation=rf"\dim \ker(f) = {dim}")
     kernel_basis: Grid | None = None
     if dim == 0:
@@ -321,7 +329,7 @@ def _study(trace: Trace, problem: Problem, a: Grid) -> None:
             math(rf"\ker(f) = \mathrm{{Vect}}\left( {spanned} \right)"),
             paragraph("applin.kernel.basis", count=plain(dim), dim=val(dim_id)),
         )
-        kernel.add(paragraph("applin.kernel.basis.why"))
+        kernel.add(paragraph("applin.kernel.basis.why", count=plain(dim)))
     kernel_step = kernel
 
     # ----- Phase 2: the image -----
@@ -413,7 +421,7 @@ def _study(trace: Trace, problem: Problem, a: Grid) -> None:
 
 # ----- Task 3: the matrix in another basis ------------------------------------
 
-def _change_of_basis(trace: Trace, problem: Problem, a: Grid) -> None:
+def _change_of_basis(trace: Trace, problem: Problem, a: Grid, p_grid: Grid) -> None:
     assert problem.basis is not None
     n = problem.n
     p_rows = problem.basis
@@ -424,8 +432,7 @@ def _change_of_basis(trace: Trace, problem: Problem, a: Grid) -> None:
     check = trace.step("applin.basis", phase)
     check.title = text("applin.step.basis")
     check.concept("matrice-de-passage", "base", "determinant", "famille-libre")
-    p_grid = Grid.from_input(trace, p_rows, "entry")
-    check.add(paragraph("applin.basis.intro", n=plain(n)), matrices("P =", p_grid.item()))
+    check.add(paragraph("applin.basis.intro", n=plain(n)))
     det_id = det_method.explain(check, p_grid, r"\det(P)")
     if total == 0:
         check.add(paragraph("applin.basis.dependent", det=val(det_id)))

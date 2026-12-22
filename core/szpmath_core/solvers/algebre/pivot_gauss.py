@@ -301,6 +301,7 @@ def _run(trace: Trace, rows: list[list[Expr]], method: str, *, parent: Step | No
         key = f"gauss.pivot.{rule}" + (("_swap" if swapped else "_in_place") if rule in ("smallest", "symbolic") else "")
         if h == n - 1 and not swapped:
             key = "gauss.pivot.last"  # nothing below: no choice to explain
+            step.title = text("gauss.step.last.title", x=x)
         sentence = paragraph(key, x=x, p=val(pivot_id), row=tex(_row(row)), target=tex(_row(h)))
         choice.add(sentence)
         step.add(sentence)
@@ -314,7 +315,7 @@ def _run(trace: Trace, rows: list[list[Expr]], method: str, *, parent: Step | No
             swap.concepts = ["operation-elementaire"]
             system.swap(h, row)
             swap.data = {"op": {"type": "swap", "rows": [h, row]}, "after": system.exact()}
-            notes = {h: rf"{_row(h)} \leftrightarrow {_row(row)}", row: rf"{_row(row)} \leftrightarrow {_row(h)}"}
+            notes = {h: rf"{_row(h)} \leftrightarrow {_row(row)}"}  # one note for the exchange, beside the pivot's line
             shown = system.block({"cells": [{"row": h, "col": k, "role": "pivot"}], "rows": [{"row": h, "role": "changed"}, {"row": row, "role": "changed"}]}, notes)
             swap.add(paragraph("gauss.swap", row=tex(_row(row)), target=tex(_row(h))), shown)
             step.add(shown)

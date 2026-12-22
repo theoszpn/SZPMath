@@ -42,7 +42,7 @@
       "note": "Le [[polynôme caractéristique|polynome-caracteristique]] se garde factorisé. Le cours emploie $A - \\lambda I$, et non $\\lambda I - A$ : les deux ont les mêmes racines, mais leurs signes diffèrent si l'ordre est impair. Pour $a\\lambda^2 + b\\lambda + c$, le discriminant est $\\Delta = b^2 - 4ac$ et les racines sont $\\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$ si $\\Delta > 0$."
     },
     {
-      "title": "Quand $A$ est diagonalisable",
+      "title": "Diagonalisabilité",
       "rows": [
         {
           "label": "Critère",
@@ -68,7 +68,7 @@
       "note": "Un facteur de $P_A$ sans racine réelle, comme $\\lambda^2 + 1$, empêche la diagonalisation dans $\\mathbb{R}$. Une valeur propre multiple ne suffit pas : il faut aussi assez de vecteurs propres indépendants."
     },
     {
-      "title": "Les matrices $D$ et $P$",
+      "title": "Matrices D et P",
       "rows": [
         {
           "label": "Relation",

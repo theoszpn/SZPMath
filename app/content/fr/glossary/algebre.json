@@ -44,7 +44,7 @@
     "module": "algebre",
     "short": "La méthode qui transforme n'importe quel système linéaire en un système échelonné équivalent, facile à résoudre.",
     "detail": "Elle se déroule en deux temps.\n\nL'échelonnement : on choisit un [[pivot|pivot]] pour la première inconnue, on élimine cette inconnue dans les lignes suivantes par des [[opérations élémentaires|operation-elementaire]], puis on recommence avec l'inconnue suivante sur les lignes restantes.\n\nLa résolution : le [[système échelonné|systeme-echelonne]] obtenu se résout [[en remontant|remontee]], de la dernière ligne à la première.",
-    "example": "Voir la page Pivot de Gauss : chargez un exemple pour suivre la méthode pas à pas.",
+    "example": "Pour $\\begin{cases} x_1 + x_2 = 2 \\\\ 2x_1 + 3x_2 = 1 \\end{cases}$, l'opération $L_2 \\leftarrow L_2 - 2L_1$ donne $x_2 = -3$. En remontant, on obtient $x_1 = 2 - x_2 = 5$.",
     "related": ["pivot", "systeme-echelonne", "remontee"]
   },
   "systeme-echelonne": {

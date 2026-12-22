@@ -61,7 +61,7 @@ test("each basis vector has one colour, on the drawing and on its column of the 
 });
 
 test("examples: a flattening map, kept directions, a flipped square, and no direction for a rotation", async ({ page }) => {
-  await page.getByRole("button", { name: "Projection (déterminant nul)", exact: true }).click();
+  await page.getByRole("button", { name: "Écrasement sur une droite", exact: true }).click();
   await expect(page.getByTestId("explanation")).toContainText("écrasé");
   await page.getByRole("button", { name: "Deux directions conservées", exact: true }).click();
   await expect(page.locator('[data-testid="scene"] [data-tone="direction"]')).toHaveCount(2);

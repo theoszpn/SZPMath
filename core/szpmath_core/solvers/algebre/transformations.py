@@ -107,6 +107,11 @@ def solve(input: dict, options: dict) -> dict:
     kept.concept("valeur-propre", "vecteur-propre")
     kept.add(paragraph("transformations.directions.intro"))
     shown: list[dict] = []
+    # A scalar matrix keeps every direction: one sentence, instead of the basis directions alone.
+    scalar = all(rows[i][j] == (rows[0][0] if i == j else 0) for i in range(dimension) for j in range(dimension))
+    if scalar:
+        factor = rows[0][0]
+        kept.add(paragraph("transformations.directions.all_zero") if factor == 0 else paragraph("transformations.directions.all", value=tex(to_latex(factor, locale))))
     for entry in eigen:
         value = entry["value"]
         latex = to_latex(value, locale) if entry["exact"] else rf"\approx {to_latex(N(value, 4).round(decimals), locale)}"
@@ -115,7 +120,9 @@ def solve(input: dict, options: dict) -> dict:
             exact_vectors = (Matrix(rows) - value * eye(dimension)).nullspace() if entry["exact"] else []
             index = entry["vectors"].index(vector)
             vector_latex = matrix_latex([[c] for c in exact_vectors[index]]) if entry["exact"] else pretty
-            kept.add(paragraph("transformations.directions.one", v=tex(vector_latex), value=tex(latex)))
+            if not scalar:
+                key = "transformations.directions.zero" if value == 0 else "transformations.directions.one"
+                kept.add(paragraph(key, v=tex(vector_latex), **({} if value == 0 else {"value": tex(latex)})))
             shown.append({"latex": latex, "value": _float(value), "vector": vector})
     if not shown:
         kept.add(paragraph(f"transformations.directions.none.{space}"))

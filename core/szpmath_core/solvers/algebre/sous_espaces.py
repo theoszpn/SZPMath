@@ -347,7 +347,7 @@ def _nonlinear_sum_step(trace: Trace, phase: str, study: Study, example: dict | 
     step = trace.step("sousespaces.sum", phase)
     step.title = text("sousespaces.step.sum")
     step.concept("sous-espace-vectoriel")
-    step.add(paragraph("sousespaces.search.sum", low=plain(-SEARCH_RANGE), high=plain(SEARCH_RANGE)))
+    step.add(paragraph("sousespaces.search.sum", low=tex(str(-SEARCH_RANGE)), high=tex(str(SEARCH_RANGE))))
     if example is None or example["kind"] != "sum":
         step.add(paragraph("sousespaces.search.none_sum"))
         return step
@@ -365,7 +365,7 @@ def _nonlinear_scalar_step(trace: Trace, phase: str, study: Study, example: dict
     step = trace.step("sousespaces.scalar", phase)
     step.title = text("sousespaces.step.scalar")
     step.concept("sous-espace-vectoriel")
-    step.add(paragraph("sousespaces.search.scalar", low=plain(-SEARCH_RANGE), high=plain(SEARCH_RANGE)))
+    step.add(paragraph("sousespaces.search.scalar", low=tex(str(-SEARCH_RANGE)), high=tex(str(SEARCH_RANGE))))
     if example is None or example["kind"] != "scalar":
         step.add(paragraph("sousespaces.search.none_scalar"))
         return step

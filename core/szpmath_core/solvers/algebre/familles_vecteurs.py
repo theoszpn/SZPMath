@@ -207,7 +207,7 @@ def solve(input: dict, options: dict) -> dict:
         items += [(r"\quad " if j else "") + f"{_u(j)} =", column_grid.item()]
     if target is not None:
         items += [r"\quad w =", Grid.from_input(trace, [[c] for c in target], "entry").item()]
-    trace.intro = [paragraph(f"familles.intro.{task}", n=plain(n), k=plain(k), space=_space(n)), matrices(*items)]
+    trace.intro = [paragraph(f"familles.intro.{task}", n=plain(n), k=plain(k), count=plain(k), space=_space(n)), matrices(*items)]
 
     summary = {"n": n, "k": k, "task": task, "rank": int(facts["rank"]), "libre": facts["libre"], "generatrice": facts["generatrice"], "base": facts["base"],
                "relation": None, "coefficients": None, "combination": None}
@@ -260,7 +260,7 @@ def solve(input: dict, options: dict) -> dict:
     if task == "generatrice":
         setup.add(paragraph("familles.setup.arbitrary", n=plain(n)), math(rf"w = {_vector(literals)}"))
     setup.add(math(rf"{left} = {_vector(right) if not homogeneous else _zero_vector(n)}"))
-    setup.add(paragraph("familles.setup.equations", n=plain(n), k=plain(k)), System(trace, system, unknowns).block())
+    setup.add(paragraph("familles.setup.equations", n=plain(n), k=plain(k), count=plain(k)), System(trace, system, unknowns).block())
 
     # ----- Phase 2: solving, then reading the result -----
     phase = trace.phase("resolution", "familles.phase.resolution")

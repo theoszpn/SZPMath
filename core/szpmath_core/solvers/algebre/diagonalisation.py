@@ -73,6 +73,17 @@ def _vector(entries: list[Expr]) -> str:
     return matrix_latex([[e] for e in entries])
 
 
+def _times(lam: Expr) -> list[str]:
+    """What is written in front of a column multiplied by `lam`: nothing for 1, a bare sign for -1."""
+    return [] if lam == 1 else ["-"] if lam == -1 else [par(lam)]
+
+
+def _minus_identity(lam: Expr, n: int) -> str:
+    """LaTeX of `A - lam I_n`."""
+    shift = "- " if lam == 1 else "+ " if lam == -1 else f"- {par(lam)} "
+    return rf"A {shift}I_{{{n}}}"
+
+
 def _lambda_minus(rows: list[list[Expr]], shift: Expr) -> list[list[Expr]]:
     """`A - shift·I`."""
     return [[c - shift if i == j else c for j, c in enumerate(row)] for i, row in enumerate(rows)]
@@ -84,7 +95,7 @@ def _linear(coefficients: list[Expr], symbols: list[Symbol]) -> str:
     for c, s in zip(coefficients, symbols, strict=True):
         if c == 0:
             continue
-        negative = bool(c.is_negative)
+        negative = bool(c.is_negative) and not c.is_Add  # a sum keeps its own signs, in parentheses
         magnitude = -c if negative else c
         body = to_latex(s) if magnitude == 1 else f"{par(magnitude)} {to_latex(s)}"
         pieces.append(("-" if negative else "") + body if not pieces else (" - " if negative else " + ") + body)
@@ -290,8 +301,6 @@ def _eigenvalues(trace: Trace, phase: str, info: dict) -> tuple[Step, dict[Expr,
             step.add(paragraph("diag.eigenvalues.line", lam=val(ids[lam]), m=plain(m)))
     if not info["real"] and eigenvalues:
         step.add(paragraph("diag.eigenvalues.missing", found=plain(n - info["missing"]), n=plain(n)))
-    elif not info["real"]:
-        step.add(paragraph("diag.eigenvalues.missing_all", n=plain(n)))
     return step, ids
 
 
@@ -308,8 +317,8 @@ def _eigenspace(trace: Trace, phase: str, a_grid: Grid, lam: Expr, lam_id: str, 
     # (a) the definition and the system with λ_0 x_i on the right-hand sides
     step.add(
         paragraph("diag.es.definition", E=tex(label), lam=val(lam_id)),
-        math(rf"{label} = \left\{{ X \in \mathbb{{R}}^{{{n}}},\ AX = {par(lam)} X \right\}}"),
-        matrices(a_grid.item(), column, "=", par(lam), column),
+        math(rf"{label} = \left\{{ X \in \mathbb{{R}}^{{{n}}},\ AX = {''.join(_times(lam))} X \right\}}"),
+        matrices(a_grid.item(), column, "=", *_times(lam), column),
         paragraph("diag.es.system"),
     )
     equations = " \\\\ ".join(rf"{_linear(row, xs)} & = & {_linear([lam], [xs[i]])}" for i, row in enumerate(rows))
@@ -322,7 +331,7 @@ def _eigenspace(trace: Trace, phase: str, a_grid: Grid, lam: Expr, lam_id: str, 
         ids[i][i] = step.value(shifted[i][i], "coefficient", derivation=rf"{to_latex(rows[i][i])} - {par(lam)} = {to_latex(shifted[i][i])}")
     step.add(
         paragraph("diag.es.homogeneous", lam=val(lam_id)),
-        matrices(rf"A - {par(lam)} I_{{{n}}} =", Grid(trace, shifted, ids).item()),
+        matrices(rf"{_minus_identity(lam, n)} =", Grid(trace, shifted, ids).item()),
         paragraph("diag.es.solve"),
     )
     found = explain_system(trace, _augmented(rows, lam), parent=step, collapsed=True)
@@ -366,8 +375,11 @@ def _eigenspace(trace: Trace, phase: str, a_grid: Grid, lam: Expr, lam_id: str, 
     if basis:
         v, grid = basis[0], grids[0]
         product = _product(step, a_grid, grid)
-        scaled = Grid.produced(step, [[_tidy(lam * e)] for e in v], "result", [[rf"{par(lam)} \times {par(e)} = {to_latex(_tidy(lam * e))}"] for e in v])
-        step.add(paragraph("diag.es.check", v=tex(names_v[0])), matrices(a_grid.item(), grid.item(), "=", product.item(), "=", par(lam), grid.item(), "=", scaled.item()))
+        right: list[str | dict] = [*_times(lam), grid.item()]
+        if lam != 1:  # for 1, lam v is v itself
+            scaled = Grid.produced(step, [[_tidy(lam * e)] for e in v], "result", [[rf"{par(lam)} \times {par(e)} = {to_latex(_tidy(lam * e))}"] for e in v])
+            right += ["=", scaled.item()]
+        step.add(paragraph("diag.es.check", v=tex(names_v[0])), matrices(a_grid.item(), grid.item(), "=", product.item(), "=", *right))
     return {"step": step, "found": found, "basis": basis, "grids": grids, "names": names_v}
 
 

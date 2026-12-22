@@ -16,7 +16,7 @@
   "cramer.Di.quotient": "L'inconnue {{x}} est le quotient de {{D}} par $D$ ; on simplifie la fraction quand c'est possible.",
   "cramer.conclusion": "Le système est de Cramer : son unique solution est {{solution}}.",
   "cramer.conclusion.parameter": "Pour les valeurs du paramètre qui n'annulent pas $D$, le système est de Cramer et son unique solution est {{solution}}.",
-  "cramer.conclusion.zero": "Le déterminant $D$ vaut {{D}} : le système n'est pas de Cramer, et les formules ne s'appliquent pas. Il n'a soit aucune solution, soit une infinité de solutions. Pour trancher, utilisez la page « Pivot de Gauss », qui applique la méthode du [[pivot de Gauss|pivot-de-gauss]].",
+  "cramer.conclusion.zero": "Le déterminant $D$ vaut {{D}} : le système n'est pas de Cramer, et les formules ne s'appliquent pas. Soit il n'a aucune solution, soit il a une infinité de solutions. Pour trancher, utilisez la page « Pivot de Gauss », qui applique la méthode du [[pivot de Gauss|pivot-de-gauss]].",
   "cramer.verify": "Vérification dans la première équation : on remplace les inconnues par leurs valeurs.",
   "cramer.alternative": "On peut aussi résoudre ce système par le [[pivot de Gauss|pivot-de-gauss]]. C'est la méthode à employer quand $D = 0$ ou quand le système n'est pas carré, car les formules de Cramer ne s'appliquent plus.",
   "cramer.q.D": "Combien vaut le déterminant $D$ du système ?",

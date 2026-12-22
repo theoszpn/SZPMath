@@ -51,7 +51,7 @@
     "term": "Transposée",
     "module": "algebre",
     "short": "La matrice obtenue en écrivant les lignes en colonnes.",
-    "detail": "La transposée de $A$ se note ${}^tA$ (on rencontre aussi $A^T$). La première ligne de $A$ devient la première colonne de ${}^tA$, et ainsi de suite : une matrice de taille $n \\times p$ devient une matrice de taille $p \\times n$.\n\nTransposer ne change pas le [[déterminant|determinant]] : $\\det({}^tA) = \\det(A)$.",
+    "detail": "La transposée de $A$ se note ${}^tA$ (on rencontre aussi $A^T$). La première ligne de $A$ devient la première colonne de ${}^tA$, et ainsi de suite : une matrice de taille $n \\times p$ devient une matrice de taille $p \\times n$.\n\nUne matrice carrée égale à sa transposée est dite symétrique.\n\nTransposer ne change pas le [[déterminant|determinant]] : $\\det({}^tA) = \\det(A)$.",
     "example": "Si $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\end{pmatrix}$, alors ${}^tA = \\begin{pmatrix} 1 & 4 \\\\ 2 & 5 \\\\ 3 & 6 \\end{pmatrix}$.",
     "related": [
       "matrice",

@@ -11,7 +11,7 @@
     "term": "Sous-espace vectoriel",
     "module": "algebre",
     "short": "Une partie d'un espace vectoriel qui contient le vecteur nul et que l'on ne quitte ni en additionnant, ni en multipliant par un réel.",
-    "detail": "Une partie $F$ d'un espace vectoriel $E$ est un sous-espace vectoriel de $E$ si elle vérifie trois conditions :\n\n1. le [[vecteur nul|vecteur-nul]] appartient à $F$ ;\n2. pour tous $u$ et $v$ de $F$, la somme $u + v$ est dans $F$ ;\n3. pour tout réel $\\lambda$ et tout $u$ de $F$, le vecteur $\\lambda u$ est dans $F$.\n\nPour montrer qu'une partie n'est pas un sous-espace, il suffit d'exhiber une condition qui échoue, avec un contre-exemple précis. On commence par le vecteur nul : un ensemble défini par une équation avec un terme constant ne le contient pas. Une équation non linéaire échoue le plus souvent sur la somme. Un sous-espace de $\\mathbb{R}^n$ a toujours une [[base|base]], donc une [[dimension|dimension]].",
+    "detail": "Une partie $F$ d'un espace vectoriel $E$ est un sous-espace vectoriel de $E$ si elle vérifie trois conditions :\n\n1. le [[vecteur nul|vecteur-nul]] appartient à $F$ ;\n\n2. pour tous $u$ et $v$ de $F$, la somme $u + v$ est dans $F$ ;\n\n3. pour tout réel $\\lambda$ et tout $u$ de $F$, le vecteur $\\lambda u$ est dans $F$.\n\nPour montrer qu'une partie n'est pas un sous-espace, il suffit d'exhiber une condition qui échoue, avec un contre-exemple précis. On commence par le vecteur nul : un ensemble défini par une équation avec un terme constant ne le contient pas. Une équation non linéaire échoue le plus souvent sur la somme. Un sous-espace de $\\mathbb{R}^n$ a toujours une [[base|base]], donc une [[dimension|dimension]].",
     "example": "$F = \\left\\{ \\begin{pmatrix} x \\\\ y \\end{pmatrix} \\in \\mathbb{R}^2,\\ y = 3x \\right\\}$ est un sous-espace de $\\mathbb{R}^2$ (une droite). L'ensemble des $\\begin{pmatrix} x \\\\ y \\end{pmatrix}$ tels que $y = 3x + 2$ n'en est pas un : $\\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$ n'y est pas.",
     "related": ["espace-vectoriel", "vecteur-nul", "sous-espace-engendre", "base", "dimension"]
   },
@@ -19,7 +19,7 @@
     "term": "Vecteur nul",
     "module": "algebre",
     "short": "L'élément neutre de l'addition : le vecteur qui ne change aucun vecteur auquel on l'ajoute.",
-    "detail": "On le note simplement $0$. Dans $\\mathbb{R}^n$, c'est la colonne dont toutes les coordonnées valent $0$ ; parmi les matrices d'une taille donnée, c'est la matrice nulle. Il appartient à tout [[sous-espace vectoriel|sous-espace-vectoriel]] : c'est la première condition à vérifier, et un ensemble qui ne le contient pas ne peut pas être un sous-espace. L'inverse n'est pas vrai : contenir le vecteur nul ne suffit pas.",
+    "detail": "On le note simplement $0$. Dans $\\mathbb{R}^n$, c'est la colonne dont toutes les coordonnées valent $0$ ; parmi les matrices d'une taille donnée, c'est la matrice nulle. Il appartient à tout [[sous-espace vectoriel|sous-espace-vectoriel]] : c'est la première condition à vérifier, et un ensemble qui ne le contient pas ne peut pas être un sous-espace. La réciproque est fausse : contenir le vecteur nul ne suffit pas.",
     "example": "Dans $\\mathbb{R}^3$, le vecteur nul est $\\begin{pmatrix} 0 \\\\ 0 \\\\ 0 \\end{pmatrix}$. Il vérifie $x + y = 2z$ (car $0 + 0 = 2 \\times 0$) mais pas $x + y = 2z + 1$.",
     "related": ["espace-vectoriel", "sous-espace-vectoriel", "famille-libre"]
   }

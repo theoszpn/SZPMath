@@ -214,15 +214,20 @@ def explain(step: Step, grid: Grid, name: str, *, depth: int = 0, fold_from: int
     else:
         axis, index = decision["line"]
         if decision["zeros"] > 0:
-            step.add(paragraph(f"det.expand.most_zeros.{axis}", line=tex(line_label(axis, index)), count=plain(decision["zeros"])))
+            choice = paragraph(f"det.expand.most_zeros.{axis}", line=tex(line_label(axis, index)), count=plain(decision["zeros"]))
         else:
-            step.add(paragraph("det.expand.default"))
+            choice = paragraph("det.expand.default")
 
     # The line expanded along is marked; a line just changed by an operation stays marked too.
     # The line being expanded along comes first: it wins where highlights overlap.
     key = "rows" if axis == "row" else "cols"
     highlight = _merged({key: [{axis: index, "role": "target"}]}, changed, mark)
-    step.add(matrices(*head, grid.item("bars", highlight=highlight)))
+    shown = matrices(*head, grid.item("bars", highlight=highlight))
+    if method == "operation":
+        step.add(shown)
+    else:
+        # A minor (`lead`) shows where it is extracted from before saying how it is expanded.
+        step.add(*((shown, choice) if lead else (choice, shown)))
 
     symbolic, numeric, plain_terms, refs, total = [], [], [], [], Integer(0)
     for i, j in expansion_terms(rows, axis, index):

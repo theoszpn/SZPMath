@@ -60,7 +60,7 @@ test("a value opens the inspector on the computation of its coefficient", async 
 test("an impossible product is a result: the sizes are compared and the reason is given", async ({ page }) => {
   await example(page, "Produit impossible");
   await expect(explanation(page)).toContainText("n'est donc pas défini");
-  await expect(explanation(page)).toContainText("n'est pas définie pour ces matrices");
+  await expect(explanation(page)).toContainText("il n'y a pas de résultat à calculer");
   await expect(explanation(page)).toContainText("le produit");
   await expect(coefficients(page)).toHaveCount(0);
 });

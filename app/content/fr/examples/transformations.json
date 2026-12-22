@@ -86,7 +86,7 @@
   },
   {
     "id": "projection",
-    "name": "Projection (déterminant nul)",
+    "name": "Écrasement sur une droite",
     "input": {
       "dimension": 2,
       "matrix": [

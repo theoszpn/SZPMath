@@ -17,7 +17,7 @@
           "formula": "\\forall \\lambda \\in \\mathbb{R},\\ \\forall u \\in F,\\quad \\lambda u \\in F"
         }
       ],
-      "note": "$F$ est un [[sous-espace vectoriel|sous-espace-vectoriel]] de $E$ exactement quand les trois conditions sont vérifiées, dans cet ordre. Le [[vecteur nul|vecteur-nul]] se teste en remplaçant chaque coordonnée par $0$."
+      "note": "$F$ est un [[sous-espace vectoriel|sous-espace-vectoriel]] de $E$ exactement quand les trois conditions sont vérifiées. On les teste dans l'ordre ci-dessus. Le [[vecteur nul|vecteur-nul]] se teste en remplaçant chaque coordonnée par $0$."
     },
     {
       "title": "Ce qui échoue",

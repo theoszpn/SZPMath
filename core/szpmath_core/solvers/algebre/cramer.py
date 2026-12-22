@@ -143,10 +143,9 @@ def solve(input: dict, options: dict) -> dict:
         di = _det(grid.rows)
 
         x = cancel(di / total)
-        if di.is_Integer and total.is_Integer and x.is_Rational and x.q != 1 and (x.p, x.q) == (di, total):
-            lowest_terms = True  # the quotient is already written as it will stay
-        else:
-            lowest_terms = False
+        written = rf"\frac{{{to_latex(di)}}}{{{to_latex(total)}}}"
+        # The quotient is already written as it will stay (numbers in lowest terms, or a parameter that does not simplify).
+        lowest_terms = (di.is_Integer and total.is_Integer and x.is_Rational and x.q != 1 and (x.p, x.q) == (di, total)) or to_latex(x) == written
         derivation = rf"{unknown} = \frac{{{to_latex(di)}}}{{{to_latex(total)}}}" + ("" if lowest_terms else rf" = {to_latex(x)}")
         x_value = step.value(x, "result", derivation=derivation, concepts=("systeme-de-cramer",))
         fraction = rf"\frac{{{trace.ref(di_value)}}}{{{trace.ref(d_value)}}}"
