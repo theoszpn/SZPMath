@@ -140,6 +140,7 @@ test("the substitution method solves an example and says why a circle is refused
   await expect(explanation(page)).toContainText("La contrainte ne donne pas une seule expression");
   await expect(explanation(page)).toContainText("choisissez cette méthode pour ce problème");
   await expect(conclusion(page)).toContainText("n'est pas proposée");
+  await expect(explanation(page).getByRole("heading", { name: "Chercher à isoler une variable avec la contrainte" })).toBeVisible();
 });
 
 test("the substitution practice asks for the reduced function", async ({ page }) => {
