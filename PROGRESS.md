@@ -9,6 +9,7 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 - **Current milestone:** M10 — Statistique inférentielle is **done** (2026-12-22, closing run below). M9 — Probabilités is **done** (2026-12-22): `denombrement`, `variable-discrete`, `lois-discretes`, `lois-continues`, `khi2-student-fisher`, `moyenne-echantillon`; full suites and packaged app run. Before it, M8 (Statistique descriptive, 2026-12-16).
 - **Next:** M11 — the shell items are built (see "What M11 built"); what remains is the version bump to 2.0.0, the release notes and the tag. The engine stays usable without the interface (SPEC §6.1b, the future SZP connector).
 - **M11 (finish): everything but the release is built** (2026-12-22, see "What M11 built"); what remains is the version bump to 2.0.0, the release notes and the tag.
+- **UI/UX pass, Algèbre and shell (2026-12-22): done** — see "UI/UX pass: Algèbre and shell"; shared-layer changes other pages meet are listed there.
 - **Lagrange backlog (2026-12-22): done** — substitution method, KKT conditions (Hors programme), collision-aware labels on the plane drawing, wrapping of long expansions and scrolling tables; see "What the Lagrange backlog built".
 - **Later, in this order:** M9 and M10 (year 1), M11. The backlog item "restyle `transformations`" is done (2026-12-22, see "What the restyle of `transformations` built").
 - **Released:** `v2.0.0-beta.2` (pre-release, 2026-12-16, both year-2 modules complete; `beta.1` was 2026-12-12). To release again: bump the version (`npm version <v> --workspaces --include-workspace-root --no-git-tag-version`), write `docs/releases/v<v>.md`, commit, push, then push the tag `v<v>`.
@@ -399,7 +400,52 @@ Audited the nine pages (all examples, both themes, 1280×680 and 1920×1080: ove
 
 **Not verified**: the desktop (Electron) build of these pages; Escape-closes-panels and Ctrl+Entrée beyond what the existing specs cover; screenshots of `docs/pages/` were not re-captured (no page-level look changed).
 
+## UI/UX pass: Algèbre and shell (2026-12-22)
+
+Scope: the ten `algebre` pages, the shell (sidebar, top bar, pill bar, search, settings, engine loading), home (first run and with data), gallery, Glossaire, Statistiques (empty and filled), and the shared layer seen through two pages of every other module. Both themes, 1280×680 and 1920×1080, plus 1100×640 (the smallest window). Method: `e2e/tools/audit.mjs` walks every state of a page (empty, each example, inspector, formula sheet, practice) and reports what overflows, is clipped or leaves the window, with a capture of each state; `contrast.mjs` measures every rendered text against the background painted behind it; `keys.mjs` tabs through a page. About 600 captures were taken; four reviewers on a cheaper model read the captures and the French of the ten pages, and their findings were checked before being kept.
+
+**Defects fixed, shared layer** (each has an assertion in `e2e/tests/web.ux.spec.ts`, `web.shell.spec.ts` or `app/tests/helpers.test.ts`):
+- Keyboard: after the last control, Tab fell on the page itself and from there only folded the sidebar, for ever; a freshly opened page could not be entered with Tab at all. Now Tab wraps from the last control to the first, a page opens with the keyboard in its first field (Glossaire: its search field), Shift+Tab enters from the end. The divider between input and explanation shows a focus ring.
+- Contrast: small grey text (sidebar section titles and hints, field hints, statistics hints, row labels) was at 3.5 to 4.3:1. `--color-text-tertiary` now reaches 4.5:1 on every surface in both themes; the contrast test requires it and also covers the raised surface.
+- Texts: glossary short definitions showed raw `$A^k$` in the inspector (27 entries) and formula-sheet section titles could too; both render mathematics. The non-breaking space before `; : ? !` (another session's `frenchSpaces`) is also applied to glossary and formula-sheet texts.
+- Mathematics display: fractions stacked in a column vector or small matrix touched and their highlights overlapped (rows holding a fraction get more room); a matrix entry such as `1 + √2` broke over two lines (entries never break, and column widths count radicals and Greek letters); every matrix with row operations beside it scrolled by 2 px; a name or `=` could be left on one line and its matrix on the next.
+- Inspector: it opened over the value or word just clicked; it now slides below or above it.
+- Practice: an empty or unreadable answer was tagged `Incorrect`; it is now `Réponse à revoir`, and a matrix left blank is no longer read as zeros and counted as a wrong attempt (`Remplissez la matrice avant de valider.`).
+- Input zone: a segmented control with long labels (tests de conformité, ANOVA) and a data table with many columns (ANOVA, régression multiple) made the whole input zone scroll sideways. Labels now wrap inside their segment; a wide table scrolls in its own box.
+- Shell: the version line of Réglages stayed on `SymPy ….` when the page was opened before the engine was ready; visual pages showed `Formulaire` and `Exporter` buttons that could never be enabled; `Questions répondues` (not French) is `Réponses données`.
+
+**Defects fixed, Algèbre pages:**
+- Pivot de Gauss: the sentence that chooses a pivot in another row now says the rows are exchanged (the exchange was only in the drawing), the exchange is noted once instead of twice, the step that only names the last pivot is no longer titled `Élimination de x₃`, `0 = b` is typeset.
+- Cramer: `x = D₁/D = (2m−3)/(m²−1) = (2m−3)/(m²−1)` no longer repeats the quotient when nothing simplifies.
+- Applications linéaires: the practice statement showed only `A` (the question on a new basis did not show `P`, the one on an image did not show `u`); the kernel equation read `A (matrix)(x y z) = 0`; rank 0 and one-vector kernels have their own sentences.
+- Diagonalisation: `A − 1I₃`, `AX = 1X`; `−(−1+√2)x₁` instead of `(1−√2)x₁`; three sentences in a row saying there is no real root; a practice title cut in the stepper; a prompt asking to type `l` for λ without saying it is a lower-case L.
+- Transformations: an eigenvalue 0 was described as a kept direction "multiplied by 0" (those vectors go to the zero vector); a scalar matrix now says every direction is kept; the example `[[1,1],[1,1]]` was called a projection.
+- Déterminant: inside a minor of order 3, the sentence about its rows came before the matrix it describes.
+- Familles, sous-espaces, inverse, calcul matriciel: singular forms (`1 pivots`, `1 vecteurs`, `Les inconnues principales sont x`), `c_{i,j}` used before being introduced, a question about "these matrices" when the operation has one, a condition list run together in one paragraph, several clumsy sentences. Glossary: `pivot-de-gauss` has a worked example instead of "see the page" (it was shown on that very page); `transposee` defines a symmetric matrix; `rang` covers linear maps.
+
+**Print/export** checked on Pivot de Gauss (PDF, three A4 pages): steps are not cut across pages, colours and highlights print, margins come from the desktop shell.
+
+**Seen, not fixed:**
+- Explanations keep a reading width (about 650 px) at 1920×1080, which leaves the right half of the card empty: kept as designed.
+- On a solver page whose main button has a long label (`Diagonaliser pas à pas`), `Effacer` goes alone to a second line at the default input width.
+- Transformations: the legend swatches for the two grids look alike (dark pills); the kept-direction dashed line touches the `f(e₁)` label when the direction is the x-axis; the list of examples has no button look until hovered.
+- Sous-espaces: typed equations are echoed with their terms reordered (`x + t = y` becomes `t + x = y`).
+- Inverse: with a determinant of 1 the formula still shows `1/1 ×`. Cramer: the detail of the minors comes after the quotient `xᵢ = Dᵢ/D` of the same step (deliberate order in the solver).
+- Folded sub-steps are listed after all the blocks of their step, so a kernel basis is read before the elimination that gives it (shared renderer order).
+- Gallery: two formula cards scroll sideways at 1280 px, and long token names are cut with an ellipsis.
+
+**Checks at the end (2026-12-22):** `typecheck`, `lint`, `unit` (40), `core:lint`, `build` pass; core tests 1273 passed (run after the solver changes); full `e2e:web` on both browsers: 721 passed, 1 skipped (the WebKit image export, skipped before this pass); after the last rebase the shell, UX, Gauss, inverse, diagonalisation, transformations and finish specs were run again on both browsers (131 passed). `docs/pages/` re-captured for the ten Algèbre pages and `docs/gallery/` for both themes.
+
+**Not verified:** the packaged desktop app (only the web build was exercised); the 3D mode, dragging and the combination sliders of Transformations beyond what its spec covers; practice runs were walked to the end on Déterminant and Pivot de Gauss only, the other pages by their specs.
+
 ## Decisions for the author to review
+
+- 2026-12-22 (UI/UX pass, shell): **`Tab` still folds the sidebar when nothing has focus** (your shortcut, SPEC §9.7), but it trapped keyboard use: after the last control focus fell on the page and Tab then only folded and unfolded the sidebar. Kept the shortcut and removed the trap: Tab on the last control goes back to the first, a page opens with the keyboard in its first field, Shift+Tab enters from the end. On the home page (no field) the first Tab still folds the sidebar; Ctrl+K or Shift+Tab gets in. The simpler alternative is to drop the Tab shortcut and keep only Ctrl+B: say so if you prefer it.
+- 2026-12-22 (UI/UX pass, shell): the small grey text (section titles of the sidebar, hints) is darker in the light theme and lighter in the dark theme, to reach the 4.5:1 contrast of normal text. The hierarchy between secondary and tertiary text is slighter than before.
+- 2026-12-22 (UI/UX pass, practice): an empty or unreadable answer reads « Réponse à revoir » instead of « Incorrect », and a matrix left entirely blank is not sent for marking (« Remplissez la matrice avant de valider. »); neither counts in the statistics.
+- 2026-12-22 (UI/UX pass, shell): a page that opens focuses its first field, so the first cell of a matrix shows its focus ring (and its content selected) as soon as the page is shown.
+- 2026-12-22 (UI/UX pass, shell): a segmented control whose labels do not fit writes them on two lines inside their segment rather than being cut (seen on « Noyau et image », « Une intensité de Poisson »). Visual pages no longer show the `Formulaire` and `Exporter` buttons they could never enable. « Questions répondues » became « Réponses données ».
+- 2026-12-22 (UI/UX pass, Algèbre): the Gauss step that only names the last pivot is titled « Dernier pivot, pour x₃ »; the Transformations example « Projection (déterminant nul) » is renamed « Écrasement sur une droite » (its matrix is not a projection).
 
 - 2026-12-22 (Lagrange backlog): **substitution and KKT are modes of the `lagrange` page, not a 54th page.** A `Méthode` switch (Lagrangien / Substitution / Inégalités (KKT)) sets `input.method`; the solver id, registry and practice flow are unchanged (SPEC §7 allows it: one solver under the page id). KKT carries the « Hors programme » tag, a callout and glossary entries; it is limited to two variables and one or two inequality constraints, `positive` is ignored (type `x >= 0` as a constraint). Substitution is limited to two variables (with three it explains why and points to the Lagrangian). New exercises give the version of the current method (`generate` returns `alternatives`).
 - 2026-12-22 (Lagrange backlog): the feasible region of a KKT problem is not shaded (the plane drawing shades polygons only); the figure shows the level curves, the boundaries of the constraints and the candidates. Global optimality is claimed only when the Hessians are constant and say so; otherwise the page says the region must be bounded.
