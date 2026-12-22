@@ -8,6 +8,7 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 
 - **Current milestone:** M9 — Probabilités is **done** (2026-12-22): `denombrement`, `variable-discrete`, `lois-discretes`, `lois-continues`, `khi2-student-fisher`, `moyenne-echantillon`; full suites and packaged app run. Before it, M8 (Statistique descriptive, 2026-12-16).
 - **Next:** M10 — Statistique inférentielle: all seven pages are built (2026-12-22, sessions A, B, C; 53 of 53 pages `ready: true`). A final session runs the full suites (core, web on both browsers, packaged app) for M10 and closes the milestone; then M11 and releases (not started). `v2.0.0-beta.2` (both year-2 modules) contains neither M6, M7, M8, M9 nor M10.
+- **M11 (finish): everything but the release is built** (2026-12-22, see "What M11 built"); what remains is the version bump to 2.0.0, the release notes and the tag.
 - **Later, in this order:** M9 and M10 (year 1), M11. The backlog item "restyle `transformations`" is done (2026-12-22, see "What the restyle of `transformations` built").
 - **Released:** `v2.0.0-beta.2` (pre-release, 2026-12-16, both year-2 modules complete; `beta.1` was 2026-12-12). To release again: bump the version (`npm version <v> --workspaces --include-workspace-root --no-git-tag-version`), write `docs/releases/v<v>.md`, commit, push, then push the tag `v<v>`.
 - **Waiting on the author:** four convention questions of MA were asked on 2026-12-12 and the work went on with the defaults (see the log below, "MA, defaults"). An answer that differs changes `methods/decimales.py` or one page, not the structure.
@@ -29,7 +30,7 @@ Updated at every commit. A session starts by reading `CLAUDE.md`, then this file
 | M8 Statistique descriptive | done | 2026-12-16 |
 | M9 Probabilités | done 2026-12-22 | Six pages (sessions A–C); full suites and packaged app run in session D |
 | M10 Statistique inférentielle | sessions A, B done 2026-12-22 | A: shared layer `methods/tests.py`, `tests-conformite`; B: `normalite`, `khi2-adequation`, `khi2-independance`, `estimation`; C to do: `deux-echantillons`, `anova` |
-| M11 Finish | not started | |
+| M11 Finish | all but the release, done 2026-12-22 | Home with live data, Glossaire, Statistiques, complete search, update notice, READMEs with screenshots, `LICENSE` (already there), CI building the installers. Remaining: version 2.0.0, release notes, tag |
 
 ## Pages (53)
 
@@ -318,7 +319,29 @@ A third session is not needed unless `deux-echantillons` runs long: split `anova
 - **Page**: the animation (identity to matrix, cubic ease, 1.8 s) plays by itself when the matrix changes from the form, counted in `data-autoplays` on `[data-testid="visual"]` for the tests; play / pause / replay and the scrubber; nothing moves under reduced motion. A matrix set by dragging is drawn at once from the dragged values while the engine catches up, and is not animated. The area label and the kept directions wait for the engine's answer.
 - **Checked**: `typecheck`, `lint`, `unit`, `build`; `web.transformations.spec.ts` (7 tests) and `web.shell.spec.ts` in Chromium and WebKit; screenshots at 1280×680 and 1920×1080 in both themes, 2D and 3D, the combination mode, a frame in the middle of the animation. **Not run**: the full `e2e:web` suite, the core tests (no Python changed), the desktop suite; the other pages that use `MatrixInput` / `MatrixDisplay` were not re-captured (the new property is optional and unused there). The run was made before rebasing on M10 session C's commit, which touches none of these files.
 
+## What M11 built (2026-12-22, everything but the release)
+
+- **Shared logic** `app/src/state/statistics.ts` (pure, unit-tested in `app/tests/shell.test.ts`): `summarise`, `byPage`, `byModule`, `trend`, `weakestConcepts`, `weeklyActivity`, `sessions`, `suggestion`. Definitions are in SPEC §8.10. An attempt now records `first` (first answer given to its question, `trace/practice/Practice.tsx`); records made before count as first answers unless help was used.
+- **Home** (`shell/Home.tsx`): welcome card on a first run (nothing visited, nothing answered), otherwise « Reprendre » beside « À travailler ensuite »; module cards carry their progress once the module has answers; recents and favourites; practice summary; the update notice.
+- **Statistiques** (`shell/Statistics.tsx`): four tiles, activity over eight weeks (CSS bars, each with an accessible name), per module, per page with a module filter and the recent trend, « Notions à revoir » (links to the glossary entry and to the pages where it was missed), recent sessions, « Effacer les résultats » with confirmation (`clearAttempts`, history kept).
+- **Glossaire** (`shell/Glossary.tsx`): all 287 entries, search, module filter, count, an address per entry (`#/glossaire/<id>`; opening one that the filters hide clears them), the pages that use the term. That list comes from `virtual:concept-pages`, built by `app/vite.config.ts` from each page's locale file, examples, formula sheet and solver file: 4 in 5 entries or more have at least one page (unit-tested); concepts attached only by a shared `methods/` module are not attributed to a page.
+- **Search** (`shell/search.ts`, `SearchBox` in `shell/Sidebar.tsx`): pages, modules, glossary terms (term and short definition), formula sheets (title, section titles, row labels and texts); grouped under headings, at most 5 / 2 / 5 / 3 results; combobox and listbox roles; the arrows cross groups. Formula sheets moved to `app/src/content/formulas.ts`; `useFormulaSheet` opens the sheet when the address carries `?formulaire=1`.
+- **Update notice** (`platform/update.ts`, `desktop/src/main.ts`, `preload.ts`): SPEC §8.11 says how. Unit tests in `app/tests/update.test.ts`.
+- **Tests**: `e2e/tests/web.finish.spec.ts` (10 tests: first run, live home, statistics with reset, glossary, search from the keyboard, update notice on, off, offline, no request from the web build, no sideways scrolling at 1280×680); `desktop.offline.spec.ts` has a second test on a profile of its own (`--user-data-dir`), which makes one real request to GitHub when the machine is online.
+- **READMEs**: `README.md` (English) and `README.fr.md`, screenshots in `docs/screenshots/` captured by `node e2e/tools/readme-shots.mjs` (it seeds made-up practice results; `SHOT_SIZE=1280x680 SHOT_OUT=<dir>` captures the shell screens for a review).
+- **CI** (`.github/workflows/ci.yml`): on every push to `v2`, Windows and macOS run type check, lints, unit tests, build, `dist --publish never` (NSIS installer, ad-hoc signed dmg), `codesign --verify` on macOS, both end-to-end suites, and upload the installers as artifacts kept seven days.
+- **Fixed in passing**: « Tout effacer » in Réglages erased the settings but not the history nor the practice results (it now calls `clearRecords`); the search results could close by themselves when the field was focused again within 120 ms of losing focus; `scrollIntoView` must not be returned from an effect (Chromium returns a promise, which React takes for a cleanup and crashes on).
+- **Checked**: `npm run typecheck`, `npm run lint`, `npm run unit` (29 tests), `npm run build`; `web.finish` and `web.shell` in Chromium and WebKit (42 runs), plus `web.gauss`, `web.determinant`, `web.offline`; `npm run e2e:desktop` on the unpacked Windows app (2 tests). **Not run here**: the core tests and the other 50 page specs (nothing in `core/` or in a page folder changed; the M10 closing session runs the full suites), the NSIS installer build, and anything on macOS (CI only).
+- **Remaining for 2.0.0**: bump the version, write `docs/releases/v2.0.0.md`, tag. The final pass over every page at 1280×680 (SPEC §14 acceptance) is not part of this session.
+
 ## Decisions for the author to review
+
+- 2026-12-22 (M11): **`LICENSE` was already in the repository (MIT, « Copyright (c) 2026 Théo Szappanyos »)** and is kept as it is; the READMEs point to it. Nothing to confirm unless another licence is wanted.
+- 2026-12-22 (M11): **the update check is on by default** and can be turned off in Réglages (desktop app only). It sends nothing about the user: one GET to the GitHub Releases API, once a day at most. Pre-releases are never announced. The notice is a line at the top of the home page, not a pop-up.
+- 2026-12-22 (M11): the Statistiques page shows « Notions à revoir » (weakest glossary concepts, as SPEC §8.10 says), not individual checkpoint questions: an answer records its concepts, not which question it was. Thresholds: three answers at least, under 80 % of success; a trend needs four answers on each side.
+- 2026-12-22 (M11): on a first run the home page offers « Ouvrir une première page », which opens Pivot de Gauss.
+- 2026-12-22 (M11): the READMEs describe installation from the « latest release » link, which shows v1 until 2.0.0 is published (pre-releases are not « latest »). The English README is the main one, with a link to the French one, as in v1.
+- 2026-12-22 (M11): CI now builds the real installers on every push (a few more minutes per run) so that a broken package is seen before a tag.
 
 - 2026-12-22 (`transformations`): **the 3D view stays our own SVG drawing; no 3D engine was added.** Restyled (dark canvas, coloured vectors, shaded translucent cube, perspective), it reads well on screenshots, and it keeps the bundle small and the scene testable. To revisit if it still disappoints in use.
 - 2026-12-22 (`transformations`): colours are orange for `e₁`, teal for `e₂`, pink for `e₃` (an orange / teal pair stays distinct for colour-blind readers); the transformed grid and the filled square are blue; a reversed orientation turns the fill yellow and hatched, with the words « orientation inversée » in the corner.
@@ -373,7 +396,6 @@ A third session is not needed unless `deux-echantillons` runs long: split `anova
 - `reference/exam_2025.pdf`, cited by the earlier spec, is lost. The four real tests recorded in the digests replace it.
 - macOS packages can only be built and smoke-tested through GitHub Actions; nothing can be checked visually on a Mac from this machine.
 - PDF export cannot be opened for visual review on this machine (no PDF renderer installed); it is checked by its header, size and page count, and the same print layout is reviewed as a screenshot.
-- The Formulaire and glossary contents are not yet in the search index (SPEC §8.8); planned with the complete index in M11.
 - The ReactBits licence (MIT + Commons Clause) allows use inside an application but forbids redistributing the components themselves; the author chose to use them with their notice kept next to the copied files.
 
 ## Deviations and decisions log
