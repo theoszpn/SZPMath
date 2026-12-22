@@ -14,7 +14,9 @@ import { labelSize, placeAlong, placeAround, type Box, type Placed } from "./pla
 
 const W = 560;
 const H = 400;
-const M = { top: 18, right: 18, bottom: 18, left: 18 };
+const MARGIN = { top: 18, right: 18, bottom: 18, left: 18 };
+/** Extra room on the left for the numbers of the y axis when the axis lies on the edge of the window (x never negative). */
+const AXIS_ROOM = 30;
 const HEAD = 7;
 
 type Pair = [number, number];
@@ -119,6 +121,8 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
   const drag = useRef<{ x: number; y: number; from: PlaneWindow } | undefined>(undefined);
   const settle = useRef<number | undefined>(undefined);
   const window = view ?? given;
+  // A drawing with no name on its y axis (a number line) has no y numbers either.
+  const M = { ...MARGIN, left: MARGIN.left + (yLabel && window.x[0] >= 0 ? AXIS_ROOM : 0) };
   // What the gesture has reached, and what was last asked of the engine.
   const latest = useRef<PlaneWindow | undefined>(undefined);
   const asked = useRef<PlaneWindow | undefined>(undefined);
@@ -135,7 +139,7 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
   const sx = scaleLinear().domain(window.x).range([M.left, W - M.right]);
   const sy = scaleLinear().domain(window.y).range([H - M.bottom, M.top]);
   const tx = sx.ticks(8);
-  const ty = sy.ticks(6);
+  const ty = yLabel ? sy.ticks(6) : [];
   // The axes go through the origin when it is in the window, otherwise along its edge.
   const axisY = sy(Math.min(Math.max(0, window.y[0]), window.y[1]));
   const axisX = sx(Math.min(Math.max(0, window.x[0]), window.x[1]));

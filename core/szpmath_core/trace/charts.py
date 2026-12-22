@@ -25,11 +25,14 @@ def _pair(p) -> list[float]:
 
 
 def bars(title_key: str, data: list, *, labels: list[str] | None = None, x_key: str | None = None, y_key: str | None = None,
-         marked: list | None = None) -> dict:
+         marked: list | None = None, compare: list | None = None, series_keys: list[str] | None = None) -> dict:
     """A stick or bar chart. `data` is [(x, height)]; `labels` names the bars of a qualitative variable;
-    `marked` lists the abscissas of the bars of an event, the others being dimmed."""
+    `marked` lists the abscissas of the bars of an event, the others being dimmed.
+    `compare` is a second series, one height per bar of `data`, drawn beside it on the same scale (observed against
+    expected counts); `series_keys` are the locale keys naming the two series in the legend."""
     return _block("bars", title_key, x_key, y_key, data=[_pair(p) for p in data], labels=labels,
-                  marked=None if marked is None else [float(x) for x in marked])
+                  marked=None if marked is None else [float(x) for x in marked],
+                  compare=None if compare is None else [float(h) for h in compare], seriesKeys=series_keys)
 
 
 def histogram(title_key: str, classes: list, *, x_key: str | None = None, y_key: str | None = None) -> dict:

@@ -113,6 +113,9 @@ export interface ChartBlock {
   labels?: string[];
   /** Abscissas of the bars of an event (bars): the other bars are dimmed. */
   marked?: number[];
+  /** A second series beside the bars, one height per bar, and the locale keys naming the two series (bars). */
+  compare?: number[];
+  seriesKeys?: string[];
   classes?: [number, number, number][];
   values?: number[];
   step?: boolean;

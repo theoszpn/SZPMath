@@ -12,7 +12,7 @@ export function ChartView({ block }: { block: ChartBlock }) {
   const chart = () => {
     switch (block.kind) {
       case "bars":
-        return <BarChart title={title} xLabel={xLabel} yLabel={yLabel} names={block.labels} selected={block.marked ? (x) => block.marked!.includes(x) : undefined} data={data.map(([x, y]) => ({ x, y }))} />;
+        return <BarChart title={title} xLabel={xLabel} yLabel={yLabel} names={block.labels} compare={block.compare} selected={block.marked ? (x) => block.marked!.includes(x) : undefined} data={data.map(([x, y]) => ({ x, y }))} />;
       case "histogram":
         return <Histogram title={title} xLabel={xLabel} yLabel={yLabel} classes={(block.classes ?? []).map(([from, to, height]) => ({ from, to, height }))} />;
       case "pie":
@@ -28,6 +28,16 @@ export function ChartView({ block }: { block: ChartBlock }) {
   return (
     <figure className={styles.figure} data-chart={block.kind}>
       {chart()}
+      {block.kind === "bars" && block.compare && block.seriesKeys && (
+        <ul className={styles.legend}>
+          {block.seriesKeys.map((key, i) => (
+            <li key={key} className={styles.legendItem}>
+              <span className={styles.swatch} data-role={i === 0 ? "bar" : "compare"} aria-hidden />
+              {t(key)}
+            </li>
+          ))}
+        </ul>
+      )}
     </figure>
   );
 }

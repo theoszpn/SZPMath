@@ -53,6 +53,10 @@
   fill: var(--accent);
 }
 
+.barCompare {
+  fill: var(--hl-pivot);
+}
+
 .bar[data-dim] {
   fill: var(--color-fill-active);
 }
@@ -289,6 +293,16 @@
 .swatch {
   width: var(--space-5);
   border-top: var(--stroke-icon) solid var(--accent);
+}
+
+.swatch[data-role="bar"],
+.swatch[data-role="compare"] {
+  border-top-width: var(--space-2);
+  border-radius: var(--space-1);
+}
+
+.swatch[data-role="compare"] {
+  border-top-color: var(--hl-pivot);
 }
 
 .swatch[data-role="third"] {

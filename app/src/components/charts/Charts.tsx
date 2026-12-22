@@ -95,17 +95,25 @@ function Frame({ x, y, height = 260, title, xLabel, yLabel, xTicks, xFormat, hid
 }
 
 /** Diagramme en bâtons: one thin bar per value. `selected` marks the bars of the event. */
-export function BarChart(props: { data: { x: number; y: number }[]; selected?: (x: number) => boolean; names?: string[]; title: string; xLabel?: string; yLabel?: string }) {
+export function BarChart(props: { data: { x: number; y: number }[]; compare?: number[]; selected?: (x: number) => boolean; names?: string[]; title: string; xLabel?: string; yLabel?: string }) {
   const xs = props.data.map((d) => d.x);
   const [lo = 0, hi = 1] = extent(xs);
-  const ymax = Math.max(...props.data.map((d) => d.y), 0);
+  const ymax = Math.max(...props.data.map((d) => d.y), ...(props.compare ?? []), 0);
   const band = scaleBand<number>().domain(xs).range([0, W - M.left - M.right]).bandwidth();
-  const width = Math.max(2, Math.min(18, band * 0.5 || 6));
+  // Two series share the band of a bar: each one is narrower, side by side.
+  const width = Math.max(2, Math.min(18, band * (props.compare ? 0.36 : 0.5) || 6));
   return (
-    <Frame x={pad([lo, hi], 0.08)} y={[0, ymax]} title={props.title} xLabel={props.xLabel} yLabel={props.yLabel} xTicks={xs.length <= 16 ? xs : undefined} xFormat={props.names ? (v) => props.names![xs.indexOf(v)] ?? "" : undefined} hover={props.data.map((d, i) => ({ x: d.x, y: d.y, label: props.names ? `${props.names[i]} : ${formatNumber(d.y, 4)}` : pair(d.x, d.y) }))}>
-      {({ sx, sy }) => props.data.map((d) => (
-        <rect key={d.x} className={styles.bar} data-selected={props.selected?.(d.x) || undefined} data-dim={(props.selected && !props.selected(d.x)) || undefined} x={sx(d.x) - width / 2} width={width} y={sy(d.y)} height={sy(0) - sy(d.y)} rx={2} />
-      ))}
+    <Frame x={pad([lo, hi], 0.08)} y={[0, ymax]} title={props.title} xLabel={props.xLabel} yLabel={props.yLabel} xTicks={xs.length <= 16 ? xs : undefined} xFormat={props.names ? (v) => props.names![xs.indexOf(v)] ?? "" : undefined} hover={props.data.map((d, i) => ({ x: d.x, y: d.y, label: props.names ? `${props.names[i]} : ${formatNumber(d.y, 4)}${props.compare?.[i] === undefined ? "" : ` / ${formatNumber(props.compare[i], 4)}`}` : pair(d.x, d.y) }))}>
+      {({ sx, sy }) => props.data.map((d, i) => {
+        const other = props.compare?.[i];
+        const shift = other === undefined ? 0 : width / 2;
+        return (
+          <g key={d.x}>
+            <rect className={styles.bar} data-selected={props.selected?.(d.x) || undefined} data-dim={(props.selected && !props.selected(d.x)) || undefined} x={sx(d.x) - width / 2 - shift} width={width} y={sy(d.y)} height={sy(0) - sy(d.y)} rx={2} />
+            {other !== undefined && <rect className={styles.barCompare} x={sx(d.x) - width / 2 + shift} width={width} y={sy(other)} height={sy(0) - sy(other)} rx={2} />}
+          </g>
+        );
+      })}
     </Frame>
   );
 }
