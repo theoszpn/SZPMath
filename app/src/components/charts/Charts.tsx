@@ -172,6 +172,16 @@ export function DensityChart(props: { curve: [number, number][]; shade?: [number
 
 const FIVE = ["min", "Q₁", "Mₑ", "Q₃", "max"];
 
+/** The labelled abscissas of a box plot: the five numbers and the outliers, dropping those too close to a more important one. */
+function boxTicks(props: { min: number; q1: number; median: number; q3: number; max: number; outliers?: number[] }, all: number[]): number[] {
+  const lo = Math.min(...all);
+  const hi = Math.max(...all);
+  const gap = ((hi - lo) / (W - M.left - M.right)) * 26 * 1.16;
+  const kept: number[] = [];
+  for (const v of [props.min, props.max, props.median, props.q1, props.q3, ...(props.outliers ?? [])]) if (kept.every((k) => Math.abs(k - v) >= gap)) kept.push(v);
+  return kept.sort((a, b) => a - b);
+}
+
 /** Boîte à moustaches, horizontal, with outliers drawn apart. */
 export function BoxPlot(props: { min: number; q1: number; median: number; q3: number; max: number; outliers?: number[]; title: string; xLabel?: string }) {
   const all = [props.min, props.max, ...(props.outliers ?? [])];
@@ -179,7 +189,7 @@ export function BoxPlot(props: { min: number; q1: number; median: number; q3: nu
   const mid = (height - M.bottom + M.top) / 2;
   const half = 20;
   return (
-    <Frame x={pad([Math.min(...all), Math.max(...all)], 0.08)} y={[0, 1]} height={height} title={props.title} xLabel={props.xLabel} hideY xTicks={[props.min, props.q1, props.median, props.q3, props.max]} hover={FIVE.map((name, i) => ({ x: [props.min, props.q1, props.median, props.q3, props.max][i]!, y: 0.5, label: `${name} = ${formatNumber([props.min, props.q1, props.median, props.q3, props.max][i]!, 3)}` }))}>
+    <Frame x={pad([Math.min(...all), Math.max(...all)], 0.08)} y={[0, 1]} height={height} title={props.title} xLabel={props.xLabel} hideY xTicks={boxTicks(props, all)} hover={FIVE.map((name, i) => ({ x: [props.min, props.q1, props.median, props.q3, props.max][i]!, y: 0.5, label: `${name} = ${formatNumber([props.min, props.q1, props.median, props.q3, props.max][i]!, 3)}` }))}>
       {({ sx }) => (
         <>
           <line className={styles.whisker} x1={sx(props.min)} x2={sx(props.q1)} y1={mid} y2={mid} />
