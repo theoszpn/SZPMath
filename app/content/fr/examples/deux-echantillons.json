@@ -1,0 +1,97 @@
+[
+  {
+    "id": "temps",
+    "name": "Deux lignes d'embouteillage",
+    "input": {
+      "design": "independent",
+      "source": "summary",
+      "alpha": "0,05",
+      "side": "two",
+      "n1": "60",
+      "m1": "82,4",
+      "s1": "6",
+      "n2": "75",
+      "m2": "80,9",
+      "s2": "7",
+      "k1": "",
+      "k2": "",
+      "table": []
+    }
+  },
+  {
+    "id": "petits",
+    "name": "Deux petits groupes (Student)",
+    "input": {
+      "design": "independent",
+      "source": "summary",
+      "alpha": "0,05",
+      "side": "gt",
+      "n1": "10",
+      "m1": "14,2",
+      "s1": "2,1",
+      "n2": "12",
+      "m2": "12,6",
+      "s2": "2,4",
+      "k1": "",
+      "k2": "",
+      "table": []
+    }
+  },
+  {
+    "id": "avant-apres",
+    "name": "Avant et après une formation",
+    "input": {
+      "design": "paired",
+      "source": "summary",
+      "alpha": "0,05",
+      "side": "gt",
+      "n1": "25",
+      "m1": "1,8",
+      "s1": "4,5",
+      "n2": "",
+      "m2": "",
+      "s2": "",
+      "k1": "",
+      "k2": "",
+      "table": []
+    }
+  },
+  {
+    "id": "taux",
+    "name": "Deux taux de réponse",
+    "input": {
+      "design": "proportions",
+      "source": "summary",
+      "alpha": "0,05",
+      "side": "two",
+      "n1": "250",
+      "m1": "",
+      "s1": "",
+      "n2": "300",
+      "m2": "",
+      "s2": "",
+      "k1": "85",
+      "k2": "84",
+      "table": []
+    }
+  },
+  {
+    "id": "dispersion",
+    "name": "Deux machines, deux dispersions",
+    "input": {
+      "design": "variances",
+      "source": "summary",
+      "alpha": "0,05",
+      "side": "gt",
+      "n1": "16",
+      "m1": "",
+      "s1": "3,2",
+      "n2": "21",
+      "m2": "",
+      "s2": "2,1",
+      "k1": "",
+      "k2": "",
+      "table": []
+    }
+  }
+]

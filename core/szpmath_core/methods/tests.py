@@ -79,7 +79,7 @@ class NullLaw:
 
     @property
     def allowed_sides(self) -> tuple[str, ...]:
-        return SIDES if self.symmetric else ("gt",)
+        return SIDES if self.symmetric or self.kind == "fisher" else ("gt",)
 
     @property
     def variable(self) -> str:
@@ -131,13 +131,24 @@ class NullLaw:
             return Khi2Quantile(level, Integer(self.df[0]))
         return FisherQuantile(level, Integer(self.df[0]), Integer(self.df[1]))
 
+    def lower_quantile(self, tail: Expr) -> Expr:
+        """The value below which the statistic falls with probability `tail` (Fisher's law, for the left tail)."""
+        return FisherQuantile(tail, Integer(self.df[0]), Integer(self.df[1]))
+
     def critical(self, alpha: Rational, side: str) -> list[Expr]:
-        """The critical values of the zone de rejet at risk `alpha`: two for a two-sided test, one otherwise."""
+        """The critical values of the zone de rejet at risk `alpha`: two for a two-sided test, one otherwise.
+
+        The symmetric laws give `-c` and `c`; Fisher's law gives its own two quantiles `f_1 < f_2`, and for a left-sided test its lower quantile.
+        """
         if side not in self.allowed_sides:
             raise ValueError(side)
         if side == "two":
+            if self.kind == "fisher":
+                return [self.lower_quantile(alpha / 2), self.upper_quantile(alpha / 2)]
             bound = self.upper_quantile(alpha / 2)
             return [-bound, bound]
+        if side == "lt" and self.kind == "fisher":
+            return [self.lower_quantile(alpha)]
         bound = self.upper_quantile(alpha)
         return [-bound] if side == "lt" else [bound]
 
@@ -150,11 +161,16 @@ class NullLaw:
             return self.cdf(statistic)
         if self.kind == "student":
             return StudentPValue(statistic**2, Integer(self.df[0]))
+        if self.kind == "fisher":  # twice the smaller tail
+            left = self.cdf(statistic)
+            return 2 * left if float(N(left, 30)) <= 0.5 else 2 * (1 - left)
         return 2 * (1 - self.cdf(Abs(statistic)))
 
     def rejects(self, statistic: Expr, criticals: list[Expr], side: str) -> bool:
         """The rule by the critical value: `|stat| >= c` (two-sided), `stat >= c` or `stat <= c`."""
         value = float(N(statistic, 30))
+        if side == "two" and not self.symmetric:
+            return value <= float(N(criticals[0], 30)) or value >= float(N(criticals[1], 30))
         if side == "two":
             return abs(value) >= float(N(criticals[1], 30))
         if side == "gt":
@@ -193,7 +209,7 @@ def rejection_plot(law: NullLaw, criticals: list[Expr], statistic: Expr, side: s
     else:
         mean = law.df[0] if law.kind == "khi2" else 1.0
         spread = _math.sqrt(2 * law.df[0]) if law.kind == "khi2" else 1.5
-        lo, hi = 0.0, max(mean + 5 * spread, s * 1.15, c[0] * 1.5)
+        lo, hi = 0.0, max(mean + 5 * spread, s * 1.15, c[-1] * 1.5)
     xs = [lo + (hi - lo) * i / (CURVE_POINTS - 1) for i in range(CURVE_POINTS)]
     ys = [law.density(x) for x in xs]
     floor = max(ys[len(ys) // 20 :], default=1.0)
@@ -214,13 +230,17 @@ def rejection_plot(law: NullLaw, criticals: list[Expr], statistic: Expr, side: s
         # one polygon: the left tail, the baseline, the right tail (the closing edge runs along the baseline: no area)
         region = [(lo, 0.0), *tail(lo, c[0]), (c[0], 0.0), (c[1], 0.0), *tail(c[1], hi), (hi, 0.0)]
     points = [{"x": value, "y": 0.0, "role": "vertex", "label": label, **({"value": critical_ids[i]} if critical_ids else {})}
-              for i, (value, label) in enumerate(zip(c, _critical_labels(side)))]
+              for i, (value, label) in enumerate(zip(c, _plot_labels(law, side)))]
     points.append({"x": min(max(s, lo), hi), "y": 0.0, "role": "point", "label": "obs", **({"value": statistic_id} if statistic_id else {})})
     return plot("ts.chart.zone", window, "x", "f(x)", curves=[{"branches": [clipped], "role": "main"}], region=region, points=points)
 
 
 def _critical_labels(side: str) -> list[str]:
     return ["-c", "c"] if side == "two" else ["-c"] if side == "lt" else ["c"]
+
+
+def _plot_labels(law: NullLaw, side: str) -> list[str]:
+    return ["c_1", "c_2"] if side == "two" and not law.symmetric else _critical_labels(side)
 
 
 # ---------- the decision ----------
@@ -248,6 +268,7 @@ def explain_decision(trace: Trace, dec: Decimals, law: NullLaw, statistic: Expr,
     """Adds the steps `ts.risk`, `ts.critical` and `ts.pvalue` and returns what the conclusion and the checkpoints need."""
     trace.phase(phase, "ts.phase.decision")
     variable = law.variable
+    asym = side == "two" and not law.symmetric  # Fisher: two unequal bounds, a tail of alpha / 2 on each side
     zone = {"two": rf"P(\lvert {variable} \rvert \ge c) = \alpha", "gt": rf"P({variable} \ge c) = \alpha", "lt": rf"P({variable} \le c) = \alpha"}[side]
     symbol = law.symbol(side)
 
@@ -256,13 +277,22 @@ def explain_decision(trace: Trace, dec: Decimals, law: NullLaw, statistic: Expr,
     risk.title = text("ts.step.risk")
     risk.concept("risque-premiere-espece", "zone-de-rejet", "valeur-critique")
     alpha_id = dec.value(trace, alpha, "ts_risk", style="exact", concepts=("risque-premiere-espece",))
-    risk.add(paragraph("ts.risk.intro", alpha=val(alpha_id)), paragraph(f"ts.risk.zone.{side}"), math(zone))
+    if asym:
+        zone = rf"P({variable} \le c_1) = P({variable} \ge c_2) = \frac{{\alpha}}{{2}}"
+    risk.add(paragraph("ts.risk.intro", alpha=val(alpha_id)), paragraph("ts.risk.zone.two.asym" if asym else f"ts.risk.zone.{side}"), math(zone))
     criticals = law.critical(alpha, side)
     critical_ids = []
     for index, bound in enumerate(criticals):
         sign = "" if bound > 0 else "-"
         name = f"{sign}{symbol}"
         level = dec.exact(1 - alpha / 2) if side == "two" else dec.exact(1 - alpha)
+        if law.kind == "fisher" and (side == "lt" or (side == "two" and index == 0)):
+            share = alpha / 2 if side == "two" else alpha
+            d1, d2 = law.df
+            name = rf"f_{{1 - \alpha{'/2' if side == 'two' else ''};{d1},{d2}}}" if side == "two" else rf"f_{{1 - \alpha;{d1},{d2}}}"
+            level, sign = dec.exact(share), ""
+        elif asym:
+            name = rf"f_{{\alpha/2;{law.df[0]},{law.df[1]}}}"
         derivation = rf"{name} = {sign}{law.inverse_latex}\left({level}\right) {dec.tail(bound)}"
         critical_id = dec.value(risk, bound, "ts_critical", derivation, concepts=("valeur-critique",))
         critical_ids.append(critical_id)
@@ -275,9 +305,14 @@ def explain_decision(trace: Trace, dec: Decimals, law: NullLaw, statistic: Expr,
     critical = trace.step("ts.critical", phase)
     critical.title = text("ts.step.critical")
     critical.concept("zone-de-rejet", "statistique-de-test")
-    critical.add(paragraph(f"ts.critical.rule.{side}"))
+    critical.add(paragraph("ts.critical.rule.two.asym" if asym else f"ts.critical.rule.{side}"))
     by_critical = law.rejects(statistic, criticals, side)
-    if side == "two":
+    if asym:
+        low, high = trace.ref(critical_ids[0]), trace.ref(critical_ids[1])
+        sref = trace.ref(statistic_id)
+        test = rf"{statistic_name} = {sref} \le {low}" if float(N(statistic, 30)) <= float(N(criticals[0], 30)) else (
+            rf"{statistic_name} = {sref} \ge {high}" if by_critical else rf"{low} < {statistic_name} = {sref} < {high}")
+    elif side == "two":
         relation = r"\ge" if by_critical else "<"
         test = rf"\lvert {statistic_name} \rvert = {dec.rounded(Abs(statistic))[0]} \quad {relation} \quad {trace.ref(critical_ids[1])}"
     else:
@@ -294,8 +329,10 @@ def explain_decision(trace: Trace, dec: Decimals, law: NullLaw, statistic: Expr,
     pstep.add(paragraph("ts.pvalue.intro"))
     p = law.p_value(statistic, side)
     observed = rf"\lvert {statistic_name}_{{obs}} \rvert" if side == "two" else rf"{statistic_name}_{{obs}}"
-    definition = {"two": rf"p = P(\lvert {variable} \rvert \ge {observed})", "gt": rf"p = P({variable} \ge {observed})", "lt": rf"p = P({variable} \le {observed})"}[side]
+    definition = {"two": rf"p = 2 \min\left(P({variable} \le {statistic_name}_{{obs}}),\, P({variable} \ge {statistic_name}_{{obs}})\right)" if asym else rf"p = P(\lvert {variable} \rvert \ge {observed})", "gt": rf"p = P({variable} \ge {observed})", "lt": rf"p = P({variable} \le {observed})"}[side]
     pstep.add(math(definition))
+    if asym:
+        pstep.add(callout("remark", "ts.pvalue.twotails"))
     tiny = _small(p, dec)
     threshold = Rational(1, 10**dec.work)
     if tiny:

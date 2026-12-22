@@ -1,0 +1,57 @@
+{
+  "title": "Formulaire des comparaisons de deux échantillons",
+  "sections": [
+    {
+      "title": "Deux moyennes indépendantes",
+      "rows": [
+        {
+          "label": "Grands échantillons ($n_1 + n_2 \\ge 50$)",
+          "formula": "z = \\frac{\\bar x - \\bar y}{\\sqrt{s_1^2 / n_1 + s_2^2 / n_2}}"
+        },
+        {
+          "label": "Petits échantillons, [[variance commune|variance-poolee]]",
+          "formula": "t = \\frac{\\bar x - \\bar y}{s_p \\sqrt{1/n_1 + 1/n_2}} \\sim \\mathcal{T}(n_1 + n_2 - 2)"
+        },
+        {
+          "label": "Variance commune",
+          "formula": "s_p^2 = \\frac{(n_1 - 1) s_1^2 + (n_2 - 1) s_2^2}{n_1 + n_2 - 2}"
+        }
+      ]
+    },
+    {
+      "title": "Données appariées",
+      "rows": [
+        {
+          "label": "[[Échantillons appariés|echantillons-apparies]] : différences $d_i = x_i - y_i$",
+          "formula": "t = \\frac{\\bar d}{s_d / \\sqrt{n}} \\sim \\mathcal{T}(n - 1)"
+        }
+      ]
+    },
+    {
+      "title": "Deux proportions",
+      "rows": [
+        {
+          "label": "[[Proportion commune|proportion-commune]]",
+          "formula": "\\hat r = \\frac{k_1 + k_2}{n_1 + n_2}"
+        },
+        {
+          "label": "Statistique",
+          "formula": "z = \\frac{\\hat p_1 - \\hat p_2}{\\sqrt{\\hat r (1 - \\hat r) (1/n_1 + 1/n_2)}}"
+        }
+      ]
+    },
+    {
+      "title": "Deux variances",
+      "rows": [
+        {
+          "label": "[[Loi de Fisher|loi-fisher]]",
+          "formula": "F = \\frac{s_1^2}{s_2^2} \\sim \\mathcal{F}(n_1 - 1\\,;\\, n_2 - 1)"
+        },
+        {
+          "label": "p-valeur bilatérale",
+          "formula": "p = 2 \\min\\left(P(F \\le f_{obs}),\\, P(F \\ge f_{obs})\\right)"
+        }
+      ]
+    }
+  ]
+}

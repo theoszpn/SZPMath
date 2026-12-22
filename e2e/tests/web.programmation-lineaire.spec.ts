@@ -128,10 +128,6 @@ test("a new exercise, the formula sheet, and the module in the shell", async ({ 
   await expect(page.getByTestId("practice").locator("[data-question]").first()).toBeVisible();
   await page.getByRole("button", { name: "Formulaire" }).click();
   await expect(page.getByTestId("formula-sheet")).toContainText("Méthode des sommets");
-  await page.keyboard.press("Escape");
-  await page.goto(`${ORIGIN}/#/m/stat-inferentielle/anova`);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("ANOVA");
-  await expect(page.getByText("Cette page est en construction")).toBeVisible();
 });
 
 test("the plane drawing shows level curves and arrows (gallery)", async ({ page }) => {

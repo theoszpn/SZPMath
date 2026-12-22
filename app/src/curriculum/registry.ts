@@ -81,11 +81,11 @@ export const PAGES: PageEntry[] = [
 
   page("stat-inferentielle", "estimation", { type: "data", ready: true }),
   page("stat-inferentielle", "tests-conformite", { ready: true }),
-  page("stat-inferentielle", "deux-echantillons", { type: "data" }),
+  page("stat-inferentielle", "deux-echantillons", { ready: true, type: "data" }),
   page("stat-inferentielle", "normalite", { type: "data", ready: true }),
   page("stat-inferentielle", "khi2-adequation", { type: "data", ready: true }),
   page("stat-inferentielle", "khi2-independance", { type: "data", ready: true }),
-  page("stat-inferentielle", "anova", { type: "data" }),
+  page("stat-inferentielle", "anova", { type: "data", ready: true }),
 
   page("optimisation", "modelisation", { year: 2, ready: true }),
   page("optimisation", "programmation-lineaire", { year: 2, ready: true }),

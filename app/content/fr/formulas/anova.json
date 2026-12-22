@@ -1,0 +1,43 @@
+{
+  "title": "Formulaire de l'analyse de la variance",
+  "sections": [
+    {
+      "title": "Sommes de carrés",
+      "rows": [
+        {
+          "label": "Moyenne générale",
+          "formula": "\\bar x = \\frac{1}{n} \\sum_{j=1}^{k} n_j \\bar x_j"
+        },
+        {
+          "label": "[[SCE inter|somme-des-carres-inter]]",
+          "formula": "SCE_{inter} = \\sum_{j=1}^{k} n_j (\\bar x_j - \\bar x)^2"
+        },
+        {
+          "label": "[[SCE intra|somme-des-carres-intra]]",
+          "formula": "SCE_{intra} = \\sum_{j=1}^{k} \\sum_{i=1}^{n_j} (x_{ij} - \\bar x_j)^2 = \\sum_{j=1}^{k} n_j V_j"
+        },
+        {
+          "label": "[[SCE totale|somme-des-carres-totale]]",
+          "formula": "SCE_{tot} = SCE_{inter} + SCE_{intra}"
+        }
+      ]
+    },
+    {
+      "title": "Table d'analyse de la variance",
+      "rows": [
+        {
+          "label": "[[Carrés moyens|carre-moyen]]",
+          "formula": "CM_{inter} = \\frac{SCE_{inter}}{k - 1} \\qquad CM_{intra} = \\frac{SCE_{intra}}{n - k}"
+        },
+        {
+          "label": "Statistique",
+          "formula": "F = \\frac{CM_{inter}}{CM_{intra}} \\sim \\mathcal{F}(k - 1\\,;\\, n - k)"
+        },
+        {
+          "label": "Part expliquée",
+          "formula": "R^2 = \\frac{SCE_{inter}}{SCE_{tot}}"
+        }
+      ]
+    }
+  ]
+}

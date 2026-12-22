@@ -1,0 +1,92 @@
+{
+  "analyse-de-la-variance": {
+    "term": "Analyse de la variance (ANOVA)",
+    "module": "stat-inferentielle",
+    "short": "Un test qui compare les moyennes de plusieurs groupes en comparant la variabilité entre les groupes à celle à l'intérieur des groupes.",
+    "detail": "On rejette l'égalité des moyennes quand $F = CM_{inter} / CM_{intra}$ dépasse la valeur critique de la loi de Fisher $\\mathcal{F}(k - 1\\,;\\, n - k)$. Elle ne dit pas quelles moyennes diffèrent.",
+    "example": "Trois recettes de pain, cinq pains chacune : le temps de levée moyen est-il le même ?",
+    "related": [
+      "somme-des-carres-inter",
+      "somme-des-carres-intra",
+      "loi-fisher"
+    ]
+  },
+  "somme-des-carres-inter": {
+    "term": "Somme des carrés inter-groupes",
+    "module": "stat-inferentielle",
+    "short": "La variabilité due à l'écart des moyennes des groupes à la moyenne générale.",
+    "detail": "$SCE_{inter} = \\sum_j n_j (\\bar x_j - \\bar x)^2$. Aussi notée SCE expliquée, SCE factorielle, ESS (explained sum of squares) ou SSB (between).",
+    "example": "Groupes de moyennes 10, 12 et 14, de même effectif : plus ces moyennes sont écartées, plus $SCE_{inter}$ est grande.",
+    "related": [
+      "somme-des-carres-intra",
+      "somme-des-carres-totale",
+      "analyse-de-la-variance"
+    ]
+  },
+  "somme-des-carres-intra": {
+    "term": "Somme des carrés intra-groupes",
+    "module": "stat-inferentielle",
+    "short": "La variabilité des valeurs autour de la moyenne de leur propre groupe.",
+    "detail": "$SCE_{intra} = \\sum_j \\sum_i (x_{ij} - \\bar x_j)^2 = \\sum_j n_j V_j$. Aussi notée SCE résiduelle, RSS (residual sum of squares) ou SSW (within).",
+    "example": "Si chaque groupe a une variance $V_j$, $SCE_{intra}$ additionne les $n_j V_j$.",
+    "related": [
+      "somme-des-carres-inter",
+      "somme-des-carres-totale"
+    ]
+  },
+  "somme-des-carres-totale": {
+    "term": "Somme des carrés totale",
+    "module": "stat-inferentielle",
+    "short": "La variabilité de toutes les valeurs autour de la moyenne générale.",
+    "detail": "$SCE_{tot} = SCE_{inter} + SCE_{intra}$. Aussi notée TSS (total sum of squares).",
+    "example": "Quinze valeurs rangées en trois groupes : $SCE_{tot}$ ignore les groupes.",
+    "related": [
+      "somme-des-carres-inter",
+      "somme-des-carres-intra"
+    ]
+  },
+  "carre-moyen": {
+    "term": "Carré moyen",
+    "module": "stat-inferentielle",
+    "short": "Une somme de carrés divisée par ses degrés de liberté.",
+    "detail": "$CM_{inter} = SCE_{inter} / (k - 1)$ et $CM_{intra} = SCE_{intra} / (n - k)$. Le carré moyen intra estime la variance commune des populations.",
+    "example": "$SCE_{inter} = 30$ avec $k = 3$ : $CM_{inter} = 15$.",
+    "related": [
+      "analyse-de-la-variance",
+      "degres-de-liberte"
+    ]
+  },
+  "table-anova": {
+    "term": "Table d'analyse de la variance",
+    "module": "stat-inferentielle",
+    "short": "Le tableau qui résume les sources de variabilité : somme de carrés, degrés de liberté, carré moyen et $F$.",
+    "detail": "Trois lignes : inter-groupes, intra-groupes, totale. Les degrés de liberté s'additionnent : $(k - 1) + (n - k) = n - 1$.",
+    "example": "Source inter : SCE 30, ddl 2, CM 15 ; source intra : SCE 24, ddl 12, CM 2 ; $F = 7,5$.",
+    "related": [
+      "carre-moyen",
+      "analyse-de-la-variance"
+    ]
+  },
+  "variabilite-expliquee": {
+    "term": "Variabilité expliquée",
+    "module": "stat-inferentielle",
+    "short": "La part de la variabilité des valeurs qui s'explique par l'appartenance à un groupe.",
+    "detail": "C'est $SCE_{inter}$. Rapportée à $SCE_{tot}$, elle donne le $R^2$ de l'analyse de la variance.",
+    "example": "Si $R^2 = 0,4$, 40 % de la variabilité tient aux groupes.",
+    "related": [
+      "somme-des-carres-inter",
+      "variabilite-residuelle"
+    ]
+  },
+  "variabilite-residuelle": {
+    "term": "Variabilité résiduelle",
+    "module": "stat-inferentielle",
+    "short": "La part de la variabilité que l'appartenance au groupe n'explique pas.",
+    "detail": "C'est $SCE_{intra}$ : l'écart de chaque valeur à la moyenne de son groupe.",
+    "example": "Deux pains de la même recette ne lèvent pas exactement pareil : c'est la variabilité résiduelle.",
+    "related": [
+      "somme-des-carres-intra",
+      "variabilite-expliquee"
+    ]
+  }
+}
