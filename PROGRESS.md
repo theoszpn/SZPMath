@@ -378,6 +378,27 @@ Method: an automated audit (every example of the 16 pages, both themes, 1280×68
 
 **Not verified:** the packaged desktop app; a screenshot review of every example (only the first example of each page was captured, the others went through the overflow audit).
 
+## UI/UX pass: Modèles d'apprentissage (2026-12-22, session ux-modeles)
+
+Audited the nine pages (all examples, both themes, 1280×680 and 1920×1080: overflow of the page and of the explanation, console errors, practice mode, pasted tables, programmatic contrast, one long read of the arbres, confusion, gradient pages). The nine pages were already clean at page level: no overflow, no console error, residual tables, confusion matrices and the metrics table fit their box. The defects found were in the shared layer, so they were fixed there (small, backward-compatible, own commits).
+
+**Fixed**
+- Data tables (all pages): reaching the row limit is now said ("Nombre maximal de lignes atteint (N)…", `role="status"`); before, "Ajouter une ligne" was disabled and rows of a pasted table beyond the limit were dropped silently. Test: `web.regression-logistique.spec.ts` (24 pasted rows, 20 kept, message).
+- Solver pages: a refused input scrolls its message into view (on a 20-row form the message was below the fold at 680 px high while the right pane said "Rien à expliquer"). Test: same spec, `toBeInViewport`.
+- French typography, every string of the app: non-breaking space before `:` and `»`, narrow one before `;` `?` `!`, after `«`, applied once at load in `app/src/i18n` outside `$…$` (the locale files had plain spaces everywhere, so a line could start with a lone `:`). Tests: `app/tests/typography.test.ts`, `web.arbres-decision.spec.ts`; the whole Chromium web suite (316) passed with it.
+
+**Decisions**
+- `arbres-decision` has no drawn tree: the "Écrire l'arbre" step is a table of nodes (test, counts, impurity, class) and the prediction path is spelled out. A drawing would be a new block type (shared layer, SPEC §6.3); left out.
+- Row limits (12 for `regression-multiple` and `arbres-decision`, 15, 20, 30, 40 elsewhere) are kept: they are solver limits, now announced in the interface.
+
+**Shared-layer defects not fixed** (owner: ux-algebre-shell)
+- `app/src/shell/App.tsx` (Shortcuts): Tab with nothing focused folds the sidebar, and a page loaded fresh has nothing focused, so a keyboard user cannot reach the page by Tab (each Tab toggles the sidebar again) until they click a field. Visible on every page.
+- The resize separator between input and explanation takes Tab focus but shows no focus ring.
+- `--color-text-tertiary` (#7c7c82 on white, 4.15:1) and some secondary text on tinted chips (3.99:1) are under 4.5:1 in the light theme (field prefixes such as "x =", chips holding values); the dark theme tertiary is 3.95:1.
+- At 1280×680 with the sidebar open the input column is ~430 px: a three-variable table scrolls horizontally inside its box (works, but cramped).
+
+**Not verified**: the desktop (Electron) build of these pages; Escape-closes-panels and Ctrl+Entrée beyond what the existing specs cover; screenshots of `docs/pages/` were not re-captured (no page-level look changed).
+
 ## Decisions for the author to review
 
 - 2026-12-22 (Lagrange backlog): **substitution and KKT are modes of the `lagrange` page, not a 54th page.** A `Méthode` switch (Lagrangien / Substitution / Inégalités (KKT)) sets `input.method`; the solver id, registry and practice flow are unchanged (SPEC §7 allows it: one solver under the page id). KKT carries the « Hors programme » tag, a callout and glossary entries; it is limited to two variables and one or two inequality constraints, `positive` is ignored (type `x >= 0` as a constraint). Substitution is limited to two variables (with three it explains why and points to the Lagrangian). New exercises give the version of the current method (`generate` returns `alternatives`).
