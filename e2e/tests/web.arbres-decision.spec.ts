@@ -61,3 +61,12 @@ test("wrong counts are explained, and a new exercise can be drawn", async ({ pag
   await page.getByRole("button", { name: "Formulaire" }).click();
   await expect(page.getByTestId("formula-sheet")).toContainText("Gain d'information");
 });
+
+test("French punctuation is typeset with non-breaking spaces", async ({ page }) => {
+  await page.getByRole("button", { name: "Exemples" }).click();
+  await page.getByRole("button", { name: "Un arbre à deux variables", exact: true }).click();
+  await expect(page.getByTestId("explanation")).toBeVisible();
+  const text = await page.getByTestId("explanation").evaluate((element) => (element as HTMLElement).innerText);
+  expect(text).toMatch(/[\u00a0\u202f][:;]/);
+  expect(text).not.toMatch(/[a-zé] [:;?!]/);
+});

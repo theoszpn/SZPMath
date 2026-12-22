@@ -1,7 +1,19 @@
 // Every user-facing string is resolved here from a key. No French text lives in code.
 // Every file of locales/fr is loaded: adding a module's strings never edits this file.
 const files = import.meta.glob<Record<string, string>>("../../locales/fr/*.json", { eager: true, import: "default" });
-const strings: Record<string, string> = Object.assign({}, ...Object.values(files));
+/**
+ * French typography: a non-breaking space before ":" and "»" and after "«", a narrow one before ";", "?" and "!",
+ * so a line never starts with a lone punctuation mark. Applied once to every template, outside the maths
+ * (`$...$`), so the locale files stay easy to write.
+ */
+export function frenchSpaces(text: string): string {
+  return text
+    .split(/(\$[^$]*\$)/)
+    .map((part, i) => (i % 2 === 1 ? part : part.replace(/ ([;?!])/g, "\u202f$1").replace(/ ([:»])/g, "\u00a0$1").replace(/« /g, "«\u00a0")))
+    .join("");
+}
+
+const strings: Record<string, string> = Object.fromEntries(Object.entries(Object.assign({}, ...Object.values(files)) as Record<string, string>).map(([key, value]) => [key, frenchSpaces(value)]));
 
 export function t(key: string, params: Record<string, string | number> = {}): string {
   const count = params["count"];
