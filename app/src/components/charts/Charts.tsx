@@ -28,6 +28,8 @@ interface FrameProps {
   /** How an abscissa is written, for bars named by words. */
   xFormat?: (value: number) => string;
   hideY?: boolean;
+  /** Counts: no tick between two whole numbers. */
+  yWhole?: boolean;
   /** Points that show a readout when the pointer is near them. */
   hover?: HoverPoint[];
   children: (scales: { sx: ScaleLinear<number, number>; sy: ScaleLinear<number, number>; h: number }) => ReactNode;
@@ -40,13 +42,13 @@ function pad([lo, hi]: [number, number], ratio = 0.06): [number, number] {
 
 const pair = (x: number, y: number) => `(${formatNumber(x, 3)} ; ${formatNumber(y, 4)})`;
 
-function Frame({ x, y, height = 260, title, xLabel, yLabel, xTicks, xFormat, hideY, hover, children }: FrameProps) {
+function Frame({ x, y, height = 260, title, xLabel, yLabel, xTicks, xFormat, hideY, yWhole, hover, children }: FrameProps) {
   const grid = useStore((s) => s.chartGrid);
   const [active, setActive] = useState<HoverPoint>();
   const sx = scaleLinear().domain(x).range([M.left, W - M.right]);
   const sy = scaleLinear().domain(y).range([height - M.bottom, M.top]).nice();
   const tx = xTicks ?? sx.ticks(8);
-  const ty = sy.ticks(5);
+  const ty = yWhole ? sy.ticks(5).filter(Number.isInteger) : sy.ticks(5);
   const bottom = height - M.bottom;
 
   const onMove = (event: PointerEvent<SVGSVGElement>) => {
@@ -103,7 +105,7 @@ export function BarChart(props: { data: { x: number; y: number }[]; compare?: nu
   // Two series share the band of a bar: each one is narrower, side by side.
   const width = Math.max(2, Math.min(18, band * (props.compare ? 0.36 : 0.5) || 6));
   return (
-    <Frame x={pad([lo, hi], 0.08)} y={[0, ymax]} title={props.title} xLabel={props.xLabel} yLabel={props.yLabel} xTicks={xs.length <= 16 ? xs : undefined} xFormat={props.names ? (v) => props.names![xs.indexOf(v)] ?? "" : undefined} hover={props.data.map((d, i) => ({ x: d.x, y: d.y, label: props.names ? `${props.names[i]} : ${formatNumber(d.y, 4)}${props.compare?.[i] === undefined ? "" : ` / ${formatNumber(props.compare[i], 4)}`}` : pair(d.x, d.y) }))}>
+    <Frame yWhole={[...props.data.map((d) => d.y), ...(props.compare ?? [])].every(Number.isInteger)} x={pad([lo, hi], 0.08)} y={[0, ymax]} title={props.title} xLabel={props.xLabel} yLabel={props.yLabel} xTicks={xs.length <= 16 ? xs : undefined} xFormat={props.names ? (v) => props.names![xs.indexOf(v)] ?? "" : undefined} hover={props.data.map((d, i) => ({ x: d.x, y: d.y, label: props.names ? `${props.names[i]} : ${formatNumber(d.y, 4)}${props.compare?.[i] === undefined ? "" : ` / ${formatNumber(props.compare[i], 4)}`}` : pair(d.x, d.y) }))}>
       {({ sx, sy }) => props.data.map((d, i) => {
         const other = props.compare?.[i];
         const shift = other === undefined ? 0 : width / 2;
