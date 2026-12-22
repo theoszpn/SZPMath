@@ -65,7 +65,7 @@ def assert_valid_trace(trace: dict) -> None:
 # Hypothesis: a fixed seed (the same examples on every run) and no timing-based failures. Two
 # cross-check tests had failed once in a while on a loaded machine; a test that passes today must
 # pass tomorrow. Tests that set their own `max_examples` keep it; only these defaults are shared.
-from hypothesis import HealthCheck, settings  # noqa: E402
+from hypothesis import HealthCheck, settings
 
 settings.register_profile("szpmath", derandomize=True, deadline=None, suppress_health_check=[HealthCheck.too_slow])
 settings.load_profile("szpmath")
