@@ -429,8 +429,8 @@ Scope: the ten `algebre` pages, the shell (sidebar, top bar, pill bar, search, s
 - Explanations keep a reading width (about 650 px) at 1920×1080, which leaves the right half of the card empty: kept as designed.
 - On a solver page whose main button has a long label (`Diagonaliser pas à pas`), `Effacer` goes alone to a second line at the default input width.
 - Transformations: the legend swatches for the two grids look alike (dark pills); the kept-direction dashed line touches the `f(e₁)` label when the direction is the x-axis; the list of examples has no button look until hovered.
-- Sous-espaces: typed equations are echoed with their terms reordered (`x + t = y` becomes `t + x = y`).
-- Inverse: with a determinant of 1 the formula still shows `1/1 ×`. Cramer: the detail of the minors comes after the quotient `xᵢ = Dᵢ/D` of the same step (deliberate order in the solver).
+- Sous-espaces: typed equations are echoed with their terms reordered (`x + t = y` becomes `t + x = y`). **Done** (see « remaining solver-side defects »).
+- Inverse: with a determinant of 1 the formula still shows `1/1 ×`. Cramer: the detail of the minors comes after the quotient `xᵢ = Dᵢ/D` of the same step. **Done.**
 - Folded sub-steps are listed after all the blocks of their step, so a kernel basis is read before the elimination that gives it (shared renderer order).
 - Gallery: two formula cards scroll sideways at 1280 px, and long token names are cut with an ellipsis.
 
@@ -438,10 +438,33 @@ Scope: the ten `algebre` pages, the shell (sidebar, top bar, pill bar, search, s
 
 **Not verified:** the packaged desktop app (only the web build was exercised); the 3D mode, dragging and the combination sliders of Transformations beyond what its spec covers; practice runs were walked to the end on Déterminant and Pivot de Gauss only, the other pages by their specs.
 
+## UI/UX pass: remaining solver-side defects (2026-12-22)
+
+**Fixed** (each has a core test or an e2e assertion)
+- *Generated exercises no longer show the answer.* `lois-discretes`: on a generated exercise the law selector and its parameters (n, p, λ) are replaced by a line saying the data are in the statement (the situation callout); `denombrement` level 3: the task, « répétition » and « ordre » choices are hidden the same way. « Effacer » brings the full form back. All 53 `generate` functions were read: the other pages put only statement data in the form (a function, a table, a hypothesis, a task named by the exercise itself). Page-level only (`input.situation !== ""`), no change to `SolverPage`. Tests: `web.lois-discretes.spec.ts`, `web.denombrement.spec.ts`.
+- *Rejection plot* (`methods/tests.py`): the window follows the critical values, not the statistic; a statistic far out is drawn at the edge of the window with an arrow after its name (`z_{obs} \to`), so the curve is no longer squeezed. « On rejette H₀ » is a result (`tone="result"`, green) on every test page, not the error red (`rejected` stays for impossible cases such as a singular matrix). Tests: `test_tests_conformite.py` (window equal for near and far statistics, arrow label, tone).
+- *No French word in solver LaTeX*: `\text{Total}` (4 tables) are cells of words (`sd.total`, `ka.total`); `\text{exactitude}`, `\text{ou}`, the two hypotheses of normality, `\text{marge}`, `\text{ et }` are sentences or symbols. New test `core/tests/test_no_words_in_latex.py` refuses a literal letter-word of three letters or more inside `\text{}` anywhere in `core/szpmath_core` (an explicit `ALLOWED` set, empty; `\text{{{label}}}` built from the user's own labels is not literal and is not read; `\text{aj}` stays, two letters).
+- *Sous-espaces*: equations (and the sum and scalar checks) are written with their terms in the order of the declared variables, `x + t = y`. Test: `test_sous_espaces.py`.
+- *Inverse*: a determinant of 1 drops the `1/1 ×` factor and says why (`inverse.divide.unit`). Test: `test_inverse.py`.
+- *Cramer*: for order 3 and more, the quotient `xᵢ = Dᵢ/D` is a titled open sub-step that closes the step, after the folded minors (detail first). Order 2 keeps the quotient in the step (no minors). Test: `test_cramer.py`.
+
+**Decisions**
+- The quotient of Cramer is a sub-step (« Le quotient Dᵢ / D, soit xᵢ ») rather than a new top-level step, to keep one numbered step per unknown and the practice question ids unchanged.
+- A rejection is a result: the red `rejected` tone is reserved for impossible or degenerate outcomes.
+- The default captures of `docs/pages/` show the empty page, which none of these changes alter: not re-captured.
+
+**Still not fixed, with the reason** (all in the shared layer, listed in `side-session-notes/solver-side-remaining-shared-items.md`)
+- Small labels `c`, `-c` on the rejection plot and the missing legend entry for the shaded rejection zone: drawn by `PlaneChart`, whose legend only lists curves and lines with a `latex`.
+- M₀/M₁ labels on the gradient path, the clipped `0,5` tick, the one colour of the constraint lines, `Effacer` wrapping, the pinned drawing size, folded sub-steps listed after all blocks, gallery card scroll, transformations legend swatches: renderer or shared styling (`Plane.tsx`, `InputActions`, `Explanation.tsx`, `Gallery`).
+- The tree drawing of `arbres-decision` (owned by `ux-shared-rest`).
+
+**Checks:** `npm run test` (core 1287, ruff, typecheck, lints, 40 unit) and `npm run build` pass; the web specs of the 20 pages touched, 262 tests in Chromium and WebKit, pass.
+
 ## Decisions for the author to review
 
 - 2026-12-22 (UI/UX pass, shell): **`Tab` still folds the sidebar when nothing has focus** (your shortcut, SPEC §9.7), but it trapped keyboard use: after the last control focus fell on the page and Tab then only folded and unfolded the sidebar. Kept the shortcut and removed the trap: Tab on the last control goes back to the first, a page opens with the keyboard in its first field, Shift+Tab enters from the end. On the home page (no field) the first Tab still folds the sidebar; Ctrl+K or Shift+Tab gets in. The simpler alternative is to drop the Tab shortcut and keep only Ctrl+B: say so if you prefer it.
 - 2026-12-22 (UI/UX pass, shell): the small grey text (section titles of the sidebar, hints) is darker in the light theme and lighter in the dark theme, to reach the 4.5:1 contrast of normal text. The hierarchy between secondary and tertiary text is slighter than before.
+- 2026-12-22 (UI/UX pass, solver side): on a generated exercise of `lois-discretes` and `denombrement` the form hides the law and the formula choices (they are the answer) and shows a line pointing to the statement; a rejection of H₀ is shown as a result, not in the error red; the quotient of Cramer closes its step after the minors.
 - 2026-12-22 (UI/UX pass, practice): an empty or unreadable answer reads « Réponse à revoir » instead of « Incorrect », and a matrix left entirely blank is not sent for marking (« Remplissez la matrice avant de valider. »); neither counts in the statistics.
 - 2026-12-22 (UI/UX pass, shell): a page that opens focuses its first field, so the first cell of a matrix shows its focus ring (and its content selected) as soon as the page is shown.
 - 2026-12-22 (UI/UX pass, shell): a segmented control whose labels do not fit writes them on two lines inside their segment rather than being cut (seen on « Noyau et image », « Une intensité de Poisson »). Visual pages no longer show the `Formulaire` and `Exporter` buttons they could never enable. « Questions répondues » became « Réponses données ».
@@ -598,9 +621,9 @@ Scope: the 5 `stat-descriptive`, 6 `probabilites` and 7 `stat-inferentielle` pag
 3. Pinned figure (`Explanation.tsx`, `Pinned.tsx`): pins the first `plot` block, which on the test and khi-deux pages is the final decision curve, stuck at the top (~230 px at 1280×680) while earlier steps are read; small at 1920×1080 with an empty area to its right; its text size depends on window height (needs a container query).
 4. `BarChart`: y-axis ends exactly at the tallest bar (no headroom); statistical charts have no visible title (`title` is only an aria-label).
 5. Explanation column capped near 650 px on wide screens, charts left-aligned in it.
-6. On a generated exercise the form still shows the answer (law preselected in `lois-discretes`, flags in `denombrement`).
-7. The rejection plot (`methods/tests.py`) has small labels « c » and no legend entry for the rejection zone; with large statistics the curve is squeezed to the left; « on rejette H₀ » uses the error red in callouts.
-8. French words inside `\text{…}` remain in solvers of other modules (limites, optimisation…).
+6. On a generated exercise the form still shows the answer (law preselected in `lois-discretes`, flags in `denombrement`). **Done** (page level).
+7. The rejection plot (`methods/tests.py`) has small labels « c » and no legend entry for the rejection zone; with large statistics the curve is squeezed to the left; « on rejette H₀ » uses the error red in callouts. **Window and tone done; label size and legend entry left to the shared layer.**
+8. French words inside `\text{…}` remain in solvers of other modules (limites, optimisation…). **Done**, with a test.
 9. No non-breaking spaces are applied by `t()` / `RichText`; the locales of the other modules (and any new text) still need them (a single fix in the renderer, outside mathematics, would cover the app).
 
 **Not verified**
