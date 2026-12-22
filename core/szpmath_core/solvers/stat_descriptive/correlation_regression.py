@@ -256,13 +256,13 @@ def solve(input: dict, options: dict) -> dict:
     means = {name: sum(values, Integer(0)) / n for name, values in columns.items()}
     step.add(paragraph("cr.means.intro"))
     mean_ids = {}
-    for name in columns:
-        mean_ids[name], block = _shown(trace, step, dec, means[name], "mean", rf"{names[name]} = \frac{{{dec.exact(sum(columns[name], Integer(0)))}}}{{{n}}}", "moyenne")
+    for name, column in columns.items():
+        mean_ids[name], block = _shown(trace, step, dec, means[name], "mean", rf"{names[name]} = \frac{{{dec.exact(sum(column, Integer(0)))}}}{{{n}}}", "moyenne")
         step.add(block)
     step.add(paragraph("cr.means.std"))
     for letter, value, mean, square in (("x", linear.vx, linear.mx, "x2"), ("y", linear.vy, linear.my, "y2")):
         v = _plain_value(value)
-        vid, block = _shown(trace, step, dec, v, "variance", rf"V_{letter} = \overline{{{letter}^2}} - \bar {letter}^2 = {dec.exact(means[square])} - {number(dec, means[letter])}^2", "variance")
+        _vid, block = _shown(trace, step, dec, v, "variance", rf"V_{letter} = \overline{{{letter}^2}} - \bar {letter}^2 = {dec.exact(means[square])} - {number(dec, means[letter])}^2", "variance")
         step.add(block)
         _, block = _shown(trace, step, dec, sqrt(v), "std", rf"\sigma_{letter} = \sqrt{{V_{letter}}} = \sqrt{{{dec.exact(v)}}}", "ecart-type")
         step.add(block)
@@ -272,7 +272,7 @@ def solve(input: dict, options: dict) -> dict:
     step = trace.step("cr.covariance", phase)
     step.title = text("cr.step.covariance")
     step.concept("covariance")
-    cov_id, block = _shown(trace, step, dec, cov, "covariance",
+    _cov_id, block = _shown(trace, step, dec, cov, "covariance",
                            rf"C_{{xy}} = \overline{{xy}} - \bar x\,\bar y = {dec.exact(means['xy'])} - {number(dec, means['x'])}{TIMES}{number(dec, means['y'])}", "covariance")
     sign = "up" if cov > 0 else "down" if cov < 0 else "none"
     step.add(paragraph("cr.covariance.intro"), block, paragraph(f"cr.covariance.{sign}"))
@@ -356,8 +356,8 @@ def solve(input: dict, options: dict) -> dict:
     step.title = text("cr.step.line")
     step.concept("droite-de-regression", "moindres-carres", "point-moyen")
     vx = _plain_value(linear.vx)
-    a_id, a_block = _shown(trace, step, dec, a, "model_coefficient", rf"a = \frac{{C_{{xy}}}}{{\sigma_x^2}} = \frac{{{dec.exact(cov)}}}{{{dec.exact(vx)}}}", "droite-de-regression")
-    b_id, b_block = _shown(trace, step, dec, b, "model_coefficient", rf"b = \bar y - a\,\bar x = {dec.exact(means['y'])} - {number(dec, a)}{TIMES}{number(dec, means['x'])}", "droite-de-regression")
+    _a_id, a_block = _shown(trace, step, dec, a, "model_coefficient", rf"a = \frac{{C_{{xy}}}}{{\sigma_x^2}} = \frac{{{dec.exact(cov)}}}{{{dec.exact(vx)}}}", "droite-de-regression")
+    _b_id, b_block = _shown(trace, step, dec, b, "model_coefficient", rf"b = \bar y - a\,\bar x = {dec.exact(means['y'])} - {number(dec, a)}{TIMES}{number(dec, means['x'])}", "droite-de-regression")
     equation = _equation(dec, "lineaire", linear)
     step.add(
         paragraph("cr.line.intro"),
