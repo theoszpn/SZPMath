@@ -50,6 +50,9 @@ test("a typed programme is solved from the keyboard", async ({ page }) => {
 test("the inspector opens on a point of the drawing and on a key word", async ({ page }) => {
   await example(page, "Maximum à l'intersection de deux contraintes");
   const inspector = page.getByRole("complementary", { name: "Inspecteur" });
+  // The second drawing (with the optimum) is the one shown once its step is being read.
+  await explanation(page).locator('[data-phase="conclusion"]').scrollIntoViewIfNeeded();
+  await expect(page.getByTestId("pinned-count")).toHaveText("2 / 2");
   await explanation(page).getByTestId("plane").nth(1).getByRole("button", { name: "B" }).locator("circle").first().click();
   await expect(inspector.getByTestId("value-view")).toContainText("Valeur de la fonction objectif");
   await expect(inspector.getByTestId("value-view")).toContainText("Calcul");

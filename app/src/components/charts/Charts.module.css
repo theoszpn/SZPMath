@@ -425,6 +425,14 @@
   border-top: var(--stroke-icon) solid var(--accent);
 }
 
+/* The shaded region: a sample of its fill. */
+.swatch[data-role="region"] {
+  height: var(--space-3);
+  border: var(--hairline) solid var(--accent);
+  border-radius: var(--space-0);
+  background: var(--accent-tint-strong);
+}
+
 .swatch[data-role="bar"],
 .swatch[data-role="compare"] {
   border-top-width: var(--space-2);

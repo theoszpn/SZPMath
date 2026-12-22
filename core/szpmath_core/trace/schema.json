@@ -766,6 +766,9 @@
       },
       "pin": {
        "type": "boolean"
+      },
+      "regionKey": {
+       "type": "string"
       }
      },
      "required": [

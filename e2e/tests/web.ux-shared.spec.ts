@@ -158,7 +158,8 @@ test.describe("the data table", () => {
     await expect(page.getByTestId("solve")).toBeInViewport({ ratio: 1 });
     // A cell is called by its column and its row; the buttons that remove a row are not Tab stops.
     const first = table.locator('[data-cell="0,0"]');
-    await expect(first).toHaveAttribute("aria-label", "xi, ligne 1");
+    await expect(first).toHaveAccessibleName("Ligne 1, colonne 1");
+    await expect(first).toHaveAccessibleDescription(/x/);
     await expect(table.locator("tbody button").first()).toHaveAttribute("tabindex", "-1");
     await first.focus();
     await page.keyboard.press("Tab");

@@ -100,7 +100,7 @@
   "table.error.empty_cell": "Une case de cette ligne est vide.",
   "table.error.too_few": "Il faut au moins {{min}} observations.",
   "table.error.too_many": "Cette page accepte au plus {{max}} observations.",
-  "ui.table.cell": "{{name}}, ligne {{row}}",
+  "ui.table.cell": "Ligne {{row}}, colonne {{col}}",
   "ui.table.copy": "Copier le tableau",
   "ui.table.paste": "Coller un tableau"
 }

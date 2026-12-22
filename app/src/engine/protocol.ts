@@ -94,6 +94,8 @@ export interface PlotBlock {
   yLabel: string;
   /** The shaded polygon, already limited to the window. */
   region?: [number, number][];
+  /** What the shaded polygon is, for the legend (a key of the locale). */
+  regionKey?: string;
   /** The line `a x + b y = c`; `label` is drawn next to it, `latex` is its entry in the legend. */
   lines: { a: number; b: number; c: number; role: "constraint" | "level" | "tangent" | "asymptote"; label?: string; latex?: string }[];
   /** Graphs of functions, limited to the window; branches are never joined. */

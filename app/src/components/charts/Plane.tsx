@@ -39,8 +39,9 @@ export interface PlaneChartProps {
   /** Names of the axes; `x_1` is drawn with its index below the line. */
   xLabel: string;
   yLabel: string;
-  /** The shaded polygon. */
+  /** The shaded polygon, and what it is called in the legend. */
   region?: Pair[];
+  regionName?: string;
   /** The line `a x + b y = c`; `label` is drawn next to it, `latex` is its entry in the legend. */
   lines?: { a: number; b: number; c: number; role: "constraint" | "level" | "tangent" | "asymptote"; label?: string; latex?: string }[];
   /** Graphs of functions, already limited to the window; branches are never joined. */
@@ -111,7 +112,7 @@ function visible(a: number, b: number, c: number, [x0, x1]: Pair, [y0, y1]: Pair
   return [found[0]!, found[found.length - 1]!];
 }
 
-export function PlaneChart({ title, window: given, onViewChange, onViewReset, readout, xLabel, yLabel, region, lines = [], contours: levelSets = [], curves = [], arrows = [], points = [], onPointClick }: PlaneChartProps) {
+export function PlaneChart({ title, window: given, onViewChange, onViewReset, readout, xLabel, yLabel, region, regionName, lines = [], contours: levelSets = [], curves = [], arrows = [], points = [], onPointClick }: PlaneChartProps) {
   const grid = useStore((s) => s.chartGrid);
   const clip = useId();
   // While a gesture lasts, the drawing follows it with what it already has.
@@ -292,6 +293,7 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
   const constraints = lines.filter((line) => line.role === "constraint");
   const toneOf = (line: (typeof lines)[number]) => (line.role === "constraint" && constraints.length > 1 ? (constraints.indexOf(line) < 6 ? constraints.indexOf(line) + 1 : 0) : undefined);
   const legend = [...curves, ...lines].filter((entry) => entry.latex);
+  const shaded = Boolean(regionName && region && region.length > 2);
   const press = (id: string) => (event: KeyboardEvent<SVGGElement>) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
@@ -407,12 +409,18 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
           </IconButton>
         </div>
       )}
-      {legend.length > 0 && (
+      {(legend.length > 0 || shaded) && (
         <ul className={styles.legend} data-testid="plane-legend">
           {readout && hover !== undefined && (
             <li className={styles.legendItem} data-testid="plane-readout">
               <InlineMath latex="x" />
               <span className={styles.readoutValue}>≈ {formatNumber(hover, 2)}</span>
+            </li>
+          )}
+          {shaded && (
+            <li className={styles.legendItem} data-legend="region">
+              <span className={styles.swatch} data-role="region" />
+              {regionName}
             </li>
           )}
           {legend.map((entry, i) => (

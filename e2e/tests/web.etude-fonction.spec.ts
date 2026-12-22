@@ -67,6 +67,6 @@ test("the drawing stays at the top while the explanation scrolls, and can be det
   await page.getByRole("button", { name: "Détacher le graphique" }).click();
   await expect(drawing).toHaveCount(1);
   await expect(explanation(page).locator('[data-kind="ef.drawing"]').getByTestId("plane")).toBeVisible();
-  await page.getByRole("button", { name: "Épingler le graphique en haut" }).click();
+  await page.getByRole("button", { name: "Épingler le graphique" }).click();
   await expect(explanation(page).locator('[data-kind="ef.drawing"]').getByTestId("plane")).toHaveCount(0);
 });

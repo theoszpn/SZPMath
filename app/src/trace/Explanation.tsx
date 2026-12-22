@@ -207,6 +207,7 @@ export function BlockView({ block }: { block: Block }) {
           xLabel={block.xLabel}
           yLabel={block.yLabel}
           region={block.region}
+          regionName={block.regionKey ? t(block.regionKey) : undefined}
           lines={block.lines}
           contours={block.contours}
           arrows={block.arrows}

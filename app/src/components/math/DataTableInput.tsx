@@ -1,6 +1,6 @@
 // The one data table input: raw series, value-count tables, classes, paired data.
 import { Plus, X } from "lucide-react";
-import { useEffect, useRef, type ClipboardEvent, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, type ClipboardEvent, type CSSProperties, type KeyboardEvent } from "react";
 import { t } from "../../i18n";
 import { Button, IconButton } from "../Button";
 import { InlineMath } from "./tex";
@@ -11,13 +11,6 @@ export interface DataColumn {
   key: string;
   /** LaTeX heading, e.g. `x_i`, `n_i`, `[a_i ; b_i[`. */
   head: string;
-  /** How the column is called aloud, when the heading does not read well without its notation. */
-  name?: string;
-}
-
-/** A LaTeX heading as plain characters, for an accessible name: `x_{1}` → `x1`, `\\hat{y}` → `y`. */
-export function columnName(column: DataColumn): string {
-  return column.name ?? column.head.replace(/\\[a-zA-Z]+/g, " ").replace(/[{}_^$\\]/g, "").replace(/\s+/g, " ").trim();
 }
 
 export interface DataTableInputProps {
@@ -35,6 +28,8 @@ export interface DataTableInputProps {
 
 export function DataTableInput({ columns, rows, onChange, minRows = 1, maxRows = 200, label, invalid, free }: DataTableInputProps) {
   const body = useRef<HTMLTableSectionElement>(null);
+  // Each cell is described by the heading of its column, on top of its row and column numbers.
+  const heads = useId();
   const width = columns.length;
   const blank = () => Array.from({ length: width }, () => "");
   // A refused cell can be far from the button that ran the engine: bring it into view (after the page has shown its message).
@@ -96,8 +91,8 @@ export function DataTableInput({ columns, rows, onChange, minRows = 1, maxRows =
         <thead>
           <tr>
             <th className={styles.gutter} />
-            {columns.map((column) => (
-              <th key={column.key}><InlineMath latex={column.head} /></th>
+            {columns.map((column, c) => (
+              <th key={column.key} id={`${heads}-${c}`} scope="col"><InlineMath latex={column.head} /></th>
             ))}
             <th className={styles.gutter} />
           </tr>
@@ -114,7 +109,8 @@ export function DataTableInput({ columns, rows, onChange, minRows = 1, maxRows =
                     value={cell}
                     spellCheck={false}
                     autoComplete="off"
-                    aria-label={t("ui.table.cell", { row: r + 1, name: columnName(columns[c]!) })}
+                    aria-label={t("ui.table.cell", { row: r + 1, col: c + 1 })}
+                    aria-describedby={`${heads}-${c}`}
                     aria-keyshortcuts="Control+Delete"
                     aria-invalid={invalid?.has(`${r},${c}`) || (!free && !looksLikeEntry(cell)) || undefined}
                     onChange={(event) => setCell(r, c, event.target.value)}
