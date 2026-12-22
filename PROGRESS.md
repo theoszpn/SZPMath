@@ -352,6 +352,32 @@ A third session is not needed unless `deux-echantillons` runs long: split `anova
 - Shared layer (backward compatible): `MathBlock` wraps a too-wide formula; `DataTableDisplay` scrolls; `Plane.tsx` places names with `placement.ts` (unit tests `app/tests/placement.test.ts`). e2e: new tests in `web.lagrange.spec.ts`, `web.regression-multiple.spec.ts` (three-digit entries, scroll width against client width) and `web.determinant.spec.ts`. Full web suite on Chromium and WebKit: 607 passed, 1 skipped (before the last wording change of one callout; the Lagrange spec was run again).
 - Not verified: the packaged desktop app; the placement was reviewed on screenshots of the Lagrange and Programmation linéaire pages only (1280×680 and 1440×900), not on every Analyse page that uses the chart.
 
+## UI/UX pass: Analyse and Optimisation (2026-12-22)
+
+Method: an automated audit (every example of the 16 pages, both themes, 1280×680 and 1920×1080: document and block overflow, console errors; screenshots of the first example at the top and at the end), then empty / garbage input, formula sheet and Escape, practice mode, focus order, and a reading of the explanations of one or two examples per page.
+
+**Defects fixed**
+- Inputs: the two start-point fields of `descente-gradient` (two variables) and `descente-gradient-2d` and the four window bounds of `traceur` had no visible label (values only); they are labelled now (the y bounds show « automatique » as placeholder). The data table of `modelisation` overflowed its column by 9 px at 1280 (shared `.dataTable`: `max-width: 100%` and scroll).
+- Lagrange: the method switch gets a one-line description of the chosen method (KKT keeps its « Hors programme » tag); switching the method now solves again at once with the same input (the explanation used to stay on the previous method, with nothing saying so).
+- Shared, small: key words (`ConceptLink`) are inline `span role=button` instead of `<button>` (an atomic inline box let the full stop after a link wrap alone onto its own line, e.g. on `programmation-lineaire`).
+- KKT: only the first negative multiplier was flagged, a second negative one was written « il n'est pas négatif, c'est correct » (wrong); no more « Les autres multiplicateurs sont nuls : ∅ »; clearer wording.
+- Wording: Newton and gradient iterations show `f` and `f'` at the current point before substituting them (they only appeared in the final table); `limites` conclusion (« Conclusion : … égale » repeated the phase title); `plusieurs-variables` tangent plane sentence; the substitution dead-end step title had an empty variable name (« Exprimer  avec la contrainte »).
+- Tests added: Lagrange method switch (input kept, new solve, hint, tag), KKT multipliers (core), Newton shows `f` and `f'` (core), labelled bounds and punctuation not alone on a line (traceur), labelled start point (dg2), table inside its column (modelisation), substitution dead-end title. `docs/pages` recaptured for lagrange, descente-gradient, descente-gradient-2d, limites.
+
+**Checked and fine:** no document-level overflow, no console error, on all 16 pages in both themes and sizes; empty and garbage inputs give an inline message; the formula sheet closes with Escape; practice opens on every page; the specs of the 16 pages pass in Chromium and WebKit; `npm run test` and `npm run build` pass.
+
+**Decisions:** the Lagrange method change re-solves only when the form is not blank (a page-level `szp:run` event, no change to `SolverPage`); « égal à » after « avec u(x) » is kept (usual spoken French in a course).
+
+**Shared-layer defects not fixed (owner: `ux-algebre-shell`)**
+- No non-breaking space before `:` `;` `?` `!` `»` (and after `«`): zero U+00A0 in `app/locales/fr`, so these can start a line. Fix once in `i18n/index.ts` (`t`, `template`), skipping `$…$`. (Message sent to the shell session.)
+- The pinned drawing (`--pinned-height: 32vh` plus its legend) takes about 40 % of a 1280×680 window, and the explanation column stays about 650 px wide at 1920×1080 with a wide empty area on the right.
+- Chart labels `M₀`/`M₁` of the gradient-descent path sit on the path line; the left axis tick « 0,5 » is clipped on `descente-gradient-2d`.
+- Constraint lines of `programmation-lineaire` and `prix-fictifs` share one colour (told apart by their labels `D₁`, `D₂` only).
+- The action row (`InputActions`) wraps « Effacer » onto its own line when the main button label is long (`sans-contrainte`, `points-critiques` at 1280).
+- The sidebar scroll container and the panel separator are tab stops without a visible focus ring; Tab cycles back to them at the end of the page.
+
+**Not verified:** the packaged desktop app; a screenshot review of every example (only the first example of each page was captured, the others went through the overflow audit).
+
 ## Decisions for the author to review
 
 - 2026-12-22 (Lagrange backlog): **substitution and KKT are modes of the `lagrange` page, not a 54th page.** A `Méthode` switch (Lagrangien / Substitution / Inégalités (KKT)) sets `input.method`; the solver id, registry and practice flow are unchanged (SPEC §7 allows it: one solver under the page id). KKT carries the « Hors programme » tag, a callout and glossary entries; it is limited to two variables and one or two inequality constraints, `positive` is ignored (type `x >= 0` as a constraint). Substitution is limited to two variables (with three it explains why and points to the Lagrangian). New exercises give the version of the current method (`generate` returns `alternatives`).
