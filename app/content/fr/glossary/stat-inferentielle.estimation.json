@@ -1,0 +1,34 @@
+{
+  "estimation-ponctuelle": {
+    "term": "Estimation ponctuelle",
+    "module": "stat-inferentielle",
+    "short": "Une valeur calculée sur l'échantillon pour estimer un paramètre inconnu de la population.",
+    "detail": "Le cours donne : $\\hat m = \\bar x$, $\\hat p = \\bar x$, $\\hat\\lambda = \\bar x$, $\\hat\\alpha = 1/\\bar x$, $\\hat\\sigma^2 = V_x$. Cette valeur change d'un échantillon à l'autre : l'intervalle de confiance dit à quel point.",
+    "example": "Sur 200 clients, 130 sont satisfaits : $\\hat p = 0,65$.",
+    "related": ["estimateur", "intervalle-de-confiance"]
+  },
+  "estimateur": {
+    "term": "Estimateur",
+    "module": "stat-inferentielle",
+    "short": "La formule (une variable aléatoire) qui donne l'estimation à partir de l'échantillon.",
+    "detail": "Un estimateur est sans biais si son espérance est le paramètre. La moyenne empirique est un estimateur sans biais de la moyenne ; la variance de diviseur $n$ est légèrement biaisée.",
+    "example": "$\\overline{X_n}$ est un estimateur de $m$ ; sa valeur observée $\\bar x$ en est l'estimation.",
+    "related": ["estimation-ponctuelle"]
+  },
+  "intervalle-de-confiance": {
+    "term": "Intervalle de confiance",
+    "module": "stat-inferentielle",
+    "short": "Un intervalle calculé sur l'échantillon qui contient le vrai paramètre dans une proportion $\\beta$ des échantillons.",
+    "detail": "$\\left[\\hat\\theta \\pm t_\\beta \\sqrt{\\widehat{V}/n}\\right]$. Le niveau $\\beta$ se lit sur la méthode, pas sur un intervalle donné : le paramètre est fixe, l'intervalle varie d'un échantillon à l'autre.",
+    "example": "Avec $\\beta = 0,95$, 95 % des intervalles ainsi construits contiennent la vraie moyenne.",
+    "related": ["niveau-de-confiance", "estimation-ponctuelle", "quantile-loi"]
+  },
+  "niveau-de-confiance": {
+    "term": "Niveau de confiance",
+    "module": "stat-inferentielle",
+    "short": "La proportion $\\beta$ des échantillons pour lesquels l'intervalle contient la vraie valeur.",
+    "detail": "Plus $\\beta$ est grand, plus le quantile est grand et plus l'intervalle est large. On prend souvent $\\beta = 0,95$, soit un risque $\\alpha = 1 - \\beta = 0,05$.",
+    "example": "$\\beta = 0,95$ donne le quantile 1,96 pour la loi normale.",
+    "related": ["intervalle-de-confiance", "risque-premiere-espece"]
+  }
+}

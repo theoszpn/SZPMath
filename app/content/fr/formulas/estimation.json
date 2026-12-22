@@ -1,0 +1,32 @@
+{
+ "title": "Formulaire de l'estimation",
+ "sections": [
+  {
+   "title": "Estimation ponctuelle",
+   "rows": [
+    {"label": "Moyenne, proportion, intensité", "formula": "\\hat m = \\hat p = \\hat\\lambda = \\bar x"},
+    {"label": "Loi exponentielle", "formula": "\\hat\\alpha = \\frac{1}{\\bar x}"},
+    {"label": "Variance", "formula": "\\hat\\sigma^2 = V_x \\qquad \\frac{n}{n-1} V_x \\text{ sans biais}"}
+   ]
+  },
+  {
+   "title": "[[Intervalle de confiance|intervalle-de-confiance]] de niveau β",
+   "rows": [
+    {"label": "Forme générale", "formula": "\\left[\\hat\\theta \\pm t_\\beta \\sqrt{\\widehat{V}/n}\\right] \\qquad t_\\beta = \\Phi^{-1}\\left(\\tfrac{1 + \\beta}{2}\\right)"},
+    {"label": "Moyenne", "formula": "\\widehat{V} = V_x \\ (n > 30) \\qquad \\widehat{V} = \\tfrac{n}{n-1} V_x \\text{ et Student } (n \\le 30)"},
+    {"label": "Proportion", "formula": "\\widehat{V} = \\hat p (1 - \\hat p)"},
+    {"label": "Poisson", "formula": "\\widehat{V} = \\hat\\lambda"},
+    {"label": "Exponentielle", "formula": "\\widehat{V} = \\hat\\alpha^2"},
+    {"label": "Variance", "formula": "\\widehat{V} = 2 V_x^2"}
+   ]
+  },
+  {
+   "title": "Quantiles usuels (loi normale)",
+   "rows": [
+    {"label": "$\\beta = 0,90$", "formula": "t_\\beta = 1,6449"},
+    {"label": "$\\beta = 0,95$", "formula": "t_\\beta = 1,96"},
+    {"label": "$\\beta = 0,99$", "formula": "t_\\beta = 2,5758"}
+   ]
+  }
+ ]
+}

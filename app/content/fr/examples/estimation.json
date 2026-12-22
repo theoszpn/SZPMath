@@ -1,0 +1,7 @@
+[
+ {"id": "moyenne", "name": "Le poids moyen de colis", "input": {"param": "mean", "source": "summary", "beta": "0,95", "n": "81", "xbar": "12,4", "vx": "9"}},
+ {"id": "proportion", "name": "Une part de clients satisfaits", "input": {"param": "proportion", "source": "summary", "beta": "0,95", "n": "250", "xbar": "165/250"}},
+ {"id": "petit", "name": "Un petit échantillon de durées", "input": {"param": "mean", "source": "series", "beta": "0,90", "mode": "brute", "brute": [["12,1"], ["11,4"], ["13,0"], ["12,6"], ["11,9"], ["12,8"], ["13,3"], ["11,7"]]}},
+ {"id": "variance", "name": "La dispersion d'un procédé", "input": {"param": "variance", "source": "summary", "beta": "0,95", "n": "50", "vx": "6,4"}},
+ {"id": "poisson", "name": "Des appels par heure", "input": {"param": "poisson", "source": "summary", "beta": "0,99", "n": "120", "xbar": "3,2"}}
+]
