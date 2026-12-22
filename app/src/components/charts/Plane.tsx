@@ -143,6 +143,7 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
   // The axes go through the origin when it is in the window, otherwise along its edge.
   const axisY = sy(Math.min(Math.max(0, window.y[0]), window.y[1]));
   const axisX = sx(Math.min(Math.max(0, window.x[0]), window.x[1]));
+  const onEdge = axisX <= M.left + 1;
   const at = ([x, y]: Pair) => `${sx(x)},${sy(y)}`;
 
   const contourPaths = levelSets.flatMap((curve, c) => {
@@ -325,7 +326,8 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
         {ty.filter((v) => v !== 0).map((v) => (
           <g key={`ty${v}`}>
             <line className={styles.axis} x1={axisX - 4} x2={axisX} y1={sy(v)} y2={sy(v)} />
-            <text className={styles.tick} x={axisX - 8} y={sy(v)} dy="0.32em" textAnchor="end">{formatNumber(v, 3)}</text>
+            {/* On the left edge of the window the margin is too narrow for the numbers: they are written inside the drawing. */}
+            <text className={styles.tick} x={onEdge ? axisX + 8 : axisX - 8} y={sy(v)} dy="0.32em" textAnchor={onEdge ? "start" : "end"}>{formatNumber(v, 3)}</text>
           </g>
         ))}
         <text className={styles.label} x={W - M.right} y={axisY - 8} textAnchor="end"><Name text={xLabel} /></text>

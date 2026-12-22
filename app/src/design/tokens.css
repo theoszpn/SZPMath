@@ -300,5 +300,7 @@
   --curve-third: var(--color-success);
   /* How tall a pinned drawing may be. */
   --pinned-height: 32vh;
+  /* The figure is shrunk when pinned: its numbers and names are written larger so that they stay readable. */
+  --pinned-text: calc(var(--text-caption) * 1.5);
   --curve-fourth: var(--hue-probabilites);
 }

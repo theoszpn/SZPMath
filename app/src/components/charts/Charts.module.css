@@ -373,6 +373,11 @@
   margin: 0 0 var(--space-2);
 }
 
+.pinned .tick,
+.pinned .label {
+  font-size: var(--pinned-text);
+}
+
 :global(html[data-exporting]) .pinned {
   position: static;
 }
