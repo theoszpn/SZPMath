@@ -68,6 +68,12 @@ a {
   box-shadow: var(--focus-ring);
 }
 
+/* A zone that scrolls can take the keyboard (to be scrolled with the arrow keys): its ring is drawn
+   inside it, where its neighbours and its own clipping cannot hide it. */
+[data-scroll]:focus-visible {
+  box-shadow: inset var(--focus-ring);
+}
+
 ::selection {
   background: var(--accent-tint-strong);
 }

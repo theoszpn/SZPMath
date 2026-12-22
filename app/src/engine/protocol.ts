@@ -87,6 +87,8 @@ export interface VariationTableBlock {
 export interface PlotBlock {
   type: "plot";
   titleKey: string;
+  /** `false` for a drawing that only belongs to its step: it is never pinned beside the explanation. */
+  pin?: boolean;
   window: { x: [number, number]; y: [number, number] };
   xLabel: string;
   yLabel: string;
@@ -163,6 +165,8 @@ export interface Step {
   concepts: string[];
   /** A titled child step is shown inside its parent; `collapsed` folds it until the reader opens it. */
   collapsed?: boolean;
+  /** A titled child written in its place: the number of blocks of its parent shown before it. Without it, it comes after them all. */
+  after?: number;
   data?: Record<string, unknown>;
 }
 

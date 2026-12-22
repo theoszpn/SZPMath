@@ -763,6 +763,9 @@
          }
         }
        }
+      },
+      "pin": {
+       "type": "boolean"
       }
      },
      "required": [
@@ -873,6 +876,10 @@
     },
     "collapsed": {
      "type": "boolean"
+    },
+    "after": {
+     "type": "integer",
+     "minimum": 0
     }
    }
   },

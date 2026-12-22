@@ -75,7 +75,7 @@ def sample(expr: Expr, x: Symbol, y: Symbol, window: dict, n: int = 41) -> dict:
 
 def plot(title_key: str, window: dict, x_label: str, y_label: str, *, region: list[Point] | None = None, lines: list[dict] | None = None,
          contours: list[dict] | None = None, arrows: list[dict] | None = None, points: list[dict] | None = None,
-         curves: list[dict] | None = None) -> dict:
+         curves: list[dict] | None = None, pin: bool = True) -> dict:
     """A drawing of the plane.
 
     window    `{"x": (lo, hi), "y": (lo, hi)}`
@@ -88,6 +88,8 @@ def plot(title_key: str, window: dict, x_label: str, y_label: str, *, region: li
     arrows    `{"from": (x, y), "to": (x, y), "role": gradient | path}`
     points    `{"x", "y", "role": vertex | optimum | point, "label"?, "value"?}`; `value` is the id of the
               value the inspector opens when the point is clicked
+    pin       False for a drawing that only belongs to its step (the decision of a test): the interface
+              never pins it beside the explanation
     """
     number = float
     pair = lambda p: [number(p[0]), number(p[1])]
@@ -106,4 +108,6 @@ def plot(title_key: str, window: dict, x_label: str, y_label: str, *, region: li
         out["curves"] = [{**curve, "branches": [[pair(p) for p in branch] for branch in curve["branches"]]} for curve in curves]
     if region:
         out["region"] = [pair(p) for p in region]
+    if not pin:
+        out["pin"] = False
     return out

@@ -3,6 +3,7 @@
 // data typed on one page can be copied to another (and to or from a matrix field).
 import { InputActions } from "../components/InputActions";
 import { DataTableInput, type DataTableInputProps } from "../components/math/DataTableInput";
+import { InlineMath } from "../components/math/tex";
 import { gridToText, parseGrid } from "../components/math/MatrixInput";
 import { MatrixPreview } from "../components/math/MatrixPreview";
 import { pageTitleKey, visiblePages } from "../curriculum/registry";
@@ -50,7 +51,11 @@ export function DataTableField({ field, invalidField, hint, ...input }: DataTabl
     if (text) load(parseGrid(text));
   };
   const prefix = `${field}.`;
-  const invalidCell = invalidField?.startsWith(prefix) ? invalidField.slice(prefix.length).replace(".", ",") : undefined;
+  // `data.3.1` is a cell, `data.3` a whole row: its first cell is marked.
+  const [refusedRow, refusedColumn = "0"] = invalidField?.startsWith(prefix) ? invalidField.slice(prefix.length).split(".") : [];
+  const located = refusedRow !== undefined && /^\d+$/.test(refusedRow) && /^\d+$/.test(refusedColumn);
+  const invalidCell = located ? `${refusedRow},${refusedColumn}` : undefined;
+  const [before = "", after = ""] = t("ui.table.refused", { row: Number(refusedRow) + 1, name: "\u0000" }).split("\u0000");
 
   return (
     <div className={styles.inputGroup}>
@@ -67,6 +72,13 @@ export function DataTableField({ field, invalidField, hint, ...input }: DataTabl
         />
       </span>
       <DataTableInput {...input} invalid={invalidCell ? new Set([invalidCell]) : undefined} />
+      {located && input.columns[Number(refusedColumn)] && (
+        <span className={styles.inputError} data-testid="refused-cell">
+          {before}
+          <InlineMath latex={input.columns[Number(refusedColumn)]!.head} />
+          {after}
+        </span>
+      )}
       {hint && <span className={styles.inputHint}>{hint}</span>}
     </div>
   );

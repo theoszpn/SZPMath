@@ -1,6 +1,10 @@
 // The main renderer of a trace: the whole derivation, top to bottom (SPEC §8.1).
 // It maps blocks to shared components and contains no mathematics.
-import { createContext, useContext, type ReactNode } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { createContext, Fragment, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
+import { flushSync } from "react-dom";
+import { IconButton } from "../components/Button";
+import { cx } from "../components/cx";
 import { Pinned } from "../components/charts/Pinned";
 import { PlaneChart } from "../components/charts/Plane";
 import { Callout, DataTableDisplay, MatrixDisplay, ResultBox, RuleBox, SystemDisplay, VariationTable } from "../components/math/Display";
@@ -15,8 +19,86 @@ import { useTrace } from "./context";
 import { RichText } from "./RichText";
 import styles from "./Trace.module.css";
 
-/** The drawing of the explanation that can be pinned at its top, and whether it is. */
-const PinnedDrawing = createContext<{ block: Block | undefined; pinned: boolean }>({ block: undefined, pinned: false });
+/** The drawings of the explanation that can be pinned beside or above it, and whether they are. */
+const PinnedDrawing = createContext<{ blocks: readonly Block[]; pinned: boolean }>({ blocks: [], pinned: false });
+
+/** From this width of the explanation on, the pinned drawing has its own column beside the text. */
+const SIDE_FROM = 1000;
+/** A step counts as being read once its top has passed this share of the visible height. */
+const READING_LINE = 0.6;
+
+/** True while the page is being printed or exported: nothing is pinned then, every drawing is in its step. */
+function usePrinting(): boolean {
+  const [printing, setPrinting] = useState(false);
+  useEffect(() => {
+    const root = document.documentElement;
+    const on = () => flushSync(() => setPrinting(true));
+    const off = () => setPrinting(root.hasAttribute("data-exporting"));
+    const observer = new MutationObserver(() => flushSync(() => setPrinting(root.hasAttribute("data-exporting"))));
+    observer.observe(root, { attributes: true, attributeFilter: ["data-exporting"] });
+    window.addEventListener("beforeprint", on);
+    window.addEventListener("afterprint", off);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("beforeprint", on);
+      window.removeEventListener("afterprint", off);
+    };
+  }, []);
+  return printing;
+}
+
+/** Whether the explanation is wide enough for a column of its own beside the text. */
+function useSideColumn(article: RefObject<HTMLElement | null>): boolean {
+  const [side, setSide] = useState(false);
+  useLayoutEffect(() => {
+    const element = article.current;
+    if (!element) return;
+    const measure = () => setSide(element.clientWidth >= SIDE_FROM);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [article]);
+  return side;
+}
+
+/** Among several drawings, the one of the step being read: the last whose step has been reached, else the first. */
+function useReadDrawing(article: RefObject<HTMLElement | null>, stepIds: readonly string[], active: boolean): [number, (index: number) => void] {
+  const [current, setCurrent] = useState(0);
+  const key = stepIds.join(" ");
+  useEffect(() => {
+    const element = article.current;
+    if (!active || !element || stepIds.length < 2) {
+      setCurrent(0);
+      return;
+    }
+    let scroller: HTMLElement | null = element.parentElement;
+    while (scroller && !["auto", "scroll"].includes(getComputedStyle(scroller).overflowY)) scroller = scroller.parentElement;
+    let last = -1;
+    const update = () => {
+      const view = scroller?.getBoundingClientRect() ?? { top: 0, height: window.innerHeight };
+      const line = view.top + view.height * READING_LINE;
+      const atEnd = scroller ? scroller.scrollTop > 0 && scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2 : false;
+      let index = 0;
+      stepIds.forEach((id, i) => {
+        const step = element.querySelector(`[data-step="${CSS.escape(id)}"]`);
+        if (step && (atEnd || step.getBoundingClientRect().top <= line)) index = i;
+      });
+      // Only a change of what is being read moves the drawing: a choice made by hand holds until then.
+      if (index !== last) setCurrent(index);
+      last = index;
+    };
+    update();
+    document.addEventListener("scroll", update, true);
+    window.addEventListener("resize", update);
+    return () => {
+      document.removeEventListener("scroll", update, true);
+      window.removeEventListener("resize", update);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [article, key, active]);
+  return [Math.min(current, Math.max(0, stepIds.length - 1)), setCurrent];
+}
 
 export function BlockView({ block }: { block: Block }) {
   const { display, compact, onValue, columnTones } = useTrace();
@@ -33,6 +115,7 @@ export function BlockView({ block }: { block: Block }) {
       return <MathBlock latex={block.latex} align="start" onValueClick={onValue ? (id) => onValue(id) : undefined} />;
     case "callout":
       return (
+        <div className={styles.measure}>
         <Callout tone={block.tone === "hors-programme" ? "remark" : block.tone}>
           {block.tone === "hors-programme" && (
             <>
@@ -41,15 +124,22 @@ export function BlockView({ block }: { block: Block }) {
           )}
           <RichText text={block.text} />
         </Callout>
+        </div>
       );
     case "result":
       return (
-        <ResultBox tone={block.tone}>
-          <RichText text={block.text} />
-        </ResultBox>
+        <div className={styles.measure}>
+          <ResultBox tone={block.tone}>
+            <RichText text={block.text} />
+          </ResultBox>
+        </div>
       );
     case "rule":
-      return <RuleBox name={t(block.nameKey)} latex={block.latex} />;
+      return (
+        <div className={styles.measure}>
+          <RuleBox name={t(block.nameKey)} latex={block.latex} />
+        </div>
+      );
     case "matrices":
     {
       const shown = block.items.map((item, i) =>
@@ -115,8 +205,8 @@ export function BlockView({ block }: { block: Block }) {
           onPointClick={onValue}
         />
       );
-      if (block !== drawing.block) return chart;
-      // While pinned it is shown at the top of the explanation instead of here.
+      if (!drawing.blocks.includes(block)) return chart;
+      // While pinned it is shown beside or above the explanation instead of here.
       return drawing.pinned ? null : <Pinned>{chart}</Pinned>;
     }
     case "system":
@@ -142,25 +232,32 @@ export function BlockView({ block }: { block: Block }) {
   }
 }
 
-/** What a step shows: its blocks, then its titled children, each folded or open as the solver decided. */
+/** What a step shows: its blocks and its titled children, each folded or open as the solver decided.
+ * A child that says where it belongs (`after`) is placed there; the others come after the blocks. */
 export function StepBody({ step }: { step: Step }) {
   const { trace } = useTrace();
   const children = trace ? step.children.map((id) => trace.steps.find((s) => s.id === id)).filter((child): child is Step => Boolean(child?.title)) : [];
+  const detail = (child: Step) => (
+    <details key={child.id} className={styles.substep} open={!child.collapsed} data-step={child.id} data-kind={child.kind}>
+      <summary className={styles.substepTitle}>
+        <span>{child.title && <RichText text={child.title} />}</span>
+      </summary>
+      <div className={styles.substepBody}>
+        <StepBody step={child} />
+      </div>
+    </details>
+  );
+  const placed = (index: number) => children.filter((child) => child.after !== undefined && Math.min(child.after, step.blocks.length) === index).map(detail);
   return (
     <>
       {step.blocks.map((block, i) => (
-        <BlockView key={i} block={block} />
+        <Fragment key={i}>
+          {placed(i)}
+          <BlockView block={block} />
+        </Fragment>
       ))}
-      {children.map((child) => (
-        <details key={child.id} className={styles.substep} open={!child.collapsed} data-step={child.id} data-kind={child.kind}>
-          <summary className={styles.substepTitle}>
-            <span>{child.title && <RichText text={child.title} />}</span>
-          </summary>
-          <div className={styles.substepBody}>
-            <StepBody step={child} />
-          </div>
-        </details>
-      ))}
+      {placed(step.blocks.length)}
+      {children.filter((child) => child.after === undefined).map(detail)}
     </>
   );
 }
@@ -184,41 +281,74 @@ export function StepView({ step, number }: { step: Step; number?: number }) {
 export function Explanation({ trace }: { trace: Trace }) {
   const top = trace.steps.filter((step) => step.parentId === null);
   let number = 0;
-  const pinned = useStore((s) => s.pinGraph);
-  const drawing = trace.steps.flatMap((step) => step.blocks).find((block) => block.type === "plot");
+  const article = useRef<HTMLElement>(null);
+  const wanted = useStore((s) => s.pinGraph);
+  const printing = usePrinting();
+  const side = useSideColumn(article);
+  // Every drawing of a step can be pinned, unless the solver says it only belongs to its step (`pin: false`).
+  const drawings = useMemo(() => trace.steps.flatMap((step) => step.blocks.filter((block) => block.type === "plot" && block.pin !== false).map((block) => ({ block, stepId: step.id }))), [trace]);
+  const blocks = useMemo(() => drawings.map((drawing) => drawing.block), [drawings]);
+  const pinned = wanted && !printing && drawings.length > 0;
+  const [current, show] = useReadDrawing(article, useMemo(() => drawings.map((drawing) => drawing.stepId), [drawings]), pinned);
+  const context = useMemo(() => ({ blocks, pinned }), [blocks, pinned]);
+  const none = useMemo(() => ({ blocks: [], pinned: false }), []);
   return (
-    <article className={styles.explanation} data-testid="explanation">
-      {pinned && drawing && (
-        <Pinned>
-          <BlockView block={drawing} />
-        </Pinned>
-      )}
-      <PinnedDrawing.Provider value={{ block: drawing, pinned }}>
-      <FadeContent trigger="mount" duration={0.3} stagger={0.04} className={styles.flow}>
-        <div>
-          {trace.intro.map((block, i) => (
-            <BlockView key={i} block={block} />
-          ))}
-        </div>
-        {trace.phases.map((phase) => {
-          const steps = top.filter((step) => step.phase === phase.id);
-          if (steps.length === 0) return null;
-          return (
-            <div key={phase.id} data-phase={phase.id}>
-              <h2 className={styles.phase}>{t(phase.titleKey)}</h2>
-              {steps.map((step) => (
-                <StepView key={step.id} step={step} number={++number} />
+    <article ref={article} className={cx(styles.explanation, pinned && side && styles.sideLayout)} data-testid="explanation" data-layout={pinned ? (side ? "side" : "top") : undefined}>
+      {pinned && (
+        <div className={styles.pinnedSlot} data-testid="pinned-slot">
+          <Pinned
+            extra={
+              drawings.length > 1 && (
+                <span className={styles.pager}>
+                  <IconButton size="s" label={t("ui.plane.previous")} disabled={current === 0} onClick={() => show(current - 1)}>
+                    <ChevronLeft />
+                  </IconButton>
+                  <span className={styles.pagerCount} data-testid="pinned-count">
+                    {t("ui.plane.count", { index: current + 1, total: drawings.length })}
+                  </span>
+                  <IconButton size="s" label={t("ui.plane.next")} disabled={current === drawings.length - 1} onClick={() => show(current + 1)}>
+                    <ChevronRight />
+                  </IconButton>
+                </span>
+              )
+            }
+          >
+            <PinnedDrawing.Provider value={none}>
+              {drawings.map((drawing, i) => (
+                <div key={i} hidden={i !== current} data-drawing={drawing.stepId}>
+                  <BlockView block={drawing.block} />
+                </div>
               ))}
-            </div>
-          );
-        })}
-        <div data-phase="conclusion">
-          <h2 className={styles.phase}>{t("trace.conclusion")}</h2>
-          {trace.conclusion.map((block, i) => (
-            <BlockView key={i} block={block} />
-          ))}
+            </PinnedDrawing.Provider>
+          </Pinned>
         </div>
-      </FadeContent>
+      )}
+      <PinnedDrawing.Provider value={context}>
+        <FadeContent trigger="mount" duration={0.3} stagger={0.04} className={styles.flow}>
+          <div>
+            {trace.intro.map((block, i) => (
+              <BlockView key={i} block={block} />
+            ))}
+          </div>
+          {trace.phases.map((phase) => {
+            const steps = top.filter((step) => step.phase === phase.id);
+            if (steps.length === 0) return null;
+            return (
+              <div key={phase.id} data-phase={phase.id}>
+                <h2 className={styles.phase}>{t(phase.titleKey)}</h2>
+                {steps.map((step) => (
+                  <StepView key={step.id} step={step} number={++number} />
+                ))}
+              </div>
+            );
+          })}
+          <div data-phase="conclusion">
+            <h2 className={styles.phase}>{t("trace.conclusion")}</h2>
+            {trace.conclusion.map((block, i) => (
+              <BlockView key={i} block={block} />
+            ))}
+          </div>
+        </FadeContent>
       </PinnedDrawing.Provider>
     </article>
   );

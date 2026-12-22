@@ -150,21 +150,24 @@ export function SolverPage<I extends object>(props: SolverPageProps<I>) {
         <Button variant="primary" size="l" icon={<Play />} loading={state.status === "running"} disabled={engineStatus !== "ready"} onClick={() => run()} data-testid="solve">
           {props.actionLabel}
         </Button>
-        {props.examples.length > 0 && (
-          <span ref={examplesButton}>
-            <Button onClick={() => setExamplesOpen(!examplesOpen)}>{t("ui.examples")}</Button>
-          </span>
-        )}
-        <Button
-          variant="ghost"
-          onClick={() => {
-            setInput(props.initial);
-            reset();
-            closeInspector();
-          }}
-        >
-          {t("ui.clear")}
-        </Button>
+        {/* The secondary buttons stay together: when the main label is long they go to the next line as a pair. */}
+        <span className={styles.inputRowRest}>
+          {props.examples.length > 0 && (
+            <span ref={examplesButton}>
+              <Button onClick={() => setExamplesOpen(!examplesOpen)}>{t("ui.examples")}</Button>
+            </span>
+          )}
+          <Button
+            variant="ghost"
+            onClick={() => {
+              setInput(props.initial);
+              reset();
+              closeInspector();
+            }}
+          >
+            {t("ui.clear")}
+          </Button>
+        </span>
         <Popover open={examplesOpen} onClose={() => setExamplesOpen(false)} anchor={examplesButton.current} label={t("ui.examples")}>
           {props.examples.map((example) => (
             <button

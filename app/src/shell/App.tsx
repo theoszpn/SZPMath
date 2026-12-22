@@ -54,7 +54,7 @@ function ModulePage() {
 }
 
 function Plain(props: { children: React.ReactNode }) {
-  return <div className={styles.plain}>{props.children}</div>;
+  return <div className={styles.plain} data-scroll>{props.children}</div>;
 }
 
 /** Every element Tab stops on, in document order. */

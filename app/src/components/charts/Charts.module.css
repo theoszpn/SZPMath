@@ -155,8 +155,54 @@
 
 /* ---------- The plane: region, lines, level curves, points ---------- */
 .figure {
+  width: 100%;
   max-width: var(--figure-width);
   margin: var(--space-3) 0;
+}
+
+/* The box of the drawing itself: its texts are sized from its width (a drawing is made for the
+   width of --figure-width and scaled to its place). Thresholds are in em: a query takes no token. */
+.canvas {
+  container-type: inline-size;
+}
+
+@container (max-width: 32em) {
+  .tick,
+  .label {
+    font-size: var(--chart-text-1);
+  }
+}
+
+/* Names of lines and points grow one step later: their place was computed for their drawn size. */
+@container (max-width: 25em) {
+  .tick,
+  .label {
+    font-size: var(--chart-text-2);
+  }
+
+  .lineLabel,
+  .pointLabel {
+    font-size: var(--chart-text-1);
+  }
+}
+
+@container (max-width: 20em) {
+  .tick,
+  .label {
+    font-size: var(--chart-text-3);
+  }
+
+  .lineLabel,
+  .pointLabel {
+    font-size: var(--chart-text-2);
+  }
+}
+
+.caption {
+  margin-bottom: var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: var(--text-ui);
+  font-weight: var(--weight-semibold);
 }
 
 .region {
@@ -170,6 +216,82 @@
   stroke: var(--accent);
   stroke-width: var(--stroke-icon);
   stroke-linecap: round;
+}
+
+/* Each constraint line has its own colour, shared with its name and its entry in the legend. */
+.planeLine[data-tone="1"],
+.swatch[data-tone="1"] {
+  --tone: var(--series-1);
+}
+
+.planeLine[data-tone="2"],
+.swatch[data-tone="2"] {
+  --tone: var(--series-2);
+}
+
+.planeLine[data-tone="3"],
+.swatch[data-tone="3"] {
+  --tone: var(--series-3);
+}
+
+.planeLine[data-tone="4"],
+.swatch[data-tone="4"] {
+  --tone: var(--series-4);
+}
+
+.planeLine[data-tone="5"],
+.swatch[data-tone="5"] {
+  --tone: var(--series-5);
+}
+
+.planeLine[data-tone="6"],
+.swatch[data-tone="6"] {
+  --tone: var(--series-6);
+}
+
+.planeLine[data-tone="0"],
+.swatch[data-tone="0"] {
+  --tone: var(--color-text-secondary);
+}
+
+.planeLine[data-tone] {
+  stroke: var(--tone);
+}
+
+.swatch[data-tone] {
+  border-top-color: var(--tone);
+}
+
+.lineLabel[data-tone] {
+  fill: color-mix(in srgb, var(--tone), var(--mix-ink) var(--ink-amount));
+}
+
+.lineLabel[data-tone="1"] {
+  --tone: var(--series-1);
+}
+
+.lineLabel[data-tone="2"] {
+  --tone: var(--series-2);
+}
+
+.lineLabel[data-tone="3"] {
+  --tone: var(--series-3);
+}
+
+.lineLabel[data-tone="4"] {
+  --tone: var(--series-4);
+}
+
+.lineLabel[data-tone="5"] {
+  --tone: var(--series-5);
+}
+
+.lineLabel[data-tone="6"] {
+  --tone: var(--series-6);
+}
+
+.lineLabel[data-tone="0"] {
+  --tone: var(--color-text);
 }
 
 .planeLine[data-role="level"],
@@ -353,7 +475,8 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* A drawing that stays at the top of the scrolled explanation. */
+/* A drawing that stays in view while the explanation is scrolled: above it, or beside it when
+   the explanation gives it a column (Trace.module.css). */
 .pinnable {
   position: relative;
 }
@@ -364,6 +487,16 @@
   top: var(--space-2);
   right: 0;
   z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.pinTitle {
+  margin-right: auto;
+  color: var(--color-text-secondary);
+  font-size: var(--text-ui);
+  font-weight: var(--weight-semibold);
 }
 
 .pinned {
@@ -375,15 +508,41 @@
   background: var(--color-surface);
 }
 
-/* Narrowed rather than cut in height, so that the drawing keeps its proportions. */
-.pinned .figure {
-  max-width: calc(var(--pinned-height) * 1.4);
-  margin: 0 0 var(--space-2);
+/* Folded: one line with its name, so that the text has the whole height. */
+.pinned[data-folded] {
+  padding: var(--space-1) 0;
 }
 
-.pinned .tick,
-.pinned .label {
-  font-size: var(--pinned-text);
+.pinned[data-folded] .pinRow {
+  position: static;
+}
+
+/* Above the text the drawing is limited in height and narrowed with it, so that it keeps its
+   proportions; its legend goes beside it rather than under it. */
+.pinned .figure {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: none;
+  margin: 0 0 var(--space-2);
+  padding-right: var(--space-12);
+}
+
+.pinned .canvas {
+  flex: 0 1 calc(var(--pinned-height) * 1.4);
+  min-width: 0;
+}
+
+.pinned .legend {
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+}
+
+.pinned .viewControls {
+  flex-direction: column;
+  margin: 0;
 }
 
 :global(html[data-exporting]) .pinned {

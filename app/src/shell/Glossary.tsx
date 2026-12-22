@@ -63,7 +63,7 @@ export function Glossary() {
           <TextField value={query} onChange={setQuery} prefix={<Search />} placeholder={t("glossary.search")} aria-label={t("glossary.search")} />
           <Select<Filter> label={t("glossary.module")} value={module} options={FILTERS} onChange={setModule} />
           <p className={styles.glossaryNone} data-testid="glossary-count">{entries.length === 0 ? t("glossary.none") : t("glossary.count", { count: entries.length })}</p>
-          <ul className={styles.terms}>
+          <ul className={styles.terms} data-scroll>
             {entries.map((item) => (
               <li key={item.id}>
                 <button

@@ -1,6 +1,6 @@
 // The one data table input: raw series, value-count tables, classes, paired data.
 import { Plus, X } from "lucide-react";
-import { useEffect, useRef, type ClipboardEvent, type KeyboardEvent } from "react";
+import { useEffect, useRef, type ClipboardEvent, type CSSProperties, type KeyboardEvent } from "react";
 import { t } from "../../i18n";
 import { Button, IconButton } from "../Button";
 import { InlineMath } from "./tex";
@@ -11,6 +11,13 @@ export interface DataColumn {
   key: string;
   /** LaTeX heading, e.g. `x_i`, `n_i`, `[a_i ; b_i[`. */
   head: string;
+  /** How the column is called aloud, when the heading does not read well without its notation. */
+  name?: string;
+}
+
+/** A LaTeX heading as plain characters, for an accessible name: `x_{1}` → `x1`, `\\hat{y}` → `y`. */
+export function columnName(column: DataColumn): string {
+  return column.name ?? column.head.replace(/\\[a-zA-Z]+/g, " ").replace(/[{}_^$\\]/g, "").replace(/\s+/g, " ").trim();
 }
 
 export interface DataTableInputProps {
@@ -40,9 +47,25 @@ export function DataTableInput({ columns, rows, onChange, minRows = 1, maxRows =
   const focus = (r: number, c: number) => body.current?.querySelector<HTMLInputElement>(`[data-cell="${r},${c}"]`)?.focus();
   const setCell = (r: number, c: number, text: string) => onChange(rows.map((row, i) => (i === r ? row.map((cell, j) => (j === c ? text : cell)) : row)));
 
+  const remove = (r: number) => {
+    if (rows.length <= minRows) return;
+    onChange(rows.filter((_, i) => i !== r));
+    // The keyboard stays in the table, on the row that took the place of the removed one.
+    const active = document.activeElement;
+    const c = active instanceof HTMLElement && body.current?.contains(active) ? Number(active.dataset.cell?.split(",")[1] ?? 0) : undefined;
+    if (c !== undefined) requestAnimationFrame(() => focus(Math.min(r, rows.length - 2), c));
+  };
+
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>, r: number, c: number) => {
+    const input = event.currentTarget;
+    const atStart = input.selectionStart === 0 && input.selectionEnd === 0;
+    const atEnd = input.selectionStart === input.value.length;
     if (event.key === "ArrowUp" && r > 0) focus(r - 1, c);
     else if (event.key === "ArrowDown" && r < rows.length - 1) focus(r + 1, c);
+    else if (event.key === "ArrowLeft" && atStart && c > 0) focus(r, c - 1);
+    else if (event.key === "ArrowRight" && atEnd && c < width - 1) focus(r, c + 1);
+    // The buttons that remove a row are out of the Tab order: this is their keyboard way.
+    else if (event.key === "Delete" && (event.ctrlKey || event.metaKey) && rows.length > minRows) remove(r);
     else if (event.key === "Enter") {
       if (r === rows.length - 1 && rows.length < maxRows) onChange([...rows, blank()]);
       requestAnimationFrame(() => focus(r + 1, c));
@@ -67,7 +90,9 @@ export function DataTableInput({ columns, rows, onChange, minRows = 1, maxRows =
 
   return (
     <div className={styles.dataTable}>
-      <table aria-label={label}>
+      {/* Many rows scroll inside this box, under their headings: the buttons below stay in view. */}
+      <div className={styles.dataScroll} data-testid="table-scroll" data-scroll>
+      <table aria-label={label} style={{ "--columns": width } as CSSProperties}>
         <thead>
           <tr>
             <th className={styles.gutter} />
@@ -89,7 +114,8 @@ export function DataTableInput({ columns, rows, onChange, minRows = 1, maxRows =
                     value={cell}
                     spellCheck={false}
                     autoComplete="off"
-                    aria-label={t("ui.table.cell", { row: r + 1, col: c + 1 })}
+                    aria-label={t("ui.table.cell", { row: r + 1, name: columnName(columns[c]!) })}
+                    aria-keyshortcuts="Control+Delete"
                     aria-invalid={invalid?.has(`${r},${c}`) || (!free && !looksLikeEntry(cell)) || undefined}
                     onChange={(event) => setCell(r, c, event.target.value)}
                     onKeyDown={(event) => onKeyDown(event, r, c)}
@@ -98,7 +124,7 @@ export function DataTableInput({ columns, rows, onChange, minRows = 1, maxRows =
                 </td>
               ))}
               <td className={styles.gutter}>
-                <IconButton size="s" label={t("ui.table.removeRow")} disabled={rows.length <= minRows} onClick={() => onChange(rows.filter((_, i) => i !== r))}>
+                <IconButton size="s" tabIndex={-1} label={t("ui.table.removeRow")} disabled={rows.length <= minRows} onClick={() => remove(r)}>
                   <X />
                 </IconButton>
               </td>
@@ -106,6 +132,7 @@ export function DataTableInput({ columns, rows, onChange, minRows = 1, maxRows =
           ))}
         </tbody>
       </table>
+      </div>
       <Button variant="ghost" size="s" icon={<Plus />} disabled={rows.length >= maxRows} onClick={() => onChange([...rows, blank()])}>
         {t("ui.table.addRow")}
       </Button>

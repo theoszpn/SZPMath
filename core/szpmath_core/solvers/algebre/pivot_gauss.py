@@ -251,7 +251,8 @@ def _run(trace: Trace, rows: list[list[Expr]], method: str, *, parent: Step | No
     def new_step(kind: str, phase: str | None) -> Step:
         if not parent:
             return trace.step(kind, phase)
-        child = parent.child(kind)
+        # Inside another explanation the elimination is read where it is done, before what is deduced from it.
+        child = parent.child(kind, here=True)
         child.collapsed = collapsed
         return child
 

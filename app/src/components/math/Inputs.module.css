@@ -222,9 +222,18 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-2);
-  /* A table with many columns scrolls in its own box, not the whole input zone with it. */
+  width: 100%;
   max-width: 100%;
-  overflow-x: auto;
+}
+
+/* A table with many columns or many rows scrolls in its own box, not the whole input zone with it:
+   the buttons under it stay where they are. */
+.dataScroll {
+  max-width: 100%;
+  max-height: var(--table-max-height);
+  overflow: auto;
+  border: var(--hairline) solid var(--color-border-strong);
+  border-radius: var(--radius-s);
 }
 
 .tableLimit {
@@ -232,20 +241,26 @@
   font-size: var(--text-caption);
 }
 
+/* Columns share the width there is, down to a width that still shows a number; below it the box scrolls. */
 .dataTable table {
+  table-layout: fixed;
+  width: calc(var(--columns) * var(--cell) * 2.25 + 2 * var(--space-8));
+  max-width: 100%;
+  min-width: calc(var(--columns) * var(--cell) * 1.5 + 2 * var(--space-8));
   border-collapse: separate;
   border-spacing: 0;
-  border: var(--hairline) solid var(--color-border-strong);
-  border-radius: var(--radius-s);
   background: var(--color-surface);
-  overflow: hidden;
 }
 
 .dataTable th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   height: var(--control-m);
   padding: 0 var(--space-3);
   border-bottom: var(--hairline) solid var(--color-border-strong);
-  background: var(--color-fill);
+  /* Opaque: rows scroll under the headings. */
+  background: linear-gradient(var(--color-fill), var(--color-fill)), var(--color-surface);
   color: var(--color-text);
   font-weight: var(--weight-semibold);
 }
@@ -279,9 +294,9 @@
 
 .dataInput {
   display: block;
-  width: calc(var(--cell) * 2.25);
+  width: 100%;
   height: var(--control-m);
-  padding: 0 var(--space-3);
+  padding: 0 var(--space-2);
   border: 0;
   background: transparent;
   text-align: right;

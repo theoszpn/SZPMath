@@ -72,6 +72,13 @@
   --inspector-min-height: 160px;
   --sheet-width: 400px;
   --figure-width: 560px;
+  /* A long data table scrolls inside this height. */
+  --table-max-height: min(46vh, 420px);
+  /* A drawing in its own column beside the explanation, and a chart on a wide window. */
+  --figure-side: 720px;
+  --figure-wide: 640px;
+  /* The width sentences keep, however wide the window. */
+  --measure: 78ch;
   --dialog-width: 420px;
   --popover-min: 200px;
   --splitter: 9px;
@@ -125,6 +132,14 @@
   --color-success: #15803d;
   --color-warning: #a16207;
   --color-danger: #d92d20;
+
+  /* Lines told apart on one drawing (constraints): a fixed order, checked for colour-blind readers on this surface. */
+  --series-1: #1b64be;
+  --series-2: #d4550f;
+  --series-3: #008a6e;
+  --series-4: #6a4ce2;
+  --series-5: #d6408a;
+  --series-6: #008a17;
 
   --logo-from: #38bdf8;
   --logo-to: #1d4ed8;
@@ -204,6 +219,14 @@
   --color-success: #4ade80;
   --color-warning: #fbbf24;
   --color-danger: #ff6b5e;
+
+  /* Lines told apart on one drawing (constraints): a fixed order, checked for colour-blind readers on this surface. */
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #9887ef;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
 
   --hl-pivot: #fbbf24;
   --hl-target: #6ea8fe;
@@ -299,8 +322,12 @@
   /* Third and fourth curve of a drawing with several functions. */
   --curve-third: var(--color-success);
   /* How tall a pinned drawing may be. */
-  --pinned-height: 32vh;
-  /* The figure is shrunk when pinned: its numbers and names are written larger so that they stay readable. */
-  --pinned-text: calc(var(--text-caption) * 1.5);
+  --pinned-height: clamp(144px, 30vh, 300px);
+  /* Beside the text, a drawing is as wide as its column, as long as it fits in the height of the window. */
+  --pinned-side-fit: 84vh;
+  /* Numbers and names of a drawing shown smaller than it was drawn are written larger, in steps, so that they stay readable. */
+  --chart-text-1: calc(var(--text-caption) * 1.25);
+  --chart-text-2: calc(var(--text-caption) * 1.55);
+  --chart-text-3: calc(var(--text-caption) * 1.9);
   --curve-fourth: var(--hue-probabilites);
 }

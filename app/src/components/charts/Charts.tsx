@@ -40,6 +40,9 @@ function pad([lo, hi]: [number, number], ratio = 0.06): [number, number] {
   return [lo - span * ratio, hi + span * ratio];
 }
 
+/** Room kept above the tallest bar, so that it does not touch the top of the drawing. */
+const HEADROOM = 1.08;
+
 const pair = (x: number, y: number) => `(${formatNumber(x, 3)} ; ${formatNumber(y, 4)})`;
 
 function Frame({ x, y, height = 260, title, xLabel, yLabel, xTicks, xFormat, hideY, yWhole, hover, children }: FrameProps) {
@@ -64,6 +67,7 @@ function Frame({ x, y, height = 260, title, xLabel, yLabel, xTicks, xFormat, hid
   const tipY = active ? Math.max(sy(active.y) - 34, 2) : 0;
 
   return (
+    <div className={styles.canvas}>
     <svg className={styles.chart} viewBox={`0 0 ${W} ${height}`} role="img" aria-label={title} onPointerMove={onMove} onPointerLeave={() => setActive(undefined)}>
       {grid && !hideY && ty.map((v) => <line key={`gy${v}`} className={styles.grid} x1={M.left} x2={W - M.right} y1={sy(v)} y2={sy(v)} />)}
       {grid && tx.map((v) => <line key={`gx${v}`} className={styles.grid} x1={sx(v)} x2={sx(v)} y1={M.top} y2={bottom} />)}
@@ -93,6 +97,7 @@ function Frame({ x, y, height = 260, title, xLabel, yLabel, xTicks, xFormat, hid
         </g>
       )}
     </svg>
+    </div>
   );
 }
 
@@ -105,7 +110,7 @@ export function BarChart(props: { data: { x: number; y: number }[]; compare?: nu
   // Two series share the band of a bar: each one is narrower, side by side.
   const width = Math.max(2, Math.min(props.names ? 64 : 18, band * (props.compare ? 0.36 : props.names ? 0.6 : 0.5) || 6));
   return (
-    <Frame yWhole={[...props.data.map((d) => d.y), ...(props.compare ?? [])].every(Number.isInteger)} x={pad([lo, hi], 0.08)} y={[0, ymax]} title={props.title} xLabel={props.xLabel} yLabel={props.yLabel} xTicks={xs.length <= 16 ? xs : undefined} xFormat={props.names ? (v) => props.names![xs.indexOf(v)] ?? "" : undefined} hover={props.data.map((d, i) => ({ x: d.x, y: d.y, label: props.names ? `${props.names[i]} : ${formatNumber(d.y, 4)}${props.compare?.[i] === undefined ? "" : ` / ${formatNumber(props.compare[i], 4)}`}` : pair(d.x, d.y) }))}>
+    <Frame yWhole={[...props.data.map((d) => d.y), ...(props.compare ?? [])].every(Number.isInteger)} x={pad([lo, hi], 0.08)} y={[0, ymax * HEADROOM]} title={props.title} xLabel={props.xLabel} yLabel={props.yLabel} xTicks={xs.length <= 16 ? xs : undefined} xFormat={props.names ? (v) => props.names![xs.indexOf(v)] ?? "" : undefined} hover={props.data.map((d, i) => ({ x: d.x, y: d.y, label: props.names ? `${props.names[i]} : ${formatNumber(d.y, 4)}${props.compare?.[i] === undefined ? "" : ` / ${formatNumber(props.compare[i], 4)}`}` : pair(d.x, d.y) }))}>
       {({ sx, sy }) => props.data.map((d, i) => {
         const other = props.compare?.[i];
         const shift = other === undefined ? 0 : width / 2;
@@ -126,7 +131,7 @@ export function Histogram(props: { classes: { from: number; to: number; height: 
   const hi = Math.max(...props.classes.map((c) => c.to));
   const bounds = [...new Set(props.classes.flatMap((c) => [c.from, c.to]))];
   return (
-    <Frame x={[lo, hi]} y={[0, Math.max(...props.classes.map((c) => c.height))]} title={props.title} xLabel={props.xLabel} yLabel={props.yLabel} xTicks={bounds} hover={props.classes.map((c) => ({ x: (c.from + c.to) / 2, y: c.height, label: `[${formatNumber(c.from, 3)} ; ${formatNumber(c.to, 3)}[ : ${formatNumber(c.height, 4)}` }))}>
+    <Frame x={[lo, hi]} y={[0, Math.max(...props.classes.map((c) => c.height)) * HEADROOM]} title={props.title} xLabel={props.xLabel} yLabel={props.yLabel} xTicks={bounds} hover={props.classes.map((c) => ({ x: (c.from + c.to) / 2, y: c.height, label: `[${formatNumber(c.from, 3)} ; ${formatNumber(c.to, 3)}[ : ${formatNumber(c.height, 4)}` }))}>
       {({ sx, sy }) => props.classes.map((c) => (
         <rect key={c.from} className={styles.histogram} x={sx(c.from)} width={sx(c.to) - sx(c.from)} y={sy(c.height)} height={sy(0) - sy(c.height)} />
       ))}

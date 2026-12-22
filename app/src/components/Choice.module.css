@@ -29,6 +29,9 @@
 
 .segment {
   position: relative;
+  /* A label never leaves its segment: it wraps, in the middle of a word if it must. */
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: var(--space-0) var(--space-3);
   border: 0;
   border-radius: var(--radius-s);

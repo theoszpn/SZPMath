@@ -196,7 +196,7 @@ export function Sidebar() {
       </Item>
       <SearchBox folded={!open} onUnfold={() => set({ sidebarOpen: true })} />
 
-      <div className={styles.scroll}>
+      <div className={styles.scroll} data-scroll>
         {open && (
           <>
             <h2 className={styles.sectionTitle}>{t("shell.favourites")}</h2>

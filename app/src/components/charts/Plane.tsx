@@ -144,6 +144,9 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
   const axisY = sy(Math.min(Math.max(0, window.y[0]), window.y[1]));
   const axisX = sx(Math.min(Math.max(0, window.x[0]), window.x[1]));
   const onEdge = axisX <= M.left + 1;
+  // The numbers of the y axis are written on its left when they fit there, inside the drawing otherwise.
+  const yRoom = Math.max(0, ...ty.map((v) => formatNumber(v, 3).length)) * 7 * 1.5 + 8;
+  const yInside = onEdge || axisX - yRoom < 0;
   const at = ([x, y]: Pair) => `${sx(x)},${sy(y)}`;
 
   const contourPaths = levelSets.flatMap((curve, c) => {
@@ -260,6 +263,12 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
     { x: W - M.right - xName.w, y: axisY - 8 - xName.h + 3, w: xName.w, h: xName.h },
     { x: axisX + 8, y: M.top + 4 - xName.h + 3, w: yName.w, h: yName.h },
     ...points.map((p): Box => ({ x: sx(p.x) - 7, y: sy(p.y) - 7, w: 14, h: 14 })),
+    // A path of arrows (the iterates of a descent) is not written over either: small boxes along each arrow.
+    ...arrows.flatMap((arrow) => {
+      const [x1, y1, x2, y2] = [sx(arrow.from[0]), sy(arrow.from[1]), sx(arrow.to[0]), sy(arrow.to[1])];
+      const pieces = Math.max(1, Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 8));
+      return Array.from({ length: pieces + 1 }, (_, i): Box => ({ x: x1 + ((x2 - x1) * i) / pieces - 4, y: y1 + ((y2 - y1) * i) / pieces - 4, w: 8, h: 8 }));
+    }),
   ];
   const pointNames = new Map<number, Placed>();
   points.forEach((point, i) => {
@@ -279,6 +288,9 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
   });
   const textAt = (placed: Placed) => ({ x: placed.anchor === "end" ? placed.box.x + placed.box.w - 2 : placed.box.x + 2, y: placed.baseline, textAnchor: placed.anchor });
 
+  // Constraint lines are numbered in their order: the first six have a colour of their own, the others are neutral.
+  const constraints = lines.filter((line) => line.role === "constraint");
+  const toneOf = (line: (typeof lines)[number]) => (line.role === "constraint" && constraints.length > 1 ? (constraints.indexOf(line) < 6 ? constraints.indexOf(line) + 1 : 0) : undefined);
   const legend = [...curves, ...lines].filter((entry) => entry.latex);
   const press = (id: string) => (event: KeyboardEvent<SVGGElement>) => {
     if (event.key === "Enter" || event.key === " ") {
@@ -289,6 +301,7 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
 
   return (
     <figure className={styles.figure} data-testid="plane">
+      <div className={styles.canvas}>
       <svg
         ref={svg}
         className={movable ? `${styles.chart} ${styles.movable}` : styles.chart}
@@ -327,7 +340,7 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
           <g key={`ty${v}`}>
             <line className={styles.axis} x1={axisX - 4} x2={axisX} y1={sy(v)} y2={sy(v)} />
             {/* On the left edge of the window the margin is too narrow for the numbers: they are written inside the drawing. */}
-            <text className={styles.tick} data-inside={onEdge || undefined} x={onEdge ? axisX + 8 : axisX - 8} y={sy(v)} dy="0.32em" textAnchor={onEdge ? "start" : "end"}>{formatNumber(v, 3)}</text>
+            <text className={styles.tick} data-inside={yInside || undefined} x={yInside ? axisX + 8 : axisX - 8} y={sy(v)} dy="0.32em" textAnchor={yInside ? "start" : "end"}>{formatNumber(v, 3)}</text>
           </g>
         ))}
         <text className={styles.label} x={W - M.right} y={axisY - 8} textAnchor="end"><Name text={xLabel} /></text>
@@ -340,8 +353,8 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
             const name = lineNames.get(i);
             return (
               <g key={i}>
-                <line className={styles.planeLine} data-role={line.role} x1={sx(from[0])} y1={sy(from[1])} x2={sx(to[0])} y2={sy(to[1])} />
-                {name && line.label && <text className={styles.lineLabel} {...textAt(name)}><Name text={line.label} /></text>}
+                <line className={styles.planeLine} data-role={line.role} data-tone={toneOf(line)} x1={sx(from[0])} y1={sy(from[1])} x2={sx(to[0])} y2={sy(to[1])} />
+                {name && line.label && <text className={styles.lineLabel} data-tone={toneOf(line)} {...textAt(name)}><Name text={line.label} /></text>}
               </g>
             );
           })}
@@ -376,6 +389,7 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
           );
         })}
       </svg>
+      </div>
       {movable && (
         <div className={styles.viewControls}>
           <IconButton size="s" label={t("ui.plane.zoom_in")} onClick={() => change(zoomed(window, 1 / 1.4, centre()), 0)}>
@@ -403,7 +417,7 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
           )}
           {legend.map((entry, i) => (
             <li key={i} className={styles.legendItem}>
-              <span className={styles.swatch} data-role={entry.role} />
+              <span className={styles.swatch} data-role={entry.role} data-tone={"a" in entry ? toneOf(entry) : undefined} />
               <InlineMath latex={entry.latex ?? ""} />
               {readout && hover !== undefined && "branches" in entry && (
                 <span className={styles.readoutValue}>{(() => {

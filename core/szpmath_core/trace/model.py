@@ -72,6 +72,9 @@ class Step:
         self.title: dict | None = None
         # A titled child is shown inside its parent; `collapsed` folds it until the reader opens it.
         self.collapsed = False
+        # For a titled child written in its place: how many blocks of its parent come before it.
+        # Without it the child is shown after all the blocks of its parent.
+        self.after: int | None = None
         self.data: dict = {}
 
     def add(self, *blocks: dict) -> Step:
@@ -89,8 +92,13 @@ class Step:
                 self.concepts.append(concept_id)
         return self
 
-    def child(self, kind: str) -> Step:
-        return self.trace.step(kind, phase=self.phase, parent=self)
+    def child(self, kind: str, here: bool = False) -> Step:
+        """A step inside this one. With `here`, a titled child is shown where it is created, between the
+        blocks written before it and those written after (a detail that leads to a result is read before it)."""
+        step = self.trace.step(kind, phase=self.phase, parent=self)
+        if here:
+            step.after = len(self.blocks)
+        return step
 
     def to_dict(self) -> dict:
         out = {
@@ -107,6 +115,8 @@ class Step:
             out["title"] = self.title
         if self.collapsed:
             out["collapsed"] = True
+        if self.after is not None:
+            out["after"] = self.after
         if self.data:
             out["data"] = self.data
         return out

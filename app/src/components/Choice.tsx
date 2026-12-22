@@ -1,5 +1,5 @@
 // Small choice controls: Segmented, Switch, Checkbox, Radio group.
-import type { ReactNode } from "react";
+import type { KeyboardEvent, ReactNode } from "react";
 import { cx } from "./cx";
 import styles from "./Choice.module.css";
 
@@ -11,12 +11,28 @@ export interface Option<T extends string> {
 
 export function Segmented<T extends string>(props: { options: Option<T>[]; value: T; onChange: (value: T) => void; label: string; size?: "s" | "m" }) {
   const index = Math.max(0, props.options.findIndex((o) => o.value === props.value));
+  // One Tab stop for the group, on the chosen segment; the arrow keys move the choice, as in a group of radio buttons.
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const enabled = props.options.map((option, i) => (option.disabled ? -1 : i)).filter((i) => i >= 0);
+    const at = enabled.indexOf(index);
+    const to =
+      event.key === "ArrowRight" || event.key === "ArrowDown" ? enabled[(at + 1) % enabled.length]
+      : event.key === "ArrowLeft" || event.key === "ArrowUp" ? enabled[(at - 1 + enabled.length) % enabled.length]
+      : event.key === "Home" ? enabled[0]
+      : event.key === "End" ? enabled[enabled.length - 1]
+      : undefined;
+    if (to === undefined || enabled.length === 0) return;
+    event.preventDefault();
+    if (to !== index) props.onChange(props.options[to]!.value);
+    event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]')[to]?.focus();
+  };
   return (
     <div
       className={cx(styles.segmented, props.size === "s" && styles.small)}
       role="radiogroup"
       aria-label={props.label}
       style={{ "--count": props.options.length, "--index": index } as React.CSSProperties}
+      onKeyDown={onKeyDown}
     >
       <span className={styles.thumb} aria-hidden />
       {props.options.map((option) => (
@@ -25,6 +41,7 @@ export function Segmented<T extends string>(props: { options: Option<T>[]; value
           type="button"
           role="radio"
           aria-checked={option.value === props.value}
+          tabIndex={props.options[index] === option ? 0 : -1}
           disabled={option.disabled}
           className={styles.segment}
           onClick={() => props.onChange(option.value)}

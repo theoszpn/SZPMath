@@ -34,7 +34,7 @@
   "diag.es.definition": "Pour la [[valeur propre|valeur-propre]] {{lam}}, le [[sous-espace propre|sous-espace-propre]] {{E}} est l'ensemble des colonnes $X$ telles que $AX = \\lambda X$ avec cette valeur de $\\lambda$ :",
   "diag.es.system": "Ligne par ligne, cela donne un système où le second membre de chaque équation est la coordonnée correspondante de $X$ multipliée par la valeur propre :",
   "diag.es.homogeneous": "On passe tout au premier membre : l'égalité $AX = \\lambda X$ avec $\\lambda =$ {{lam}} équivaut à $(A - \\lambda I)X = 0$, un système homogène dont la matrice est :",
-  "diag.es.solve": "On le résout par le [[pivot de Gauss|pivot-de-gauss]]. Le détail du calcul est replié à la fin de cette étape : ouvrez les lignes pour le suivre.",
+  "diag.es.solve": "On le résout par le [[pivot de Gauss|pivot-de-gauss]]. Le détail du calcul est replié ci-dessous : ouvrez les lignes pour le suivre.",
   "diag.es.unknowns": "[[Inconnues principales|inconnue-principale]] : {{principal}}. [[Inconnues secondaires|inconnue-secondaire]] : {{secondary}}. On exprime les principales en fonction des secondaires :",
   "diag.es.all_free": "Toutes les inconnues sont [[secondaires|inconnue-secondaire]] ({{secondary}}) : la matrice du système est nulle, et toute colonne convient.",
   "diag.es.set": "Le sous-espace propre est l'ensemble de ces colonnes quand les inconnues secondaires varient. On met chaque inconnue secondaire en facteur :",

@@ -43,7 +43,7 @@
   "applin.coefficient.how": "On prend la ligne {{row}} de {{lname}} et la colonne {{col}} de {{rname}}, on multiplie leurs coefficients deux à deux, puis on additionne.",
   "applin.conclusion.image_vector": "L'image du vecteur est {{expr}}.",
   "applin.kernel.definition": "Le [[noyau|noyau]] de $f$ est l'ensemble des vecteurs $u$ de l'espace de départ dont l'image est le vecteur nul : $\\ker(f) = \\{ u \\mid f(u) = 0 \\}$. En notant $x, y, \\dots$ les coordonnées de $u$, la condition $f(u) = 0$ s'écrit $A\\,u = 0$ :",
-  "applin.kernel.system": "C'est un [[système linéaire|systeme-lineaire]] homogène : tous ses seconds membres sont nuls. On le résout par le [[pivot de Gauss|pivot-de-gauss]]. L'élimination est détaillée plus bas ; chaque étape se déplie d'un clic.",
+  "applin.kernel.system": "C'est un [[système linéaire|systeme-lineaire]] homogène : tous ses seconds membres sont nuls. On le résout par le [[pivot de Gauss|pivot-de-gauss]]. L'élimination est détaillée ci-dessous ; chaque étape se déplie d'un clic.",
   "applin.kernel.elimination": "L'élimination fait apparaître {{count}} [[pivots|pivot]]. Les inconnues des colonnes à pivot sont les [[inconnues principales|inconnue-principale]] ; les autres sont les [[inconnues secondaires|inconnue-secondaire]].",
   "applin.kernel.elimination.one": "L'élimination fait apparaître {{count}} [[pivot|pivot]]. L'inconnue de la colonne à pivot est l'[[inconnue principale|inconnue-principale]] ; les autres sont les [[inconnues secondaires|inconnue-secondaire]].",
   "applin.kernel.elimination.none": "L'élimination ne fait apparaître aucun [[pivot|pivot]] : le rang est nul, et toutes les inconnues sont des [[inconnues secondaires|inconnue-secondaire]].",

@@ -121,7 +121,7 @@ export function SplitPane({ left, right, size, onSizeChange, min, max, label }: 
   };
   return (
     <div className={styles.split} data-print="flow" style={{ "--left": `${clamp(size)}px` } as CSSProperties}>
-      <div className={styles.splitLeft} data-print="hide">{left}</div>
+      <div className={styles.splitLeft} data-print="hide" data-scroll>{left}</div>
       <div
         className={styles.splitter}
         role="separator"
@@ -140,7 +140,7 @@ export function SplitPane({ left, right, size, onSizeChange, min, max, label }: 
       >
         <span />
       </div>
-      <div className={styles.splitRight} data-print="flow">{right}</div>
+      <div className={styles.splitRight} data-print="flow" data-scroll>{right}</div>
     </div>
   );
 }

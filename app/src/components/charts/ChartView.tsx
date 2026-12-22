@@ -27,6 +27,7 @@ export function ChartView({ block }: { block: ChartBlock }) {
   };
   return (
     <figure className={styles.figure} data-chart={block.kind}>
+      <figcaption className={styles.caption}>{title}</figcaption>
       {chart()}
       {block.kind === "bars" && block.compare && block.seriesKeys && (
         <ul className={styles.legend}>

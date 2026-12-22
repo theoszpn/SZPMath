@@ -1,5 +1,4 @@
 .explanation {
-  max-width: 78ch;
   font-size: var(--text-body);
   line-height: var(--line-body);
 }
@@ -8,10 +7,85 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  min-width: 0;
+}
+
+/* Sentences keep a reading width however wide the window; tables, matrices, formulas and
+   drawings may use the room there is. */
+.explanation p,
+.stepTitle,
+.substepTitle,
+.measure {
+  max-width: var(--measure);
 }
 
 .explanation p {
   margin: var(--space-2) 0;
+}
+
+.explanation figure {
+  max-width: var(--figure-wide);
+}
+
+/* ---------- The pinned drawing ---------- */
+/* Above the text by default: it follows the scroll at the top of the explanation. */
+.pinnedSlot {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+/* On a wide explanation the text keeps its measure and the drawing takes a column of its own. */
+.sideLayout {
+  display: grid;
+  grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
+  column-gap: var(--space-8);
+  align-items: start;
+}
+
+.sideLayout > .flow {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.sideLayout > .pinnedSlot {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.sideLayout > .pinnedSlot > div {
+  padding-top: 0;
+  border-bottom: 0;
+}
+
+/* Its buttons are a line above it: beside the text there is the height for that. */
+.sideLayout > .pinnedSlot > div > div:first-child {
+  position: static;
+  justify-content: flex-end;
+}
+
+.sideLayout > .pinnedSlot figure {
+  display: block;
+  max-width: min(100%, var(--figure-side), var(--pinned-side-fit));
+  margin: 0;
+  padding-right: 0;
+}
+
+.sideLayout > .pinnedSlot figure ul {
+  flex-direction: row;
+  margin-top: var(--space-2);
+}
+
+.pager {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-0);
+}
+
+.pagerCount {
+  color: var(--color-text-secondary);
+  font-size: var(--text-caption);
+  font-variant-numeric: tabular-nums;
 }
 
 .phase {
@@ -126,6 +200,12 @@
 .inputRow {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.inputRowRest {
+  display: inline-flex;
   align-items: center;
   gap: var(--space-2);
 }
