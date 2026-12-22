@@ -1,5 +1,5 @@
-import { BookOpen, ChartNoAxesColumn, Clock, House, PanelLeftClose, PanelLeftOpen, Search, Settings, Star } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { BookOpen, ChartNoAxesColumn, Clock, House, PanelLeftClose, PanelLeftOpen, Search, Settings, SquareFunction, Star } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { IconButton } from "../components/Button";
 import { cx } from "../components/cx";
@@ -10,7 +10,7 @@ import { findPage, moduleTitleKey, pagesOf, pageTitleKey, visibleModules, type M
 import { t } from "../i18n";
 import { useStore } from "../state/store";
 import { MODULE_ICON } from "./icons";
-import { search, type SearchResult } from "./search";
+import { search, type SearchKind, type SearchResult } from "./search";
 import styles from "./Shell.module.css";
 
 function Item(props: { to: string; icon: ReactNode; children: ReactNode; module?: ModuleId; end?: boolean; active?: boolean }) {
@@ -47,14 +47,32 @@ function PageItems(props: { paths: string[]; icon: ReactNode; empty: string }) {
   );
 }
 
+const KIND_HEADING: Record<SearchKind, string> = { page: "shell.search.pages", module: "shell.search.modules", term: "shell.search.terms", formula: "shell.search.formulas" };
+
+function ResultIcon({ result }: { result: SearchResult }) {
+  if (result.kind === "module") {
+    const Icon = MODULE_ICON[visibleModules.find((m) => m.id === result.module)!.icon];
+    return <Icon aria-hidden />;
+  }
+  if (result.kind === "term") return <BookOpen aria-hidden />;
+  if (result.kind === "formula") return <SquareFunction aria-hidden />;
+  return null;
+}
+
 export function SearchBox(props: { onUnfold: () => void; folded: boolean }) {
   const [query, setQuery] = useState("");
   const [cursor, setCursor] = useState(0);
   const [focused, setFocused] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const box = useRef<HTMLLabelElement>(null);
+  const active = useRef<HTMLButtonElement>(null);
+  // The results stay a moment after the field loses focus, so that a click on one lands; focusing again cancels that.
+  const blurTimer = useRef<number | undefined>(undefined);
   const navigate = useNavigate();
-  const results = search(query);
+  const groups = useMemo(() => search(query), [query]);
+  // The arrows walk through every result, whatever its group.
+  const results = groups.flatMap((group) => group.results);
+  const shown = focused && query.trim() !== "";
 
   useEffect(() => {
     const focus = () => {
@@ -66,6 +84,10 @@ export function SearchBox(props: { onUnfold: () => void; folded: boolean }) {
     window.addEventListener("szp:search", focus);
     return () => window.removeEventListener("szp:search", focus);
   }, [props]);
+
+  useEffect(() => {
+    active.current?.scrollIntoView({ block: "nearest" });
+  }, [cursor]);
 
   const open = (result: SearchResult | undefined) => {
     if (!result) return;
@@ -88,12 +110,17 @@ export function SearchBox(props: { onUnfold: () => void; folded: boolean }) {
         <input
           ref={input}
           value={query}
+          role="combobox"
+          aria-expanded={shown}
+          aria-controls="search-results"
+          aria-activedescendant={shown && results[cursor] ? `search-result-${cursor}` : undefined}
+          aria-autocomplete="list"
           placeholder={t("shell.search.placeholder")}
           aria-label={t("shell.search.placeholder")}
           spellCheck={false}
           onChange={(event) => { setQuery(event.target.value); setCursor(0); }}
-          onFocus={() => setFocused(true)}
-          onBlur={() => setTimeout(() => setFocused(false), 120)}
+          onFocus={() => { window.clearTimeout(blurTimer.current); setFocused(true); }}
+          onBlur={() => { blurTimer.current = window.setTimeout(() => setFocused(false), 120); }}
           onKeyDown={(event) => {
             if (event.key === "ArrowDown") setCursor((c) => Math.min(c + 1, results.length - 1));
             else if (event.key === "ArrowUp") setCursor((c) => Math.max(c - 1, 0));
@@ -105,20 +132,39 @@ export function SearchBox(props: { onUnfold: () => void; folded: boolean }) {
         />
         {!query && <Kbd>{t("shell.search.shortcut")}</Kbd>}
       </label>
-      <Popover open={focused && query.trim() !== ""} onClose={() => setQuery("")} anchor={box.current} label={t("shell.search.placeholder")} className={styles.results}>
+      <Popover open={shown} onClose={() => setQuery("")} anchor={box.current} label={t("shell.search.placeholder")} className={styles.results}>
         {results.length === 0 ? (
           <p className={styles.sectionEmpty}>{t("shell.search.empty", { query })}</p>
         ) : (
-          results.map((result, i) => {
-            const Icon = result.kind === "module" ? MODULE_ICON[visibleModules.find((m) => m.id === result.module)!.icon] : undefined;
-            return (
-              <button key={result.path} type="button" data-module={result.module} className={cx(styles.result, i === cursor && styles.resultActive)} onMouseEnter={() => setCursor(i)} onMouseDown={(event) => { event.preventDefault(); open(result); }}>
-                <span className={styles.dot}>{Icon && <Icon aria-hidden />}</span>
-                <span className={styles.resultTitle}>{result.title}</span>
-                <span className={styles.resultContext}>{result.context}</span>
-              </button>
-            );
-          })
+          <div id="search-results" role="listbox" aria-label={t("shell.search.results")}>
+            {groups.map((group) => (
+              <div key={group.kind} role="group" aria-labelledby={`search-group-${group.kind}`} data-testid={`search-group-${group.kind}`}>
+                <h3 id={`search-group-${group.kind}`} className={styles.resultGroup}>{t(KIND_HEADING[group.kind])}</h3>
+                {group.results.map((result) => {
+                  const i = results.indexOf(result);
+                  return (
+                    <button
+                      key={result.path}
+                      id={`search-result-${i}`}
+                      ref={i === cursor ? active : undefined}
+                      type="button"
+                      role="option"
+                      aria-selected={i === cursor}
+                      tabIndex={-1}
+                      data-module={result.module}
+                      className={cx(styles.result, i === cursor && styles.resultActive)}
+                      onMouseEnter={() => setCursor(i)}
+                      onMouseDown={(event) => { event.preventDefault(); open(result); }}
+                    >
+                      <span className={styles.dot}><ResultIcon result={result} /></span>
+                      <span className={styles.resultTitle}>{result.title}</span>
+                      <span className={styles.resultContext}>{result.context}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
         )}
       </Popover>
     </>

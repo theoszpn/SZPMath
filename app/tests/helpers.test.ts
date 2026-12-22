@@ -59,7 +59,7 @@ describe("row operations as typed", () => {
 describe("practice summary", () => {
   it("counts valid alternatives as successes", () => {
     const attempt = (verdict: "correct" | "valid-alternative" | "incorrect") => ({ page: "algebre/pivot-gauss", kind: "gauss.echelon", concepts: [], verdict, helped: false, at: 0 });
-    expect(summarise([attempt("correct"), attempt("valid-alternative"), attempt("incorrect"), attempt("incorrect")])).toEqual({ answered: 4, success: 0.5 });
-    expect(summarise([])).toEqual({ answered: 0, success: 0 });
+    expect(summarise([attempt("correct"), attempt("valid-alternative"), attempt("incorrect"), attempt("incorrect")])).toMatchObject({ answered: 4, success: 0.5 });
+    expect(summarise([])).toMatchObject({ answered: 0, success: 0 });
   });
 });

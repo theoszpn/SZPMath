@@ -62,6 +62,8 @@
   --topbar-height: 52px;
   --header-height: 56px;
   --column-max: 960px;
+  --glossary-chrome: 280px;
+  --chart-activity: 144px;
   --input-min: 280px;
   --input-default: 360px;
   --input-wide: 440px;

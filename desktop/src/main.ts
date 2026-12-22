@@ -1,6 +1,6 @@
 // SZPMath desktop shell. Serves the web build over app:// (never file://), with
 // context isolation, no node integration, and every external request refused.
-import { app, BrowserWindow, dialog, ipcMain, protocol, session } from "electron";
+import { app, BrowserWindow, dialog, ipcMain, net, protocol, session, shell } from "electron";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -31,6 +31,14 @@ const MIME: Record<string, string> = {
 // the end-to-end tests can assert that there were none.
 const externalRequests: string[] = [];
 (globalThis as Record<string, unknown>)["__szpExternalRequests"] = externalRequests;
+
+// The update check (SPEC §8.11): the one request this app may make. It reads the number of the
+// latest published version, sends nothing about the user, and is made only when the page asks
+// (at most once a day, and never when the setting is off). Both addresses are fixed here.
+const UPDATE_FEED = "https://api.github.com/repos/theoszpn/SZPMath/releases/latest";
+const RELEASES_PAGE = "https://github.com/theoszpn/SZPMath/releases/latest";
+const updateRequests: string[] = [];
+(globalThis as Record<string, unknown>)["__szpUpdateRequests"] = updateRequests;
 
 protocol.registerSchemesAsPrivileged([
   {
@@ -104,10 +112,29 @@ ipcMain.handle("export:file", async (event, name: string, dataUrl: string) => {
   return saveAs(window, name, Buffer.from(dataUrl.slice(prefix.length), "base64"), "png");
 });
 
+ipcMain.handle("update:latest", async (): Promise<string | null> => {
+  // One request per launch at most, whatever the page asks.
+  if (updateRequests.length > 0) return null;
+  updateRequests.push(UPDATE_FEED);
+  try {
+    const response = await net.fetch(UPDATE_FEED, { headers: { accept: "application/vnd.github+json" }, signal: AbortSignal.timeout(8000), redirect: "error", credentials: "omit" });
+    if (!response.ok) return null;
+    const tag: unknown = ((await response.json()) as { tag_name?: unknown }).tag_name;
+    return typeof tag === "string" && /^v?\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(tag) ? tag.replace(/^v/, "") : null;
+  } catch {
+    // Offline, refused or unreadable: silent.
+    return null;
+  }
+});
+
+ipcMain.handle("update:open", async () => {
+  await shell.openExternal(RELEASES_PAGE);
+});
+
 void app.whenReady().then(() => {
   protocol.handle("app", serve);
   session.defaultSession.webRequest.onBeforeRequest((details, callback) => {
-    if (/^(app|devtools|blob|data):/.test(details.url)) {
+    if (/^(app|devtools|blob|data):/.test(details.url) || (details.url === UPDATE_FEED && details.webContentsId === undefined)) {
       callback({});
     } else {
       externalRequests.push(details.url);

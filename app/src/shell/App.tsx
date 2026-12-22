@@ -9,6 +9,7 @@ import { engine } from "../engine/client";
 import { Gallery } from "../gallery/Gallery";
 import { t } from "../i18n";
 import { PAGE_COMPONENTS } from "../pages";
+import { checkForUpdate } from "../platform/update";
 import { resolveTheme, useStore } from "../state/store";
 import { Home } from "./Home";
 import { BuildingPage } from "./PageScaffold";
@@ -135,6 +136,10 @@ export function App() {
     return unsubscribe;
   }, []);
 
+  // The one request the app may make (SPEC §8.11): asked once the window is up, never awaited.
+  const updateCheck = useStore((s) => s.updateCheck);
+  useEffect(() => void checkForUpdate(), [updateCheck]);
+
   return (
     <HashRouter>
       <div className={styles.app} data-print="flow" data-sidebar={sidebarOpen ? "open" : "rail"}>
@@ -145,6 +150,7 @@ export function App() {
             <Route path="/m/:module" element={<ModulePage />} />
             <Route path="/m/:module/:page" element={<ModulePage />} />
             <Route path="/glossaire" element={<Plain><Glossary /></Plain>} />
+            <Route path="/glossaire/:id" element={<Plain><Glossary /></Plain>} />
             <Route path="/statistiques" element={<Plain><Statistics /></Plain>} />
             <Route path="/reglages" element={<Plain><Settings /></Plain>} />
             <Route path="/galerie" element={<Plain><Gallery /></Plain>} />

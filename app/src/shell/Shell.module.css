@@ -194,6 +194,20 @@
 
 .results {
   width: calc(var(--sidebar-width) + var(--space-12) * 2);
+  max-height: calc(100vh - var(--topbar-height) * 3);
+  overflow-y: auto;
+}
+
+.resultGroup {
+  margin: var(--space-3) 0 var(--space-1);
+  padding: 0 var(--space-3);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-tertiary);
+}
+
+div:first-child > .resultGroup {
+  margin-top: var(--space-1);
 }
 
 .result,
@@ -485,7 +499,7 @@
 
 .homeSplit {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--space-6);
   align-items: start;
 }
@@ -524,7 +538,7 @@
 
 .tiles {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-3);
 }
 
@@ -596,8 +610,11 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
+  /* The list scrolls by itself, so the entry stays in view beside it. */
+  max-height: calc(100vh - var(--glossary-chrome));
   margin: 0;
   padding: 0;
+  overflow-y: auto;
   list-style: none;
 }
 
@@ -641,8 +658,8 @@
 
 /* ---------- Statistics ---------- */
 .statTiles {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-4);
 }
 
@@ -667,4 +684,189 @@
 
 .statTable tr:last-child td {
   border-bottom: 0;
+}
+
+/* ---------- Home, statistics and glossary: live data (milestone 11) ---------- */
+.homeTop {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--sidebar-width) + var(--space-12) * 2), 1fr));
+  gap: var(--space-4);
+}
+
+.homeSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.updateNotice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border: var(--hairline) solid var(--color-border);
+  border-radius: var(--radius-l);
+  background: var(--accent-tint);
+}
+
+.updateNotice > span:first-child {
+  flex: 1;
+}
+
+.moduleProgress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  font-size: var(--text-caption);
+  color: var(--color-text-secondary);
+}
+
+/* A share between 0 and 1, given in --share, drawn in the accent of its scope. */
+.meter {
+  position: relative;
+  display: block;
+  height: var(--space-1);
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-fill-active);
+}
+
+.meter::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--share) * 100%);
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.meterCell {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: calc(var(--space-12) * 2);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.titleRow .homeHeading {
+  margin-top: 0;
+}
+
+.weeks {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--space-3);
+  height: var(--chart-activity);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.week {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  min-width: 0;
+  height: 100%;
+}
+
+.weekBar {
+  flex: none;
+  width: 100%;
+  max-width: var(--space-12);
+  height: max(var(--space-0), calc(var(--share) * (100% - var(--space-12))));
+  border-radius: var(--radius-s) var(--radius-s) 0 0;
+  background: var(--accent-solid);
+}
+
+.weekCount {
+  font-size: var(--text-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.weekLabel {
+  font-size: var(--text-caption);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.trend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-secondary);
+}
+
+.trend svg {
+  width: var(--icon-s);
+  height: var(--icon-s);
+}
+
+.trend[data-trend="up"] {
+  color: var(--ink-success);
+}
+
+.trend[data-trend="down"] {
+  color: var(--ink-danger);
+}
+
+.pageLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+a.pageLink:hover,
+.textLink:hover {
+  text-decoration: underline;
+}
+
+.textLink {
+  color: var(--accent-ink);
+  font-weight: var(--weight-medium);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: var(--hairline) solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: var(--text-ui);
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.chip:hover {
+  background: var(--color-fill);
+}
+
+.glossaryPages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: var(--hairline) solid var(--color-border);
 }

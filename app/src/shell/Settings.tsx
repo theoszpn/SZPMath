@@ -5,13 +5,15 @@ import { Select } from "../components/Field";
 import { Card, Dialog } from "../components/Surface";
 import { engine } from "../engine/client";
 import { t } from "../i18n";
+import { clearRecords } from "../platform/storage";
+import { canCheckForUpdate, checkForUpdate } from "../platform/update";
 import { useStore, type SystemDisplay, type Theme } from "../state/store";
 import styles from "./Shell.module.css";
 
 const DECIMALS = ["1", "2", "3", "4", "5", "6"].map((value) => ({ value, label: t("settings.rounding.decimals", { count: value }) }));
 
 export function Settings() {
-  const { theme, systemDisplay, rounding, chartGrid, pinGraph, set, reset } = useStore();
+  const { theme, systemDisplay, rounding, chartGrid, pinGraph, updateCheck, set, reset } = useStore();
   const [confirm, setConfirm] = useState(false);
   const state = engine.getState();
   return (
@@ -63,6 +65,22 @@ export function Settings() {
           <Switch checked={chartGrid} onChange={(value) => set({ chartGrid: value })} label={t("settings.charts.grid")} />
           <Switch checked={pinGraph} onChange={(value) => set({ pinGraph: value })} label={t("settings.charts.pin")} />
         </div>
+        {canCheckForUpdate() && (
+          <div className={styles.setting}>
+            <span className={styles.settingLabel}>
+              {t("settings.update")}
+              <small>{t("settings.update.hint")}</small>
+            </span>
+            <Switch
+              checked={updateCheck}
+              onChange={(value) => {
+                set({ updateCheck: value });
+                if (value) void checkForUpdate();
+              }}
+              label={t("settings.update.check")}
+            />
+          </div>
+        )}
         <div className={styles.setting}>
           <span className={styles.settingLabel}>
             {t("settings.reset")}
@@ -81,7 +99,7 @@ export function Settings() {
         actions={
           <>
             <Button onClick={() => setConfirm(false)}>{t("shell.cancel")}</Button>
-            <Button variant="danger" onClick={() => { reset(); setConfirm(false); }}>{t("settings.reset.confirm.action")}</Button>
+            <Button variant="danger" onClick={() => { reset(); void clearRecords(); setConfirm(false); }}>{t("settings.reset.confirm.action")}</Button>
           </>
         }
       >

@@ -20,6 +20,8 @@ export interface AttemptRecord {
   verdict: "correct" | "valid-alternative" | "incorrect";
   /** True when the answer came after the correction or the step-by-step help. */
   helped: boolean;
+  /** True for the first answer given to a question (absent from records made before 2.0). */
+  first?: boolean;
   at: number;
 }
 
@@ -83,6 +85,12 @@ export async function addAttempt(record: Omit<AttemptRecord, "id" | "at">): Prom
 
 export function listAttempts(): Promise<AttemptRecord[]> {
   return run<AttemptRecord[]>("attempts", "readonly", (s) => s.getAll());
+}
+
+/** Forgets the practice results and keeps the input history. */
+export async function clearAttempts(): Promise<void> {
+  await run("attempts", "readwrite", (s) => s.clear());
+  changed();
 }
 
 export async function clearRecords(): Promise<void> {

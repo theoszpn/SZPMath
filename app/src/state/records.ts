@@ -21,13 +21,4 @@ function useRecords<T>(load: () => Promise<T[]>, key: string): T[] {
 export const useHistory = (type: HistoryRecord["type"]): HistoryRecord[] => useRecords(() => listHistory(type), type);
 export const useAttempts = (): AttemptRecord[] => useRecords(listAttempts, "attempts");
 
-export interface AttemptSummary {
-  answered: number;
-  /** Share of answers marked correct, between 0 and 1. */
-  success: number;
-}
-
-export function summarise(attempts: AttemptRecord[]): AttemptSummary {
-  const right = attempts.filter((a) => a.verdict !== "incorrect").length;
-  return { answered: attempts.length, success: attempts.length ? right / attempts.length : 0 };
-}
+export { summarise } from "./statistics";

@@ -136,7 +136,7 @@ export function Practice({ page, pageKey, trace, context, statement, matrixShape
     const solved = verdict.verdict !== "incorrect";
     update(question.id, { checking: false, verdict, attempts: current.attempts + 1, solved: current.solved || solved, firstTry: current.attempts === 0 ? solved : current.firstTry });
     const concepts = trace.steps.find((s) => s.id === question.stepId)?.concepts ?? [];
-    void addAttempt({ page: pageKey, kind: question.kind, concepts, verdict: verdict.verdict, helped: Boolean(current.helped) });
+    void addAttempt({ page: pageKey, kind: question.kind, concepts, verdict: verdict.verdict, helped: Boolean(current.helped), first: current.attempts === 0 });
   };
 
   if (done) {

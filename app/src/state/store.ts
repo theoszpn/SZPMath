@@ -17,6 +17,12 @@ interface State {
   /** A drawing stays at the top of the explanation while it is scrolled. */
   pinGraph: boolean;
   sidebarOpen: boolean;
+  /** The desktop app may ask once a day whether a newer version exists (SPEC §8.11). */
+  updateCheck: boolean;
+  updateCheckedAt: number;
+  /** The latest version the last check read, and the one the user chose not to be told about again. */
+  updateLatest: string | null;
+  updateDismissed: string | null;
   favourites: string[];
   recents: string[];
   lastPage: Record<string, string>;
@@ -41,6 +47,10 @@ const DEFAULTS = {
   chartGrid: true,
   pinGraph: true,
   sidebarOpen: true,
+  updateCheck: true,
+  updateCheckedAt: 0,
+  updateLatest: null as string | null,
+  updateDismissed: null as string | null,
   favourites: [] as string[],
   recents: [] as string[],
   lastPage: {} as Record<string, string>,
