@@ -1,7 +1,7 @@
 // The PACKAGED app, with every external request refused, starts the engine from its own
 // bundle and answers a request. This is the standing offline check of the desktop build.
 import { _electron as electron, expect, test, type ElectronApplication } from "@playwright/test";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -63,7 +63,8 @@ test("packaged app works offline from bundled assets", async () => {
 // with the setting turned off, the next launch asks nothing. Whether GitHub answers does not
 // matter here (the notice itself is tested in web.finish.spec.ts): offline, the check is silent.
 test("the update check is the only request, made once, and the setting turns it off", async () => {
-  const profile = mkdtempSync(path.join(os.tmpdir(), "szpmath-update-"));
+  // The real path: on macOS the temporary folder is reached through a link, and the app reports the target.
+  const profile = realpathSync(mkdtempSync(path.join(os.tmpdir(), "szpmath-update-")));
   const launch = async () => {
     const app = await electron.launch({ executablePath: executable, args: [`--user-data-dir=${profile}`] });
     const page = await app.firstWindow();
