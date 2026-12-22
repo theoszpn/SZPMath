@@ -112,6 +112,8 @@ test("statistics: totals, modules, pages, weakest concepts, sessions and reset",
   await expect(page.getByRole("list").getByRole("button", { name: "Pivot", exact: true })).toBeInViewport();
   await page.getByTestId("glossary-pages").getByRole("link", { name: "Pivot de Gauss" }).click();
   await expect(page).toHaveURL(/#\/m\/algebre\/pivot-gauss$/);
+  // Once the page is shown, the visit is recorded: it is the one the home page offers to resume.
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Pivot de Gauss");
 
   // Reset asks first, then leaves the empty state; favourites are kept.
   await page.goto(`${ORIGIN}/#/statistiques`);
@@ -124,7 +126,7 @@ test("statistics: totals, modules, pages, weakest concepts, sessions and reset",
   await page.getByRole("alertdialog").getByRole("button", { name: "Effacer" }).click();
   await expect(main).toContainText("Pas encore de résultats");
   await page.goto(`${ORIGIN}/#/`);
-  await expect(page.getByTestId("home-resume")).toContainText("Déterminant");
+  await expect(page.getByTestId("home-resume")).toContainText("Pivot de Gauss");
   await expect(page.getByTestId("module-progress")).toHaveCount(0);
 });
 
