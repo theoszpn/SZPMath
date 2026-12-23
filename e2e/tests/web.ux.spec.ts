@@ -174,3 +174,17 @@ test("the shortcuts are written down: on the main button and in the settings", a
   await expect(list.getByRole("heading", { name: "Raccourcis clavier" })).toBeVisible();
   await expect(list.locator("kbd")).toHaveCount(13);
 });
+
+test("the key of the main button is written beside it on a wide window only", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 680 });
+  await page.goto(`${ORIGIN}/#/m/analyse/descente-gradient`);
+  await engineReady(page);
+  await expect(page.getByTestId("key-hint")).toBeHidden();
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.reload();
+  await engineReady(page);
+  await expect(page.getByTestId("key-hint")).toBeVisible();
+  // It never sends the other buttons to a second line.
+  const [run, examples] = [await page.getByTestId("solve").boundingBox(), await page.getByRole("button", { name: "Exemples" }).boundingBox()];
+  expect(Math.abs(run!.y + run!.height / 2 - (examples!.y + examples!.height / 2))).toBeLessThan(2);
+});

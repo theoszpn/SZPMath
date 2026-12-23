@@ -251,9 +251,25 @@
   position: sticky;
   bottom: 0;
   z-index: 1;
+  container-type: inline-size;
   margin: 0 calc(-1 * var(--space-1));
   padding: var(--space-2) var(--space-1);
   background: var(--color-window);
+}
+
+/* The shortcut beside the main button: on a wide window only, and only where the form's column has
+   room for it, so that it never sends a button to the next line. */
+.keyHint {
+  display: none;
+  gap: var(--space-1);
+}
+
+@media (min-width: 100em) {
+  @container (min-width: 29em) {
+    .keyHint {
+      display: inline-flex;
+    }
+  }
 }
 
 .inputRowRest {

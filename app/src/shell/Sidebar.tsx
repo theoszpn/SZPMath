@@ -4,6 +4,7 @@ import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { IconButton } from "../components/Button";
 import { cx } from "../components/cx";
 import { Kbd } from "../components/Feedback";
+import { modifierName } from "../platform/keys";
 import { Logo } from "../components/Logo";
 import { Popover } from "../components/Surface";
 import { findPage, moduleTitleKey, pagesOf, pageTitleKey, visibleModules, type ModuleId } from "../curriculum/registry";
@@ -131,7 +132,7 @@ export function SearchBox(props: { onUnfold: () => void; folded: boolean }) {
             event.preventDefault();
           }}
         />
-        {!query && <Kbd>{t("shell.search.shortcut")}</Kbd>}
+        {!query && <Kbd>{t("shell.search.shortcut", { mod: modifierName() })}</Kbd>}
       </label>
       <Popover open={shown} onClose={() => setQuery("")} anchor={box.current} label={t("shell.search.placeholder")} className={styles.results}>
         {results.length === 0 ? (

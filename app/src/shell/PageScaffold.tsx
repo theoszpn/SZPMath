@@ -14,6 +14,8 @@ import styles from "./Shell.module.css";
 export type PageMode = "explanation" | "practice";
 
 const LIMITS = { min: 280, max: 520, solver: 360, data: 440 };
+/** On a window this wide the form starts as wide as a data form: there is room, and the shortcut shows. */
+const WIDE_WINDOW = "(min-width: 100em)";
 
 export function PageHeader(props: { page: PageEntry; mode: PageMode; onModeChange: (mode: PageMode) => void; onFormulas?: () => void; onExport?: (format: "pdf" | "png") => void }) {
   const [exporting, setExporting] = useState(false);
@@ -71,7 +73,7 @@ export function PageBody(props: { page: PageEntry; input: ReactNode; output: Rea
   const stored = useStore((s) => s.inputWidth[props.page.type]);
   const set = useStore((s) => s.set);
   const inputWidth = useStore((s) => s.inputWidth);
-  const size = stored ?? (props.page.type === "data" ? LIMITS.data : LIMITS.solver);
+  const size = stored ?? (props.page.type === "data" || window.matchMedia(WIDE_WINDOW).matches ? LIMITS.data : LIMITS.solver);
   return (
     <div className={styles.pageBody} data-print="flow">
       <SplitPane

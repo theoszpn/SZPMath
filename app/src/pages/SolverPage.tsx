@@ -9,6 +9,7 @@ import { Segmented } from "../components/Choice";
 import { EmptyState, ErrorState, Progress, Skeleton } from "../components/Feedback";
 import { Popover } from "../components/Surface";
 import { pageTitleKey, type PageEntry } from "../curriculum/registry";
+import { Kbd } from "../components/Feedback";
 import { engine } from "../engine/client";
 import type { Trace } from "../engine/protocol";
 import { t } from "../i18n";
@@ -158,6 +159,10 @@ export function SolverPage<I extends object>(props: SolverPageProps<I>) {
         <Button variant="primary" size="l" icon={<Play />} loading={state.status === "running"} disabled={engineStatus !== "ready"} onClick={() => run()} title={t("keys.run", { mod: modifierName() })} aria-keyshortcuts={isMac() ? "Meta+Enter" : "Control+Enter"} data-testid="solve">
           {props.actionLabel}
         </Button>
+        {/* The button already names its shortcut to assistive technology and in its tooltip. */}
+        <span className={styles.keyHint} data-testid="key-hint" aria-hidden>
+          <Kbd>{t("keys.run.short", { mod: modifierName() })}</Kbd>
+        </span>
         {/* The secondary buttons stay together: when the main label is long they go to the next line as a pair. */}
         <span className={styles.inputRowRest}>
           {props.examples.length > 0 && (

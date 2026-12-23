@@ -391,7 +391,7 @@ One matrix input and one matrix display exist, used everywhere (v1 had five copi
 - Designed for 1920×1080. Fully usable at a 1280×680 viewport (a 1080p laptop at 150 % scaling). Minimum window 1100×640.
 - `Esc` closes the topmost open element (popover, palette, inspector, dialog, side sheet). If nothing is open, it asks `Retour à l'accueil ?`; confirming goes home.
 - `Tab` and `Shift+Tab` only move the focus, as in any application: with nothing focused, `Tab` goes to the first control; they never fold the sidebar (`Ctrl+B` does). A modal dialog keeps the focus inside it. A page that opens with nothing focused gives the keyboard to its first text field in view.
-- `Ctrl+K` search, `Ctrl+Entrée` run the page's main action, `Ctrl+D` favourite, `Alt+←` / `Alt+→` back and forward. On macOS, `Cmd` replaces `Ctrl`. The main button of a `solver` page names its shortcut in its tooltip, and Réglages lists them all.
+- `Ctrl+K` search, `Ctrl+Entrée` run the page's main action, `Ctrl+D` favourite, `Alt+←` / `Alt+→` back and forward. On macOS, `Cmd` replaces `Ctrl`. The main button of a `solver` page names its shortcut in its tooltip, and Réglages lists them all. On a wide window (from 1600 px) the form starts at the width of a data form and the key is written beside the main button, where the column has room for it; the search box shows the platform’s key.
 - Everything is reachable by keyboard, with visible focus.
 
 ## 10. Internationalisation and content rules
