@@ -211,7 +211,7 @@ A mathematical dead end is never an error. A non-invertible matrix, an incompati
 
 The author will later build a separate project, the "SZP connector": one MCP server shared by all his SZP apps (SZPMath, SZPFlow and others), letting an AI use SZPMath's engine ("solve this system step by step", "check my answer", "give me three similar exercises"). SymPy does the mathematics; the AI only explains. **Nothing of it is built in this repository**: no MCP server, no AI connection, no network. SZPMath must always work fully on its own, offline.
 
-Standing rule: the engine stays usable without the interface. `api.handle(request_json)` is the single entry point: plain JSON in and out, a `protocol` version on every response, and errors with a `kind` (`invalid-input`, `invalid-request`, `internal`) and a `messageKey`. Finished work is not refactored for the connector. `docs/ENGINE_API.md` is written only after v2.0.0 is released.
+Standing rule: the engine stays usable without the interface. `api.handle(request_json)` is the single entry point: plain JSON in and out, a `protocol` version on every response, and errors with a `kind` (`invalid-input`, `invalid-request`, `internal`) and a `messageKey`. Finished work is not refactored for the connector. `docs/ENGINE_API.md`, written after the v2.0.0 release, documents the requests, the responses, the limits and what a connector still lacks; `core/tests/test_engine_api_doc.py` runs every example of it, so a change to the engine that makes the document false fails the core tests.
 
 ### 6.2 Trace
 

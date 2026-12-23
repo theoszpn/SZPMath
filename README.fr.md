@@ -83,6 +83,8 @@ npm run dev          # l'application dans le navigateur, avec rechargement à ch
 
 Comment c'est construit : un noyau Python (`core/`, SymPy) calcule chaque solution sous forme de données, une *trace* d'étapes et de valeurs avec leur provenance ; une interface React et TypeScript (`app/`) affiche cette trace et ne calcule jamais ; le noyau s'exécute dans l'application grâce à Pyodide, dans un worker ; Electron (`desktop/`) enveloppe la même version web. `SPEC.md` est la spécification complète et `PROGRESS.md` l'état d'avancement (tous deux en anglais).
 
+Le noyau peut être appelé sans l'interface, JSON en entrée et en sortie : voir [`docs/ENGINE_API.md`](docs/ENGINE_API.md) (en anglais).
+
 La première version de SZPMath (Python et PySide6) est conservée dans `reference/v1/` pour référence.
 
 ## Licence

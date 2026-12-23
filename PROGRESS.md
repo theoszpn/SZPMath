@@ -690,3 +690,53 @@ Scope: the 5 `stat-descriptive`, 6 `probabilites` and 7 `stat-inferentielle` pag
 - 1920×1080 in both themes was looked at only for representative pages; most pages were reviewed at 1280×680 light, some in dark.
 - Practice runs (right and wrong answer) are covered by the specs, not looked at on every question type; pasting a spreadsheet column by hand and keyboard-only use were checked on a few pages only.
 - The desktop e2e suite was not run.
+
+## v2.0.0: final state
+
+Written at the end of the release run (2026-12-23, early morning). The sections above keep the detail; this one is the summary to read first.
+
+### What was done
+
+- **The app.** Seven modules, 53 pages, all built (M3 to M10, MO, MA: one section each above): 51 pages with a step-by-step explanation, an inspector on every value, glossary links, practice with marking and generated exercises at three levels; two visual pages (`traceur`, `transformations`). Around them (M2, M11): home with live data, Glossaire (291 entries), Statistiques, search, history, favourites, export to PDF and image, settings, the update notice, both themes.
+- **The UI/UX pass** (seven sessions, 2026-12-22, their sections above), then **the final pass at 1280×680** over every page with the audit and contrast tools in both themes: nothing left to fix ("v2.0.0 release run").
+- **The release.** Version `2.0.0` everywhere (packages and core). Notes in French: `docs/releases/v2.0.0.md`. Tag `v2.0.0` on commit `7ec9f32`. Release https://github.com/theoszpn/SZPMath/releases/tag/v2.0.0, published 2026-12-23 01:23 UTC: not a draft, not a pre-release, the latest release of the repository. Files: `SZPMath-2.0.0-windows-x64.exe` (130 528 473 bytes) and `SZPMath-2.0.0-mac-arm64.dmg` (137 550 335 bytes).
+- **The clean final run on the release code** (one go, Windows 11 build machine): `npm run test` (1293 core tests, ruff, type check, lints over 5549 strings and 291 glossary entries, 40 unit tests), `npm run build`, `npm run e2e:web` (765 passed, 1 skipped, 0 failed, 0 retried, Chromium and WebKit, 49.5 min), `npm run pack -w desktop`, `npm run e2e:desktop` (2 passed: the packaged app offline, and the update check as its only request). The two commits made after it change only `release.yml` and this file.
+- **CI on the release tree.** Windows: green in `ci.yml` on `683c26e` and on `4c1d5c1` (765 web tests passed, packaged app 2 passed). `core` (Linux): green on both. macOS: `ci.yml` never got a runner (three cancellations by GitHub); the same job, on the same tree, passed on `macos-15` and `macos-26` in run 51204042005 of the branch `ci-macos-probe` (dmg built, `codesign --verify`, packaged-app test, web suite with 3 and 1 WebKit tests passed on retry).
+- **The release workflow** (run 51215307578, on `7ec9f32`): `build (windows-latest)` success, `build (macos-15)` success (each builds its installer, runs the packaged-app test, macOS verifies the ad-hoc signature), `publish` success. `build (macos-26)`, the spare, was cancelled by GitHub after 15 minutes without a runner. **GitHub therefore shows the run as failed, although every job that ran succeeded and the release is published and complete.** Nothing was re-run or re-tagged: a release is published for the tag.
+- **After the release:** `docs/ENGINE_API.md` (how to call the engine without the interface: the five request types with real requests and responses, the error kinds, the 53 solver ids, limits, what a connector lacks), with `core/tests/test_engine_api_doc.py`, which replays its 17 examples and checks its list of solvers and its stated limits at every core test run; linked from SPEC §6.1b and both READMEs.
+
+### What failed on the way, and what was done about it
+
+- The audit tool lost its report on a page whose first value is in a folded detail: tool fixed, audit run again.
+- `web.arbres-decision.spec.ts` « French punctuation » read the page too early (seen once, in CI on macOS, Chromium): the test now waits.
+- WebKit on the macOS runner sometimes crashes or traps while Pyodide starts (1 to 5 page loads out of 383 per run): attributed to the runner's WebKit, with the trap message as evidence; not reproduced in 336 local runs; left to the retries that CI already had. A failed start now reports its cause.
+- GitHub had no macOS runner three times in a row: the macOS job was run on a probe branch, and the release workflow now asks for two images.
+- The unauthenticated GitHub API allows 60 requests an hour: the watch on the runs stopped for 25 minutes once.
+
+### Decisions taken for the author
+
+Everything listed under "Decisions for the author to review" and in "Deviations and decisions log" above stands unless he says otherwise. Gathered by theme, most recent first:
+
+- **Release (this run).** The core's version is `2.0.0` too. The tag was pushed without one `ci.yml` run green on both systems for the release commit (macOS evidence comes from the probe branch). The release workflow builds the Mac app on two images and publishes the first disk image; the price is a run shown as failed when the spare image finds no runner, which is what happened. The branch `ci-macos-probe` was left on GitHub as evidence (it can be deleted). No retry count was raised. No page was touched on release day. The READMEs gained one sentence linking to `docs/ENGINE_API.md`.
+- **Shared layer (UI/UX pass).** The drawing of an explanation sits beside the text on a wide window and above it, foldable, on a small one; the decision curve of a test stays in its step. The main button, « Exemples » and « Effacer » stay visible under a scrolling form. In a data table, Tab skips the row crosses, Ctrl+Suppr removes a row, long tables scroll in their box. Constraint lines have one colour each. The decision tree is drawn, « oui » to the left. Statistical charts show their title. Two gallery formulas were shortened.
+- **Shell (UI/UX pass).** `Tab` still folds the sidebar when nothing has focus, without trapping the keyboard (a page focuses its first field; Tab wraps). Small grey text is darker (light theme) or lighter (dark theme) to reach 4.5:1. Segmented controls wrap long labels. Visual pages no longer show `Formulaire` and `Exporter`.
+- **Practice.** An empty or unreadable answer is « Réponse à revoir », not « Incorrect », and is not counted; a generated exercise hides the form fields that are its answer.
+- **M11.** The update check is on by default (one GET to the GitHub Releases API a day at most, nothing about the user, off in Réglages, pre-releases never announced). `LICENSE` (MIT) kept as it was. Statistiques shows the weakest glossary notions (three answers at least, under 80 %). The first-run home opens Pivot de Gauss. CI builds the real installers at every push.
+- **Lagrange.** Substitution and KKT (Hors programme) are modes of the `lagrange` page, not a 54th page; the feasible region of a KKT problem is not shaded.
+- **Transformations.** Our own SVG scene, no 3D engine; orange, teal and pink basis vectors; dragged vectors land on halves, within ±8.
+- **Wording.** U+00A0 for French punctuation; the course's `t_α` for every critical value; « Dernier pivot, pour x₃ »; « Écrasement sur une droite » instead of « Projection (déterminant nul) ».
+- **Conventions per module**, taken where the course and SPEC §11 were silent (the log has each one): MA (fractions kept, decimals added, redundancy from `|r| ≥ 0,8`, four questions asked on 2026-12-12 and still unanswered, defaults in force), M9 (four defaults, confirmed by the author on 2026-12-22), MO (vertices `O, A, B…`, `det(H)` then `Tr(H)`), Analyse (what each page accepts and refuses), Algèbre (integer row operations before an expansion, a relation with 1 for the first secondary unknown).
+- **Not built, by decision:** the tangent slider of `derivation`, a surface on `plusieurs-variables`, the buttons sending a programme from `modelisation` to `programmation-lineaire` and a matrix from `diagonalisation` to `transformations` (copy and paste does it), a hover readout on the plane drawing, a 3D engine, ESLint.
+
+### What could not be verified
+
+- **The Mac app on a real Mac.** It was only built, signature-checked and started by a test on GitHub's runners (`macos-15`, Apple Silicon): never opened by a person, never installed from the dmg through Gatekeeper. The install steps of the release notes (« Ouvrir quand même », `xattr -cr`) are those of the betas and were not replayed for 2.0.0.
+- **Code signing and notarisation.** There is none: the Windows installer is unsigned (SmartScreen warning) and the Mac app is ad-hoc signed and not notarised (Gatekeeper refusal at first launch). Both need paid certificates and the author's accounts.
+- **The published files themselves.** Their names and sizes were read through the GitHub API; they were not downloaded and installed. What the tests start, in the release workflow, in CI and locally, is the unpacked app built beside the installer from the same tree, not the installer itself.
+- **Intel Macs and Linux**: no build. **An upgrade from a beta on a student's machine** (keeping history and results): expected, since the app id and the storage did not change, not tested.
+- **The update notice end to end**: the test checks the one request and the setting; that a 2.0.0 install announces a later version will only be seen when one exists.
+- **A green `ci.yml` run on the final commit of `v2`**: the runs for `7ec9f32` and later depend on GitHub finding a macOS runner.
+- **The cause of the WebKit trap on the macOS runner** beyond its message, and **the one-time failure of `web.familles-vecteurs.spec.ts`** (never reproduced, no message kept).
+- **The published notes say « 287 définitions »**; the glossary has 291 entries since the UI/UX pass. `docs/releases/v2.0.0.md` is corrected in the repository; the text on the GitHub release page was not edited (it needs the author's account).
+- **By eye**: one page per module and the home page at 1280×680; the rest of the final pass is the audit and contrast tools. 1920×1080 was not reviewed again in this run. Exported PDFs are checked by size and page count, not opened. Practice was not walked by hand on every question type.
+- **Still open, small** (in "Open problems" and the UI/UX sections): the worker's warm-up solve names a page that no longer exists; some malformed engine requests answer `internal` (listed in `docs/ENGINE_API.md`); at 1920×1080 a page without a drawing leaves the right of its card empty (kept on purpose); a very wide table beside a pinned drawing scrolls in its box; `lagrange` writes partial derivatives in SymPy's order.

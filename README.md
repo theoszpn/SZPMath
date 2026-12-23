@@ -83,7 +83,7 @@ npm run dev          # the app in the browser, with hot reload
 | `npm run e2e:web` | End-to-end tests of the web build in Chromium and WebKit |
 | `npm run e2e:desktop` | End-to-end tests of the packaged app, offline |
 
-How it is built: a Python core (`core/`, SymPy) computes each solution as data, a *trace* of steps and values with their provenance; a React and TypeScript interface (`app/`) renders that trace and never computes; the core runs inside the app through Pyodide, in a worker; Electron (`desktop/`) wraps the same web build. `SPEC.md` is the full specification and `PROGRESS.md` the state of the work.
+How it is built: a Python core (`core/`, SymPy) computes each solution as data, a *trace* of steps and values with their provenance; a React and TypeScript interface (`app/`) renders that trace and never computes; the core runs inside the app through Pyodide, in a worker; Electron (`desktop/`) wraps the same web build. `SPEC.md` is the full specification and `PROGRESS.md` the state of the work. The core can be called without the interface, JSON in and JSON out: see [`docs/ENGINE_API.md`](docs/ENGINE_API.md).
 
 The first version of SZPMath (Python and PySide6) is kept in `reference/v1/` for reference.
 
