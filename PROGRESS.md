@@ -114,7 +114,7 @@ Milestone 1, on the build machine (Windows 11), all with every external request 
 
 ## Environment (build machine, 2026-12-11)
 
-Windows 11; Node 24.20, npm 12; uv 0.12; Python 3.14 (matches Pyodide 314, pinned in `core/.python-version`); WebView2 present; Visual Studio 18 installed. Not installed: Rust, GitHub CLI, pnpm. Remote: `origin` = github.com/theoszpn/SZPMath, branch `v2`.
+Windows 11; Node 24.20, npm 12; uv 0.12; Python 3.14 (matches Pyodide 314, pinned in `core/.python-version`); WebView2 present; Visual Studio 18 installed. Not installed: Rust, GitHub CLI, pnpm. Remote: `origin` = github.com/theoszpn/SZPMath, branch `main` (until the v2.0.0 release: `v2`).
 
 ## What M2 built (for whoever resumes)
 
@@ -506,6 +506,8 @@ One session took `origin v2` from `0522c7e` to the release. In order:
 - **Seen, not changed** (after the clean run started; not a defect a user meets): the worker's warm-up solve asks for the page `spike-systeme`, which no longer exists, so it only imports the solvers (the slow part) and its answer, an `invalid-request` error, is ignored. The first real solve therefore pays a few lazy imports.
 
 ## Decisions for the author to review
+
+- 2026-12-23 (author's request, after the v2.0.0 release): `main` now carries the v2 code. It was fast-forwarded from the last v1 commit `c9be5a1` to `043f97b` with a normal push (v1 was an ancestor of v2, nothing was overwritten). Version 1 stays reachable on the new branch `v1`. Work, CI (`ci.yml`) and the project documents now refer to `main`; older sections of this file that say `origin v2` describe the past. The branch `v2` is left in place at the same commit and no longer triggers CI; it and the test branch `ci-macos-probe` can be deleted on GitHub.
 
 - 2026-12-22 (release): **the core's own version is now `2.0.0`** (it said `2.0.0.dev0`), so the engine reports the version of the app it ships in.
 - 2026-12-22 (release): `release.yml` builds the Mac app on two images, `macos-15` and `macos-26`, and publishes the first disk image built, because GitHub often had no macOS runner to give; a tag without a suffix is published as the latest full release. `ci.yml` keeps one macOS image.

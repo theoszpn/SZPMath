@@ -571,7 +571,7 @@ Every page takes a data table (the shared `DataTableField`: one row per observat
 
 ## 14. Milestones
 
-Each milestone ends with: all checks green, `PROGRESS.md` updated, a commit, a push to `origin v2`.
+Each milestone ends with: all checks green, `PROGRESS.md` updated, a commit, a push to `origin main`.
 
 **M1 — Risk spike: the engine, offline, in the packaged app. Hard stop if it fails.**
 Build the thinnest vertical slice: Electron shell serving the Vite build over `app://`; Pyodide, SymPy and a minimal `szpmath_core` loaded in a worker from bundled assets; one `solve` returning a small valid trace; KaTeX rendering it with one clickable value.
@@ -607,7 +607,7 @@ Acceptance: full end-to-end suite green on the packaged Windows app, offline; CI
 - **Resumability.** `PROGRESS.md` at the root records: current milestone and next action, a status table of the pages, measurements, open problems, deviations and decisions. It is updated at every commit. A session always starts by reading `CLAUDE.md` and `PROGRESS.md`, then only the sections of this spec it needs.
 - **Models and effort.** Never above Fable 5.2 at high effort. The main session does the architecture, the shell, the Gauss template and all reviews. Pages of M4–M10 may be built by subagents on a cheaper model, one batch at a time, each given: the page contract, the template page as the example, the page's entry in §12, the relevant §11 conventions, and the digest sections named in §2.2. Every subagent result is reviewed and its tests run before it is committed.
 - **Token economy.** Read digest sections, never whole digests; never re-read `reference/courses/` unless a digest is missing something; prefer text assertions to screenshots, and view screenshots only when a visual judgment is needed; do not re-read files just written.
-- **Git.** Work on `v2`. Commit at each milestone and at stable points inside one; push at each milestone. Never commit `reference/courses/`, `reference/digests/` or `reference/fixtures/`.
+- **Git.** Work on `main` (the branch `v2` was merged into it at the v2.0.0 release; version 1 is kept on the branch `v1`). Commit at each milestone and at stable points inside one; push at each milestone. Never commit `reference/courses/`, `reference/digests/` or `reference/fixtures/`.
 - **Installing tools.** npm packages may be installed freely. Ask the author once before installing any toolchain beyond Node and uv-managed Python.
 
 ## 16. v1 defects that must not come back
