@@ -11,13 +11,21 @@ on:
 jobs:
   build:
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
-        # macOS 15 (Apple Silicon), as in ci.yml: `macos-latest` jobs were often cancelled for want of a runner.
-        os: [windows-latest, macos-15]
+        # The macOS app is built on two images (both Apple Silicon): on 2026-12-22 GitHub often had no
+        # macOS runner to give, and a job that waits 15 minutes for one is cancelled. One of the two is
+        # enough to publish; a build that started and failed still stops the release (see `publish`).
+        os: [windows-latest, macos-15, macos-26]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+      # Says that this job got a runner: `publish` tells a build that failed from one that never started.
+      - run: echo started > started-${{ matrix.os }}.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: started-${{ matrix.os }}
+          path: started-${{ matrix.os }}.txt
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -42,6 +50,8 @@ jobs:
 
   publish:
     needs: build
+    # Runs even when a macOS job found no runner; the first step decides whether there is enough to publish.
+    if: always()
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -49,9 +59,42 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          pattern: installer-*
+          pattern: started-*
           merge-multiple: true
-          path: installers
+          path: started
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: installer-windows-latest
+          path: built/windows-latest
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: installer-macos-15
+          path: built/macos-15
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: installer-macos-26
+          path: built/macos-26
+      - name: Choose the installers
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p installers started built/windows-latest built/macos-15 built/macos-26
+          for os in windows-latest macos-15 macos-26; do
+            if [ -f "started/started-$os.txt" ] && [ -z "$(find "built/$os" -type f 2>/dev/null)" ]; then
+              echo "::error::the build on $os started and did not produce its installer: nothing is published"
+              exit 1
+            fi
+          done
+          exe=$(find built/windows-latest -name 'SZPMath-*.exe' 2>/dev/null | head -n 1)
+          dmg=$(find built/macos-15 built/macos-26 -name 'SZPMath-*.dmg' 2>/dev/null | head -n 1)
+          if [ -z "$exe" ]; then echo "::error::no Windows installer was built"; exit 1; fi
+          if [ -z "$dmg" ]; then echo "::error::no macOS runner built the disk image"; exit 1; fi
+          echo "macOS disk image taken from $dmg"
+          cp "$exe" "$dmg" installers/
+          ls -l installers
       - uses: softprops/action-gh-release@v2
         with:
           name: SZPMath ${{ github.ref_name }}
