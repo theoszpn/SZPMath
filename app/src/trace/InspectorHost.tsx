@@ -85,7 +85,13 @@ export function useInspector(trace: Trace | undefined): { context: Pick<TraceCon
   const rect = useStore((s) => s.inspector);
   const set = useStore((s) => s.set);
   const display = useStore((s) => s.systemDisplay);
-  const push = useCallback((view: InspectorView) => setStack((current) => (JSON.stringify(current[current.length - 1]) === JSON.stringify(view) ? current : [...current, view])), []);
+  const push = useCallback(
+    (view: InspectorView) => {
+      set({ inspectTipSeen: true });
+      setStack((current) => (JSON.stringify(current[current.length - 1]) === JSON.stringify(view) ? current : [...current, view]));
+    },
+    [set],
+  );
   const close = useCallback(() => setStack([]), []);
   const context = useMemo(() => ({ onValue: (id: string) => push({ type: "value", id }), onConcept: (id: string) => push({ type: "concept", id }) }), [push]);
   const view = stack[stack.length - 1];

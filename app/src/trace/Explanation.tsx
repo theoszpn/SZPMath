@@ -3,7 +3,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { createContext, Fragment, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { flushSync } from "react-dom";
-import { IconButton } from "../components/Button";
+import { Button, IconButton } from "../components/Button";
 import { cx } from "../components/cx";
 import { Pinned } from "../components/charts/Pinned";
 import { PlaneChart } from "../components/charts/Plane";
@@ -289,6 +289,25 @@ export function StepView({ step, number }: { step: Step; number?: number }) {
   );
 }
 
+/** Said once, above the first explanations: what is highlighted or underlined can be clicked. */
+function InspectTip() {
+  const seen = useStore((s) => s.inspectTipSeen);
+  const set = useStore((s) => s.set);
+  if (seen) return null;
+  return (
+    <div className={styles.measure} data-testid="inspect-tip" data-print="hide">
+      <Callout tone="tip">
+        <div className={styles.tip}>
+          <span>{t("trace.inspectTip")}</span>
+          <Button size="s" onClick={() => set({ inspectTipSeen: true })}>
+            {t("trace.inspectTip.dismiss")}
+          </Button>
+        </div>
+      </Callout>
+    </div>
+  );
+}
+
 export function Explanation({ trace }: { trace: Trace }) {
   const top = trace.steps.filter((step) => step.parentId === null);
   let number = 0;
@@ -304,63 +323,66 @@ export function Explanation({ trace }: { trace: Trace }) {
   const context = useMemo(() => ({ blocks, pinned }), [blocks, pinned]);
   const none = useMemo(() => ({ blocks: [], pinned: false }), []);
   return (
-    <article ref={article} className={cx(styles.explanation, pinned && side && styles.sideLayout)} data-testid="explanation" data-layout={pinned ? (side ? "side" : "top") : undefined}>
-      {pinned && (
-        <div className={styles.pinnedSlot} data-testid="pinned-slot">
-          <Pinned
-            extra={
-              drawings.length > 1 && (
-                <span className={styles.pager}>
-                  <IconButton size="s" label={t("ui.plane.previous")} disabled={current === 0} onClick={() => show(current - 1)}>
-                    <ChevronLeft />
-                  </IconButton>
-                  <span className={styles.pagerCount} data-testid="pinned-count">
-                    {t("ui.plane.count", { index: current + 1, total: drawings.length })}
+    <>
+      {!printing && <InspectTip />}
+      <article ref={article} className={cx(styles.explanation, pinned && side && styles.sideLayout)} data-testid="explanation" data-layout={pinned ? (side ? "side" : "top") : undefined}>
+        {pinned && (
+          <div className={styles.pinnedSlot} data-testid="pinned-slot">
+            <Pinned
+              extra={
+                drawings.length > 1 && (
+                  <span className={styles.pager}>
+                    <IconButton size="s" label={t("ui.plane.previous")} disabled={current === 0} onClick={() => show(current - 1)}>
+                      <ChevronLeft />
+                    </IconButton>
+                    <span className={styles.pagerCount} data-testid="pinned-count">
+                      {t("ui.plane.count", { index: current + 1, total: drawings.length })}
+                    </span>
+                    <IconButton size="s" label={t("ui.plane.next")} disabled={current === drawings.length - 1} onClick={() => show(current + 1)}>
+                      <ChevronRight />
+                    </IconButton>
                   </span>
-                  <IconButton size="s" label={t("ui.plane.next")} disabled={current === drawings.length - 1} onClick={() => show(current + 1)}>
-                    <ChevronRight />
-                  </IconButton>
-                </span>
-              )
-            }
-          >
-            <PinnedDrawing.Provider value={none}>
-              {drawings.map((drawing, i) => (
-                <div key={i} hidden={i !== current} data-drawing={drawing.stepId}>
-                  <BlockView block={drawing.block} />
-                </div>
-              ))}
-            </PinnedDrawing.Provider>
-          </Pinned>
-        </div>
-      )}
-      <PinnedDrawing.Provider value={context}>
-        <FadeContent trigger="mount" duration={0.3} stagger={0.04} className={styles.flow}>
-          <div>
-            {trace.intro.map((block, i) => (
-              <BlockView key={i} block={block} />
-            ))}
-          </div>
-          {trace.phases.map((phase) => {
-            const steps = top.filter((step) => step.phase === phase.id);
-            if (steps.length === 0) return null;
-            return (
-              <div key={phase.id} data-phase={phase.id}>
-                <h2 className={styles.phase}>{t(phase.titleKey)}</h2>
-                {steps.map((step) => (
-                  <StepView key={step.id} step={step} number={++number} />
+                )
+              }
+            >
+              <PinnedDrawing.Provider value={none}>
+                {drawings.map((drawing, i) => (
+                  <div key={i} hidden={i !== current} data-drawing={drawing.stepId}>
+                    <BlockView block={drawing.block} />
+                  </div>
                 ))}
-              </div>
-            );
-          })}
-          <div data-phase="conclusion">
-            <h2 className={styles.phase}>{t("trace.conclusion")}</h2>
-            {trace.conclusion.map((block, i) => (
-              <BlockView key={i} block={block} />
-            ))}
+              </PinnedDrawing.Provider>
+            </Pinned>
           </div>
-        </FadeContent>
-      </PinnedDrawing.Provider>
-    </article>
+        )}
+        <PinnedDrawing.Provider value={context}>
+          <FadeContent trigger="mount" duration={0.3} stagger={0.04} className={styles.flow}>
+            <div>
+              {trace.intro.map((block, i) => (
+                <BlockView key={i} block={block} />
+              ))}
+            </div>
+            {trace.phases.map((phase) => {
+              const steps = top.filter((step) => step.phase === phase.id);
+              if (steps.length === 0) return null;
+              return (
+                <div key={phase.id} data-phase={phase.id}>
+                  <h2 className={styles.phase}>{t(phase.titleKey)}</h2>
+                  {steps.map((step) => (
+                    <StepView key={step.id} step={step} number={++number} />
+                  ))}
+                </div>
+              );
+            })}
+            <div data-phase="conclusion">
+              <h2 className={styles.phase}>{t("trace.conclusion")}</h2>
+              {trace.conclusion.map((block, i) => (
+                <BlockView key={i} block={block} />
+              ))}
+            </div>
+          </FadeContent>
+        </PinnedDrawing.Provider>
+      </article>
+    </>
   );
 }

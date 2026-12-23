@@ -31,6 +31,8 @@
   "ui.matrix.size": "{{rows}} × {{cols}}",
   "ui.matrix.resize": "Taille de la matrice",
   "trace.conclusion": "Conclusion",
+  "trace.inspectTip": "Astuce : un clic sur une valeur surlignée ou sur un mot souligné montre d'où elle vient ou ce qu'il veut dire.",
+  "trace.inspectTip.dismiss": "Compris",
   "inspector.value.title": "D'où vient cette valeur ?",
   "inspector.value.input": "Cette valeur vient de l'énoncé.",
   "inspector.value.computation": "Calcul",

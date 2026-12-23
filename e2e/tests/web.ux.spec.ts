@@ -123,3 +123,23 @@ test("nothing leaves the window at the smallest size the desktop app allows", as
     expect(excess, route).toBeLessThanOrEqual(1);
   }
 });
+
+test("a tip says that values and words can be clicked, until the inspector has been opened", async ({ page }) => {
+  await example(page, "algebre/calcul-matriciel", "Puissance d'une matrice 2×2");
+  const tip = page.getByTestId("inspect-tip");
+  await expect(tip).toBeVisible();
+  await explanation(page).locator('[data-concept="puissance-de-matrice"]').first().click();
+  await expect(tip).toHaveCount(0);
+  await page.reload();
+  await example(page, "algebre/calcul-matriciel", "Puissance d'une matrice 2×2");
+  await expect(tip).toHaveCount(0);
+});
+
+test("the tip about clicking is gone for good once dismissed", async ({ page }) => {
+  await example(page, "algebre/calcul-matriciel", "Puissance d'une matrice 2×2");
+  await page.getByTestId("inspect-tip").getByRole("button", { name: "Compris" }).click();
+  await expect(page.getByTestId("inspect-tip")).toHaveCount(0);
+  await page.reload();
+  await example(page, "algebre/calcul-matriciel", "Puissance d'une matrice 2×2");
+  await expect(page.getByTestId("inspect-tip")).toHaveCount(0);
+});
