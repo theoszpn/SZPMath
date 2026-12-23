@@ -52,6 +52,18 @@ interface Progress {
   firstTry?: boolean;
   /** The engine could not read the answer (empty, malformed): it is not an attempt and is not called wrong. */
   unreadable?: boolean;
+  /** The answers already judged: giving one again is not a new attempt. */
+  judged?: string[];
+}
+
+/** Two answers are the same whatever the spaces around them and the order the options were ticked in. */
+function answerKey(answer: Answer): string {
+  const clean = (value: unknown): unknown =>
+    typeof value === "string" ? value.trim()
+    : Array.isArray(value) ? value.map(clean)
+    : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).sort().map(([name, x]) => [name, clean(x)]))
+    : value;
+  return JSON.stringify(clean({ ...answer, selected: answer.selected && [...answer.selected].sort() }));
 }
 
 const TONE = { correct: "success", "valid-alternative": "success", incorrect: "danger" } as const;
@@ -141,6 +153,12 @@ export function Practice({ page, pageKey, trace, context, statement, matrixShape
       setJudged((n) => n + 1);
       return;
     }
+    const given = answerKey(current.answer);
+    // Judged once already: its verdict is shown again, and nothing is counted.
+    if (current.judged?.includes(given) && !current.unreadable && current.verdict && given === current.judged.at(-1)) {
+      setJudged((n) => n + 1);
+      return;
+    }
     update(question.id, { checking: true });
     let verdict: Verdict;
     try {
@@ -153,8 +171,19 @@ export function Practice({ page, pageKey, trace, context, statement, matrixShape
       return;
     }
     const solved = verdict.verdict !== "incorrect";
-    update(question.id, { checking: false, unreadable: false, verdict, attempts: current.attempts + 1, solved: current.solved || solved, firstTry: current.attempts === 0 ? solved : current.firstTry });
+    const again = Boolean(current.judged?.includes(given));
+    update(question.id, {
+      checking: false,
+      unreadable: false,
+      verdict,
+      attempts: current.attempts + (again ? 0 : 1),
+      solved: current.solved || solved,
+      firstTry: current.attempts === 0 ? solved : current.firstTry,
+      // The last one judged is last.
+      judged: [...(current.judged ?? []).filter((key) => key !== given), given],
+    });
     setJudged((n) => n + 1);
+    if (again) return;
     const concepts = trace.steps.find((s) => s.id === question.stepId)?.concepts ?? [];
     void addAttempt({ page: pageKey, kind: question.kind, concepts, verdict: verdict.verdict, helped: Boolean(current.helped), first: current.attempts === 0 });
   };
@@ -188,15 +217,18 @@ export function Practice({ page, pageKey, trace, context, statement, matrixShape
             guide({ question, onSolved: () => update(question.id, { solved: true }) })
           ) : (
             <>
-              <AnswerInput question={question} answer={current.answer} shape={matrixShape} wrong={wrong} onChange={(answer) => update(question.id, { answer })} />
+              {/* Once the correction is on screen the question is over: the answer stays, locked. */}
+              <fieldset className={styles.answer} disabled={current.correction}>
+                <AnswerInput question={question} answer={current.answer} shape={matrixShape} wrong={wrong} onChange={(answer) => update(question.id, { answer })} />
+              </fieldset>
               <div className={styles.actions}>
-                <Button variant="primary" loading={current.checking} onClick={() => void validate(question)} data-testid="validate">
+                <Button variant="primary" loading={current.checking} disabled={current.correction} onClick={() => void validate(question)} data-testid="validate">
                   {t("practice.validate")}
                 </Button>
-                {current.verdict?.verdict === "incorrect" && question.decomposes && guide && (
+                {current.verdict?.verdict === "incorrect" && question.decomposes && guide && !current.correction && (
                   <Button onClick={() => update(question.id, { guided: true, helped: true })}>{t("practice.guide")}</Button>
                 )}
-                {current.verdict?.verdict === "incorrect" && correctionStep && (
+                {current.verdict?.verdict === "incorrect" && correctionStep && !current.correction && (
                   <Button variant="ghost" onClick={() => update(question.id, { correction: true, helped: true, solved: true })}>
                     {t("practice.correction")}
                   </Button>

@@ -165,3 +165,11 @@
   padding-top: var(--space-3);
   border-top: var(--hairline) solid var(--color-border);
 }
+
+/* A fieldset only to lock what it holds. */
+.answer {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
