@@ -143,3 +143,17 @@ test("the tip about clicking is gone for good once dismissed", async ({ page }) 
   await example(page, "algebre/calcul-matriciel", "Puissance d'une matrice 2×2");
   await expect(page.getByTestId("inspect-tip")).toHaveCount(0);
 });
+
+test("the outline leads to the conclusion and stays in view", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 680 });
+  await example(page, "algebre/pivot-gauss", "Une unique solution");
+  const outline = page.getByTestId("outline");
+  await expect(outline).toHaveAccessibleName("Plan de l'explication");
+  await outline.getByRole("button", { name: "Conclusion" }).click();
+  const heading = explanation(page).locator('[data-phase="conclusion"] > h2');
+  await expect(heading).toBeInViewport({ ratio: 1 });
+  await expect(heading).toBeFocused();
+  await expect(outline).toBeInViewport({ ratio: 1 });
+  await page.getByRole("radiogroup", { name: "Mode" }).getByText("Entraînement").click();
+  await expect(outline).toHaveCount(0);
+});

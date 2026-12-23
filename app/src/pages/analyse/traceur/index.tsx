@@ -177,7 +177,7 @@ export default function TraceurPage({ page }: { page: PageEntry }) {
         <span className={styles.inputLabel}>{t("tc.view.hint")}</span>
         <div className={visual.readout}>
           <TraceContext.Provider value={{ trace: shown, display, ...inspector.context }}>
-            <Explanation trace={shown} />
+            <Explanation trace={shown} outline={false} />
           </TraceContext.Provider>
         </div>
       </div>

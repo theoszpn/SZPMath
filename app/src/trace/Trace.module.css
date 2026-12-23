@@ -39,6 +39,28 @@
   flex: 1 1 calc(var(--space-12) * 5);
 }
 
+/* ---------- The outline: the parts of the explanation, one click away ---------- */
+.outline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: var(--space-2) 0;
+  border-bottom: var(--hairline) solid var(--color-border);
+  background: var(--color-surface);
+  font-size: var(--text-body);
+}
+
+.outline[data-sticky] {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+/* Beside a pinned drawing it keeps to the column of the text. */
+.outline[data-beside] {
+  max-width: var(--measure);
+}
+
 /* ---------- The pinned drawing ---------- */
 /* Above the text by default: it follows the scroll at the top of the explanation. */
 .pinnedSlot {

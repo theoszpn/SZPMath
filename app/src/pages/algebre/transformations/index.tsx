@@ -400,7 +400,7 @@ export default function TransformationsPage({ page }: { page: PageEntry }) {
         </div>
         <div className={visual.readout}>
           <TraceContext.Provider value={{ trace: shown, display, columnTones: TONES.slice(0, n), ...inspector.context }}>
-            <Explanation trace={shown} />
+            <Explanation trace={shown} outline={false} />
           </TraceContext.Provider>
         </div>
       </div>

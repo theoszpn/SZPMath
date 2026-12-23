@@ -63,6 +63,13 @@ function useSideColumn(article: RefObject<HTMLElement | null>): boolean {
   return side;
 }
 
+/** The zone that scrolls around the explanation. */
+function scrollerOf(element: HTMLElement): HTMLElement | null {
+  let scroller: HTMLElement | null = element.parentElement;
+  while (scroller && !["auto", "scroll"].includes(getComputedStyle(scroller).overflowY)) scroller = scroller.parentElement;
+  return scroller;
+}
+
 /** Among several drawings, the one of the step being read: the last whose step has been reached, else the first. */
 function useReadDrawing(article: RefObject<HTMLElement | null>, stepIds: readonly string[], active: boolean): [number, (index: number) => void] {
   const [current, setCurrent] = useState(0);
@@ -73,8 +80,7 @@ function useReadDrawing(article: RefObject<HTMLElement | null>, stepIds: readonl
       setCurrent(0);
       return;
     }
-    let scroller: HTMLElement | null = element.parentElement;
-    while (scroller && !["auto", "scroll"].includes(getComputedStyle(scroller).overflowY)) scroller = scroller.parentElement;
+    const scroller = scrollerOf(element);
     let last = -1;
     const update = () => {
       const view = scroller?.getBoundingClientRect() ?? { top: 0, height: window.innerHeight };
@@ -312,7 +318,37 @@ function InspectTip() {
   );
 }
 
-export function Explanation({ trace }: { trace: Trace }) {
+/**
+ * The parts of the explanation in a row, the conclusion set apart: an explanation is several screens
+ * long and its answer is at the bottom. It stays at the top while scrolling, except above a pinned
+ * drawing, which already holds that place.
+ */
+function Outline({ entries, article, sticky, beside }: { entries: { id: string; titleKey: string }[]; article: RefObject<HTMLElement | null>; sticky: boolean; beside: boolean }) {
+  const nav = useRef<HTMLElement>(null);
+  const go = (id: string) => {
+    const element = article.current;
+    const heading = element?.querySelector<HTMLElement>(`[data-phase="${CSS.escape(id)}"] > h2`);
+    const scroller = element && scrollerOf(element);
+    if (!element || !heading || !scroller) return;
+    // What stays at the top of the zone must not cover the heading.
+    const cover = sticky ? nav.current : element.querySelector<HTMLElement>('[data-testid="pinned-slot"]');
+    const top = scroller.scrollTop + heading.getBoundingClientRect().top - scroller.getBoundingClientRect().top - (cover?.offsetHeight ?? 0);
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    heading.focus({ preventScroll: true });
+    scroller.scrollTo({ top, behavior: still ? "auto" : "smooth" });
+  };
+  return (
+    <nav ref={nav} className={styles.outline} data-sticky={sticky || undefined} data-beside={beside || undefined} data-testid="outline" data-print="hide" aria-label={t("trace.outline")}>
+      {entries.map((entry, i) => (
+        <Button key={entry.id} size="s" variant={i === entries.length - 1 ? "secondary" : "ghost"} onClick={() => go(entry.id)}>
+          {t(entry.titleKey)}
+        </Button>
+      ))}
+    </nav>
+  );
+}
+
+export function Explanation({ trace, outline = true }: { trace: Trace; /** False for the short readout of a visual page. */ outline?: boolean }) {
   const top = trace.steps.filter((step) => step.parentId === null);
   let number = 0;
   const article = useRef<HTMLElement>(null);
@@ -325,10 +361,13 @@ export function Explanation({ trace }: { trace: Trace }) {
   const pinned = wanted && !printing && drawings.length > 0;
   const [current, show] = useReadDrawing(article, useMemo(() => drawings.map((drawing) => drawing.stepId), [drawings]), pinned);
   const context = useMemo(() => ({ blocks, pinned }), [blocks, pinned]);
+  const phases = trace.phases.filter((phase) => top.some((step) => step.phase === phase.id));
+  const entries = [...phases, { id: "conclusion", titleKey: "trace.conclusion" }];
   const none = useMemo(() => ({ blocks: [], pinned: false }), []);
   return (
     <>
       {!printing && <InspectTip />}
+      {!printing && outline && entries.length > 1 && <Outline entries={entries} article={article} sticky={!pinned || side} beside={pinned && side} />}
       <article ref={article} className={cx(styles.explanation, pinned && side && styles.sideLayout)} data-testid="explanation" data-layout={pinned ? (side ? "side" : "top") : undefined}>
         {pinned && (
           <div className={styles.pinnedSlot} data-testid="pinned-slot">
@@ -371,7 +410,7 @@ export function Explanation({ trace }: { trace: Trace }) {
               if (steps.length === 0) return null;
               return (
                 <div key={phase.id} data-phase={phase.id}>
-                  <h2 className={styles.phase}>{t(phase.titleKey)}</h2>
+                  <h2 className={styles.phase} tabIndex={-1}>{t(phase.titleKey)}</h2>
                   {steps.map((step) => (
                     <StepView key={step.id} step={step} number={++number} />
                   ))}
@@ -379,7 +418,7 @@ export function Explanation({ trace }: { trace: Trace }) {
               );
             })}
             <div data-phase="conclusion">
-              <h2 className={styles.phase}>{t("trace.conclusion")}</h2>
+              <h2 className={styles.phase} tabIndex={-1}>{t("trace.conclusion")}</h2>
               {trace.conclusion.map((block, i) => (
                 <BlockView key={i} block={block} />
               ))}
