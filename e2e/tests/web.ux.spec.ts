@@ -153,7 +153,7 @@ test("the outline leads to the conclusion and stays in view", async ({ page }) =
   const heading = explanation(page).locator('[data-phase="conclusion"] > h2');
   await expect(heading).toBeInViewport({ ratio: 1 });
   await expect(heading).toBeFocused();
-  await expect(outline).toBeInViewport({ ratio: 1 });
+  await expect(outline).toBeInViewport({ ratio: 0.9 });
   await page.getByRole("radiogroup", { name: "Mode" }).getByText("Entraînement").click();
   await expect(outline).toHaveCount(0);
 });

@@ -56,6 +56,11 @@
   z-index: 3;
 }
 
+/* What the keyboard or a script scrolls to must not end up under it. */
+.explanation :is([data-concept], [data-v], [role="cell"], summary) {
+  scroll-margin-top: var(--space-12);
+}
+
 /* Beside a pinned drawing it keeps to the column of the text. */
 .outline[data-beside] {
   max-width: var(--measure);

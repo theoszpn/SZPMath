@@ -52,7 +52,8 @@ test("every value and key word opens the inspector, which keeps its history", as
   await explanation(page).locator("[data-step] [role=cell]").filter({ hasText: "−5" }).first().click();
   await expect(inspector.getByTestId("value-view")).toBeVisible();
   await expect(inspector).toContainText("Calcul");
-  await explanation(page).locator("[data-concept]").first().click();
+  // From the keyboard: the floating inspector may lie over the first sentence in a small window.
+  await explanation(page).locator("[data-concept]").first().press("Enter");
   await expect(inspector.getByTestId("concept-view")).toBeVisible();
   await expect(inspector).toContainText("Exemple");
   await inspector.getByRole("button", { name: "Précédent" }).click();

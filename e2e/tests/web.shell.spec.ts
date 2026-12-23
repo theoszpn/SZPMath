@@ -212,7 +212,7 @@ test("the home page is called Accueil, and one decimal is written in the singula
   await page.getByRole("navigation", { name: "Menu" }).getByRole("link", { name: "Accueil" }).click();
   await expect(page).toHaveURL(/#\/$/);
   await page.goto(`${ORIGIN}/#/reglages`);
-  const options = page.getByRole("combobox").first().locator("option");
+  const options = page.getByRole("combobox", { name: "Valeurs" }).locator("option");
   await expect(options.first()).toHaveText("1 décimale");
   await expect(options.nth(1)).toHaveText("2 décimales");
 });
