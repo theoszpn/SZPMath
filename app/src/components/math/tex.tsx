@@ -131,15 +131,15 @@ export function plainMath(latex: string): string {
     .trim();
 }
 
-/** A value token inside running text: a button when it opens the inspector, plain notation otherwise. */
+/** A clickable value token inside running text. */
 export function ValueChip(props: { latex: string; valueId: string; onClick?: ValueClick }) {
-  if (!props.onClick) return <span className={styles.inline} data-v={props.valueId} dangerouslySetInnerHTML={{ __html: tex(props.latex) }} />;
   return (
     <button
       type="button"
       className={styles.chip}
       data-v={props.valueId}
-      aria-label={t("ui.value.inspect", { value: plainMath(props.latex) })}
+      // Where nothing opens (practice), the name does not promise it.
+      aria-label={props.onClick ? t("ui.value.inspect", { value: plainMath(props.latex) }) : plainMath(props.latex)}
       onClick={(event) => props.onClick?.(props.valueId, event.currentTarget)}
       dangerouslySetInnerHTML={{ __html: tex(props.latex) }}
     />
@@ -150,8 +150,6 @@ export function ValueChip(props: { latex: string; valueId: string; onClick?: Val
 export function ConceptLink(props: { conceptId: string; children: React.ReactNode; onClick?: (conceptId: string, element: HTMLElement) => void }) {
   // A real inline element (not a <button>, which is an atomic inline box): the punctuation after it cannot wrap alone.
   const open = (element: HTMLElement) => props.onClick?.(props.conceptId, element);
-  // Where nothing opens (the title of a folded step), the word is only a word.
-  if (!props.onClick) return <span data-concept={props.conceptId}>{props.children}</span>;
   return (
     <span
       role="button"
