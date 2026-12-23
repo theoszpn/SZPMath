@@ -129,6 +129,9 @@ test("the outline leads to the conclusion and stays in view", async ({ page }) =
   await example(page, "algebre/pivot-gauss", "Une unique solution");
   const outline = page.getByTestId("outline");
   await expect(outline).toHaveAccessibleName("Plan de l'explication");
+  // The answer is stated before the explanation, and the first part is the one marked.
+  await expect(page.getByTestId("top-result")).toContainText("unique solution");
+  await expect(outline.locator("[aria-current]")).toHaveText("Échelonnement");
   const heading = explanation(page).locator('[data-phase="conclusion"] > h2');
   // The steps fade in one after the other: a heading still hidden cannot take the focus.
   await expect(heading).toBeVisible();
@@ -136,6 +139,7 @@ test("the outline leads to the conclusion and stays in view", async ({ page }) =
   await expect(heading).toBeInViewport({ ratio: 1 });
   await expect(heading).toBeFocused();
   await expect(outline).toBeInViewport({ ratio: 0.9 });
+  await expect(outline.locator("[aria-current]")).toHaveText("Conclusion");
   await page.getByRole("radiogroup", { name: "Mode" }).getByText("Entraînement").click();
   await expect(outline).toHaveCount(0);
 });

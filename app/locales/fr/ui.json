@@ -35,6 +35,7 @@
   "ui.value.inspect": "{{value}}, afficher l'origine de cette valeur",
   "trace.conclusion": "Conclusion",
   "trace.outline": "Plan de l'explication",
+  "trace.result": "Résultat",
   "inspector.value.title": "D'où vient cette valeur ?",
   "inspector.value.input": "Cette valeur vient de l'énoncé.",
   "inspector.value.computation": "Calcul",

@@ -27,6 +27,8 @@ const PinnedDrawing = createContext<{ blocks: readonly Block[]; pinned: boolean 
 const SIDE_FROM = 1000;
 /** A step counts as being read once its top has passed this share of the visible height. */
 const READING_LINE = 0.6;
+/** For the outline, a part is being read once its top is this far down the zone, under what is pinned there. */
+const PHASE_LINE = 0.25;
 
 /** True while the page is being printed or exported: nothing is pinned then, every drawing is in its step. */
 function usePrinting(): boolean {
@@ -295,13 +297,80 @@ export function StepView({ step, number }: { step: Step; number?: number }) {
   );
 }
 
+/** What the conclusion states: its results, and the formula written right under one (the values themselves). */
+function resultsOf(trace: Trace): Block[] {
+  return trace.conclusion.filter((block, i) => block.type === "result" || (block.type === "math" && trace.conclusion[i - 1]?.type === "result"));
+}
+
+/** The answer before the explanation: an explanation is several screens long and its result is at the bottom. */
+function TopResult({ blocks, beside }: { blocks: Block[]; beside: boolean }) {
+  return (
+    <section className={styles.topResult} data-beside={beside || undefined} data-testid="top-result" data-print="hide" aria-label={t("trace.result")}>
+      <ResultBox tone={blocks.some((block) => block.type === "result" && block.tone === "rejected") ? "rejected" : "result"}>
+        {blocks.map((block, i) =>
+          block.type === "result" ? (
+            <div key={i}>
+              <RichText text={block.text} />
+            </div>
+          ) : (
+            <BlockView key={i} block={block} />
+          ),
+        )}
+      </ResultBox>
+    </section>
+  );
+}
+
+/** The part being read: the last whose heading has passed the upper part of the visible zone. */
+function useReadPhase(article: RefObject<HTMLElement | null>, ids: string[]): [string, (id: string) => void] {
+  const [current, setCurrent] = useState(ids[0] ?? "");
+  const key = ids.join(" ");
+  useEffect(() => {
+    const element = article.current;
+    if (!element) return;
+    const scroller = scrollerOf(element);
+    const update = () => {
+      const view = scroller?.getBoundingClientRect() ?? { top: 0, height: window.innerHeight };
+      // A drawing pinned above the text holds the top of the zone: a part is read below it.
+      const cover = element.dataset.layout === "top" ? (element.querySelector<HTMLElement>('[data-testid="pinned-slot"]')?.offsetHeight ?? 0) : 0;
+      const line = view.top + cover + view.height * PHASE_LINE;
+      const atEnd = scroller ? scroller.scrollTop > 0 && scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2 : false;
+      let read = ids[0] ?? "";
+      for (const id of ids) {
+        const phase = element.querySelector(`[data-phase="${CSS.escape(id)}"]`);
+        if (phase && (atEnd || phase.getBoundingClientRect().top <= line)) read = id;
+      }
+      setCurrent(read);
+    };
+    update();
+    document.addEventListener("scroll", update, true);
+    window.addEventListener("resize", update);
+    return () => {
+      document.removeEventListener("scroll", update, true);
+      window.removeEventListener("resize", update);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [article, key]);
+  return [current, setCurrent];
+}
+
 /**
- * The parts of the explanation in a row, the conclusion set apart: an explanation is several screens
- * long and its answer is at the bottom. It stays at the top while scrolling, except above a pinned
- * drawing, which already holds that place.
+ * The parts of the explanation on one line, the one being read marked. It stays at the top while
+ * scrolling, except above a pinned drawing, which already holds that place.
  */
 function Outline({ entries, article, sticky, beside }: { entries: { id: string; titleKey: string }[]; article: RefObject<HTMLElement | null>; sticky: boolean; beside: boolean }) {
   const nav = useRef<HTMLElement>(null);
+  const [current, setCurrent] = useReadPhase(article, entries.map((entry) => entry.id));
+  // The line scrolls sideways when it is too long: the marked part stays on it.
+  useEffect(() => {
+    const line = nav.current;
+    const marked = line?.querySelector<HTMLElement>("[aria-current]");
+    if (!line || !marked) return;
+    const start = marked.offsetLeft - line.offsetLeft;
+    const end = start + marked.offsetWidth;
+    if (start < line.scrollLeft) line.scrollLeft = start;
+    else if (end > line.scrollLeft + line.clientWidth) line.scrollLeft = end - line.clientWidth;
+  }, [current]);
   const go = (id: string) => {
     const element = article.current;
     const heading = element?.querySelector<HTMLElement>(`[data-phase="${CSS.escape(id)}"] > h2`);
@@ -313,11 +382,12 @@ function Outline({ entries, article, sticky, beside }: { entries: { id: string; 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     heading.focus({ preventScroll: true });
     scroller.scrollTo({ top, behavior: still ? "auto" : "smooth" });
+    setCurrent(id);
   };
   return (
     <nav ref={nav} className={styles.outline} data-sticky={sticky || undefined} data-beside={beside || undefined} data-testid="outline" data-print="hide" aria-label={t("trace.outline")}>
-      {entries.map((entry, i) => (
-        <Button key={entry.id} size="s" variant={i === entries.length - 1 ? "secondary" : "ghost"} onClick={() => go(entry.id)}>
+      {entries.map((entry) => (
+        <Button key={entry.id} size="s" variant={entry.id === current ? "secondary" : "ghost"} aria-current={entry.id === current ? "location" : undefined} onClick={() => go(entry.id)}>
           {t(entry.titleKey)}
         </Button>
       ))}
@@ -340,9 +410,11 @@ export function Explanation({ trace, outline = true }: { trace: Trace; /** False
   const context = useMemo(() => ({ blocks, pinned }), [blocks, pinned]);
   const phases = trace.phases.filter((phase) => top.some((step) => step.phase === phase.id));
   const entries = [...phases, { id: "conclusion", titleKey: "trace.conclusion" }];
+  const results = useMemo(() => resultsOf(trace), [trace]);
   const none = useMemo(() => ({ blocks: [], pinned: false }), []);
   return (
     <>
+      {!printing && outline && results.length > 0 && <TopResult blocks={results} beside={pinned && side} />}
       {!printing && outline && entries.length > 1 && <Outline entries={entries} article={article} sticky={!pinned || side} beside={pinned && side} />}
       <article ref={article} className={cx(styles.explanation, pinned && side && styles.sideLayout)} data-testid="explanation" data-layout={pinned ? (side ? "side" : "top") : undefined}>
         {pinned && (

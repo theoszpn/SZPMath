@@ -30,12 +30,19 @@
 /* ---------- The outline: the parts of the explanation, one click away ---------- */
 .outline {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  white-space: nowrap;
   gap: var(--space-1);
   padding: var(--space-2) 0;
   border-bottom: var(--hairline) solid var(--color-border);
   background: var(--color-surface);
   font-size: var(--text-body);
+}
+
+.outline > * {
+  flex: 0 0 auto;
 }
 
 .outline[data-sticky] {
@@ -49,8 +56,16 @@
   scroll-margin-top: var(--space-12);
 }
 
-/* Beside a pinned drawing it keeps to the column of the text. */
-.outline[data-beside] {
+/* The result at the top reads like the text under it. */
+.topResult {
+  max-width: var(--measure);
+  font-size: var(--text-body);
+  line-height: var(--line-body);
+}
+
+/* Beside a pinned drawing both keep to the column of the text. */
+.outline[data-beside],
+.topResult[data-beside] {
   max-width: var(--measure);
 }
 

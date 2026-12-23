@@ -53,22 +53,33 @@ export function Inspector({ open, onClose, onBack, title, rect, onRectChange, ch
     return parent ? { width: parent.clientWidth, height: parent.clientHeight } : { width: window.innerWidth, height: window.innerHeight };
   }, []);
 
-  // Opening on a value or a word must not hide it: the panel slides below it, or above, when it would.
+  // Opening on a value or a word must not hide it: the panel slides below it, above it, or beside it.
   const latest = useRef({ rect, onRectChange });
   latest.current = { rect, onRectChange };
   useLayoutEffect(() => {
     const panel = ref.current;
     const parent = panel?.offsetParent;
     if (!open || !panel || !parent) return;
-    const anchor = Date.now() - pressed.at < 1000 ? pressed.element : document.activeElement;
+    const target = Date.now() - pressed.at < 1000 ? pressed.element : document.activeElement;
+    // The click lands on a glyph inside the value or the word: what must stay visible is the whole of it.
+    const anchor = target?.closest("[data-v], [data-concept], [role='cell'], button") ?? target;
     if (!anchor || anchor === document.body || panel.contains(anchor) || !parent.contains(anchor)) return;
-    const [a, p, frame] = [anchor.getBoundingClientRect(), panel.getBoundingClientRect(), parent.getBoundingClientRect()];
+    const [a, frame] = [anchor.getBoundingClientRect(), parent.getBoundingClientRect()];
+    // The panel as laid out: its opening animation shrinks what `getBoundingClientRect` reports.
+    const [left, top, width, height] = [frame.left + panel.offsetLeft, frame.top + panel.offsetTop, panel.offsetWidth, panel.offsetHeight];
+    const p = { left, top, width, height, right: left + width, bottom: top + height };
     if (a.right < p.left || a.left > p.right || a.bottom < p.top || a.top > p.bottom) return;
     const current = latest.current.rect;
     const below = a.bottom - frame.top + GAP;
     const above = a.top - frame.top - GAP - p.height;
     if (below + p.height <= frame.height - MARGIN) latest.current.onRectChange({ ...current, y: below });
     else if (above >= MARGIN) latest.current.onRectChange({ ...current, y: above });
+    else {
+      const after = a.right - frame.left + GAP;
+      const before = a.left - frame.left - GAP - p.width;
+      if (after + p.width <= frame.width - MARGIN) latest.current.onRectChange({ ...current, x: after });
+      else if (before >= MARGIN) latest.current.onRectChange({ ...current, x: before });
+    }
   }, [open, viewKey]);
 
   // Stay inside the content area when it is resized.

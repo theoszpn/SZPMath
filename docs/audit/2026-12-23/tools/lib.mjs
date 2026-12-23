@@ -15,7 +15,7 @@ export async function open({ theme = "light", width = 1280, height = 680, route 
       if (!localStorage.getItem("szpmath")) localStorage.setItem("szpmath", value);
       if (extra) for (const [k, v] of Object.entries(extra)) if (!localStorage.getItem(k)) localStorage.setItem(k, v);
     },
-    [JSON.stringify({ state: { theme, sidebarOpen: true }, version: 1 }), storage ?? null],
+    [JSON.stringify({ state: { theme, sidebarOpen: true, tourSeen: true }, version: 1 }), storage ?? null],
   );
   const page = await context.newPage();
   page.on("pageerror", (error) => console.log(`PAGE ERROR: ${error.message}`));
