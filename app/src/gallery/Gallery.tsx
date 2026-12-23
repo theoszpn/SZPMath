@@ -280,7 +280,7 @@ export function Gallery() {
           <Popover open={popover} onClose={() => setPopover(false)} anchor={popoverAnchor.current} label="Exemple"><div className={styles.popoverBody}>Un panneau attaché à son bouton. Il se ferme avec Échap ou un clic à l'extérieur.</div></Popover>
           <Button onClick={() => setDialog(true)}>Dialogue</Button>
           <Button onClick={() => setSheet(true)}>Formulaire latéral</Button>
-          <Dialog open={dialog} onClose={() => setDialog(false)} title="Retour au menu ?" actions={<><Button onClick={() => setDialog(false)}>Annuler</Button><Button variant="primary" onClick={() => setDialog(false)}>Retour au menu</Button></>}>La page en cours reste disponible dans les récents.</Dialog>
+          <Dialog open={dialog} onClose={() => setDialog(false)} title="Retour à l'accueil ?" actions={<><Button onClick={() => setDialog(false)}>Annuler</Button><Button variant="primary" onClick={() => setDialog(false)}>Retour à l'accueil</Button></>}>La page en cours reste disponible dans les récents.</Dialog>
         </Row>
         <Row label="Notifications"><Toast tone="success">Matrice copiée</Toast><Toast action={<Button size="s" variant="ghost">Annuler</Button>}>Historique effacé</Toast></Row>
         <Row label="Séparateur" top>

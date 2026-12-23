@@ -1,5 +1,5 @@
 // Shared overlay behaviour. Open overlays form a stack in the order they were opened:
-// Escape closes the topmost one, and the shell asks "retour au menu" only when the
+// Escape closes the topmost one, and the shell asks "retour à l'accueil" only when the
 // stack is empty (SPEC §9.7).
 import { useEffect, useRef, type RefObject } from "react";
 

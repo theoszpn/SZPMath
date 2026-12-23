@@ -52,7 +52,7 @@ test("Tab only moves the focus, even with nothing focused; Ctrl+B folds the side
   await expect(app(page)).toHaveAttribute("data-sidebar", "open");
 });
 
-test("Escape closes what is open, then asks before going back to the menu", async ({ page }) => {
+test("Escape closes what is open, then asks before going back to the home page", async ({ page }) => {
   await page.goto(`${ORIGIN}/#/galerie`);
   await page.getByRole("button", { name: "Popover" }).click();
   await expect(page.getByRole("dialog", { name: "Exemple" })).toBeVisible();
@@ -62,8 +62,8 @@ test("Escape closes what is open, then asks before going back to the menu", asyn
   await page.goto(`${ORIGIN}/#/m/algebre/pivot-gauss`);
   await page.keyboard.press("Escape");
   const dialog = page.getByRole("alertdialog");
-  await expect(dialog).toContainText("Retour au menu ?");
-  await dialog.getByRole("button", { name: "Retour au menu" }).click();
+  await expect(dialog).toContainText(/Retour à l'accueil\s\?/);
+  await dialog.getByRole("button", { name: "Retour à l'accueil" }).click();
   await expect(page).toHaveURL(/#\/$/);
 });
 
@@ -206,4 +206,13 @@ test("in a narrow window the other pages are announced with their count", async 
   await page.getByRole("dialog", { name: "Autres pages du module" }).getByRole("button", { name: "Diagonalisation" }).click();
   await expect(page).toHaveURL(/#\/m\/algebre\/diagonalisation$/);
   await expect(page.locator(".pill-nav").getByRole("link", { name: "Diagonalisation" })).toBeVisible();
+});
+
+test("the home page is called Accueil, and one decimal is written in the singular", async ({ page }) => {
+  await page.getByRole("navigation", { name: "Menu" }).getByRole("link", { name: "Accueil" }).click();
+  await expect(page).toHaveURL(/#\/$/);
+  await page.goto(`${ORIGIN}/#/reglages`);
+  const options = page.getByRole("combobox").first().locator("option");
+  await expect(options.first()).toHaveText("1 décimale");
+  await expect(options.nth(1)).toHaveText("2 décimales");
 });

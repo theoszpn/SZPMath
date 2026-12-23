@@ -10,7 +10,7 @@ import { canCheckForUpdate, checkForUpdate } from "../platform/update";
 import { useStore, type SystemDisplay, type Theme } from "../state/store";
 import styles from "./Shell.module.css";
 
-const DECIMALS = ["1", "2", "3", "4", "5", "6"].map((value) => ({ value, label: t("settings.rounding.decimals", { count: value }) }));
+const DECIMALS = [1, 2, 3, 4, 5, 6].map((count) => ({ value: String(count), label: t("settings.rounding.decimals", { count }) }));
 
 export function Settings() {
   const { theme, systemDisplay, rounding, chartGrid, pinGraph, updateCheck, set, reset } = useStore();

@@ -319,9 +319,9 @@ Direction approved by the author: closer to macOS than to Notion; restrained chr
 
 ### 9.1 Navigation
 
-- **Sidebar**, foldable to an icon rail (56 px; 240 px open). Top to bottom: logo and name; `Menu`, an ordinary item with a blue house icon (icon only when folded), leading to the home screen; search box; `Favoris`; `Récents`; the modules, each with its colour dot; then, at the bottom, `Glossaire`, `Statistiques`, `Réglages`. Choosing a module opens the page last used there, or its first page.
+- **Sidebar**, foldable to an icon rail (56 px; 240 px open). Top to bottom: logo and name; `Accueil`, an ordinary item with a blue house icon (icon only when folded), leading to the home screen; search box; `Favoris`; `Récents`; the modules, each with its colour dot; then, at the bottom, `Glossaire`, `Statistiques`, `Réglages`. Choosing a module opens the page last used there, or its first page.
 - **Top bar**, always visible inside a module: the module's pages as a pill bar (ReactBits Pill Nav restyled with tokens, active pill in the module tint). A pill shows the page's short title when the locale gives one (`page.<module>.<id>.short`; the heading keeps the full title), so that every page of a module fits at 1280 px with the sidebar open. In a narrower window, pages that do not fit collapse into a final pill that says how many (`+ 3 pages`) and opens a menu. Labels `Hors programme` and `Bonus` appear as a small tag on the pill and in the page header.
-- **Home (`Menu`)**: the logo and the name, static; the update notice when there is one (§8.11); `Reprendre` card (last page, neutral button) beside a card suggesting what to practise next (§8.10); on a first run, with nothing recorded, one welcome card leading to a first page instead; module cards (no glow; they grow by a couple of pixels on hover, with the module hue on the icon tile and the hover border), each with its progress once it has practice results (pages practised, success rate, a thin bar); recent pages and favourites side by side; a practice summary (answers, success, first-try rate); links to Glossaire, Statistiques and Réglages.
+- **Home (`Accueil`)**: the logo and the name, static; the update notice when there is one (§8.11); `Reprendre` card (last page, neutral button) beside a card suggesting what to practise next (§8.10); on a first run, with nothing recorded, one welcome card leading to a first page instead; module cards (no glow; they grow by a couple of pixels on hover, with the module hue on the icon tile and the hover border), each with its progress once it has practice results (pages practised, success rate, a thin bar); recent pages and favourites side by side; a practice summary (answers, success, first-try rate); links to Glossaire, Statistiques and Réglages.
 - There is no intermediate module screen and no year filter.
 
 ### 9.2 Colour
@@ -381,7 +381,7 @@ One matrix input and one matrix display exist, used everywhere (v1 had five copi
 ### 9.7 Window and keyboard
 
 - Designed for 1920×1080. Fully usable at a 1280×680 viewport (a 1080p laptop at 150 % scaling). Minimum window 1100×640.
-- `Esc` closes the topmost open element (popover, palette, inspector, dialog, side sheet). If nothing is open, it asks `Retour au menu ?`; confirming goes home.
+- `Esc` closes the topmost open element (popover, palette, inspector, dialog, side sheet). If nothing is open, it asks `Retour à l'accueil ?`; confirming goes home.
 - `Tab` and `Shift+Tab` only move the focus, as in any application: with nothing focused, `Tab` goes to the first control; they never fold the sidebar (`Ctrl+B` does). A modal dialog keeps the focus inside it. A page that opens with nothing focused gives the keyboard to its first text field in view.
 - `Ctrl+K` search, `Ctrl+Entrée` run the page's main action, `Ctrl+D` favourite, `Alt+←` / `Alt+→` back and forward. On macOS, `Cmd` replaces `Ctrl`.
 - Everything is reachable by keyboard, with visible focus.

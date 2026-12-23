@@ -192,7 +192,7 @@ export function Sidebar() {
       </div>
 
       <Item to="/" end icon={<span className={styles.menuIcon}><House aria-hidden /></span>}>
-        {t("shell.menu")}
+        {t("shell.home")}
       </Item>
       <SearchBox folded={!open} onUnfold={() => set({ sidebarOpen: true })} />
 
