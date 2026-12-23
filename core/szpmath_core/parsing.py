@@ -48,6 +48,10 @@ _NUMBER = re.compile(r"^\s*([+-]?)\s*(\d+(?:[.,]\d+)?)\s*(?:/\s*(\d+(?:[.,]\d+)?
 _DECIMAL_COMMA = re.compile(r"(?<=\d),(?=\d)")
 # `√2`, `√x`, `√x^2`: the sign covers the number or the letter written after it. `√(…)` is left to `sqrt(…)`.
 _RADICAL = re.compile(r"√\s*((?:\d+(?:[.,]\d+)?|pi(?![A-Za-z])|[A-Za-z]\d*(?![A-Za-z(]))(?:\^\d+)?)")
+# `x√2`, `πx`: a sign spelled out as a name must not glue to its neighbour, or the error would name a word never typed.
+_GLUED_SIGNS = re.compile(r"(?<=[A-Za-z0-9])(?=[π∞√])|(?<=[π∞])(?=[A-Za-z0-9])")
+_RADICAL_BARS = re.compile(r"√\s*\|([^|]+)\|")
+_LOOSE_RADICAL = re.compile(r"√(?!\s*\()")
 # Two numbers with only a space between them: `1 2` would silently be read as the product 2.
 _SPACED_NUMBERS = re.compile(r"\d[.,]?\s+[.,]?\d")
 _BARS = re.compile(r"\|([^|]+)\|")
@@ -61,9 +65,22 @@ def _refuse_spaced_numbers(source: str, field: str | None) -> None:
         raise InvalidInput("input.error.spaced_numbers", field=field)
 
 
-def _radicals(source: str) -> str:
+def _spell_signs(source: str) -> str:
+    """The signs written on paper (`×`, `²`, `π`…) spelled as the parser reads them; `√` is left to `_radicals`."""
+    source = _GLUED_SIGNS.sub(" ", source)
+    for old, new in _REPLACEMENTS.items():
+        source = source.replace(old, new)
+    return source
+
+
+def _radicals(source: str, field: str | None) -> str:
     """`√2` as `sqrt(2)`. The `π` sign is already spelled `pi` here."""
-    return _RADICAL.sub(r"sqrt(\1)", source).replace("√", "sqrt")
+    source = _RADICAL.sub(r"sqrt(\1)", source)
+    source = _RADICAL_BARS.sub(r"sqrt(abs(\1))", source)
+    # What is left must open a parenthesis: `√ab` does not say how far the root goes.
+    if _LOOSE_RADICAL.search(source):
+        raise InvalidInput("input.error.radical", field=field)
+    return source.replace("√", "sqrt")
 
 
 def parse_number(text: str, field: str | None = None) -> Rational:
@@ -90,11 +107,10 @@ def parse_expression(text: str, variables: tuple[str, ...] = ("x",), field: str 
     source = (text or "").strip()
     if not source:
         raise InvalidInput("input.error.empty", field=field)
-    for old, new in _REPLACEMENTS.items():
-        source = source.replace(old, new)
+    source = _spell_signs(source)
     _refuse_spaced_numbers(source, field)
-    source = _radicals(source)
-    source = _BARS.sub(r"abs(\1)", source)
+    source = _radicals(source, field)
+    source = _BARS.sub(r" abs(\1)", source).strip()
     source = _DECIMAL_COMMA.sub(".", source)
     if not _ALLOWED_CHARS.match(source):
         raise InvalidInput("input.error.unknown_symbol", field=field)
@@ -142,8 +158,7 @@ def parse_relation(text: str, variables: tuple[str, ...] = ("x",), field: str | 
     source = (text or "").strip()
     if not source:
         raise InvalidInput("input.error.empty", field=field)
-    for old, new in _REPLACEMENTS.items():
-        source = source.replace(old, new)
+    source = _spell_signs(source)
     parts = _RELATION.split(source)
     if len(parts) != 3 or not parts[0].strip() or not parts[2].strip():
         raise InvalidInput("input.error.relation", field=field)

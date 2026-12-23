@@ -1,8 +1,11 @@
 """What students type is read exactly, and nothing unexpected is ever evaluated."""
 
-import pytest
-from sympy import E, Rational, Symbol, exp, log, pi, sqrt
+import json
 
+import pytest
+from sympy import Abs, E, Rational, Symbol, exp, log, pi, sqrt
+
+from szpmath_core import api
 from szpmath_core.errors import InvalidInput
 from szpmath_core.parsing import parse_entry, parse_expression, parse_number, preview
 
@@ -103,3 +106,48 @@ def test_division_by_zero_is_an_input_error(text):
 def test_the_radical_sign_is_a_square_root(text, expected):
     assert parse_entry(text) == expected
     assert parse_expression(text) == expected
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [("x√2", x * sqrt(2)), ("πx", pi * x), ("xπ", pi * x), ("π2", 2 * pi), ("x|x|", x * Abs(x)), ("√|x|", sqrt(Abs(x))), ("x²√3", sqrt(3) * x**2)],
+)
+def test_signs_next_to_a_letter_are_not_glued_into_one_name(text, expected):
+    real = Symbol("x", real=True)
+    expected = expected.subs(x, real)
+    assert parse_expression(text) == expected
+    assert parse_entry(text) == expected
+
+
+@pytest.mark.parametrize("text", ["√ab", "√x(x+1)", "√-2", "2√", "x√xy"])
+def test_an_unclear_radical_asks_for_parentheses(text):
+    for parse in (parse_entry, parse_expression):
+        with pytest.raises(InvalidInput) as error:
+            parse(text, field="matrix.0.0")
+        assert error.value.message_key == "input.error.radical" and error.value.field == "matrix.0.0"
+
+
+@pytest.mark.parametrize("text", ["x√y", "πt", "∞z", "x|t|", "√π t", "2x²y"])
+def test_an_unknown_name_is_a_word_that_was_typed(text):
+    for parse in (parse_entry, parse_expression):
+        try:
+            parse(text, field="f")
+        except InvalidInput as error:
+            assert error.params.get("name", "") in text
+
+
+@pytest.mark.parametrize(
+    "solver, values, field",
+    [
+        ("derivation", {"f": "2 3 x"}, "f"),
+        ("derivation", {"f": "x^2", "a": "1 2"}, "a"),
+        ("limites", {"f": "1/x", "a": "1 000"}, "a"),
+        ("integrales", {"f": "x^2", "from": "0", "to": "1 2"}, "to"),
+        ("etude-fonction", {"f": "x^2 3"}, "f"),
+        ("convexite", {"f": "x^2 + 1 5 x"}, "f"),
+    ],
+)
+def test_the_analyse_fields_refuse_spaced_numbers(solver, values, field):
+    reply = json.loads(api.handle(json.dumps({"type": "solve", "id": 1, "page": solver, "input": values})))
+    assert reply["type"] == "error"
+    assert reply["messageKey"] == "input.error.spaced_numbers" and reply["field"] == field
