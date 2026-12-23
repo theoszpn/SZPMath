@@ -224,6 +224,8 @@ Eight demos, one commit each on `claude/audit-2026-12-23-e97ac3`. "Before" is th
 - **Risks.** It reverses a decision recorded in SPEC §9.7; if folding with `Tab` was a personal habit of the author, it is lost (`Ctrl+B` remains).
 - **Recommendation: adopt.**
 
+**Finished (same day).** Nothing added: the first `Tab` lands in the page content, as decided, and no test showed a gap.
+
 ### Demo 2 — Typed values: no silent product, division by zero named, `√2` accepted (F2, F3) · commit `38c4fc9`
 
 ![Demo 2, "1 2"](img/pair-d2-space.png)
@@ -233,6 +235,8 @@ Eight demos, one commit each on `claude/audit-2026-12-23-e97ac3`. "Before" is th
 - **To finish properly.** The same check on the expression fields of Analyse (where `2 3` is just as unlikely to be meant); review every `InvalidInput` message for words the student did not type. One day.
 - **Risks.** A student who really typed `2 3` for 6 is now refused; I think that is the right side to err on. `1 000` (a thousands space) is refused too: either accept that one form or say so in the message. The parser is shared by all pages: the full core suite must stay green (it is, see section 8).
 - **Recommendation: adopt.**
+
+**Finished (same day), commit `469b565`.** The Analyse fields go through the same parser and are now tested against spaced numbers (function, point, bounds). `1 000` stays refused and the message says that thousands are typed without a space. An error can no longer name a word that was not typed (`x√2` said "xsqrt", `πx` said "pix"); a radical whose reach is unclear (`√ab`) asks for parentheses.
 
 ### Demo 3 — A tip says that values and words can be clicked (F4) · commit `fe126d8`
 
@@ -282,6 +286,17 @@ After a click on "Conclusion":
 - **Risks.** With the tip of demo 3 it pushes the first line of the explanation 115 px down at 1280×680, and on pages with a pinned drawing the first sentence then starts below the middle of the window. Because things land lower, two existing tests found the inspector over the word they wanted to click and now open it from the keyboard: the placement of the inspector deserves a look by hand. A click during the half-second fade-in scrolls but does not move the focus. Long phase titles on some pages may wrap.
 - **Recommendation: adopt with changes** (keep it to one compact line; try the result-first variant).
 
+**Finished (same day), commit `eb832f5`.** The result is stated first: the `result` blocks of the conclusion, with a formula written right under one. Every page with an outline has one, so no page shows the outline alone; `traceur` and `transformations` (visual pages) show neither, as before. The outline is one line that scrolls sideways and marks the part being read. On pages with a pinned drawing, result and outline are above the drawing and scroll away with the text; beside it (wide windows) they keep to the text column, the outline staying in view. The inspector now moves beside what was clicked when it fits neither below nor above, anchors on the whole value, and no longer measures itself mid-animation; checked on four pages, up to five clicks each, nothing covered. One sentence that said "ci-dessus" (Modélisation) was reworded.
+
+![The result at the top](img/after/d5-outline-final.light.png)
+![The same, dark](img/after/d5-outline-final.dark.png)
+![With a drawing](img/after/d5-outline-graph-final.light.png)
+![With a drawing, dark](img/after/d5-outline-graph-final.dark.png)
+![After a click on Conclusion](img/after/d5-outline-jump-final.light.png)
+![After a click on Conclusion, dark](img/after/d5-outline-jump-final.dark.png)
+
+**Still open:** the result box is 85 to 150 px tall (more where a page has several results: `convexite` has five sentences), so the explanation starts that much lower.
+
 ### Demo 6 — "Accueil" and "1 décimale" (F7, F8) · commit `298f1cd`
 
 ![Demo 6, sidebar](img/pair-d6-sidebar.png)
@@ -290,6 +305,10 @@ After a click on "Conclusion":
 - **To finish properly.** The pass over the 82 count-plus-plural strings (F8). Half a day.
 - **Risks.** None beyond habit.
 - **Recommendation: adopt.**
+
+**Finished (same day), commit `837d561`.** Counts that can be 1 or 0 now agree with their nouns (denombrement, matrice-confusion, lois-discretes, modelisation, tableaux-graphiques, and a few degrees of freedom, columns and vectors), with a new template form `{{k|objet|objets}}` for sentences holding several counts (SPEC §6). Strings whose counts cannot go below two were left. F15: the note on the three bonus pages is labelled "Bonus".
+
+**Still open:** by the same rule 1,5 is singular ("1,5 appel"); the list of strings was found by pattern and judged from the solvers' bounds, not by trying every input.
 
 ### Demo 7 — The verdict comes into view (F9) · commit `755167a`
 
@@ -300,6 +319,11 @@ After a click on "Conclusion":
 - **Risks.** Automatic scrolling can disorient; it only moves when the verdict is not fully visible.
 - **Recommendation: adopt.**
 
+**Finished (same day), commit `287506c`.** The statement stays at the top of the practice pane, with small matrices, and scrolls inside its own height (a third of the window) when it is long.
+
+![Practice, light](img/after/d7-feedback-final.light.png)
+![Practice, dark](img/after/d7-feedback-final.dark.png)
+
 ### Demo 8 — The shortcuts are shown (F10) · commit `ed01c55`
 
 ![Demo 8, settings in the dark theme](img/pair-d6-settings-dark.png)
@@ -307,6 +331,13 @@ After a click on "Conclusion":
 - **To finish properly.** The search box still shows "Ctrl K" on macOS (as before; not tried on a Mac). Réglages is not where one looks for help: move the list to the help page of F19, and show the key next to the main button on wide windows. Half a day.
 - **Risks.** None.
 - **Recommendation: adopt.**
+
+**Finished (same day), commit `9ea7f30`.** "Ctrl ↵" (⌘ on macOS) is written beside the main button from a 1600 px window, and the search box uses the platform's key. The form column was 360 px at every window width, with no room for it: on wide windows it now starts at 440 px, as data pages already do (a width the student has set is kept). The list stays in Réglages.
+
+![Wide window, light](img/after/d8-wide-final.light.png)
+![Wide window, dark](img/after/d8-wide-final.dark.png)
+
+**Still open:** not tried on a Mac.
 
 ---
 

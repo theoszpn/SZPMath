@@ -69,5 +69,13 @@ for (const theme of ["light", "dark"]) {
     await page.waitForTimeout(300);
     await shot(page, name("d6-settings"), { fullPage: true });
   });
+  await safely("d8-wide", async () => {
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    await go(page, "m/algebre/pivot-gauss");
+    await page.reload();
+    await page.getByTestId("solve").waitFor();
+    await page.waitForTimeout(1500);
+    await shot(page, name("d8-wide"), { clip: { x: 0, y: 60, width: 720, height: 480 } });
+  });
   await browser.close();
 }

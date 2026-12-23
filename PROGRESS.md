@@ -794,3 +794,13 @@ The author read the report and chose a guided tour on first launch instead of th
 - The step on practice hides the statement behind the bubble at 1280×680 (the question and the mode switch stay clear).
 
 **Not done, not verified.** WebKit and the packaged app were not run (the desktop test was edited to decline the welcome, unrun). No real screen reader. `Cmd` is named on macOS through the existing `modifierName`, unverified there. `CLAUDE.md` does not mention the tour yet (its edit was refused by the session's permission mode): worth one line in its notes, that a tool or test writing the `szpmath` key itself must put `tourSeen: true` in it, and that `vite preview` needs `--bypass-lock` beside another preview of the same checkout.
+
+### Demos 1, 2, 5, 6, 7, 8 finished (2026-12-23, session 2 of 3, local only)
+
+Commits: 2 `469b565`, 5 `eb832f5`, 6 `837d561`, 7 `287506c`, 8 `9ea7f30` (demo 1 needed nothing). What each does now, with captures (`img/after/*-final.*`), is in section 7 of the report. Both problems the tour session reported for this session are fixed (unused import; inspector over a word).
+
+**Added to the shared layer:** `{{name|one|many}}` in templates (`agree` in `app/src/i18n`), the inspector's sideways move and whole-value anchor, the result and one-line outline in `Explanation.tsx`, the sticky practice statement, the key hint and a 440 px default form on windows from 1600 px.
+
+**Open, for the author:** whether the wider form on wide windows is wanted (it is what makes room for the key); the height of the result box on pages with several results. Not run: WebKit, the packaged app.
+
+**Next:** session 3 (demo 4, top-ten items 9 and 10).
