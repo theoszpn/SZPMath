@@ -1,4 +1,5 @@
 {
+  "shell.overview": "Toutes les pages : {{module}}",
   "home.welcome.title": "Bienvenue dans SZPMath",
   "home.welcome.body": "Choisissez une page et saisissez un exercice : chaque étape du calcul est expliquée, chaque valeur se laisse inspecter d'un clic, et le mode Entraînement vous fait refaire le chemin.",
   "home.welcome.action": "Ouvrir une première page",

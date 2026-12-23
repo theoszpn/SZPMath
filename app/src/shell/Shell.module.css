@@ -232,6 +232,21 @@ div:first-child > .resultGroup {
   box-shadow: none;
 }
 
+/* A page result says what the page does on a second line. */
+.result {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
+.resultHint {
+  flex-basis: 100%;
+  white-space: normal;
+  text-align: left;
+  padding-left: calc(var(--icon-l) + var(--space-2));
+  font-size: var(--text-caption);
+  color: var(--color-text-secondary);
+}
+
 .resultTitle {
   font-weight: var(--weight-medium);
 }
@@ -316,6 +331,14 @@ div:first-child > .resultGroup {
   border-bottom: var(--hairline) solid var(--color-border);
 }
 
+.pillRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1;
+  min-width: 0;
+}
+
 .pillHost {
   display: flex;
   align-items: center;
@@ -378,8 +401,17 @@ div:first-child > .resultGroup {
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  flex-wrap: wrap;
   min-height: var(--header-height);
   padding: var(--space-3) var(--space-5) var(--space-2) var(--space-6);
+}
+
+/* The sentence under the title: what the page does. */
+.pagePurpose {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--text-ui);
+  color: var(--color-text-secondary);
 }
 
 .pageTitle {
@@ -529,6 +561,29 @@ div:first-child > .resultGroup {
 .recentRow .muted {
   margin-left: auto;
   font-size: var(--text-caption);
+}
+
+.overviewRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0);
+  padding: var(--space-3) var(--space-4);
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.overviewRow + .overviewRow {
+  border-top: var(--hairline) solid var(--color-border);
+}
+
+.overviewRow:hover {
+  background: var(--color-fill);
+}
+
+.overviewTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--weight-medium);
 }
 
 .cardEmpty {

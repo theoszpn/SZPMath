@@ -116,4 +116,6 @@ export const pagePath = (p: Pick<PageEntry, "module" | "id">): string => `/m/${p
 export const pageTitleKey = (p: Pick<PageEntry, "module" | "id">): string => `page.${p.module}.${p.id}`;
 export const moduleTitleKey = (id: ModuleId): string => `module.${id}`;
 /** Extra search words for a page live in the locale, under this key. */
+/** One sentence saying what the page does, shown under its title and in the search results. */
+export const pagePurposeKey = (p: Pick<PageEntry, "module" | "id">): string => `purpose.${p.module}.${p.id}`;
 export const pageKeywordsKey = (p: Pick<PageEntry, "module" | "id">): string => `keywords.${p.module}.${p.id}`;

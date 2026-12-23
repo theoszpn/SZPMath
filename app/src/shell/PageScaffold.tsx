@@ -6,7 +6,7 @@ import { Button, IconButton } from "../components/Button";
 import { Segmented } from "../components/Choice";
 import { EmptyState } from "../components/Feedback";
 import { Popover, SplitPane, Tag } from "../components/Surface";
-import { pagePath, pageTitleKey, type PageEntry } from "../curriculum/registry";
+import { pagePath, pagePurposeKey, pageTitleKey, type PageEntry } from "../curriculum/registry";
 import { t } from "../i18n";
 import { useStore } from "../state/store";
 import styles from "./Shell.module.css";
@@ -64,6 +64,7 @@ export function PageHeader(props: { page: PageEntry; mode: PageMode; onModeChang
           </button>
         ))}
       </Popover>
+      <p className={styles.pagePurpose} data-testid="page-purpose">{t(pagePurposeKey(props.page))}</p>
     </header>
   );
 }

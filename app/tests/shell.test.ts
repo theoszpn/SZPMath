@@ -1,10 +1,11 @@
 // Unit tests of the logic behind the home page, the statistics page, the search and the update notice.
 import { describe, expect, it } from "vitest";
 import { glossary, pagesUsing } from "../src/content/glossary";
-import { visiblePages } from "../src/curriculum/registry";
+import { pagePurposeKey, visiblePages } from "../src/curriculum/registry";
 import type { AttemptRecord } from "../src/platform/storage";
 import { search } from "../src/shell/search";
 import { byModule, byPage, sessions, suggestion, summarise, trend, weakestConcepts, weeklyActivity } from "../src/state/statistics";
+import { hasKey } from "../src/i18n";
 
 const MINUTE = 60_000;
 const DAY = 24 * 60 * MINUTE;
@@ -125,5 +126,21 @@ describe("pages that use a concept", () => {
     const used = glossary.filter((entry) => pagesUsing(entry.id).length > 0);
     expect(used.length).toBeGreaterThan(glossary.length * 0.8);
     for (const entry of glossary) for (const page of pagesUsing(entry.id)) expect(visiblePages).toContain(page);
+  });
+});
+
+describe("finding a page", () => {
+  it("has a sentence for every page", () => {
+    expect(visiblePages.filter((page) => !hasKey(pagePurposeKey(page))).map((page) => page.id)).toEqual([]);
+  });
+  it("answers the verb a student would type", () => {
+    const first = (query: string) => search(query).find((group) => group.kind === "page")?.results[0]?.path;
+    expect(first("résoudre")).toBe("/m/algebre/pivot-gauss");
+    expect(first("resoudre une equation")).toBe("/m/algebre/pivot-gauss");
+    expect(first("inverser")).toBe("/m/algebre/inverse");
+    expect(first("calculer l’inverse")).toBe("/m/algebre/inverse");
+    expect(first("dériver")).toBe("/m/analyse/derivation");
+    expect(first("intégrer")).toBe("/m/analyse/integrales");
+    expect(first("comparer deux groupes")).toBe("/m/stat-inferentielle/deux-echantillons");
   });
 });

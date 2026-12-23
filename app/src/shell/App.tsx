@@ -12,6 +12,7 @@ import { PAGE_COMPONENTS } from "../pages";
 import { checkForUpdate } from "../platform/update";
 import { resolveTheme, useStore } from "../state/store";
 import { Home } from "./Home";
+import { ModuleOverview } from "./ModuleOverview";
 import { BuildingPage } from "./PageScaffold";
 import { PillBar } from "./PillBar";
 import { Glossary } from "./Glossary";
@@ -182,6 +183,7 @@ export function App() {
           <Routes>
             <Route path="/" element={<Plain><Home /></Plain>} />
             <Route path="/m/:module" element={<ModulePage />} />
+            <Route path="/m/:module/apercu" element={<Plain><ModuleOverview /></Plain>} />
             <Route path="/m/:module/:page" element={<ModulePage />} />
             <Route path="/glossaire" element={<Plain><Glossary /></Plain>} />
             <Route path="/glossaire/:id" element={<Plain><Glossary /></Plain>} />

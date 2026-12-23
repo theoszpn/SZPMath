@@ -1,11 +1,12 @@
 // The top bar of a module: its pages as a pill bar (ReactBits Pill Nav, restyled with tokens).
 // Pills use short titles; pages that still do not fit are reached through a final "+ N pages" pill.
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, LayoutList } from "lucide-react";
 import { useLayoutEffect, useRef, useState, type ComponentProps } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { IconButton } from "../components/Button";
 import { cx } from "../components/cx";
 import { Popover, Tag } from "../components/Surface";
-import { pagePath, pageTitleKey, type PageEntry } from "../curriculum/registry";
+import { moduleTitleKey, pagePath, pageTitleKey, type PageEntry } from "../curriculum/registry";
 import { hasKey, t } from "../i18n";
 import { resolveTheme, useStore } from "../state/store";
 import PillNav from "../vendor/react-bits/PillNav";
@@ -87,6 +88,10 @@ export function PillBar(props: { pages: PageEntry[]; current: PageEntry }) {
   const hidden = props.pages.filter((p) => !shown.includes(p));
 
   return (
+    <div className={styles.pillRow}>
+    <IconButton size="s" label={t("shell.overview", { module: t(moduleTitleKey(props.current.module)) })} onClick={() => navigate(`/m/${props.current.module}/apercu`)}>
+      <LayoutList />
+    </IconButton>
     <div ref={host} className={styles.pillHost}>
       <PillNav
         key={`${theme}-${props.current.module}-${shown.map((p) => p.id).join()}`}
@@ -122,6 +127,7 @@ export function PillBar(props: { pages: PageEntry[]; current: PageEntry }) {
           </Popover>
         </>
       )}
+    </div>
     </div>
   );
 }

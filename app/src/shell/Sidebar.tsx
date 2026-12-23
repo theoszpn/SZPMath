@@ -161,6 +161,7 @@ export function SearchBox(props: { onUnfold: () => void; folded: boolean }) {
                       <span className={styles.dot}><ResultIcon result={result} /></span>
                       <span className={styles.resultTitle}>{result.title}</span>
                       <span className={styles.resultContext}>{result.context}</span>
+                      {result.hint && <span className={styles.resultHint}>{result.hint}</span>}
                     </button>
                   );
                 })}
