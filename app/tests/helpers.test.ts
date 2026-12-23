@@ -38,8 +38,8 @@ describe("clipboard text of a matrix", () => {
     expect(parseGrid("1\t2\r\n3\t4\r\n")).toEqual([["1", "2"], ["3", "4"]]);
   });
   it("tells entries from text that cannot be one", () => {
-    for (const ok of ["", "3", "-1/2", "2,5", "2a+1"]) expect(looksLikeEntry(ok)).toBe(true);
-    for (const bad of ["é", "3 = 2", "a;b"]) expect(looksLikeEntry(bad)).toBe(false);
+    for (const ok of ["", "3", "-1/2", "2,5", "2a+1", "2 x", "3 sqrt(2)", "√2", "√(x)"]) expect(looksLikeEntry(ok)).toBe(true);
+    for (const bad of ["é", "3 = 2", "a;b", "1 2", "2 3 4"]) expect(looksLikeEntry(bad)).toBe(false);
   });
 });
 

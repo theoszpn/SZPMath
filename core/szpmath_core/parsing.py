@@ -9,17 +9,20 @@ from __future__ import annotations
 
 import re
 
-from sympy import Abs, Add, E, Expr, Float, Function, Integer, Mul, Pow, Rational, Symbol, cos, exp, log, oo, pi, sin, sqrt, tan
+from sympy import Abs, Add, E, Expr, Float, Function, Integer, Mul, Pow, Rational, Symbol, cos, exp, log, nan, oo, pi, sin, sqrt, tan, zoo
 from sympy.parsing.sympy_parser import (
     convert_xor,
     implicit_multiplication_application,
     parse_expr,
+    rationalize,
     standard_transformations,
 )
 
 from .errors import InvalidInput
 
 _TRANSFORMATIONS = standard_transformations + (implicit_multiplication_application, convert_xor)
+# Decimals are exact from the start: `sqrt(1,5)` must not go through a float. The preview keeps them as typed.
+_EXACT_TRANSFORMATIONS = standard_transformations + (rationalize, implicit_multiplication_application, convert_xor)
 _FUNCTIONS = {
     "sin": sin,
     "cos": cos,
@@ -36,23 +39,38 @@ _CONSTANTS = {"pi": pi, "e": E, "oo": oo, "inf": oo}
 _GLOBALS = {"__builtins__": {}, "Integer": Integer, "Float": Float, "Rational": Rational, "Symbol": Symbol, "Function": Function,
             "Add": Add, "Mul": Mul, "Pow": Pow}
 _REPLACEMENTS = {
-    "×": "*", "·": "*", "÷": "/", "−": "-", "–": "-", "√": "sqrt", "π": "pi", "∞": "oo",
+    "×": "*", "·": "*", "÷": "/", "−": "-", "–": "-", "π": "pi", "∞": "oo",
     "²": "^2", "³": "^3", "≤": "<=", "≥": ">=",
 }
 _ALLOWED_CHARS = re.compile(r"^[0-9a-zA-Z_+\-*/^().,\s]*$")
 _NAME = re.compile(r"[A-Za-z_][A-Za-z_0-9]*")
 _NUMBER = re.compile(r"^\s*([+-]?)\s*(\d+(?:[.,]\d+)?)\s*(?:/\s*(\d+(?:[.,]\d+)?))?\s*$")
 _DECIMAL_COMMA = re.compile(r"(?<=\d),(?=\d)")
+# `√2`, `√x`, `√x^2`: the sign covers the number or the letter written after it. `√(…)` is left to `sqrt(…)`.
+_RADICAL = re.compile(r"√\s*((?:\d+(?:[.,]\d+)?|pi(?![A-Za-z])|[A-Za-z]\d*(?![A-Za-z(]))(?:\^\d+)?)")
+# Two numbers with only a space between them: `1 2` would silently be read as the product 2.
+_SPACED_NUMBERS = re.compile(r"\d[.,]?\s+[.,]?\d")
 _BARS = re.compile(r"\|([^|]+)\|")
 _RELATION = re.compile(r"(<=|>=|=<|=>|<|>|=)")
 # Names a student may give to decision variables in the optimisation pages: x, y, z or x1, x2, x3.
 DECISION_NAMES = ("x", "y", "z", "x1", "x2", "x3")
 
 
+def _refuse_spaced_numbers(source: str, field: str | None) -> None:
+    if _SPACED_NUMBERS.search(source):
+        raise InvalidInput("input.error.spaced_numbers", field=field)
+
+
+def _radicals(source: str) -> str:
+    """`√2` as `sqrt(2)`. The `π` sign is already spelled `pi` here."""
+    return _RADICAL.sub(r"sqrt(\1)", source).replace("√", "sqrt")
+
+
 def parse_number(text: str, field: str | None = None) -> Rational:
     """An exact rational: `3`, `-2/3`, `1,5`, `0.25`. Decimals are read exactly, never as floats."""
     match = _NUMBER.match(text or "")
     if not match:
+        _refuse_spaced_numbers(text or "", field)
         raise InvalidInput("input.error.not_a_number", field=field)
     sign, numerator, denominator = match.groups()
     value = Rational(numerator.replace(",", "."))
@@ -74,6 +92,8 @@ def parse_expression(text: str, variables: tuple[str, ...] = ("x",), field: str 
         raise InvalidInput("input.error.empty", field=field)
     for old, new in _REPLACEMENTS.items():
         source = source.replace(old, new)
+    _refuse_spaced_numbers(source, field)
+    source = _radicals(source)
     source = _BARS.sub(r"abs(\1)", source)
     source = _DECIMAL_COMMA.sub(".", source)
     if not _ALLOWED_CHARS.match(source):
@@ -86,15 +106,16 @@ def parse_expression(text: str, variables: tuple[str, ...] = ("x",), field: str 
         if name not in allowed and not all(ch in names for ch in name):
             raise InvalidInput("input.error.unknown_name", field=field, params={"name": name})
     try:
-        expr = parse_expr(source, local_dict=allowed, global_dict=dict(_GLOBALS), transformations=_TRANSFORMATIONS, evaluate=evaluate)
+        expr = parse_expr(source, local_dict=allowed, global_dict=dict(_GLOBALS), transformations=_EXACT_TRANSFORMATIONS if evaluate else _TRANSFORMATIONS, evaluate=evaluate)
     except Exception as exc:  # the SymPy parser raises many kinds of errors
         raise InvalidInput("input.error.syntax", field=field) from exc
     if not isinstance(expr, Expr):
         raise InvalidInput("input.error.syntax", field=field)
     if not evaluate:
         return expr
-    # Decimals typed by the student are exact quantities.
-    return expr.xreplace({f: Rational(str(f)) for f in expr.atoms() if f.is_Float})
+    if expr.has(zoo, nan):
+        raise InvalidInput("input.error.division_by_zero" if "/" in source or "^" in source else "input.error.syntax", field=field)
+    return expr
 
 
 def parse_equation(text: str, variables: tuple[str, ...] = ("x",), field: str | None = None, evaluate: bool = True) -> tuple[Expr, Expr]:
@@ -138,7 +159,10 @@ def parse_entry(text: str, field: str | None = None) -> Expr:
         return Rational(0)
     try:
         return parse_number(text, field)
-    except InvalidInput:
+    except InvalidInput as error:
+        # Only what is not a plain number may still be an expression.
+        if error.message_key != "input.error.not_a_number":
+            raise
         letters = tuple(sorted({ch for ch in text if ch.isalpha()}))
         return parse_expression(text, variables=letters, field=field)
 

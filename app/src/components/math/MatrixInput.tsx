@@ -9,7 +9,9 @@ import styles from "./Inputs.module.css";
 
 /** Cheap check while typing; the engine is the authority when solving. */
 export function looksLikeEntry(text: string): boolean {
-  return /^\s*[-+]?\s*(\d+([.,]\d+)?(\s*\/\s*\d+([.,]\d+)?)?|[0-9a-zA-Z+\-*/^().,\s]+)?\s*$/.test(text);
+  // As in the engine, two numbers need a sign between them.
+  if (/\d[.,]?\s+[.,]?\d/.test(text)) return false;
+  return /^\s*[-+−]?\s*(\d+([.,]\d+)?(\s*\/\s*\d+([.,]\d+)?)?|[0-9a-zA-Z+\-*/^().,\s√π²³×·÷−|]+)?\s*$/.test(text);
 }
 
 /** Tab- or semicolon-separated text (as copied from a spreadsheet) to rows of cells. */

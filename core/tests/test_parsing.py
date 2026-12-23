@@ -70,3 +70,36 @@ def test_equations_have_two_sides_and_a_missing_one_is_zero():
         assert error.value.message_key == "input.error.equation" and error.value.field == "equations.0"
     assert preview("equation", "x+2y=0", ["x", "y"]) == {"ok": True, "latex": "x + 2 y = 0"}
     assert preview("equation", "x = = 1", ["x"])["ok"] is False
+
+
+@pytest.mark.parametrize("text", ["1 2", "2 3 4", "1,5 2", "2 3/4", "1 000", "x + 1 2"])
+def test_two_numbers_separated_by_a_space_are_refused(text):
+    for parse in (parse_entry, parse_expression):
+        with pytest.raises(InvalidInput) as error:
+            parse(text, field="matrix.0.1")
+        assert error.value.message_key == "input.error.spaced_numbers" and error.value.field == "matrix.0.1"
+
+
+def test_spaces_around_signs_and_implicit_products_still_work():
+    assert parse_entry("2 x") == parse_entry("2x") == 2 * x
+    assert parse_entry("3 sqrt(2)") == 3 * sqrt(2)
+    assert parse_entry("- 1 / 2") == Rational(-1, 2)
+    assert parse_expression("1 + 2 x") == 2 * x + 1
+
+
+@pytest.mark.parametrize("text", ["1/0", "-3 / 0", "x/0", "1/(2-2)", "0/(x-x)", "0^-1"])
+def test_division_by_zero_is_an_input_error(text):
+    for parse in (parse_entry, parse_expression):
+        with pytest.raises(InvalidInput) as error:
+            parse(text, field="matrix.1.1")
+        assert error.value.message_key == "input.error.division_by_zero" and error.value.field == "matrix.1.1"
+    assert preview("entry", text)["messageKey"] == "input.error.division_by_zero"
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [("√2", sqrt(2)), ("√(2)", sqrt(2)), ("√x", sqrt(x)), ("3√2", 3 * sqrt(2)), ("-√ 2", -sqrt(2)), ("√2x", sqrt(2) * x), ("√1,5", sqrt(Rational(3, 2))), ("√π", sqrt(pi)), ("√(x+1)/2", sqrt(x + 1) / 2)],
+)
+def test_the_radical_sign_is_a_square_root(text, expected):
+    assert parse_entry(text) == expected
+    assert parse_expression(text) == expected
