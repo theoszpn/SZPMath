@@ -149,8 +149,10 @@ test("the outline leads to the conclusion and stays in view", async ({ page }) =
   await example(page, "algebre/pivot-gauss", "Une unique solution");
   const outline = page.getByTestId("outline");
   await expect(outline).toHaveAccessibleName("Plan de l'explication");
-  await outline.getByRole("button", { name: "Conclusion" }).click();
   const heading = explanation(page).locator('[data-phase="conclusion"] > h2');
+  // The steps fade in one after the other: a heading still hidden cannot take the focus.
+  await expect(heading).toBeVisible();
+  await outline.getByRole("button", { name: "Conclusion" }).click();
   await expect(heading).toBeInViewport({ ratio: 1 });
   await expect(heading).toBeFocused();
   await expect(outline).toBeInViewport({ ratio: 0.9 });
