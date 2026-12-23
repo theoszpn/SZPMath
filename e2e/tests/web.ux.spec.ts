@@ -163,7 +163,7 @@ test("the verdict of a practice answer is brought into view in a small window", 
   await expect(practice.locator("[data-verdict=incorrect]")).toBeInViewport({ ratio: 1 });
   await expect(practice.getByRole("status")).toContainText("Incorrect");
   // The statement stays with the question, however far the pane has scrolled.
-  await expect(page.getByTestId("statement")).toBeInViewport({ ratio: 0.9 });
+  await expect(page.getByTestId("practice-statement")).toBeInViewport({ ratio: 0.9 });
 });
 
 test("the shortcuts are written down: on the main button and in the settings", async ({ page }) => {

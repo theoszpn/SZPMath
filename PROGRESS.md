@@ -803,4 +803,6 @@ Commits: 2 `469b565`, 5 `eb832f5`, 6 `837d561`, 7 `287506c`, 8 `9ea7f30` (demo 1
 
 **Open, for the author:** whether the wider form on wide windows is wanted (it is what makes room for the key); the height of the result box on pages with several results. Not run: WebKit, the packaged app.
 
+**Checks.** After demos 1, 2, 5, 6, 7 and 8 were finished (session 2): `npm run test` green (1 359 core tests, ruff, type check, the three lints, 48 unit tests). Whole Chromium web suite: 398 passed, 2 failed (a test id used twice; the inspector left open over an answer button in practice), both fixed in the next commit and their test files rerun with three others, 55 passed; the whole suite was not run again. WebKit and the packaged app were not run.
+
 **Next:** session 3 (demo 4, top-ten items 9 and 10).

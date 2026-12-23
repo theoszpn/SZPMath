@@ -348,6 +348,8 @@ After a click on "Conclusion":
 - Whole Chromium web suite against the demo build: 389 passed, 0 failed (24 minutes).
 - Not run: WebKit, the packaged desktop app.
 
+After demos 1, 2, 5, 6, 7 and 8 were finished (session 2): `npm run test` green (1 359 core tests, ruff, type check, the three lints, 48 unit tests). Whole Chromium web suite: 398 passed, 2 failed (a test id used twice; the inspector left open over an answer button in practice), both fixed in the next commit and their test files rerun with three others, 55 passed; the whole suite was not run again. WebKit and the packaged app were not run.
+
 ---
 
 ## 9. What could not be judged

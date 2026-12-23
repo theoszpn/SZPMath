@@ -180,6 +180,8 @@ test("KKT: the inspector opens on a multiplier and on a key word, and practice m
   await explanation(page).locator('[data-concept="conditions-kkt"]').first().click();
   await expect(inspector.getByTestId("concept-view")).toContainText("complémentarité");
   await page.getByRole("radiogroup", { name: "Mode" }).getByText("Entraînement").click();
+  // What was open on the explanation does not follow into practice.
+  await expect(inspector).toHaveCount(0);
   const practice = page.getByTestId("practice");
   const active = practice.locator('[data-question="active"]');
   await active.locator('[data-option="1"]').click();

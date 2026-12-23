@@ -220,6 +220,10 @@ export function SolverPage<I extends object>(props: SolverPageProps<I>) {
   );
 
   const practising = mode === "practice" && props.practice !== undefined;
+  // What was opened on the explanation has no place in practice: it may show the answer, over its buttons.
+  useEffect(() => {
+    if (practising) closeInspector();
+  }, [practising, closeInspector]);
   let output: ReactNode;
   if (state.status === "failed") {
     output = (

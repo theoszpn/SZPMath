@@ -231,7 +231,7 @@ export function Practice({ page, pageKey, trace, context, statement, matrixShape
   const active = questions[step];
   return (
     <div className={styles.practice} data-testid="practice">
-      <div className={styles.statement} data-testid="statement">
+      <div className={styles.statement} data-testid="practice-statement">
         <span className={styles.label}>{t("practice.statement")}</span>
         <TraceContext.Provider value={{ ...shown, compact: true }}>{statement}</TraceContext.Provider>
       </div>
