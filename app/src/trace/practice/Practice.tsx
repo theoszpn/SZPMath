@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "../../components/Button";
 import { cx } from "../../components/cx";
 import { MatrixInput } from "../../components/math/MatrixInput";
-import { InlineMath } from "../../components/math/tex";
+import { InlineMath, plainMath } from "../../components/math/tex";
 import { PracticeStepper } from "../../components/PracticeStepper";
 import { Tag } from "../../components/Surface";
 import { TextField } from "../../components/Field";
@@ -73,7 +73,7 @@ function AnswerInput({ question, answer, onChange, shape, wrong }: { question: Q
         {question.options?.map((option) => {
           const on = selected.includes(option.id);
           return (
-            <button key={option.id} type="button" data-option={option.id} className={cx(styles.option, on && styles.optionOn)} aria-pressed={on} onClick={() => onChange({ selected: on ? selected.filter((id) => id !== option.id) : [...selected, option.id] })}>
+            <button key={option.id} type="button" data-option={option.id} className={cx(styles.option, on && styles.optionOn)} aria-pressed={on} aria-label={option.latex ? plainMath(option.latex) : undefined} onClick={() => onChange({ selected: on ? selected.filter((id) => id !== option.id) : [...selected, option.id] })}>
               {option.latex ? <InlineMath latex={option.latex} /> : t(option.key ?? "")}
             </button>
           );
@@ -85,7 +85,7 @@ function AnswerInput({ question, answer, onChange, shape, wrong }: { question: Q
     return (
       <div className={styles.options} role="radiogroup">
         {question.options?.map((option) => (
-          <button key={option.id} type="button" role="radio" data-option={option.id} aria-checked={answer.choice === option.id} className={cx(styles.option, answer.choice === option.id && styles.optionOn)} onClick={() => onChange({ choice: option.id })}>
+          <button key={option.id} type="button" role="radio" data-option={option.id} aria-checked={answer.choice === option.id} aria-label={option.latex ? plainMath(option.latex) : undefined} className={cx(styles.option, answer.choice === option.id && styles.optionOn)} onClick={() => onChange({ choice: option.id })}>
             {option.latex ? <InlineMath latex={option.latex} /> : t(option.key ?? "")}
           </button>
         ))}

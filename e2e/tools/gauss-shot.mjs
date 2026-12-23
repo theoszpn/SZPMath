@@ -17,7 +17,7 @@ await page.getByRole("button", { name: "Exemples" }).click();
 await page.locator("button", { hasText: /solution|pivot/ }).nth(Number(index)).click();
 await page.getByTestId("explanation").waitFor();
 await page.waitForTimeout(900);
-if (inspect === "value") await page.locator('[data-testid="explanation"] [role="cell"]').nth(5).click();
+if (inspect === "value") await page.locator('[data-testid="explanation"] [role="gridcell"]').nth(5).click();
 if (inspect === "concept") await page.locator('[data-testid="explanation"] [data-concept]').first().click();
 if (inspect === "practice" || inspect === "guide") {
   await page.getByRole("radiogroup", { name: "Mode" }).getByText("Entraînement").click();

@@ -14,8 +14,8 @@ const results = [];
 const browser = await chromium.launch();
 for (const route of routes) {
   for (const theme of ["light", "dark"]) {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 680 } });
-    await context.addInitScript((value) => { if (!localStorage.getItem("szpmath")) localStorage.setItem("szpmath", value); }, JSON.stringify({ state: { theme, sidebarOpen: true }, version: 1 }));
+    const context = await browser.newContext({ viewport: { width: 1280, height: 680 }, reducedMotion: "reduce" });
+    await context.addInitScript((value) => { if (!localStorage.getItem("szpmath")) localStorage.setItem("szpmath", value); }, JSON.stringify({ state: { theme, sidebarOpen: true, tourSeen: true }, version: 1 }));
     const page = await context.newPage();
     const scan = async (state) => {
       await page.waitForTimeout(400);

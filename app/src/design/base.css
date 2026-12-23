@@ -74,6 +74,29 @@ a {
   box-shadow: inset var(--focus-ring);
 }
 
+/* The value the keyboard points at, ringed where it is written (ValueKeys). */
+[data-kbd] {
+  border-radius: var(--radius-s);
+  box-shadow: var(--focus-ring);
+}
+
+/* For assistive technology and the keyboard only. */
+.sr-only {
+  position: absolute;
+  width: var(--hairline);
+  height: var(--hairline);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The hidden keys of a formula take no room at all: at the end of a wide line they would widen the page. */
+.sr-only[role="group"] {
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
 ::selection {
   background: var(--accent-tint-strong);
 }

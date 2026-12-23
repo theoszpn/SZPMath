@@ -51,7 +51,7 @@ test("each basis vector has one colour, on the drawing and on its column of the 
     await expect(scene.locator(`[data-handle="${column}"]`)).toHaveClass(new RegExp(`tone-${tone}`));
     await expect(cells(page).nth(column)).toHaveAttribute("data-tone", tone);
     await expect(cells(page).nth(column + 2)).toHaveAttribute("data-tone", tone);
-    await expect(page.getByTestId("explanation").locator(`[role="cell"][data-tone="${tone}"]`).first()).toBeVisible();
+    await expect(page.getByTestId("explanation").locator(`[role="gridcell"][data-tone="${tone}"]`).first()).toBeVisible();
   }
   // Both grids are drawn: the one of the start under the transformed one.
   expect(await scene.locator('[data-grid="before"]').count()).toBeGreaterThan(4);

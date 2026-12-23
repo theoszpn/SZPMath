@@ -57,7 +57,7 @@ test("the inspector opens on a point of the drawing and on a key word", async ({
   const inspector = page.getByRole("complementary", { name: "Inspecteur" });
   await explanation(page).locator('[data-concept="descente-gradient"]').first().click();
   await expect(inspector.getByTestId("concept-view")).toContainText("Une méthode qui diminue une fonction");
-  await explanation(page).getByTestId("plane").getByRole("button", { name: "M_1", exact: true }).locator("circle").first().click();
+  await explanation(page).getByTestId("plane").getByRole("button", { name: "M1", exact: true }).locator("circle").first().click();
   await expect(inspector.getByTestId("value-view")).toContainText("Valeur de la fonction");
   await expect(inspector.getByTestId("value-view")).toContainText("Calcul");
 });

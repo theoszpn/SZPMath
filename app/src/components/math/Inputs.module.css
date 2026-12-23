@@ -252,7 +252,8 @@
   background: var(--color-surface);
 }
 
-.dataTable th {
+.dataTable th,
+.dataTable thead td {
   position: sticky;
   top: 0;
   z-index: 1;
@@ -270,11 +271,12 @@
   border-top: var(--hairline) solid var(--color-border);
 }
 
+.dataTable thead td,
 .dataTable tbody tr:first-child td {
   border-top: 0;
 }
 
-.dataTable th + th,
+.dataTable thead tr > * + *,
 .dataTable td + td {
   border-left: var(--hairline) solid var(--color-border);
 }

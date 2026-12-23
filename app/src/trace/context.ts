@@ -13,6 +13,8 @@ export interface TraceContextValue {
   columnTones?: readonly string[];
   onValue?: (valueId: string) => void;
   onConcept?: (conceptId: string) => void;
+  /** Inside another control (the title of a folded step): values and words answer the mouse; their buttons stand outside. */
+  mouseOnly?: boolean;
 }
 
 export const TraceContext = createContext<TraceContextValue>({ display: "matrix" });

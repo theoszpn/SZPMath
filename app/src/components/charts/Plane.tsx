@@ -308,7 +308,8 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
         ref={svg}
         className={movable ? `${styles.chart} ${styles.movable}` : styles.chart}
         viewBox={`0 0 ${W} ${H}`}
-        role={movable ? "application" : "img"}
+        // An image cannot hold buttons: with points to open, the drawing is a named group.
+        role={movable ? "application" : onPointClick && points.some((point) => point.value) ? "group" : "img"}
         aria-label={title}
         tabIndex={movable ? 0 : undefined}
         data-window={movable ? [...window.x, ...window.y].join(" ") : undefined}
@@ -382,7 +383,7 @@ export function PlaneChart({ title, window: given, onViewChange, onViewReset, re
             </>
           );
           return value && onPointClick ? (
-            <g key={i} className={styles.pointButton} role="button" tabIndex={0} aria-label={point.label} data-point={point.label} onClick={() => onPointClick(value)} onKeyDown={press(value)}>
+            <g key={i} className={styles.pointButton} role="button" tabIndex={0} aria-label={point.label?.replace("_", "")} data-point={point.label} onClick={() => onPointClick(value)} onKeyDown={press(value)}>
               <circle className={styles.hit} cx={sx(point.x)} cy={sy(point.y)} r={14} />
               {mark}
             </g>

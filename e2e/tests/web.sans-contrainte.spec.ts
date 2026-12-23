@@ -44,7 +44,7 @@ test("the other examples: a saddle point, an exponential, one variable", async (
 test("the inspector opens on a point of the drawing and on a key word", async ({ page }) => {
   await example(page, QUADRATIC);
   const inspector = page.getByRole("complementary", { name: "Inspecteur" });
-  await explanation(page).getByTestId("plane").getByRole("button", { name: "M_1" }).locator("circle").first().click();
+  await explanation(page).getByTestId("plane").getByRole("button", { name: "M1" }).locator("circle").first().click();
   await expect(inspector.getByTestId("value-view")).toContainText("Valeur de la fonction");
   await expect(inspector.getByTestId("value-view")).toContainText("Calcul");
   await explanation(page).locator('[data-concept="point-critique"]').first().click();

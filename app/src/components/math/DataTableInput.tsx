@@ -3,7 +3,8 @@ import { Plus, X } from "lucide-react";
 import { useEffect, useId, useRef, type ClipboardEvent, type CSSProperties, type KeyboardEvent } from "react";
 import { t } from "../../i18n";
 import { Button, IconButton } from "../Button";
-import { InlineMath } from "./tex";
+import { NamedMath } from "./Display";
+import { InlineMath, plainMath } from "./tex";
 import { looksLikeEntry, parseGrid } from "./MatrixInput";
 import styles from "./Inputs.module.css";
 
@@ -90,11 +91,15 @@ export function DataTableInput({ columns, rows, onChange, minRows = 1, maxRows =
       <table aria-label={label} style={{ "--columns": width } as CSSProperties}>
         <thead>
           <tr>
-            <th className={styles.gutter} />
-            {columns.map((column, c) => (
-              <th key={column.key} id={`${heads}-${c}`} scope="col"><InlineMath latex={column.head} /></th>
-            ))}
-            <th className={styles.gutter} />
+            <td className={styles.gutter} />
+            {columns.map((column, c) =>
+              column.head ? (
+                <th key={column.key} id={`${heads}-${c}`} scope="col"><NamedMath name={plainMath(column.head)}><InlineMath latex={column.head} /></NamedMath></th>
+              ) : (
+                <td key={column.key} />
+              ),
+            )}
+            <td className={styles.gutter} />
           </tr>
         </thead>
         <tbody ref={body}>

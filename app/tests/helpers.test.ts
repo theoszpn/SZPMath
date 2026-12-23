@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { rowOperationToLatex } from "../src/components/math/ExpressionField";
 import { gridToText, looksLikeEntry, parseGrid } from "../src/components/math/MatrixInput";
-import { plainMath } from "../src/components/math/tex";
+import { plainMath, valuesIn } from "../src/components/math/tex";
 import { agree, hasKey, t, template } from "../src/i18n";
 import { formatNumber } from "../src/i18n/format";
 import { summarise } from "../src/state/records";
@@ -88,5 +88,22 @@ describe("a value as text, for the name of its button", () => {
     expect(plainMath("0{,}25")).toBe("0,25");
     expect(plainMath("x_{1}^{2}")).toBe("x_1^2");
     expect(plainMath("\\left(\\frac{1}{2}\\right) \\pi")).toBe("(1/2) π");
+  });
+});
+
+describe("values of a formula", () => {
+  it("lists them in reading order with what they hold", () => {
+    const latex = "x = \\htmlData{v=a}{\\frac{1}{2}} + \\htmlData{v=b}{\\sqrt{2}} + \\htmlData{v=a}{\\{3\\}}";
+    expect(valuesIn(latex)).toEqual([
+      { id: "a", latex: "\\frac{1}{2}" },
+      { id: "b", latex: "\\sqrt{2}" },
+      { id: "a", latex: "\\{3\\}" },
+    ]);
+  });
+});
+
+describe("a matrix in one line of text", () => {
+  it("is read row by row", () => {
+    expect(plainMath("\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}")).toBe("1 2 ; 3 4");
   });
 });

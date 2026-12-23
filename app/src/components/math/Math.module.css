@@ -179,6 +179,11 @@
   cursor: pointer;
 }
 
+/* Over the highlight of a pivot, the keyboard's ring still shows. */
+.matrix .cell:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
 .clickable:hover {
   background: var(--color-fill-hover);
 }
@@ -358,7 +363,8 @@
   text-align: left;
 }
 
-.table th {
+.table th,
+.table thead td {
   background: var(--color-fill);
   font-weight: var(--weight-medium);
 }

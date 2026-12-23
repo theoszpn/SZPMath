@@ -49,7 +49,7 @@ test("the three kinds of system reach their conclusion", async ({ page }) => {
 test("every value and key word opens the inspector, which keeps its history", async ({ page }) => {
   await example(page, "Une unique solution");
   const inspector = page.getByRole("complementary", { name: "Inspecteur" });
-  await explanation(page).locator("[data-step] [role=cell]").filter({ hasText: "−5" }).first().click();
+  await explanation(page).locator("[data-step] [role=gridcell]").filter({ hasText: "−5" }).first().click();
   await expect(inspector.getByTestId("value-view")).toBeVisible();
   await expect(inspector).toContainText("Calcul");
   // From the keyboard: the floating inspector may lie over the first sentence in a small window.
@@ -64,14 +64,14 @@ test("every value and key word opens the inspector, which keeps its history", as
 
 test("the system can be written with a brace, and the choice is remembered", async ({ page }) => {
   await example(page, "Une unique solution");
-  await expect(explanation(page).locator("[role=cell]").first()).toBeVisible();
+  await expect(explanation(page).locator("[role=gridcell]").first()).toBeVisible();
   await page.getByRole("radiogroup", { name: "Écriture du système" }).getByText("Accolade").click();
-  await expect(explanation(page).locator("[role=cell]")).toHaveCount(0);
+  await expect(explanation(page).locator("[role=gridcell]")).toHaveCount(0);
   await page.reload();
   await engineReady(page);
   await page.getByTestId("solve").click();
   await expect(explanation(page)).toBeVisible();
-  await expect(explanation(page).locator("[role=cell]")).toHaveCount(0);
+  await expect(explanation(page).locator("[role=gridcell]")).toHaveCount(0);
 });
 
 test("an unreadable entry is reported and the input is kept", async ({ page }) => {

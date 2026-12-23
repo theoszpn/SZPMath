@@ -8,7 +8,8 @@ import { cx } from "../components/cx";
 import { Pinned } from "../components/charts/Pinned";
 import { PlaneChart } from "../components/charts/Plane";
 import { Callout, DataTableDisplay, MatrixDisplay, ResultBox, RuleBox, SystemDisplay, VariationTable } from "../components/math/Display";
-import { InlineMath, MathBlock } from "../components/math/tex";
+import { InlineMath, MathBlock, plainMath } from "../components/math/tex";
+import { ValueKeys } from "../components/math/ValueKeys";
 import { TreeDisplay } from "../components/math/TreeDisplay";
 import { ChartView } from "../components/charts/ChartView";
 import { Tag } from "../components/Surface";
@@ -17,7 +18,7 @@ import type { Block, Step, TableCell, Trace } from "../engine/protocol";
 import { t } from "../i18n";
 import { useStore } from "../state/store";
 import FadeContent from "../vendor/react-bits/FadeContent";
-import { useTrace } from "./context";
+import { TraceContext, useTrace } from "./context";
 import { RichText } from "./RichText";
 import styles from "./Trace.module.css";
 
@@ -194,7 +195,8 @@ export function BlockView({ block }: { block: Block }) {
     }
     case "table": {
       const cell = (content: TableCell) => ("latex" in content ? <InlineMath latex={content.latex} onValueClick={onValue ? (id) => onValue(id) : undefined} /> : <RichText text={content.text} />);
-      return <DataTableDisplay align="start" columns={block.head.map(cell)} rows={block.rows.map((row) => row.map(cell))} highlight={block.highlight} />;
+      // An empty corner is no heading: it is left as a plain cell.
+      return <DataTableDisplay align="start" columns={block.head.map((content) => ("latex" in content && content.latex === "" ? "" : cell(content)))} columnNames={block.head.map((content) => ("latex" in content && !content.latex.includes("htmlData") ? plainMath(content.latex) : undefined))} rows={block.rows.map((row) => row.map(cell))} highlight={block.highlight} />;
     }
     case "tree": {
       const cell = (content: TableCell) => ("latex" in content ? <InlineMath latex={content.latex} onValueClick={onValue ? (id) => onValue(id) : undefined} /> : <RichText text={content.text} />);
@@ -253,21 +255,53 @@ export function BlockView({ block }: { block: Block }) {
   }
 }
 
+/**
+ * A titled child step, folded or open. A summary is itself the control, so the values and words of
+ * its title only answer the mouse there: their keyboard buttons stand just before it, outside.
+ */
+function StepDetail({ step }: { step: Step }) {
+  const context = useTrace();
+  const { trace, onValue, onConcept } = context;
+  const title = useRef<HTMLSpanElement>(null);
+  const [names, setNames] = useState<string[]>([]);
+  // A title that is mathematics alone gives the summary no name that every tool reads.
+  const [summaryName, setSummaryName] = useState<string>();
+  const targets = () => [...(title.current?.querySelectorAll<HTMLElement>("[data-v], [data-concept]") ?? [])];
+  useLayoutEffect(() => {
+    const opens = targets().filter((element) => (element.dataset["v"] ? onValue : onConcept));
+    const next = opens.map((element) => {
+      const value = element.dataset["v"] ? trace?.values[element.dataset["v"]] : undefined;
+      return value ? plainMath(value.latex) : (element.textContent ?? "");
+    });
+    setNames((current) => (current.join("\n") === next.join("\n") ? current : next));
+    const words = title.current?.cloneNode(true) as HTMLElement | undefined;
+    words?.querySelectorAll(".katex").forEach((element) => element.remove());
+    const sources = [...(title.current?.querySelectorAll("annotation") ?? [])].map((element) => plainMath(element.textContent ?? ""));
+    setSummaryName(words?.textContent?.trim() ? undefined : sources.join(", ") || undefined);
+  });
+  return (
+    <>
+      <ValueKeys label={t("ui.value.keys.title")} items={names} target={(index) => targets()[index] ?? null} />
+      <details className={styles.substep} open={!step.collapsed} data-step={step.id} data-kind={step.kind}>
+        <summary className={styles.substepTitle} aria-label={summaryName}>
+          <TraceContext.Provider value={{ ...context, mouseOnly: true }}>
+            <span ref={title}>{step.title && <RichText text={step.title} />}</span>
+          </TraceContext.Provider>
+        </summary>
+        <div className={styles.substepBody}>
+          <StepBody step={step} />
+        </div>
+      </details>
+    </>
+  );
+}
+
 /** What a step shows: its blocks and its titled children, each folded or open as the solver decided.
  * A child that says where it belongs (`after`) is placed there; the others come after the blocks. */
 export function StepBody({ step }: { step: Step }) {
   const { trace } = useTrace();
   const children = trace ? step.children.map((id) => trace.steps.find((s) => s.id === id)).filter((child): child is Step => Boolean(child?.title)) : [];
-  const detail = (child: Step) => (
-    <details key={child.id} className={styles.substep} open={!child.collapsed} data-step={child.id} data-kind={child.kind}>
-      <summary className={styles.substepTitle}>
-        <span>{child.title && <RichText text={child.title} />}</span>
-      </summary>
-      <div className={styles.substepBody}>
-        <StepBody step={child} />
-      </div>
-    </details>
-  );
+  const detail = (child: Step) => <StepDetail key={child.id} step={child} />;
   const placed = (index: number) => children.filter((child) => child.after !== undefined && Math.min(child.after, step.blocks.length) === index).map(detail);
   return (
     <>

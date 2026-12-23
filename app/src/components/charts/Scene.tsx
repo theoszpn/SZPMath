@@ -225,7 +225,8 @@ export function Scene({ dimension, extent, segments, polygons = [], grids = [], 
             ref={svg}
             className={cx(styles.svg, dimension === 3 && styles.turnable)}
             viewBox={`0 0 ${width} ${height}`}
-            role="img"
+            // An image cannot hold controls: with handles, the drawing is a named group.
+            role={handles.length > 0 ? "group" : "img"}
             aria-label={title}
             data-testid="scene"
             data-dimension={dimension}

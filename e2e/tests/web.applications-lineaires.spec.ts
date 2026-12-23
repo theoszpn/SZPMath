@@ -80,7 +80,7 @@ test("the elimination of the kernel is a folded detail that opens with a click",
 
 test("a coordinate value opens the inspector on its computation", async ({ page }) => {
   await example(page, "Image d'un vecteur");
-  await coordinates(page).first().locator("summary").first().getByRole("button").click();
+  await coordinates(page).first().locator("summary [data-v]").first().click();
   const inspector = page.getByRole("complementary", { name: "Inspecteur" });
   await expect(inspector.getByTestId("value-view")).toBeVisible();
   await expect(inspector.getByTestId("value-view")).toContainText("Calcul");

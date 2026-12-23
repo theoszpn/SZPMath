@@ -10,7 +10,7 @@ import { useTrace } from "./context";
 const PIECES = /(\{\{\w+\}\}|\[\[[^\]|]+\|[^\]]+\]\]|\$[^$]+\$)/g;
 
 function Pieces({ source, params }: { source: string; params: Record<string, Param> }) {
-  const { trace, onValue, onConcept } = useTrace();
+  const { trace, onValue, onConcept, mouseOnly } = useTrace();
   const out: ReactNode[] = source.split(PIECES).map((piece, i) => {
     if (piece.startsWith("{{")) {
       const param = params[piece.slice(2, -2)];
@@ -18,14 +18,14 @@ function Pieces({ source, params }: { source: string; params: Record<string, Par
       if ("latex" in param) return <InlineMath key={i} latex={param.latex} />;
       if ("value" in param) {
         const value = trace?.values[param.value];
-        return value ? <ValueChip key={i} valueId={value.id} latex={value.latex} onClick={onValue ? (id) => onValue(id) : undefined} /> : null;
+        return value ? <ValueChip key={i} mouseOnly={mouseOnly} valueId={value.id} latex={value.latex} onClick={onValue ? (id) => onValue(id) : undefined} /> : null;
       }
       return <Fragment key={i}>{param.plain}</Fragment>;
     }
     if (piece.startsWith("[[")) {
       const [shown, id] = piece.slice(2, -2).split("|") as [string, string];
       return (
-        <ConceptLink key={i} conceptId={id} onClick={onConcept ? (conceptId) => onConcept(conceptId) : undefined}>
+        <ConceptLink key={i} mouseOnly={mouseOnly} conceptId={id} onClick={onConcept ? (conceptId) => onConcept(conceptId) : undefined}>
           {shown}
         </ConceptLink>
       );

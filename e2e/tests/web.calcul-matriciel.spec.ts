@@ -51,7 +51,7 @@ test("a product is explained ligne par colonne, one coefficient at a time", asyn
 
 test("a value opens the inspector on the computation of its coefficient", async ({ page }) => {
   await example(page, "Produit de 2×3 par 3×2");
-  await coefficients(page).first().locator("summary").first().getByRole("button").click();
+  await coefficients(page).first().locator("summary [data-v]").first().click();
   const inspector = page.getByRole("complementary", { name: "Inspecteur" });
   await expect(inspector.getByTestId("value-view")).toContainText("Coefficient de la matrice");
   await expect(inspector.getByTestId("value-view")).toContainText("19");

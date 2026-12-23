@@ -24,7 +24,7 @@ export function PracticeStepper(props: { steps: PracticeStep[]; onDone?: () => v
       <ol className={styles.track}>
         {props.steps.map((step, i) => (
           <li key={step.title} className={styles.step} data-state={i < current ? "done" : i === current ? "current" : "todo"} aria-current={i === current ? "step" : undefined}>
-            <button type="button" className={styles.marker} disabled={i > (props.reached ?? current)} onClick={() => go(i)} aria-label={step.title}>
+            <button type="button" className={styles.marker} disabled={i > (props.reached ?? current)} onClick={() => go(i)} aria-label={t("ui.stepper.marker", { number: i + 1, title: step.title })}>
               {i < current ? <Check aria-hidden /> : i + 1}
             </button>
             <span className={styles.title}>{step.title}</span>

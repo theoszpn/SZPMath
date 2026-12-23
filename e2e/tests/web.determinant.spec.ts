@@ -49,7 +49,7 @@ test("minors of minors are folded, open on demand, and every minor can be inspec
   await expect(nested).toHaveAttribute("open", "");
   // A minor's value, in its title, opens the inspector on the step that computed it (and does not fold the minor).
   const outer = minors.first();
-  await outer.locator("summary").first().getByRole("button").click();
+  await outer.locator("summary [data-v]").first().click();
   await expect(outer).toHaveAttribute("open", "");
   const inspector = page.getByRole("complementary", { name: "Inspecteur" });
   await expect(inspector.getByTestId("value-view")).toContainText("Déterminant");

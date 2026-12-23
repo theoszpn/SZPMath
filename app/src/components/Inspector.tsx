@@ -29,7 +29,16 @@ export interface InspectorProps {
 const GAP = 12;
 /** What the student last pressed, and when: the element the inspector must not hide. */
 const pressed: { element: Element | null; at: number } = { element: null, at: 0 };
+/** When a value or a word was last opened from the keyboard. */
+let keyed = 0;
 if (typeof window !== "undefined") {
+  window.addEventListener(
+    "keydown",
+    (event) => {
+      if ((event.key === "Enter" || event.key === " ") && event.target instanceof Element && event.target.closest("[data-v], [data-concept], [data-proxy], [role=gridcell], [data-point]")) keyed = Date.now();
+    },
+    true,
+  );
   window.addEventListener("pointerdown", (event) => { pressed.element = event.target as Element; pressed.at = Date.now(); }, true);
 }
 
@@ -60,9 +69,10 @@ export function Inspector({ open, onClose, onBack, title, rect, onRectChange, ch
     const panel = ref.current;
     const parent = panel?.offsetParent;
     if (!open || !panel || !parent) return;
-    const target = Date.now() - pressed.at < 1000 ? pressed.element : document.activeElement;
+    const focused = document.activeElement?.hasAttribute("data-proxy") ? document.querySelector("[data-kbd]") : document.activeElement;
+    const target = Date.now() - pressed.at < 1000 ? pressed.element : focused;
     // The click lands on a glyph inside the value or the word: what must stay visible is the whole of it.
-    const anchor = target?.closest("[data-v], [data-concept], [role='cell'], button") ?? target;
+    const anchor = target?.closest("[data-v], [data-concept], [role='cell'], [role='gridcell'], button") ?? target;
     if (!anchor || anchor === document.body || panel.contains(anchor) || !parent.contains(anchor)) return;
     const [a, frame] = [anchor.getBoundingClientRect(), parent.getBoundingClientRect()];
     // The panel as laid out: its opening animation shrinks what `getBoundingClientRect` reports.
@@ -81,6 +91,23 @@ export function Inspector({ open, onClose, onBack, title, rect, onRectChange, ch
       else if (before >= MARGIN) latest.current.onRectChange({ ...current, x: before });
     }
   }, [open, viewKey]);
+
+  // Opened from the keyboard, the panel takes it, so that what it says is next in line; closing gives it back.
+  const from = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (!open || Date.now() - keyed > 1000) return;
+    keyed = 0;
+    const panel = ref.current;
+    if (!panel || panel.contains(document.activeElement)) return;
+    from.current = document.activeElement as HTMLElement | null;
+    panel.focus({ preventScroll: true });
+  }, [open, viewKey]);
+  useEffect(() => {
+    if (open) return;
+    const back = from.current;
+    from.current = null;
+    if (back?.isConnected && (document.activeElement === document.body || !document.activeElement)) back.focus();
+  }, [open]);
 
   // Stay inside the content area when it is resized.
   useEffect(() => {
@@ -120,7 +147,7 @@ export function Inspector({ open, onClose, onBack, title, rect, onRectChange, ch
 
   if (!open) return null;
   return (
-    <aside ref={ref} className={styles.inspector} data-tour="inspector" style={{ left: rect.x, top: rect.y, width: rect.width, height: rect.height }} aria-label={t("ui.inspector.title")}>
+    <aside ref={ref} tabIndex={-1} className={styles.inspector} data-tour="inspector" style={{ left: rect.x, top: rect.y, width: rect.width, height: rect.height }} aria-label={t("ui.inspector.title")}>
       <header className={styles.header} onPointerDown={drag("move")}>
         <IconButton size="s" label={t("ui.inspector.back")} disabled={!onBack} onClick={onBack}>
           <ArrowLeft />
