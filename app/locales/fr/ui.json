@@ -30,6 +30,8 @@
   "ui.chart.grid": "Grille",
   "ui.matrix.size": "{{rows}} × {{cols}}",
   "ui.matrix.resize": "Taille de la matrice",
+  "ui.matrix.resize.current": "Taille de la matrice : {{size}}",
+  "ui.value.inspect": "{{value}}, afficher l'origine de cette valeur",
   "trace.conclusion": "Conclusion",
   "trace.inspectTip": "Astuce : un clic sur une valeur surlignée ou sur un mot souligné montre d'où elle vient ou ce qu'il veut dire.",
   "trace.inspectTip.dismiss": "Compris",

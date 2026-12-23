@@ -3,6 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { rowOperationToLatex } from "../src/components/math/ExpressionField";
 import { gridToText, looksLikeEntry, parseGrid } from "../src/components/math/MatrixInput";
+import { plainMath } from "../src/components/math/tex";
 import { hasKey, t, template } from "../src/i18n";
 import { formatNumber } from "../src/i18n/format";
 import { summarise } from "../src/state/records";
@@ -69,5 +70,17 @@ describe("matrix rows holding fractions", () => {
     const { roomyRows } = await import("../src/components/math/tex");
     expect(roomyRows("\\begin{pmatrix} \\frac{1}{2} \\\\ 1 \\end{pmatrix}")).toBe("\\begin{pmatrix} \\frac{1}{2} \\\\[0.5em] 1 \\end{pmatrix}");
     expect(roomyRows("\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix} + \\frac{1}{2}")).toBe("\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix} + \\frac{1}{2}");
+  });
+});
+
+describe("a value as text, for the name of its button", () => {
+  it("writes the usual notation on one line", () => {
+    expect(plainMath("23")).toBe("23");
+    expect(plainMath("-\\frac{2}{3}")).toBe("-2/3");
+    expect(plainMath("\\dfrac{x + 1}{2}")).toBe("(x + 1)/2");
+    expect(plainMath("3 \\sqrt{2}")).toBe("3 √2");
+    expect(plainMath("0{,}25")).toBe("0,25");
+    expect(plainMath("x_{1}^{2}")).toBe("x_1^2");
+    expect(plainMath("\\left(\\frac{1}{2}\\right) \\pi")).toBe("(1/2) π");
   });
 });

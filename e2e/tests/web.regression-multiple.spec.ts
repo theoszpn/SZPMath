@@ -14,7 +14,7 @@ async function example(page: Page, name: string): Promise<void> {
 }
 
 async function fillMatrix(question: Locator, rows: string[][]): Promise<void> {
-  const grid = question.getByRole("grid");
+  const grid = question.getByRole("group");
   for (const [r, row] of rows.entries()) for (const [c, value] of row.entries()) await cell(grid, r + 1, c + 1).fill(value);
 }
 

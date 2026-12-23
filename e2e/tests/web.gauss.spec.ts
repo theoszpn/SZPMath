@@ -23,7 +23,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("a typed system is explained step by step, from the keyboard", async ({ page }) => {
-  const system = page.getByRole("grid", { name: "Système" });
+  const system = page.getByRole("group", { name: "Système" });
   await fill(system, UNIQUE);
   await page.keyboard.press("Control+Enter");
   await expect(explanation(page)).toBeVisible();
@@ -34,7 +34,7 @@ test("a typed system is explained step by step, from the keyboard", async ({ pag
   // The input survives a visit to another page.
   await page.goto(`${ORIGIN}/#/`);
   await page.goto(`${ORIGIN}/#/m/algebre/pivot-gauss`);
-  await expect(cell(page.getByRole("grid", { name: "Système" }), 2, 2)).toHaveValue("3");
+  await expect(cell(page.getByRole("group", { name: "Système" }), 2, 2)).toHaveValue("3");
 });
 
 test("the three kinds of system reach their conclusion", async ({ page }) => {
@@ -74,7 +74,7 @@ test("the system can be written with a brace, and the choice is remembered", asy
 });
 
 test("an unreadable entry is reported and the input is kept", async ({ page }) => {
-  const system = page.getByRole("grid", { name: "Système" });
+  const system = page.getByRole("group", { name: "Système" });
   await fill(system, UNIQUE);
   await cell(system, 1, 1).fill("2+*");
   await page.getByTestId("solve").click();
@@ -85,7 +85,7 @@ test("an unreadable entry is reported and the input is kept", async ({ page }) =
 
 test("history, copy and paste bring a matrix back", async ({ page }) => {
   await example(page, "Une unique solution");
-  const system = page.getByRole("grid", { name: "Système" });
+  const system = page.getByRole("group", { name: "Système" });
   await page.getByRole("button", { name: "Copier" }).click();
   await page.getByRole("button", { name: "Effacer" }).click();
   await expect(cell(system, 1, 1)).toHaveValue("");
@@ -105,7 +105,7 @@ test("practice: a wrong answer can be taken step by step, then the exercise is c
 
   // Question 1: an answer that is not échelonnée is refused; the guide accepts any valid operation.
   const first = practice.locator('[data-question="echelon"]');
-  await fill(first.getByRole("grid"), [["1", "1", "1", "1"], ["1", "1", "1", "1"], ["1", "1", "1", "1"]]);
+  await fill(first.getByRole("group"), [["1", "1", "1", "1"], ["1", "1", "1", "1"], ["1", "1", "1", "1"]]);
   await first.getByTestId("validate").click();
   await expect(first.locator("[data-verdict=incorrect]")).toBeVisible();
   await first.getByRole("button", { name: "Reprendre pas à pas" }).click();
@@ -158,14 +158,14 @@ test("practice: a generated exercise has questions to answer", async ({ page }) 
   await page.getByTestId("new-exercise").click();
   await expect(page.getByTestId("practice")).toBeVisible();
   await expect(page.getByTestId("practice").locator("[data-question]").first()).toBeVisible();
-  await expect(page.getByRole("grid", { name: "Système" }).getByRole("textbox").first()).not.toHaveValue("");
+  await expect(page.getByRole("group", { name: "Système" }).getByRole("textbox").first()).not.toHaveValue("");
 });
 
 test("printing keeps only the explanation", async ({ page }) => {
   await example(page, "Une unique solution");
   await page.emulateMedia({ media: "print" });
   await expect(explanation(page)).toBeVisible();
-  await expect(page.getByRole("grid", { name: "Système" })).toBeHidden();
+  await expect(page.getByRole("group", { name: "Système" })).toBeHidden();
   await expect(page.getByRole("link", { name: "Glossaire" })).toBeHidden();
 });
 

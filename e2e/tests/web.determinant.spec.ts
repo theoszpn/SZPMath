@@ -17,7 +17,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("a typed matrix is explained from the keyboard", async ({ page }) => {
-  const matrix = page.getByRole("grid", { name: "Matrice A" });
+  const matrix = page.getByRole("group", { name: "Matrice A" });
   await expect(matrix.getByRole("textbox")).toHaveCount(9);
   for (const [i, value] of ["3", "", "", "4", "5", "", "2", "-1", "1"].entries()) await matrix.getByRole("textbox").nth(i).fill(value);
   await page.keyboard.press("Control+Enter");
@@ -95,7 +95,7 @@ test("a new exercise and the formula sheet", async ({ page }) => {
 });
 
 test("a long expansion stays inside the explanation", async ({ page }) => {
-  const matrix = page.getByRole("grid", { name: "Matrice A" });
+  const matrix = page.getByRole("group", { name: "Matrice A" });
   for (const [i, value] of ["512", "230", "640", "430", "310", "720", "388", "415", "650"].entries()) await matrix.getByRole("textbox").nth(i).fill(value);
   await page.keyboard.press("Control+Enter");
   await expect(explanation(page)).toContainText("Le déterminant de");

@@ -19,7 +19,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("a typed matrix is studied from the keyboard", async ({ page }) => {
-  const matrix = page.getByRole("grid", { name: "Matrice A de l'application" });
+  const matrix = page.getByRole("group", { name: "Matrice A de l'application" });
   await expect(matrix.getByRole("textbox")).toHaveCount(9);
   for (const [i, value] of ["1", "", "", "", "1", "", "", "", "1"].entries()) await matrix.getByRole("textbox").nth(i).fill(value);
   await page.keyboard.press("Control+Enter");
@@ -30,12 +30,12 @@ test("a typed matrix is studied from the keyboard", async ({ page }) => {
 test("the form follows the task", async ({ page }) => {
   const task = page.getByRole("radiogroup", { name: "Tâche" });
   await task.getByText("Image de u").click();
-  await expect(page.getByRole("grid", { name: "Vecteur u" }).getByRole("textbox")).toHaveCount(3);
+  await expect(page.getByRole("group", { name: "Vecteur u" }).getByRole("textbox")).toHaveCount(3);
   await task.getByText("Nouvelle base").click();
-  await expect(page.getByRole("grid", { name: "Nouvelle base : les colonnes de P" }).getByRole("textbox")).toHaveCount(9);
-  await expect(page.getByRole("grid", { name: "Matrice A de l'application" }).getByRole("textbox")).toHaveCount(9);
+  await expect(page.getByRole("group", { name: "Nouvelle base : les colonnes de P" }).getByRole("textbox")).toHaveCount(9);
+  await expect(page.getByRole("group", { name: "Matrice A de l'application" }).getByRole("textbox")).toHaveCount(9);
   await task.getByText("Noyau et image").click();
-  await expect(page.getByRole("grid", { name: "Nouvelle base : les colonnes de P" })).toHaveCount(0);
+  await expect(page.getByRole("group", { name: "Nouvelle base : les colonnes de P" })).toHaveCount(0);
 });
 
 test("the image of a vector is a product, coordinate by coordinate", async ({ page }) => {
@@ -88,7 +88,7 @@ test("a coordinate value opens the inspector on its computation", async ({ page 
 
 test("a family that is not a basis is explained, not refused", async ({ page }) => {
   await example(page, "Changement de base");
-  const basis = page.getByRole("grid", { name: "Nouvelle base : les colonnes de P" }).getByRole("textbox");
+  const basis = page.getByRole("group", { name: "Nouvelle base : les colonnes de P" }).getByRole("textbox");
   for (const [i, value] of ["1", "2", "2", "4"].entries()) await basis.nth(i).fill(value);
   await page.keyboard.press("Control+Enter");
   await expect(explanation(page)).toContainText("ne forment pas une base");
@@ -96,7 +96,7 @@ test("a family that is not a basis is explained, not refused", async ({ page }) 
 });
 
 test("a letter in the matrix is refused with a message", async ({ page }) => {
-  const matrix = page.getByRole("grid", { name: "Matrice A de l'application" });
+  const matrix = page.getByRole("group", { name: "Matrice A de l'application" });
   await matrix.getByRole("textbox").first().fill("m");
   await page.keyboard.press("Control+Enter");
   await expect(page.getByRole("alert")).toContainText("Cette page demande des nombres");

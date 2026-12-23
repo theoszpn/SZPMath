@@ -88,7 +88,7 @@ function SizePicker(props: { rows: number; cols: number; rowLimits: [number, num
   const text = props.colLimits || props.square ? t("ui.matrix.size", { rows: props.rows, cols: props.square ? props.rows : props.cols }) : String(props.rows);
   return (
     <>
-      <button ref={anchor} type="button" className={cx(styles.sizeButton, open && styles.sizeButtonOpen)} aria-label={t("ui.matrix.resize")} title={t("ui.matrix.resize")} onClick={() => setOpen(!open)}>
+      <button ref={anchor} type="button" className={cx(styles.sizeButton, open && styles.sizeButtonOpen)} aria-label={t("ui.matrix.resize.current", { size: text })} title={t("ui.matrix.resize")} onClick={() => setOpen(!open)}>
         <Grid2x2 aria-hidden />
         {text}
       </button>
@@ -179,7 +179,7 @@ export function MatrixInput({ value, onChange, augmented = 0, colHeads, colTones
         </div>
       )}
       <div className={styles.paren}>
-      <div ref={grid} className={styles.grid} style={template} role="grid" aria-label={label}>
+      <div ref={grid} className={styles.grid} style={template} role="group" aria-label={label}>
         {split > 0 && <span className={styles.bar} style={{ gridColumn: split + 1, gridRow: `1 / span ${rows}` }} aria-hidden />}
         {value.map((row, r) =>
           row.map((cell, c) => (

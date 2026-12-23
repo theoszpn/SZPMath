@@ -31,7 +31,7 @@ test("the settings page shows the engine version once the engine is ready", asyn
 test("a page opens with the keyboard in its first field, and Tab moves on from there", async ({ page }) => {
   await page.goto(`${ORIGIN}/#/m/algebre/determinant`);
   await engineReady(page);
-  const first = page.getByRole("grid", { name: "Matrice A" }).getByRole("textbox").first();
+  const first = page.getByRole("group", { name: "Matrice A" }).getByRole("textbox").first();
   await expect(first).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(first).not.toBeFocused();

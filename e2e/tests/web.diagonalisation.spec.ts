@@ -14,7 +14,7 @@ async function example(page: Page, name: string): Promise<void> {
 }
 
 async function fillMatrix(question: Locator, rows: string[][]): Promise<void> {
-  const grid = question.getByRole("grid");
+  const grid = question.getByRole("group");
   for (const [r, row] of rows.entries()) for (const [c, value] of row.entries()) await cell(grid, r + 1, c + 1).fill(value);
 }
 
@@ -24,7 +24,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("a typed matrix is diagonalised from the keyboard", async ({ page }) => {
-  const matrix = page.getByRole("grid", { name: "Matrice à diagonaliser" });
+  const matrix = page.getByRole("group", { name: "Matrice à diagonaliser" });
   await expect(matrix.getByRole("textbox")).toHaveCount(9);
   const entries = ["2", "1", "", "", "3", "", "1", "-1", "4"];
   for (const [i, value] of entries.entries()) await matrix.getByRole("textbox").nth(i).fill(value);
@@ -79,7 +79,7 @@ test("a matrix with no real eigenvalue is explained, not refused", async ({ page
 });
 
 test("a letter in the matrix is refused with a clear message", async ({ page }) => {
-  const matrix = page.getByRole("grid", { name: "Matrice à diagonaliser" });
+  const matrix = page.getByRole("group", { name: "Matrice à diagonaliser" });
   await cell(matrix, 1, 1).fill("m");
   await cell(matrix, 2, 2).fill("1");
   await cell(matrix, 3, 3).fill("1");

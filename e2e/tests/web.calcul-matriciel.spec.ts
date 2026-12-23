@@ -19,10 +19,10 @@ test.beforeEach(async ({ page }) => {
 
 test("the form only asks for what the operation uses", async ({ page }) => {
   const operation = page.getByRole("combobox", { name: "Opération", exact: true });
-  await expect(page.getByRole("grid", { name: "Matrice B" })).toHaveCount(1);
+  await expect(page.getByRole("group", { name: "Matrice B" })).toHaveCount(1);
   await operation.selectOption("transpose");
-  await expect(page.getByRole("grid", { name: "Matrice A" })).toHaveCount(1);
-  await expect(page.getByRole("grid", { name: "Matrice B" })).toHaveCount(0);
+  await expect(page.getByRole("group", { name: "Matrice A" })).toHaveCount(1);
+  await expect(page.getByRole("group", { name: "Matrice B" })).toHaveCount(0);
   await operation.selectOption("scalar");
   await expect(page.getByRole("textbox", { name: "Le réel λ" })).toBeVisible();
   await operation.selectOption("power");

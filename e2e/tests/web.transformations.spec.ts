@@ -13,7 +13,7 @@ async function played(page: Page, count: number) {
   await expect(page.getByTestId("animate")).not.toHaveAttribute("data-playing");
   await expect(page.getByLabel("Avancement de la transformation")).toHaveValue("1");
 }
-const cells = (page: Page) => page.getByRole("grid", { name: "Matrice A" }).getByRole("textbox");
+const cells = (page: Page) => page.getByRole("group", { name: "Matrice A" }).getByRole("textbox");
 const values = (page: Page) => cells(page).evaluateAll((inputs) => inputs.map((input) => (input as HTMLInputElement).value));
 
 test.beforeEach(async ({ page }) => {

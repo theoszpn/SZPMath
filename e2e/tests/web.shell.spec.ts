@@ -135,7 +135,7 @@ test("text colours meet WCAG AA contrast in both themes and every module", async
 
 test("the size of a matrix is set from the grid or by typing", async ({ page }) => {
   await page.goto(`${ORIGIN}/#/galerie`);
-  const system = page.getByRole("grid", { name: "Système" });
+  const system = page.getByRole("group", { name: "Système" });
   await expect(system.locator("input")).toHaveCount(12);
   await page.getByRole("button", { name: "Taille de la matrice" }).first().click();
   await page.getByRole("button", { name: "2 × 4", exact: true }).click();

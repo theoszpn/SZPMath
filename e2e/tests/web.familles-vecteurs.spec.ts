@@ -18,7 +18,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("typed vectors are studied from the keyboard", async ({ page }) => {
-  const grid = page.getByRole("grid", { name: "Vecteurs (un vecteur par colonne)" });
+  const grid = page.getByRole("group", { name: "Vecteurs (un vecteur par colonne)" });
   await expect(grid.getByRole("textbox")).toHaveCount(9);
   // u1 = (1, 0, 0), u2 = (0, 1, 0), u3 = (1, 1, 0): the third is the sum of the first two.
   const entries = ["1", "", "1", "", "1", "1", "", "", ""];
@@ -29,9 +29,9 @@ test("typed vectors are studied from the keyboard", async ({ page }) => {
 });
 
 test("the vector w appears only for the combination task, with one entry per coordinate", async ({ page }) => {
-  await expect(page.getByRole("grid", { name: "Vecteur w" })).toHaveCount(0);
+  await expect(page.getByRole("group", { name: "Vecteur w" })).toHaveCount(0);
   await page.getByLabel("Question posée", { exact: true }).selectOption("combinaison");
-  await expect(page.getByRole("grid", { name: "Vecteur w" }).getByRole("textbox")).toHaveCount(3);
+  await expect(page.getByRole("group", { name: "Vecteur w" }).getByRole("textbox")).toHaveCount(3);
 });
 
 test("each task reaches its conclusion", async ({ page }) => {
@@ -63,7 +63,7 @@ test("each task reaches its conclusion", async ({ page }) => {
 });
 
 test("the shortcut for more vectors than the dimension comes before the system", async ({ page }) => {
-  const grid = page.getByRole("grid", { name: "Vecteurs (un vecteur par colonne)" });
+  const grid = page.getByRole("group", { name: "Vecteurs (un vecteur par colonne)" });
   await page.getByRole("button", { name: "Exemples" }).click();
   await page.getByRole("button", { name: "Rang de quatre vecteurs", exact: true }).click();
   await expect(grid.getByRole("textbox")).toHaveCount(12);

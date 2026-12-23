@@ -18,7 +18,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("a typed system is solved from the keyboard", async ({ page }) => {
-  const system = page.getByRole("grid", { name: "Système à résoudre" });
+  const system = page.getByRole("group", { name: "Système à résoudre" });
   await expect(system.getByRole("textbox")).toHaveCount(12);
   const entries = ["1", "", "", "2", "", "1", "", "-1", "", "", "1", "3"];
   for (const [i, value] of entries.entries()) await system.getByRole("textbox").nth(i).fill(value);

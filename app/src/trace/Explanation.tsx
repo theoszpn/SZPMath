@@ -16,7 +16,7 @@ import type { Block, Step, TableCell, Trace } from "../engine/protocol";
 import { t } from "../i18n";
 import { useStore } from "../state/store";
 import FadeContent from "../vendor/react-bits/FadeContent";
-import { useTrace } from "./context";
+import { TraceContext, useTrace } from "./context";
 import { RichText } from "./RichText";
 import styles from "./Trace.module.css";
 
@@ -246,12 +246,16 @@ export function BlockView({ block }: { block: Block }) {
 /** What a step shows: its blocks and its titled children, each folded or open as the solver decided.
  * A child that says where it belongs (`after`) is placed there; the others come after the blocks. */
 export function StepBody({ step }: { step: Step }) {
-  const { trace } = useTrace();
+  const context = useTrace();
+  const { trace } = context;
   const children = trace ? step.children.map((id) => trace.steps.find((s) => s.id === id)).filter((child): child is Step => Boolean(child?.title)) : [];
   const detail = (child: Step) => (
     <details key={child.id} className={styles.substep} open={!child.collapsed} data-step={child.id} data-kind={child.kind}>
       <summary className={styles.substepTitle}>
-        <span>{child.title && <RichText text={child.title} />}</span>
+        {/* A summary is itself the control: nothing inside it can be a second one. */}
+        <TraceContext.Provider value={{ ...context, onValue: undefined, onConcept: undefined }}>
+          <span>{child.title && <RichText text={child.title} />}</span>
+        </TraceContext.Provider>
       </summary>
       <div className={styles.substepBody}>
         <StepBody step={child} />
