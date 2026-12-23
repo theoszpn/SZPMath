@@ -753,7 +753,7 @@ Asked by the author for the morning after the release. **Nothing was pushed, `ma
 
 **Demos on the branch, one commit each** (before/after in the report): 1 `Tab` only moves the focus (`f2b2f4e`); 2 typed values (`38c4fc9`); 3 the tip about clicking (`fe126d8`); 4 accessible names and roles (`1dcf614`, `91ac760`); 5 the outline (`8434727`, `6d24388`, and two test-only commits `b9022b7`, `ccab5c7`); 6 « Accueil » and « 1 décimale » (`298f1cd`); 7 the practice verdict comes into view (`755167a`); 8 the shortcuts are shown (`ed01c55`). Recommendation: adopt 1, 2, 4, 6, 7, 8; adopt 3 and 5 with changes.
 
-**Checks on the branch.** `npm run test` green (1 335 core tests, ruff, type check, the three lints, 41 unit tests). Web tests, Chromium, against the demo build: the 13 test files the demos touched plus `web.shell` and `web.determinant`, 119 passed. The whole Chromium web suite: see the last line of this section. WebKit and the packaged app were not run.
+**Checks on the branch.** `npm run test` green (1 335 core tests, ruff, type check, the three lints, 41 unit tests). Web tests, Chromium, against the demo build: the 13 test files the demos touched plus `web.shell` and `web.determinant`, 119 passed. The whole Chromium web suite against the demo build: 389 passed, 0 failed. WebKit and the packaged app were not run.
 
 **What could not be judged.** The packaged app on Windows and macOS (export dialogs, update notice, `Cmd` shortcuts); WebKit; real screen readers (axe-core checks structure only); real students; the PDF on paper; slow machines; the mathematics itself.
 

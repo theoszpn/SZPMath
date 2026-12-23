@@ -305,7 +305,7 @@ After a click on "Conclusion":
 
 - `npm run test`: green (1 335 core tests, ruff, type check, the three lints, 41 unit tests).
 - Web tests, Chromium, against the demo build: the 13 test files the demos touched plus `web.shell` and `web.determinant`: 119 passed, 0 failed.
-- Whole Chromium web suite against the demo build: WEBALL.
+- Whole Chromium web suite against the demo build: 389 passed, 0 failed (24 minutes).
 - Not run: WebKit, the packaged desktop app.
 
 ---
