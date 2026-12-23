@@ -742,3 +742,28 @@ Everything listed under "Decisions for the author to review" and in "Deviations 
 - **The published notes say « 287 définitions »**; the glossary has 291 entries since the UI/UX pass. `docs/releases/v2.0.0.md` is corrected in the repository; the text on the GitHub release page was not edited (it needs the author's account).
 - **By eye**: one page per module and the home page at 1280×680; the rest of the final pass is the audit and contrast tools. 1920×1080 was not reviewed again in this run. Exported PDFs are checked by size and page count, not opened. Practice was not walked by hand on every question type.
 - **Still open, small** (in "Open problems" and the UI/UX sections): the worker's warm-up solve names a page that no longer exists; some malformed engine requests answer `internal` (listed in `docs/ENGINE_API.md`); at 1920×1080 a page without a drawing leaves the right of its card empty (kept on purpose); a very wide table beside a pinned drawing scrolls in its box; `lagrange` writes partial derivatives in SymPy's order.
+
+## Independent UI/UX audit (2026-12-23, branch `claude/audit-2026-12-23-e97ac3`, local only)
+
+Asked by the author for the morning after the release. **Nothing was pushed, `main` is untouched, no version changed.** The report is `docs/audit/2026-12-23/REPORT.md`; captures, raw results and the scripts are beside it.
+
+**What was audited.** The web build of v2.0.0 (`ecf366d`) in Chromium, as a first-time student: the 53 pages, home, Glossaire, Statistiques, Réglages, search, practice, inspector, formula sheets, export, history, empty and error states, keyboard only, both themes, 1280×680 and 1920×1080. Method: Nielsen's heuristics, WCAG 2.2 AA with axe-core (57 routes × 2 themes × up to 5 states), `e2e/tools/audit.mjs` (1 815 captures, no clipped element, no console error) and `contrast.mjs` (nothing under AA on 12 screens), five student tasks counted in clicks, consistency between modules, French wording, first run. The "UI/UX pass" sections above were read only after the findings were written, to mark them new or known.
+
+**Result.** No blocker. Six major findings, fifteen minor, eight polish; 26 of the 29 are new. The six: `Tab` folds the sidebar on pages without a field (home, Statistiques); `1 2` in a cell is silently read as 2, `1/0` gives the generic failure card, `√2` is refused; nothing says that values and words can be clicked; 938 inspectable values have no accessible name and the matrix input has an invalid ARIA structure; the conclusion is three to five screens down with no outline.
+
+**Demos on the branch, one commit each** (before/after in the report): 1 `Tab` only moves the focus (`f2b2f4e`); 2 typed values (`38c4fc9`); 3 the tip about clicking (`fe126d8`); 4 accessible names and roles (`1dcf614`, `91ac760`); 5 the outline (`8434727`, `6d24388`, and two test-only commits `b9022b7`, `ccab5c7`); 6 « Accueil » and « 1 décimale » (`298f1cd`); 7 the practice verdict comes into view (`755167a`); 8 the shortcuts are shown (`ed01c55`). Recommendation: adopt 1, 2, 4, 6, 7, 8; adopt 3 and 5 with changes.
+
+**Checks on the branch.** `npm run test` green (1 335 core tests, ruff, type check, the three lints, 41 unit tests). Web tests, Chromium, against the demo build: the 13 test files the demos touched plus `web.shell` and `web.determinant`, 119 passed. The whole Chromium web suite: see the last line of this section. WebKit and the packaged app were not run.
+
+**What could not be judged.** The packaged app on Windows and macOS (export dialogs, update notice, `Cmd` shortcuts); WebKit; real screen readers (axe-core checks structure only); real students; the PDF on paper; slow machines; the mathematics itself.
+
+**Decisions taken for the author** (he was asleep; each is easy to reverse):
+- The audit used the web build only; port 4501 served the released build ("before"), port 4502 the demo build ("after", built into `app/dist-demo`, which is git-excluded locally).
+- `axe-core` was added as a dev dependency of the `e2e` workspace (npm package, used offline).
+- Demo 1 reverses a decision of SPEC §9.7 (`Tab` folding the sidebar) and demo 6 renames `Menu` to `Accueil` (SPEC §9.5): SPEC was changed in the same commits, on this branch only. If the author prefers the old behaviour, drop those two commits.
+- Demo 2 refuses `2 3` in a number field rather than reading it as 6: erring on the side of asking.
+- Eight demos were built rather than five, because the last three were each under an hour.
+- Severity scale and costs (S under half a day, M up to two days, L more) are the auditor's estimates.
+- Demo 4 left values in the titles of folded steps clickable (axe `nested-interactive` stays): making them inert removed the only keyboard path to them. Building it showed that values inside formulas and matrix cells have no keyboard path at all: recorded in the report as part of F5, not fixed.
+- Demo 2 also refuses `1 000`; and it fixed `sqrt(1,5)`, which went through a float.
+- To merge a demo: cherry-pick its commit(s) onto a branch from `main`; they are independent except that 5 and 3 share the top of the explanation, and `6d24388` belongs with `8434727`.

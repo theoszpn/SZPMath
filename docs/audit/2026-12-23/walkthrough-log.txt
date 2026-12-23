@@ -1,0 +1,53 @@
+
+===== KEYBOARD: from a cold start on the home page =====
+1 body
+2 body
+3 body
+4 body
+5 body
+6 body
+
+===== KEYBOARD: search to Gauss, Enter =====
+url: http://localhost:4501/#/m/algebre/pivot-gauss | focus after navigation: input[] «Ligne 1, colonne 1»
+Tab presses from navigation to the first cell: 49
+ArrowRight → input[] «Ligne 1, colonne 2»
+ArrowDown → input[] «Ligne 2, colonne 2»
+Enter → input[] «Ligne 3, colonne 2» | explanation: 0
+Ctrl+Enter → explanation: 1 | focus: input[] «Ligne 3, colonne 2»
+Tab presses from the solve to the first focusable thing of the explanation: 10 (concept)
+Enter on it → inspector open: 1 | focus: span[button] «pivot de Gauss»
+Escape → focus back on: span[button] «pivot de Gauss»
+
+===== PASTE into a cell: a spreadsheet block =====
+cells after pasting «1⇥2↵3⇥4» in cell (1,1): ["1","2","","3"]
+
+===== HISTORY: two solves, then the history button =====
+- dialog "Historique":
+  - list:
+    - listitem:
+      - button "1 -2 1 1 2 1 3 4 3 -1 4 7 Pivot de Gauss"
+    - listitem:
+      - button "2 1 -1 3 1 3 2 1 4 0 1 5 Pivot de Gauss"
+    - listitem:
+      - button "1 0 0 0 0 0 0 0 0 0 0 0 Pivot de Gauss"
+
+===== EXPORT =====
+PNG download: Pivot de Gauss.png
+status/toast after export: []
+
+===== PRACTICE: wrong answers, help, correction =====
+feedback 1: Voir la correction | Incorrect
+feedback 2 (same answer again): Voir la correction | Incorrect
+guided: Énoncé | 𝑥 | 1 | x | 1 | 	​ | 𝑥 | 2 | x | 2 | 	​ | 𝑥 | 3 | x | 3 | 	​ | 𝑏 | b | 1 | 1 | − | 2 | −2 | 1 | 1 | 1 | 1 | 2 | 2 | 1 | 1 | 3 | 3 | 4 | 4 | 3 | 3 | − | 1 | −1 | 4 | 4 | 7 | 7 | 1 | Forme échelonnée | 2 | Inconnues principales | 3 | Nombre de solutions | Donnez une forme échelonnée du système. | Indiquez une opération à la fois, par exemple L2 <- L2 - 2L1 ou L1 <-> L2. Toute opération valable est acceptée. | 𝑥 | 1 | x | 1 | 	​ | 𝑥 | 2 | x | 2 | 	​ | 𝑥 | 3 | x | 3 | 	​ | 𝑏 | b | 1 | 1 | − | 2 | −2 | 1 | 1 | 1 | 1 | 2 | 2 | 1 | 1 | 3 | 3 | 4 | 4 | 3 | 3 | − | 1 | −1 | 4 | 4 | 7 | 7 | Appliquer | Précédent | Suivant | Application directe | Niveau examen | Plus difficile | Nouvel exercice
+no « Voir la correction »
+after correction, buttons: ["1","2","3","Appliquer","Précédent","Suivant","Nouvel exercice"]
+end of the run: 𝑥 | 1 | x | 1 | 	​ | 𝑥 | 2 | x | 2 | 	​ | 𝑥 | 3 | x | 3 | 	​ | 𝑏 | b | 1 | 1 | − | 2 | −2 | 1 | 1 | 1 | 1 | 2 | 2 | 1 | 1 | 3 | 3 | 4 | 4 | 3 | 3 | − | 1 | −1 | 4 | 4 | 7 | 7 | 1 | Forme échelonnée | 2 | Inconnues principales | 3 | Nombre de solutions | Donnez une forme échelonnée du système. | Indiquez une opération à la fois, par exemple L2 <- L2 - 2L1 ou L1 <-> L2. Toute opération valable est acceptée. | 𝑥 | 1 | x | 1 | 	​ | 𝑥 | 2 | x | 2 | 	​ | 𝑥 | 3 | x | 3 | 	​ | 𝑏 | b | 1 | 1 | − | 2 | −2 | 1 | 1 | 1 | 1 | 2 | 2 | 1 | 1 | 3 | 3 | 4 | 4 | 3 | 3 | − | 1 | −1 | 4 | 4 | 7 | 7 | Appliquer | Précédent | Suivant | Application directe | Niveau examen | Plus difficile | Nouvel exercice
+
+===== STATISTICS after one run =====
+Statistiques | Effacer les résultats | Réponses données | 2 | Réussite | 0 % | Du premier coup | 0 % | Questions réussies dès la première réponse, sans aide | Pages travaillées | 1 | Pages avec au moins une réponse | Activité des huit dernières semaines | 2 nov. | 9 nov. | 16 nov. | 23 nov. | 30 nov. | 7 déc. | 14 déc. | 2 | 21 déc. | Par module | Module	Réponses données	Réussite	Du premier coup	Pages travaillées | Algèbre linéaire	2	0 % | 	0 %	1 | Par page | Tous les modules | Algèbre linéaire | Analyse | Statistique descriptive | Probabilités | Statistique inférentielle | Optimisation | Modèles d'apprentissage | Page	Réponses données	Réussite	Du premier coup	Tendance | Pivot de Gauss	2	0 %	0 %	Trop peu de réponses | Notions à revoir | Aucune notion à signaler. Une notion apparaît ici après trois réponses, quand moins de 80 % d'entre elles sont justes. | Séances récentes | Début	Page	Réponses données	Réussite | 23 déc., 03:10	 | Pivot de Gauss	2	0 %
+
+===== HOME after use =====
+SZPMath | Reprendre où vous en étiez | Pivot de Gauss | Algèbre linéaire | Reprendre | À travailler ensuite | Déterminant | Page ouverte récemment, pas encore travaillée en mode Entraînement. | Ouvrir la page | Modules | Algèbre linéaire | Matrices, systèmes, espaces vectoriels, diagonalisation | 10 pages | 1 page travaillée · 0 % de réussite | Analyse | Dérivées, limites, continuité, fonctions de plusieurs variables | 10 pages | Statistique descriptive | Tableaux, graphiques, tendance centrale, dispersion, corrélation | 5 pages | Probabilités | Dénombrement, variables aléatoires, lois usuelles | 6 pages | Statistique inférentielle | Estimation, intervalles de confiance, tests d'hypothèses | 7 pages | Optimisation | Programmation linéaire, optimisation sans contrainte, multiplicateurs de Lagrange | 6 pages | Modèles d'apprentissage | Régression linéaire, qualité d'un modèle, classification, régression logistique | 9 pages | Pages récentes | Pivot de Gauss | Algèbre linéaire | Déterminant | Algèbre linéaire | Favoris | Ajoutez une page avec l'étoile de son en-tête. | Entraînement | Réponses données | 2 | Réussite | 0 % | Du premier coup | 0 % | Glossaire | Statistiques | Réglages
+
+===== RELOAD: is the last exercise still there? =====
+cells after reload: ["1","-2","1","1"] | explanation: 0

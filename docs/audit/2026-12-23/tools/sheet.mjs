@@ -13,8 +13,8 @@ const cells = files.map((spec) => {
   return `<figure><figcaption>${caption ?? path.basename(file, ".png")}</figcaption><div class="frame"><img src="data:image/png;base64,${data}"></div></figure>`;
 });
 const html = `<style>
-  body { margin: 0; padding: 12px; background: #ffffff; font: 600 15px system-ui, sans-serif; color: #111; width: max-content; }
-  .grid { display: grid; grid-template-columns: repeat(${columns}, ${width}px); gap: 12px; }
+  body { margin: 0; padding: 0; background: #ffffff; font: 600 15px system-ui, sans-serif; color: #111; width: max-content; }
+  .grid { padding: 12px; background: #ffffff; width: max-content; display: grid; grid-template-columns: repeat(${columns}, ${width}px); gap: 12px; }
   figure { margin: 0; } figcaption { padding: 2px 0 6px; }
   .frame { border: 1px solid #999; overflow: hidden; ${crop ? `max-height: ${crop}px;` : ""} }
   img { width: 100%; display: block; }
@@ -22,5 +22,5 @@ const html = `<style>
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 800, height: 600 } });
 await page.setContent(html);
-await page.locator("body").screenshot({ path: out });
+await page.locator(".grid").screenshot({ path: out });
 await browser.close();

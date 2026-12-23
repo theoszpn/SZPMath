@@ -1,0 +1,53 @@
+algebre/calcul-matriciel {"solveBottom":562,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+algebre/pivot-gauss {"solveBottom":527,"below":false,"title":"","small":["button«Matrice» 65×22","button«Accolade» 65×22"],"smallCount":2,"iconButtonsWithoutTitle":0}
+algebre/determinant {"solveBottom":364,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+algebre/inverse {"solveBottom":434,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+algebre/cramer {"solveBottom":390,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+algebre/sous-espaces {"solveBottom":418,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+algebre/familles-vecteurs {"solveBottom":461,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+algebre/applications-lineaires {"solveBottom":443,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+algebre/diagonalisation {"solveBottom":364,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+algebre/transformations {"solveBottom":null,"below":null,"title":"","small":["button«» 36×22","span«matrice» 49×17","span«déterminant» 79×17","button«1\n1» 17×28","span«vecteur propre» 97×17","span«valeur propre» 88×17"],"smallCount":9,"iconButtonsWithoutTitle":3}
+analyse/traceur {"solveBottom":null,"below":null,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+analyse/derivation {"solveBottom":376,"below":false,"title":"","small":["input«» 16×16"],"smallCount":1,"iconButtonsWithoutTitle":0}
+analyse/etude-fonction {"solveBottom":380,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+analyse/convexite {"solveBottom":280,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+analyse/limites {"solveBottom":505,"below":false,"title":"","small":["button«Des deux côtés» 99×22","button«À gauche» 99×22","button«À droite» 99×22"],"smallCount":3,"iconButtonsWithoutTitle":0}
+analyse/continuite {"solveBottom":605,"below":false,"title":"","small":["button«2» 23×22","button«3» 23×22"],"smallCount":2,"iconButtonsWithoutTitle":0}
+analyse/integrales {"solveBottom":431,"below":false,"title":"","small":["button«x» 172×22","button«t» 172×22"],"smallCount":2,"iconButtonsWithoutTitle":0}
+analyse/descente-gradient {"solveBottom":447,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+analyse/plusieurs-variables {"solveBottom":455,"below":false,"title":"","small":["button«x et y» 57×22","button«x, y et z» 57×22"],"smallCount":2,"iconButtonsWithoutTitle":0}
+analyse/points-critiques {"solveBottom":327,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+stat-descriptive/tableaux-graphiques {"solveBottom":558,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+stat-descriptive/tendance-centrale {"solveBottom":622,"below":false,"title":"","small":["button«Série brute» 114×22","button«Valeurs et effecti» 114×22","button«Classes» 114×22"],"smallCount":3,"iconButtonsWithoutTitle":0}
+stat-descriptive/dispersion {"solveBottom":622,"below":false,"title":"","small":["button«Série brute» 114×22","button«Valeurs et effecti» 114×22","button«Classes» 114×22"],"smallCount":3,"iconButtonsWithoutTitle":0}
+stat-descriptive/forme {"solveBottom":551,"below":false,"title":"","small":["button«Série brute» 114×22","button«Valeurs et effecti» 114×22","button«Classes» 114×22"],"smallCount":3,"iconButtonsWithoutTitle":0}
+stat-descriptive/correlation-regression {"solveBottom":626,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+probabilites/denombrement {"solveBottom":470,"below":false,"title":"","small":["input«» 16×16"],"smallCount":4,"iconButtonsWithoutTitle":0}
+probabilites/variable-discrete {"solveBottom":579,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+probabilites/lois-discretes {"solveBottom":508,"below":false,"title":"","small":["input«» 16×16"],"smallCount":4,"iconButtonsWithoutTitle":0}
+probabilites/lois-continues {"solveBottom":502,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+probabilites/khi2-student-fisher {"solveBottom":384,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+probabilites/moyenne-echantillon {"solveBottom":485,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+stat-inferentielle/estimation {"solveBottom":491,"below":false,"title":"","small":["button«Valeurs résumées» 212×22","button«Une série» 212×22"],"smallCount":2,"iconButtonsWithoutTitle":0}
+stat-inferentielle/tests-conformite {"solveBottom":553,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+stat-inferentielle/deux-echantillons {"solveBottom":606,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+stat-inferentielle/normalite {"solveBottom":618,"below":false,"title":"","small":["button«Série brute» 114×22","button«Valeurs et effecti» 114×22","button«Classes» 114×22"],"smallCount":3,"iconButtonsWithoutTitle":0}
+stat-inferentielle/khi2-adequation {"solveBottom":564,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+stat-inferentielle/khi2-independance {"solveBottom":596,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+stat-inferentielle/anova {"solveBottom":638,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+optimisation/modelisation {"solveBottom":656,"below":false,"title":"","small":["input«» 16×16","button«≤ disponible» 80×22","button«≥ exigé» 80×22"],"smallCount":5,"iconButtonsWithoutTitle":0}
+optimisation/programmation-lineaire {"solveBottom":628,"below":false,"title":"","small":["input«» 16×16"],"smallCount":1,"iconButtonsWithoutTitle":0}
+optimisation/prix-fictifs {"solveBottom":618,"below":false,"title":"","small":["input«» 16×16"],"smallCount":1,"iconButtonsWithoutTitle":0}
+optimisation/sans-contrainte {"solveBottom":359,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+optimisation/descente-gradient-2d {"solveBottom":519,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+optimisation/lagrange {"solveBottom":650,"below":false,"title":"","small":["input«» 16×16"],"smallCount":1,"iconButtonsWithoutTitle":0}
+modeles-apprentissage/regression-simple {"solveBottom":656,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+modeles-apprentissage/regression-multiple {"solveBottom":656,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+modeles-apprentissage/qualite-modeles {"solveBottom":656,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+modeles-apprentissage/inference-regression {"solveBottom":572,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+modeles-apprentissage/matrice-confusion {"solveBottom":414,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+modeles-apprentissage/regression-logistique {"solveBottom":656,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+modeles-apprentissage/descente-gradient-logistique {"solveBottom":656,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+modeles-apprentissage/bayes-naif {"solveBottom":656,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
+modeles-apprentissage/arbres-decision {"solveBottom":656,"below":false,"title":"","small":[],"smallCount":0,"iconButtonsWithoutTitle":0}
