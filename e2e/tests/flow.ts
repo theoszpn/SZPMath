@@ -34,8 +34,10 @@ export async function solveGaussExample(page: Page): Promise<number> {
   return Date.now() - started;
 }
 
-/** A profile that opens the app for the first time is offered the guided tour (SPEC §8.12): decline it. */
-export async function declineTour(page: Page): Promise<void> {
-  const seen = await page.evaluate(() => (JSON.parse(localStorage.getItem("szpmath") ?? "{}") as { state?: { tourSeen?: boolean } }).state?.tourSeen === true);
-  if (!seen) await page.getByRole("alertdialog").getByRole("button", { name: "Passer", exact: true }).click();
+/** A profile that opens the app for the first time meets the welcome (SPEC §8.12): skip it. */
+export async function skipWelcome(page: Page): Promise<void> {
+  // Whichever comes: the welcome over the window, or the home screen of a profile that has seen it.
+  await page.locator('[data-testid="welcome"], main h1').first().waitFor({ timeout: 60_000 });
+  if ((await page.getByTestId("welcome").count()) > 0) await page.getByTestId("welcome-skip").click();
+  await expect(page.getByTestId("welcome")).toHaveCount(0);
 }

@@ -1,8 +1,4 @@
 {
-  "tour.welcome.title": "Bienvenue dans SZPMath",
-  "tour.welcome.body": "Une visite d'une minute montre l'essentiel sur un exemple résolu : ce qui se clique dans une explication, l'entraînement et les outils autour. Elle reste disponible à tout moment dans les Réglages.",
-  "tour.welcome.start": "Faire la visite",
-  "tour.welcome.skip": "Passer",
   "tour.count": "Étape {{step}} sur {{total}}",
   "tour.next": "Suivant",
   "tour.previous": "Précédent",

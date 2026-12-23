@@ -55,7 +55,8 @@ Run from the repository root.
 | `npm run dev` | Web app in the browser with hot reload |
 | `npm run build` | Production web build in `app/dist` |
 | `npm run pack -w desktop` | Package the desktop app unpacked (`desktop/release/win-unpacked`); needs a fresh `npm run build` |
-| `npm run dist -w desktop` | Build the installer |
+| `npm run dist -w desktop` | Build the installer (assisted NSIS wizard, SPEC §8.13) |
+| `node scripts/build-installer-art.mjs` | Redraw the installer's artwork (`desktop/installer/*.bmp`, previews in `docs/installer/art/`) after the icon or the brand colours change |
 | `npm run e2e:desktop` | End-to-end tests against the **packaged** app (run `build` and `pack` first) |
 | `npm run e2e:web` | End-to-end tests of the web build in Chromium and WebKit (starts `vite preview` itself) |
 | `npm run gallery` | Re-capture `docs/gallery/` (both themes); needs `npm run preview -w app` running. The gallery is the route `#/galerie` |
@@ -95,6 +96,7 @@ What went wrong the first time, so it does not again:
 - Titles of question steps need `<prompt key>.short`; roles need `role.<name>` (see `algebre.shared.json`).
 - A wide matrix entry needs no CSS: `MatrixDisplay` sizes its columns from the entries.
 - The model page of the Analyse module is `etude-fonction`; `methods/fonctions.py`, `derivation.py` and `etude.py` hold what its pages share (domain, derivative, sign table, variations, curve).
+- A tool or test that writes the `szpmath` key of `localStorage` itself puts `welcomeSeen: true` in it, or it meets the welcome of the first launch (SPEC §8.12); `e2e/tests/storage.ts` does it for the web tests.
 - Run a throwaway script from an empty folder, never from `%TEMP%` itself: a stray `locale.py` there was imported in place of the standard library.
 - A new block type is not a page change: it touches the schema, `protocol.ts` and `BlockView`, and SPEC §6.3.
 - A page whose input is a table of observations uses `DataTableField` (`app/src/pages/DataTableField.tsx`) and reads it with `parse_table`. Pages that compute as on a calculator write every number through `methods/decimales.Decimals` and grade typed numbers with `grade`; the model page of the Modèles d'apprentissage module is `regression-multiple`.

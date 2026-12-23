@@ -100,18 +100,19 @@ export function SolverPage<I extends object>(props: SolverPageProps<I>) {
   const { remember, isBlank } = props;
 
   const run = useCallback(
-    (next: I = input) => {
+    (next: I = input, keep = true) => {
       closeInspector();
       void solve(next).then(() => {
-        for (const entry of remember?.(next) ?? []) void addHistory({ ...entry, page: pageKey });
+        if (keep) for (const entry of remember?.(next) ?? []) void addHistory({ ...entry, page: pageKey });
       });
     },
     [solve, input, closeInspector, remember, pageKey],
   );
 
-  // Ctrl+Entrée runs the page's main action.
+  // Ctrl+Entrée runs the page's main action. The guided tour runs it too, on its own example, which
+  // it asks to keep out of the history (SPEC §8.12).
   useEffect(() => {
-    const onRun = () => run();
+    const onRun = (event: Event) => run(undefined, (event as CustomEvent<{ remember?: boolean } | null>).detail?.remember !== false);
     window.addEventListener("szp:run", onRun);
     return () => window.removeEventListener("szp:run", onRun);
   }, [run]);

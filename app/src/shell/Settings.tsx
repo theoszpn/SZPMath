@@ -11,6 +11,7 @@ import { modifierName } from "../platform/keys";
 import { canCheckForUpdate, checkForUpdate } from "../platform/update";
 import { useStore, type SystemDisplay, type Theme } from "../state/store";
 import { startTour } from "./Tour";
+import { showWelcome } from "./welcome/Welcome";
 import styles from "./Shell.module.css";
 
 const DECIMALS = [1, 2, 3, 4, 5, 6].map((count) => ({ value: String(count), label: t("settings.rounding.decimals", { count }) }));
@@ -126,7 +127,18 @@ export function Settings() {
             {t("tour.replay.label")}
             <small>{t("tour.replay.hint")}</small>
           </span>
-          <Button variant="secondary" onClick={startTour}>{t("tour.replay.action")}</Button>
+          <span data-tour="replay">
+            <Button variant="secondary" onClick={() => startTour()}>{t("tour.replay.action")}</Button>
+          </span>
+        </div>
+        <div className={styles.setting}>
+          <span className={styles.settingLabel}>
+            {t("welcome.replay.label")}
+            <small>{t("welcome.replay.hint")}</small>
+          </span>
+          <span data-tour="welcome">
+            <Button variant="secondary" onClick={showWelcome}>{t("welcome.replay.action")}</Button>
+          </span>
         </div>
         <div className={styles.setting}>
           <span className={styles.settingLabel}>

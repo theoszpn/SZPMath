@@ -65,7 +65,7 @@ for (const spec of process.argv.slice(2)) {
   const [route, ...flags] = spec.split("!");
   for (const theme of ["light", "dark"]) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 680 } });
-    await context.addInitScript((value) => { if (!localStorage.getItem("szpmath")) localStorage.setItem("szpmath", value); }, JSON.stringify({ state: { tourSeen: true, theme, sidebarOpen: true }, version: 1 }));
+    await context.addInitScript((value) => { if (!localStorage.getItem("szpmath")) localStorage.setItem("szpmath", value); }, JSON.stringify({ state: { welcomeSeen: true, theme, sidebarOpen: true }, version: 1 }));
     const page = await context.newPage();
     await page.goto(`${origin}/#/${route === "accueil" ? "" : route}`);
     await page.waitForSelector('html[data-engine="ready"]', { timeout: 90_000 });

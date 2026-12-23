@@ -1,9 +1,11 @@
 /* SZPMath design tokens.
    The only file where raw colours, sizes and durations may appear (lint-tokens enforces it).
    Themes: [data-theme="light" | "dark"] on <html>. Module hue: [data-module="…"], used only by the home page, the sidebar and the top bar;
-   page content is always under [data-accent="brand"]. */
+   page content is always under [data-accent="brand"]. A nested [data-theme] redraws its part in that theme
+   (the miniatures of the welcome). */
 
-:root {
+:root,
+[data-theme="light"] {
   /* ---------- Type ---------- */
   --font-ui: Arial, "Helvetica Neue", Helvetica, sans-serif;
   --font-title: Arial, "Helvetica Neue", Helvetica, sans-serif;
@@ -84,6 +86,11 @@
   --popover-min: 200px;
   --tour-width: 340px;
   --tour-ring: 2px;
+  /* The welcome of the first launch: its column, how far above the middle it starts, a theme miniature. */
+  --welcome-width: 600px;
+  --welcome-rise: 250px;
+  --welcome-mark: 56px;
+  --preview-height: 92px;
   --splitter: 9px;
 
   /* ---------- Motion ---------- */

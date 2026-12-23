@@ -131,6 +131,10 @@ ipcMain.handle("update:open", async () => {
   await shell.openExternal(RELEASES_PAGE);
 });
 
+// The same id as `build.appId` in package.json, which the installer writes on its shortcuts:
+// Windows then groups the window under the SZPMath icon in the taskbar, not under Electron's.
+if (process.platform === "win32") app.setAppUserModelId("fr.szpmath.app");
+
 void app.whenReady().then(() => {
   protocol.handle("app", serve);
   session.defaultSession.webRequest.onBeforeRequest((details, callback) => {

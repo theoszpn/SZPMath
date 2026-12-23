@@ -18,7 +18,7 @@ for (const spec of shots) {
   const [width, height] = size.split("x").map(Number);
   const step = flags.find((f) => f.startsWith("step"))?.split(":")[1];
   const context = await browser.newContext({ viewport: { width, height } });
-  const state = { state: { tourSeen: true, theme: flags.includes("dark") ? "dark" : "light", sidebarOpen: !flags.includes("rail"), pinGraph: !flags.includes("unpinned") }, version: 1 };
+  const state = { state: { welcomeSeen: true, theme: flags.includes("dark") ? "dark" : "light", sidebarOpen: !flags.includes("rail"), pinGraph: !flags.includes("unpinned") }, version: 1 };
   await context.addInitScript((value) => {
     if (!localStorage.getItem("szpmath")) localStorage.setItem("szpmath", value);
   }, JSON.stringify(state));

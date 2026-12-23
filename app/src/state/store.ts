@@ -17,8 +17,8 @@ interface State {
   /** A drawing stays at the top of the explanation while it is scrolled. */
   pinGraph: boolean;
   sidebarOpen: boolean;
-  /** The guided tour of the first launch was followed or skipped (SPEC §8.12): it is not offered again. */
-  tourSeen: boolean;
+  /** The welcome of the first launch was finished or skipped (SPEC §8.12): it is not shown again. */
+  welcomeSeen: boolean;
   /** The desktop app may ask once a day whether a newer version exists (SPEC §8.11). */
   updateCheck: boolean;
   updateCheckedAt: number;
@@ -49,7 +49,7 @@ const DEFAULTS = {
   chartGrid: true,
   pinGraph: true,
   sidebarOpen: true,
-  tourSeen: false,
+  welcomeSeen: false,
   updateCheck: true,
   updateCheckedAt: 0,
   updateLatest: null as string | null,
@@ -74,7 +74,17 @@ export const useStore = create<State>()(
       visit: (module, page, path) => set((s) => ({ lastPage: { ...s.lastPage, [module]: page }, recents: [path, ...s.recents.filter((p) => p !== path)].slice(0, 6) })),
       reset: () => set({ ...DEFAULTS }),
     }),
-    { name: "szpmath", version: 1, partialize: ({ clipboard: _clipboard, ...rest }) => rest },
+    {
+      name: "szpmath",
+      version: 1,
+      partialize: ({ clipboard: _clipboard, ...rest }) => rest,
+      // What is stored is laid over the defaults; a stored state without `welcomeSeen`, or with
+      // anything but `true` there, is one that has not seen the welcome.
+      merge: (stored, current) => {
+        const state = typeof stored === "object" && stored !== null ? (stored as Partial<State>) : {};
+        return { ...current, ...state, welcomeSeen: state.welcomeSeen === true };
+      },
+    },
   ),
 );
 

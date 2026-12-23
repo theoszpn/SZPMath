@@ -4,7 +4,7 @@ import { chromium } from "@playwright/test";
 const [out, example, dimension = "2", theme = "light", progress = "1", combination = "", size = "1440x1000"] = process.argv.slice(2);
 const browser = await chromium.launch();
 const context = await browser.newContext({ viewport: { width: Number(size.split("x")[0]), height: Number(size.split("x")[1]) } });
-await context.addInitScript((value) => localStorage.setItem("szpmath", value), JSON.stringify({ state: { tourSeen: true, theme, sidebarOpen: true }, version: 1 }));
+await context.addInitScript((value) => localStorage.setItem("szpmath", value), JSON.stringify({ state: { welcomeSeen: true, theme, sidebarOpen: true }, version: 1 }));
 const page = await context.newPage();
 page.on("pageerror", (e) => console.log("pageerror:", e.message.slice(0, 400)));
 page.on("console", (m) => m.type() === "error" && console.log("console:", m.text().slice(0, 400)));

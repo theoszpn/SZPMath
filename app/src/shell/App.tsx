@@ -20,6 +20,7 @@ import { Settings } from "./Settings";
 import { Statistics } from "./Statistics";
 import { Sidebar } from "./Sidebar";
 import { Tour } from "./Tour";
+import { Welcome } from "./welcome/Welcome";
 import styles from "./Shell.module.css";
 
 function ModulePage() {
@@ -196,6 +197,7 @@ export function App() {
         <Shortcuts />
         <FocusOnOpen />
         <Tour />
+        <Welcome />
       </div>
     </HashRouter>
   );

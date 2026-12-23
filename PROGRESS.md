@@ -818,3 +818,29 @@ Commits: demo 4 (keyboard and axe), item 9 (practice counting), item 10 (finding
 ### Final check of the three sessions together (2026-12-23, local only)
 
 Run once on `5b60455`, after all three sessions: `npm run test` green (1,359 core tests, ruff, type check, the three lints, 52 unit tests); fresh `npm run build`; whole Chromium web suite, 406 passed, 0 failed (24 min). Not run: WebKit, the packaged desktop app, a real screen reader. Nothing pushed; version still 2.0.0. Waiting for the author's review before any merge.
+
+**Next:** session 3 (demo 4, top-ten items 9 and 10).
+
+## Installer, welcome and tour (2026-12-23, branch `claude/wizardly-cray-64718b`, local only)
+
+Started from `0565602`, the tip of `claude/audit-2026-12-23-e97ac3` at the time, so the guided tour was there to extend. Nothing pushed. The audit branch has moved on since: this branch needs a rebase onto it (expect conflicts in `Tour.tsx`, `Settings.tsx`, `store.ts`, `web.tour.spec.ts`, `SPEC.md` §8.12 and this file).
+
+**Installer** (SPEC §8.13). `desktop/package.json` `build.nsis`: an assisted wizard instead of the one-click one; per-user, no elevation (`allowElevation: false`, `packElevateHelper: false`), the folder can be changed, desktop and Start menu shortcuts named SZPMath, "run SZPMath" on the last page, English and French chosen from the language of Windows, the user's data kept on uninstall. `desktop/installer/installer.nsh` (UTF-8 with BOM) forces the per-user mode, adds the welcome page and its text in both languages. Artwork drawn by `scripts/build-installer-art.mjs` from `desktop/icons/icon.svg` and `tokens.css` (dark panel, mark, name, a short bar in the brand colour; grey bar for the uninstaller; light header); previews in `docs/installer/art/`. `desktop/src/main.ts` sets the AppUserModelID to `fr.szpmath.app` (it was not set). The application id is unchanged.
+
+**Welcome** (SPEC §8.12; `app/src/shell/welcome/`, strings in `app/locales/fr/welcome.json`). Stored setting `welcomeSeen` (default false; `persist` now has a `merge` that takes anything but `true` as not seen). Full window, mark, step count, `Passer` / `Retour` / `Continuer` / `Terminer`. Steps: theme (tiles with a miniature of the app in that theme), writing of systems (the same small system as an augmented matrix and with a brace), rounding (two selects, each beside a sample rewritten at once), update check (desktop only). Why these: they are the settings that change what a student sees on every page from the first exercise (the theme; the notation their exam expects; how many decimals), and the update check is the only thing in the app that touches the network. Left out: the chart grid and the pinned graph (fine as they are, and only on some pages). `Terminer` starts the tour; `Passer` and `Échap` open nothing. `Revoir l'accueil` in Réglages.
+
+**Tour, extended, not doubled.** Its own small welcome dialog and `tourSeen` are gone (the welcome replaces them; `tourSeen` was never released). It now gives the student back what it borrowed: the page they were on, what was typed on `pivot-gauss`, the recent pages, the page last used in the module, the sidebar; its example no longer enters the input history (`szp:run` with `{ remember: false }`, one line in `SolverPage`); the keyboard goes back to the button that started it, found through its `data-tour` anchor. A step whose element is absent was already shown as a centred card: now tested. The nine steps are kept.
+
+**Shared layer touched.** `tokens.css`: the light theme is also declared on `[data-theme="light"]`, so a nested element can be drawn in the light theme inside a dark window (the miniatures); four `--welcome-*` / `--preview-height` tokens. `SolverPage`: the `remember` flag of `szp:run`. `Settings`: two `data-tour` anchors and the new row. `store.ts`: `welcomeSeen`, `merge`.
+
+**What did not fit the brief, and what was done.**
+- No language step and one locale: the interface is French only. The installer is in English and French.
+- No Help menu exists in the app (the window still carries Electron's default File / Edit / View / Window menu): the tour is reopened from Réglages only.
+- "Five to seven steps": the existing tour has nine, chosen by the author on 2026-12-23; kept.
+- "It opens nothing": the tour is given on a real solved example, the author's choice. It now undoes everything it changed when it ends.
+- Install folder: the one-click installer of v2.0.0 used `%LOCALAPPDATA%\Programs\@szpmathdesktop` (the package name). The assisted wizard proposes `…\Programs\SZPMath` for a new installation and the existing folder for an upgrade, so an upgrade never makes a second copy. A folder typed by hand gets `\SZPMath` added by electron-builder.
+- `installerIcon` / `uninstallerIcon` are not set: there is no `.ico` in the repository, and electron-builder derives it from `icons/icon.png`, which is the app icon (checked on the wizard's title bar).
+- The user's data is in `%APPDATA%\@szpmath\desktop` (Electron takes the package name); left as it is, or v2.0.0 users would lose their data.
+- The first desktop test used the real user profile (and so wrote in it at every run); it now starts on a profile of its own, like the second one.
+
+**Expectations rewritten because the behaviour changed on purpose** (`web.tour.spec.ts`): the first launch shows the welcome, not a dialog; at the end of the tour the student is back where they were (home, or Réglages with the focus on `Revoir la visite`) instead of staying on `pivot-gauss` with the focus on its main button. The two tests of the old dialog moved to `web.welcome.spec.ts` in their new form.

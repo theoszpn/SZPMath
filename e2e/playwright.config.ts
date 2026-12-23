@@ -4,7 +4,7 @@ import { seenAt } from "./tests/storage";
 // The web tests use the preview server of this checkout. Another checkout may already hold the
 // default port: set SZP_ORIGIN (for example http://localhost:4273) to run on another one.
 const origin = process.env.SZP_ORIGIN ?? "http://localhost:4173";
-// Every web test starts with the guided tour already seen; web.tour.spec.ts starts from nothing.
+// Every web test starts with the welcome already seen; web.welcome.spec.ts and web.tour.spec.ts start from nothing.
 const storageState = seenAt(origin);
 
 export default defineConfig({

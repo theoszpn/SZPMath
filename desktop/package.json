@@ -54,8 +54,27 @@
       "artifactName": "SZPMath-${version}-windows-x64.${ext}"
     },
     "nsis": {
-      "oneClick": true,
-      "perMachine": false
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "packElevateHelper": false,
+      "allowToChangeInstallationDirectory": true,
+      "include": "installer/installer.nsh",
+      "installerLanguages": [
+        "en_US",
+        "fr_FR"
+      ],
+      "multiLanguageInstaller": true,
+      "displayLanguageSelector": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SZPMath",
+      "uninstallDisplayName": "SZPMath",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerHeader": "installer/installerHeader.bmp",
+      "installerSidebar": "installer/installerSidebar.bmp",
+      "uninstallerSidebar": "installer/uninstallerSidebar.bmp"
     },
     "mac": {
       "target": [

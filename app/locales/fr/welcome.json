@@ -1,0 +1,22 @@
+{
+  "welcome.label": "Bienvenue dans SZPMath",
+  "welcome.count": "Étape {{step}} sur {{total}}",
+  "welcome.skip": "Passer",
+  "welcome.back": "Retour",
+  "welcome.next": "Continuer",
+  "welcome.finish": "Terminer",
+  "welcome.finish.note": "« Terminer » lance une visite guidée d'une minute. « Passer » ouvre directement l'application.",
+  "welcome.theme.title": "Bienvenue dans SZPMath",
+  "welcome.theme.hint": "Quelques choix pour commencer : chacun s'applique tout de suite et reste modifiable dans les Réglages. D'abord, le thème.",
+  "welcome.notation.title": "Écriture des systèmes",
+  "welcome.notation.hint": "Les systèmes d'équations s'affichent d'abord sous cette forme. La matrice augmentée se copie d'une page à l'autre ; l'accolade est l'écriture attendue en examen.",
+  "welcome.rounding.title": "Arrondis",
+  "welcome.rounding.hint": "Les calculs restent exacts. Quand une valeur approchée est affichée, elle l'est avec ce nombre de décimales.",
+  "welcome.rounding.general": "Longueurs, moyennes, coefficients et autres résultats.",
+  "welcome.rounding.probability": "Probabilités et p-valeurs, souvent petites.",
+  "welcome.update.title": "Mises à jour",
+  "welcome.update.hint": "SZPMath fonctionne entièrement hors ligne. Un seul réglage concerne Internet.",
+  "welcome.replay.label": "Accueil",
+  "welcome.replay.hint": "Les choix du premier lancement : thème, écriture des systèmes, arrondis.",
+  "welcome.replay.action": "Revoir l'accueil"
+}

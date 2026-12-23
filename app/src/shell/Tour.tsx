@@ -1,14 +1,14 @@
-// The guided tour (SPEC §8.12). On the first launch a welcome offers it; it then opens a real
-// page with a built-in example solved and points at real elements one at a time. It only reads
-// the page through `data-tour` anchors and test ids, and drives it as a student would: a click
-// on a value, the page's own events. No page knows about it.
+// The guided tour (SPEC §8.12). The welcome of the first launch leads into it, and Réglages replays
+// it. It is given on a real page with a built-in example solved, and points at real elements one at
+// a time. It only reads the page through `data-tour` anchors and test ids, and drives it as a
+// student would: a click on a value, the page's own events. No page knows about it. When it ends,
+// the student is back where they were, and nothing of theirs has changed.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { create } from "zustand";
 import examples from "../../content/fr/examples/pivot-gauss.json";
 import { Button } from "../components/Button";
 import { closeTopOverlay, hasOpenOverlay } from "../components/overlay";
-import { Dialog } from "../components/Surface";
 import { t } from "../i18n";
 import { modifierName } from "../platform/keys";
 import { useStore } from "../state/store";
@@ -56,15 +56,38 @@ const TRIES = 8;
 /** Marks the value or the word a step opened: the one it highlights. */
 const CHOSEN = "data-tour-chosen";
 
-type Phase = "off" | "welcome" | "running";
+type Phase = "off" | "running";
 const useTour = create<{ phase: Phase; step: number }>(() => ({ phase: "off", step: 0 }));
 /** What had the keyboard before the tour: it gets it back at the end, when it is still there. */
 let returnFocus: Element | null = null;
 
-/** Starts the tour again (Réglages). */
-export function startTour(): void {
-  returnFocus = document.activeElement;
+/** What the tour changes to show its example, as it was before: put back when the tour ends. */
+interface Before {
+  path: string;
+  input: unknown;
+  recents: string[];
+  lastPage: Record<string, string>;
+  sidebarOpen: boolean;
+}
+let before: Before | null = null;
+
+/** Starts the tour (the end of the welcome, Réglages). `from` had the keyboard before the welcome took it. */
+export function startTour(from?: Element | null): void {
+  returnFocus = from instanceof Element ? from : document.activeElement;
   useTour.setState({ phase: "running", step: 0 });
+}
+
+/** The page the student was on, and what they had there, come back. */
+function restore(navigate: (path: string) => void): void {
+  const was = before;
+  before = null;
+  if (!was || was.path === PAGE) return;
+  const { pages } = useStore.getState();
+  const { [SOLVER]: _example, ...others } = pages;
+  useStore.getState().set({ pages: was.input === undefined ? others : { ...others, [SOLVER]: was.input } });
+  navigate(was.path);
+  // Leaving the page counts as a visit of the one that comes back: the lists are put back after it.
+  requestAnimationFrame(() => useStore.getState().set({ recents: was.recents, lastPage: was.lastPage, sidebarOpen: was.sidebarOpen }));
 }
 
 function frame(): Promise<void> {
@@ -106,7 +129,17 @@ function Running({ onEnd }: { onEnd: () => void }) {
   const bubble = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const pathAtStart = useRef(pathname);
   const step = STEPS[shown];
+
+  // Note where the student is and what the tour is about to change; put it back when the tour ends.
+  const leave = useRef(navigate);
+  leave.current = navigate;
+  useEffect(() => {
+    const store = useStore.getState();
+    before = { path: pathAtStart.current, input: store.pages[SOLVER], recents: store.recents, lastPage: store.lastPage, sidebarOpen: store.sidebarOpen };
+    return () => restore((path) => leave.current(path));
+  }, []);
 
   // Open the page, give it the example and solve it as soon as the engine is ready.
   useEffect(() => {
@@ -122,7 +155,8 @@ function Running({ onEnd }: { onEnd: () => void }) {
       if (engine === "failed") return onEnd();
       if (!asked && engine === "ready" && document.querySelector('[data-testid="solve"]')) {
         asked = true;
-        window.dispatchEvent(new Event("szp:run"));
+        // The tour's example is not the student's work: it stays out of the input history.
+        window.dispatchEvent(new CustomEvent("szp:run", { detail: { remember: false } }));
       }
       request = requestAnimationFrame(wait);
     };
@@ -285,40 +319,22 @@ function Running({ onEnd }: { onEnd: () => void }) {
 export function Tour() {
   const phase = useTour((s) => s.phase);
 
-  // The first launch: nothing stored says that the tour was followed or skipped.
-  useEffect(() => {
-    if (useStore.getState().tourSeen) return;
-    returnFocus = document.activeElement;
-    useTour.setState({ phase: "welcome", step: 0 });
-  }, []);
-
   const end = useCallback(() => {
-    const running = useTour.getState().phase === "running";
-    useStore.getState().set({ tourSeen: true });
     useTour.setState({ phase: "off", step: 0 });
-    if (!running) return;
-    requestAnimationFrame(() => {
-      const back = returnFocus instanceof HTMLElement && returnFocus.isConnected && returnFocus !== document.body ? returnFocus : document.querySelector<HTMLElement>('[data-testid="solve"]');
-      back?.focus({ preventScroll: true });
-    });
+    // Once the page the student was on is back: the keyboard returns to what had it, found again by
+    // its anchor when the page was drawn anew, or else to the page's main button.
+    const from = returnFocus instanceof HTMLElement ? returnFocus : null;
+    const anchor = from?.closest<HTMLElement>("[data-tour]")?.dataset["tour"];
+    let tries = 0;
+    const focus = () => {
+      const again = anchor ? document.querySelector<HTMLElement>(`[data-tour="${anchor}"]`) : null;
+      const back = from?.isConnected && from !== document.body ? from : anchor ? (again?.querySelector<HTMLElement>("button") ?? again) : document.querySelector<HTMLElement>('[data-testid="solve"]');
+      // Not before the tour is off the screen and the page it left is drawn again.
+      if (back && !document.querySelector('[data-testid="tour"]')) back.focus({ preventScroll: true });
+      else if (++tries < 30) requestAnimationFrame(focus);
+    };
+    requestAnimationFrame(focus);
   }, []);
 
-  if (phase === "running") return <Running onEnd={end} />;
-  return (
-    <Dialog
-      open={phase === "welcome"}
-      onClose={end}
-      title={t("tour.welcome.title")}
-      actions={
-        <>
-          <Button onClick={end}>{t("tour.welcome.skip")}</Button>
-          <Button variant="primary" data-autofocus onClick={() => useTour.setState({ phase: "running", step: 0 })}>
-            {t("tour.welcome.start")}
-          </Button>
-        </>
-      }
-    >
-      {t("tour.welcome.body")}
-    </Dialog>
-  );
+  return phase === "running" ? <Running onEnd={end} /> : null;
 }

@@ -1,4 +1,5 @@
-// Captures the guided tour (SPEC §8.12): the welcome and every step, in both themes, and a contact sheet.
+// Captures the guided tour (SPEC §8.12): every step, in both themes, and a contact sheet. The welcome
+// that leads into it has its own tool (welcome-shots.mjs).
 // Usage: node e2e/tools/tour-shots.mjs <dir> [WxH]   (needs the preview server; SZP_ORIGIN as for the tests)
 import { chromium } from "@playwright/test";
 import { mkdirSync, readFileSync } from "node:fs";
@@ -13,7 +14,7 @@ const shots = [];
 
 for (const theme of ["light", "dark"]) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
-  // A first launch: nothing says the tour was seen.
+  // A first launch: nothing says the welcome was seen.
   await context.addInitScript((value) => { if (!localStorage.getItem("szpmath")) localStorage.setItem("szpmath", value); }, JSON.stringify({ state: { theme }, version: 1 }));
   const page = await context.newPage();
   const shoot = async (name) => {
@@ -23,9 +24,9 @@ for (const theme of ["light", "dark"]) {
     shots.push({ name, theme, file });
   };
   await page.goto(origin);
-  await page.getByRole("alertdialog").waitFor();
-  await shoot("00-welcome");
-  await page.getByRole("button", { name: "Faire la visite" }).click();
+  await page.getByTestId("welcome").waitFor();
+  while ((await page.getByTestId("welcome-finish").count()) === 0) await page.getByTestId("welcome-next").click();
+  await page.getByTestId("welcome-finish").click();
   const bubble = page.locator("[data-tour-step]");
   await page.locator('[data-tour-step="value"]').waitFor({ timeout: 90_000 });
   for (let i = 1; ; i++) {

@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync,
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { declineTour, engineReady, previewRoundTrip, solveGaussExample } from "./flow";
+import { skipWelcome, engineReady, previewRoundTrip, solveGaussExample } from "./flow";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const release = path.resolve(here, "../../desktop/release");
@@ -21,10 +21,13 @@ const requests = (app: ElectronApplication, name: "__szpExternalRequests" | "__s
 test("packaged app works offline from bundled assets", async () => {
   expect(existsSync(executable), `packaged app not found at ${executable}`).toBe(true);
   const started = Date.now();
-  const app = await electron.launch({ executablePath: executable });
+  // A profile of its own, as a first launch: the user's own data and settings are never touched.
+  const profile = realpathSync(mkdtempSync(path.join(os.tmpdir(), "szpmath-offline-")));
+  const app = await electron.launch({ executablePath: executable, args: [`--user-data-dir=${profile}`] });
   const page = await app.firstWindow();
+  await expect(page.getByTestId("welcome")).toBeVisible();
+  await skipWelcome(page);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await declineTour(page);
   const readyMs = await engineReady(page);
   const launchToReadyMs = Date.now() - started;
   await previewRoundTrip(page);
@@ -69,8 +72,8 @@ test("the update check is the only request, made once, and the setting turns it 
   const launch = async () => {
     const app = await electron.launch({ executablePath: executable, args: [`--user-data-dir=${profile}`] });
     const page = await app.firstWindow();
+    await skipWelcome(page);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await declineTour(page);
     expect(await app.evaluate(({ app: shell }) => shell.getPath("userData"))).toBe(profile);
     return { app, page };
   };

@@ -1,17 +1,20 @@
-// The guided tour of the first launch (SPEC §8.12): offered once, given on a real page with a
-// solved example, skippable at every step, usable from the keyboard alone, replayable from Réglages.
+// The guided tour (SPEC §8.12): the welcome of the first launch leads into it; it is given on a real
+// page with a solved example, skippable at every step, usable from the keyboard alone, replayable
+// from Réglages, and it leaves the student where they were with nothing of theirs changed.
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { axe } from "./axe";
 import { FIRST_LAUNCH } from "./storage";
 
 const ORIGIN = process.env.SZP_ORIGIN ?? "http://localhost:4173";
 // Unlike every other web test, these start in a browser that has never opened the app.
 test.use({ storageState: FIRST_LAUNCH });
 
-const welcome = (page: Page) => page.getByRole("alertdialog");
+const welcome = (page: Page) => page.getByTestId("welcome");
 const bubble = (page: Page) => page.getByRole("dialog", { name: /./ }).and(page.locator("[data-tour-step]"));
 const ring = (page: Page, kind: "target" | "also") => page.locator(`[data-tour-ring="${kind}"]`);
 const inspector = (page: Page) => page.getByRole("complementary", { name: "Inspecteur" });
-const seen = (page: Page) => page.evaluate(() => (JSON.parse(localStorage.getItem("szpmath") ?? "{}") as { state?: { tourSeen?: boolean } }).state?.tourSeen === true);
+const seen = (page: Page) => page.evaluate(() => (JSON.parse(localStorage.getItem("szpmath") ?? "{}") as { state?: { welcomeSeen?: boolean } }).state?.welcomeSeen === true);
+const stored = (page: Page) => page.evaluate(() => (JSON.parse(localStorage.getItem("szpmath") ?? "{}") as { state?: Record<string, unknown> }).state ?? {});
 
 /** The nine steps in order: their title, and what the ring must surround. */
 const STEPS: { id: string; title: string; target: (page: Page) => Locator }[] = [
@@ -31,10 +34,25 @@ async function open(page: Page): Promise<void> {
   await expect(welcome(page)).toContainText("Bienvenue dans SZPMath");
 }
 
+/** Goes through the welcome to its last button, which starts the tour. */
+async function finishWelcome(page: Page): Promise<void> {
+  while ((await page.getByTestId("welcome-finish").count()) === 0) await page.getByTestId("welcome-next").click();
+  await page.getByTestId("welcome-finish").click();
+  await expect(welcome(page)).toHaveCount(0);
+}
+
 async function start(page: Page): Promise<void> {
   await open(page);
-  await page.getByRole("button", { name: "Faire la visite" }).click();
+  await finishWelcome(page);
   await expect(bubble(page)).toHaveAttribute("data-tour-step", "value", { timeout: 90_000 });
+}
+
+/** The tour is over and the student is back on the home screen, where the first launch began. */
+async function backHome(page: Page): Promise<void> {
+  await expect(page.getByTestId("tour")).toHaveCount(0);
+  await expect(inspector(page)).toHaveCount(0);
+  await expect(page).toHaveURL(/#\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 }
 
 type Rect = { x: number; y: number; width: number; height: number };
@@ -66,25 +84,6 @@ async function uncovered(page: Page): Promise<void> {
   const [panel, chosen] = [await inspector(page).boundingBox(), await page.locator("[data-tour-chosen]").boundingBox()];
   expect(panel && chosen && !touches(panel, chosen)).toBe(true);
 }
-
-test("the first launch offers the tour; declining it is remembered", async ({ page }) => {
-  await open(page);
-  await expect(page.getByRole("button", { name: "Faire la visite" })).toBeFocused();
-  await page.getByRole("button", { name: "Passer", exact: true }).click();
-  await expect(welcome(page)).toHaveCount(0);
-  expect(await seen(page)).toBe(true);
-  expect(page.url()).not.toContain("pivot-gauss");
-  await page.reload();
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(welcome(page)).toHaveCount(0);
-});
-
-test("Échap on the welcome declines the tour", async ({ page }) => {
-  await open(page);
-  await page.keyboard.press("Escape");
-  await expect(welcome(page)).toHaveCount(0);
-  expect(await seen(page)).toBe(true);
-});
 
 for (const size of [{ width: 1280, height: 680 }, { width: 1920, height: 1080 }]) {
   test(`the tour shows its nine steps on a solved example, forwards and backwards, at ${size.width}×${size.height}`, async ({ page }) => {
@@ -129,14 +128,11 @@ for (const size of [{ width: 1280, height: 680 }, { width: 1920, height: 1080 }]
     }
     await expect(inspector(page).getByTestId("value-view")).toBeVisible();
 
-    // The end: the explanation stays, nothing floats over it, and the tour is not offered again.
+    // The end: the student is back where the tour began, and the welcome is not shown again.
     for (let index = 1; index < STEPS.length; index++) await bubble(page).getByRole("button", { name: "Suivant" }).click();
     await expectStep(page, STEPS.length - 1);
     await bubble(page).getByRole("button", { name: "Terminer" }).click();
-    await expect(page.getByTestId("tour")).toHaveCount(0);
-    await expect(inspector(page)).toHaveCount(0);
-    await expect(page.getByTestId("explanation")).toBeVisible();
-    await expect(page.getByTestId("solve")).toBeFocused();
+    await backHome(page);
     expect(await seen(page)).toBe(true);
     await page.reload();
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -150,19 +146,20 @@ test("the tour can be left at any step with its button", async ({ page }) => {
   await bubble(page).getByRole("button", { name: "Suivant" }).click();
   await expectStep(page, 2);
   await bubble(page).getByRole("button", { name: "Passer la visite" }).click();
-  await expect(page.getByTestId("tour")).toHaveCount(0);
-  // The page is left in its usual state.
+  await backHome(page);
+  // The page the tour used is left in its usual state, without the tour's example.
+  await page.evaluate(() => { location.hash = "#/m/algebre/pivot-gauss"; });
   await expect(page.getByRole("radio", { name: "Explication" })).toBeChecked();
-  await expect(page.getByTestId("explanation")).toBeVisible();
+  await expect(page.getByTestId("explanation")).toHaveCount(0);
   expect(await seen(page)).toBe(true);
 });
 
 test("the tour can be left while it is being prepared", async ({ page }) => {
   await open(page);
-  await page.getByRole("button", { name: "Faire la visite" }).click();
+  await finishWelcome(page);
   await expect(bubble(page)).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(page.getByTestId("tour")).toHaveCount(0);
+  await backHome(page);
   await expect(page.getByRole("alertdialog")).toHaveCount(0);
 });
 
@@ -177,14 +174,15 @@ test("Échap leaves the tour before anything else, and the page cannot be used b
   await page.keyboard.press("Escape");
   await expect(page.getByTestId("tour")).toHaveCount(0);
   await expect(page.getByRole("alertdialog")).toHaveCount(0);
-  await expect(inspector(page)).toHaveCount(0);
-  await expect(page).toHaveURL(/pivot-gauss$/);
+  await backHome(page);
   expect(await seen(page)).toBe(true);
 });
 
 test("the tour is usable from the keyboard alone and tells assistive technology what it shows", async ({ page }) => {
   await open(page);
-  await page.keyboard.press("Enter");
+  // Entrée goes through the welcome, and at its end into the tour.
+  for (let i = 0; i < 3; i++) await page.keyboard.press("Enter");
+  await expect(welcome(page)).toHaveCount(0);
   await expect(bubble(page)).toHaveAttribute("data-tour-step", "value", { timeout: 90_000 });
   // A modal dialog named by its title and described by its text; the keyboard is on its main button.
   await expect(bubble(page)).toHaveAttribute("aria-modal", "true");
@@ -213,8 +211,7 @@ test("the tour is usable from the keyboard alone and tells assistive technology 
   }
   await expect(bubble(page).getByRole("button", { name: "Terminer" })).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(page.getByTestId("tour")).toHaveCount(0);
-  await expect(page.getByTestId("solve")).toBeFocused();
+  await backHome(page);
 });
 
 test("the tour does not move when reduced motion is asked for", async ({ page }) => {
@@ -229,9 +226,9 @@ test("the tour does not move when reduced motion is asked for", async ({ page })
   expect(moving).toBe(0);
 });
 
-test("Réglages replays the tour, and erasing the local data offers it again at the next launch", async ({ page }) => {
+test("Réglages replays the tour and gets the student back, and erasing the local data shows the welcome again at the next launch", async ({ page }) => {
   await open(page);
-  await page.getByRole("button", { name: "Passer", exact: true }).click();
+  await page.getByTestId("welcome-skip").click();
   await page.evaluate(() => { location.hash = "#/reglages"; });
   await page.getByRole("button", { name: "Revoir la visite" }).click();
   await expect(bubble(page)).toHaveAttribute("data-tour-step", "value", { timeout: 90_000 });
@@ -239,15 +236,71 @@ test("Réglages replays the tour, and erasing the local data offers it again at 
   await expectStep(page, 0);
   await page.keyboard.press("Escape");
   await expect(page.getByTestId("tour")).toHaveCount(0);
+  // Back in Réglages, on the button that started it.
+  await expect(page).toHaveURL(/#\/reglages$/);
+  await expect(page.getByRole("button", { name: "Revoir la visite" })).toBeFocused();
 
-  await page.evaluate(() => { location.hash = "#/reglages"; });
   await page.getByRole("button", { name: "Tout effacer" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Effacer" }).click();
   // Not in the middle of what the student is doing: at the next launch.
   await expect(page.getByRole("alertdialog")).toHaveCount(0);
+  await expect(welcome(page)).toHaveCount(0);
   await page.reload();
   await expect(welcome(page)).toContainText("Bienvenue dans SZPMath");
 });
+
+test("the tour changes nothing of the student's: what was typed, the history, the recent pages and the folded sidebar come back", async ({ page }) => {
+  const typed = { matrix: [["7", "8", "1"], ["9", "10", "2"]], method: "gauss" };
+  const state = { welcomeSeen: true, sidebarOpen: false, recents: ["/m/analyse/derivation"], lastPage: { analyse: "derivation" }, pages: { "pivot-gauss": typed } };
+  await page.addInitScript((value) => { if (!localStorage.getItem("szpmath")) localStorage.setItem("szpmath", value); }, JSON.stringify({ state, version: 1 }));
+  await page.goto(`${ORIGIN}/#/reglages`);
+  await page.getByRole("button", { name: "Revoir la visite" }).click();
+  await expect(bubble(page)).toHaveAttribute("data-tour-step", "value", { timeout: 90_000 });
+  for (let index = 1; index < STEPS.length; index++) await bubble(page).getByRole("button", { name: "Suivant" }).click();
+  await bubble(page).getByRole("button", { name: "Terminer" }).click();
+  await expect(page.getByTestId("tour")).toHaveCount(0);
+  await expect(page).toHaveURL(/#\/reglages$/);
+  await expect.poll(async () => { const now = await stored(page); return JSON.stringify([now["pages"], now["recents"], now["lastPage"], now["sidebarOpen"]]); }).toBe(JSON.stringify([state.pages, state.recents, state.lastPage, false]));
+  // The example the tour solved is not in the input history.
+  await page.evaluate(() => { location.hash = "#/m/algebre/pivot-gauss"; });
+  await page.getByRole("button", { name: "Historique" }).first().click();
+  await expect(page.getByRole("dialog", { name: "Historique" })).toContainText("Aucune");
+});
+
+test("a step whose element is not on screen is shown as a centred card", async ({ page }) => {
+  await start(page);
+  for (let index = 1; index <= 4; index++) await bubble(page).getByRole("button", { name: "Suivant" }).click();
+  await expectStep(page, 4);
+  // The formula button is taken away, as on a page that has none.
+  await page.evaluate(() => document.querySelector('[data-tour="formulas"]')?.remove());
+  await bubble(page).getByRole("button", { name: "Suivant" }).click();
+  await expect(bubble(page)).toHaveAttribute("data-tour-step", "formulas", { timeout: 15_000 });
+  await expect(bubble(page).getByRole("heading")).toHaveText("Les formules sous la main");
+  await expect(ring(page, "target")).toHaveCount(0);
+  await expect
+    .poll(async () => {
+      const box = await bubble(page).boundingBox();
+      const view = page.viewportSize()!;
+      return box ? Math.abs(box.x + box.width / 2 - view.width / 2) + Math.abs(box.y + box.height / 2 - view.height / 2) : -1;
+    })
+    .toBeLessThan(4);
+  // The tour goes on from there.
+  await bubble(page).getByRole("button", { name: "Suivant" }).click();
+  await expectStep(page, 6);
+});
+
+for (const theme of ["light", "dark"] as const) {
+  test(`every step of the tour passes the accessibility rules in the ${theme} theme`, async ({ page }) => {
+    await page.addInitScript((value) => { if (!localStorage.getItem("szpmath")) localStorage.setItem("szpmath", value); }, JSON.stringify({ state: { theme }, version: 1 }));
+    await start(page);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+    for (let index = 0; index < STEPS.length; index++) {
+      if (index > 0) await bubble(page).getByRole("button", { name: "Suivant" }).click();
+      await expectStep(page, index);
+      expect(await axe(page, "[data-tour-step]"), STEPS[index]!.id).toEqual([]);
+    }
+  });
+}
 
 test("the tour is right in the dark theme too", async ({ page }) => {
   await page.addInitScript(() => {

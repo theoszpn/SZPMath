@@ -1,7 +1,7 @@
 // Milestone 11: the home page with live data, the complete Glossaire and Statistiques pages,
 // the search over pages, glossary and formula sheets, and the update notice.
 import { expect, test, type Page } from "@playwright/test";
-import { TOUR_SEEN } from "./storage";
+import { WELCOME_SEEN } from "./storage";
 
 const ORIGIN = process.env.SZP_ORIGIN ?? "http://localhost:4173";
 const MINUTE = 60_000;
@@ -22,7 +22,7 @@ async function seed(page: Page, state: Record<string, unknown>, attempts: Seed[]
       const stored = localStorage.getItem("szpmath");
       if (!stored || stored === start) localStorage.setItem("szpmath", value);
     },
-    { value: JSON.stringify({ state: { tourSeen: true, ...state }, version: 1 }), start: TOUR_SEEN },
+    { value: JSON.stringify({ state: { welcomeSeen: true, ...state }, version: 1 }), start: WELCOME_SEEN },
   );
   await page.goto(ORIGIN);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -256,7 +256,7 @@ test("update notice: silent when offline or up to date, and never asked when tur
   // Turned off, with a check long overdue: nothing is asked.
   const off = await context.newPage();
   await withBridge(off, "newer");
-  await off.addInitScript(() => localStorage.setItem("szpmath", JSON.stringify({ state: { tourSeen: true, updateCheck: false, updateCheckedAt: 0 }, version: 1 })));
+  await off.addInitScript(() => localStorage.setItem("szpmath", JSON.stringify({ state: { welcomeSeen: true, updateCheck: false, updateCheckedAt: 0 }, version: 1 })));
   await off.goto(ORIGIN);
   await expect(off.getByRole("heading", { level: 1 })).toBeVisible();
   await off.waitForTimeout(500);
@@ -266,7 +266,7 @@ test("update notice: silent when offline or up to date, and never asked when tur
   // Up to date: asked, nothing shown.
   const same = await context.newPage();
   await withBridge(same, "same");
-  await same.addInitScript(() => localStorage.setItem("szpmath", JSON.stringify({ state: { tourSeen: true, updateCheck: true, updateCheckedAt: 0 }, version: 1 })));
+  await same.addInitScript(() => localStorage.setItem("szpmath", JSON.stringify({ state: { welcomeSeen: true, updateCheck: true, updateCheckedAt: 0 }, version: 1 })));
   await same.goto(ORIGIN);
   await expect.poll(() => counter(same, "asked")).toBe(1);
   await expect(same.getByTestId("update-notice")).toHaveCount(0);
