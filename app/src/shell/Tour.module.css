@@ -1,0 +1,72 @@
+/* The guided tour (SPEC §8.12): a dimmed layer with a hole on what is shown, a ring around it, a bubble beside it. */
+
+.tour {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-tour);
+}
+
+.blocker,
+.scrim {
+  position: absolute;
+  inset: 0;
+}
+
+.scrim {
+  background: var(--color-scrim);
+  pointer-events: none;
+}
+
+.ring {
+  position: absolute;
+  border-radius: var(--radius-m);
+  box-shadow: 0 0 0 var(--tour-ring) var(--accent), var(--focus-ring);
+  pointer-events: none;
+}
+
+.bubble {
+  position: absolute;
+  width: var(--tour-width);
+  max-width: calc(100vw - var(--space-6));
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-l);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  box-shadow: var(--shadow-float);
+  animation: appear var(--dur-base) var(--ease-out);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.count {
+  color: var(--color-text-secondary);
+  font-size: var(--text-caption);
+}
+
+.title {
+  margin-top: var(--space-1);
+  font-size: var(--text-heading);
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-tight);
+}
+
+.body {
+  margin-top: var(--space-2);
+  font-size: var(--text-ui);
+  line-height: var(--line-body);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.grow {
+  flex: 1;
+}

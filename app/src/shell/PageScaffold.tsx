@@ -30,24 +30,26 @@ export function PageHeader(props: { page: PageEntry; mode: PageMode; onModeChang
       </IconButton>
       <span className={styles.grow} />
       {props.page.type !== "visual" && (
-        <Segmented
-          label={t("page.header.mode")}
-          value={props.mode}
-          onChange={props.onModeChange}
-          options={[
-            { value: "explanation", label: t("page.header.mode.explanation") },
-            { value: "practice", label: t("page.header.mode.practice") },
-          ]}
-        />
+        <span data-tour="mode">
+          <Segmented
+            label={t("page.header.mode")}
+            value={props.mode}
+            onChange={props.onModeChange}
+            options={[
+              { value: "explanation", label: t("page.header.mode.explanation") },
+              { value: "practice", label: t("page.header.mode.practice") },
+            ]}
+          />
+        </span>
       )}
       {/* A visual page has no formula sheet and nothing to export: it shows no button that could never work. */}
       {(props.onFormulas || props.page.type !== "visual") && (
-        <Button variant="ghost" icon={<SquareFunction />} disabled={!props.onFormulas} onClick={props.onFormulas}>
+        <Button variant="ghost" icon={<SquareFunction />} disabled={!props.onFormulas} onClick={props.onFormulas} data-tour="formulas">
           {t("page.header.formulas")}
         </Button>
       )}
       {(props.onExport || props.page.type !== "visual") && (
-        <span ref={exportButton}>
+        <span ref={exportButton} data-tour="export">
           <Button variant="ghost" icon={<Download />} disabled={!props.onExport} onClick={() => setExporting(!exporting)}>
             {t("page.header.export")}
           </Button>

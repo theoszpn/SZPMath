@@ -115,6 +115,13 @@ export function SolverPage<I extends object>(props: SolverPageProps<I>) {
     return () => window.removeEventListener("szp:run", onRun);
   }, [run]);
 
+  // The guided tour shows both modes of the page (SPEC §8.12).
+  useEffect(() => {
+    const onMode = (event: Event) => setMode((event as CustomEvent<PageMode>).detail);
+    window.addEventListener("szp:mode", onMode);
+    return () => window.removeEventListener("szp:mode", onMode);
+  }, []);
+
   // Practice needs the reference trace of what was typed.
   useEffect(() => {
     if (mode === "practice" && state.status === "idle" && engineStatus === "ready" && !isBlank(input)) run();
@@ -154,7 +161,7 @@ export function SolverPage<I extends object>(props: SolverPageProps<I>) {
         {/* The secondary buttons stay together: when the main label is long they go to the next line as a pair. */}
         <span className={styles.inputRowRest}>
           {props.examples.length > 0 && (
-            <span ref={examplesButton}>
+            <span ref={examplesButton} data-tour="examples">
               <Button onClick={() => setExamplesOpen(!examplesOpen)}>{t("ui.examples")}</Button>
             </span>
           )}

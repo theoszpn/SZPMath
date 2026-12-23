@@ -44,7 +44,7 @@ async function open(theme) {
   const context = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: 1 });
   await context.addInitScript((value) => {
     if (!localStorage.getItem("szpmath")) localStorage.setItem("szpmath", value);
-  }, JSON.stringify({ state: { ...STATE, theme, sidebarOpen: true }, version: 1 }));
+  }, JSON.stringify({ state: { tourSeen: true, ...STATE, theme, sidebarOpen: true }, version: 1 }));
   const page = await context.newPage();
   page.on("pageerror", (error) => console.log(`page error: ${error.message}`));
   await page.goto(origin);

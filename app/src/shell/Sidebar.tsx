@@ -13,12 +13,13 @@ import { MODULE_ICON } from "./icons";
 import { search, type SearchKind, type SearchResult } from "./search";
 import styles from "./Shell.module.css";
 
-function Item(props: { to: string; icon: ReactNode; children: ReactNode; module?: ModuleId; end?: boolean; active?: boolean }) {
+function Item(props: { to: string; icon: ReactNode; children: ReactNode; module?: ModuleId; end?: boolean; active?: boolean; tour?: string }) {
   return (
     <NavLink
       to={props.to}
       end={props.end}
       data-module={props.module}
+      data-tour={props.tour}
       title={typeof props.children === "string" ? props.children : undefined}
       className={({ isActive }) => cx(styles.item, (props.active ?? isActive) && styles.itemActive)}
     >
@@ -105,7 +106,7 @@ export function SearchBox(props: { onUnfold: () => void; folded: boolean }) {
   }
   return (
     <>
-      <label ref={box} className={styles.search}>
+      <label ref={box} className={styles.search} data-tour="search">
         <Search aria-hidden />
         <input
           ref={input}
@@ -220,7 +221,7 @@ export function Sidebar() {
       <div className={styles.bottom}>
         <Item to="/glossaire" icon={<BookOpen aria-hidden />}>{t("shell.glossary")}</Item>
         <Item to="/statistiques" icon={<ChartNoAxesColumn aria-hidden />}>{t("shell.statistics")}</Item>
-        <Item to="/reglages" icon={<Settings aria-hidden />}>{t("shell.settings")}</Item>
+        <Item to="/reglages" tour="settings" icon={<Settings aria-hidden />}>{t("shell.settings")}</Item>
       </div>
     </nav>
   );

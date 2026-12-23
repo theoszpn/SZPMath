@@ -295,25 +295,6 @@ export function StepView({ step, number }: { step: Step; number?: number }) {
   );
 }
 
-/** Said once, above the first explanations: what is highlighted or underlined can be clicked. */
-function InspectTip() {
-  const seen = useStore((s) => s.inspectTipSeen);
-  const set = useStore((s) => s.set);
-  if (seen) return null;
-  return (
-    <div className={styles.measure} data-testid="inspect-tip" data-print="hide">
-      <Callout tone="tip">
-        <div className={styles.tip}>
-          <span>{t("trace.inspectTip")}</span>
-          <Button size="s" onClick={() => set({ inspectTipSeen: true })}>
-            {t("trace.inspectTip.dismiss")}
-          </Button>
-        </div>
-      </Callout>
-    </div>
-  );
-}
-
 /**
  * The parts of the explanation in a row, the conclusion set apart: an explanation is several screens
  * long and its answer is at the bottom. It stays at the top while scrolling, except above a pinned
@@ -362,7 +343,6 @@ export function Explanation({ trace, outline = true }: { trace: Trace; /** False
   const none = useMemo(() => ({ blocks: [], pinned: false }), []);
   return (
     <>
-      {!printing && <InspectTip />}
       {!printing && outline && entries.length > 1 && <Outline entries={entries} article={article} sticky={!pinned || side} beside={pinned && side} />}
       <article ref={article} className={cx(styles.explanation, pinned && side && styles.sideLayout)} data-testid="explanation" data-layout={pinned ? (side ? "side" : "top") : undefined}>
         {pinned && (

@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync,
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { engineReady, previewRoundTrip, solveGaussExample } from "./flow";
+import { declineTour, engineReady, previewRoundTrip, solveGaussExample } from "./flow";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const release = path.resolve(here, "../../desktop/release");
@@ -24,6 +24,7 @@ test("packaged app works offline from bundled assets", async () => {
   const app = await electron.launch({ executablePath: executable });
   const page = await app.firstWindow();
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await declineTour(page);
   const readyMs = await engineReady(page);
   const launchToReadyMs = Date.now() - started;
   await previewRoundTrip(page);
@@ -69,6 +70,7 @@ test("the update check is the only request, made once, and the setting turns it 
     const app = await electron.launch({ executablePath: executable, args: [`--user-data-dir=${profile}`] });
     const page = await app.firstWindow();
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await declineTour(page);
     expect(await app.evaluate(({ app: shell }) => shell.getPath("userData"))).toBe(profile);
     return { app, page };
   };

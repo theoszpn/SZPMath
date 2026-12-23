@@ -1,8 +1,11 @@
 import { defineConfig, devices } from "@playwright/test";
+import { seenAt } from "./tests/storage";
 
 // The web tests use the preview server of this checkout. Another checkout may already hold the
 // default port: set SZP_ORIGIN (for example http://localhost:4273) to run on another one.
 const origin = process.env.SZP_ORIGIN ?? "http://localhost:4173";
+// Every web test starts with the guided tour already seen; web.tour.spec.ts starts from nothing.
+const storageState = seenAt(origin);
 
 export default defineConfig({
   testDir: "./tests",
@@ -15,8 +18,8 @@ export default defineConfig({
   outputDir: "./test-results",
   projects: [
     { name: "desktop", testMatch: /desktop\..*\.spec\.ts/ },
-    { name: "web-chromium", testMatch: /web\..*\.spec\.ts/, use: { ...devices["Desktop Chrome"] } },
-    { name: "web-webkit", testMatch: /web\..*\.spec\.ts/, use: { ...devices["Desktop Safari"] } },
+    { name: "web-chromium", testMatch: /web\..*\.spec\.ts/, use: { ...devices["Desktop Chrome"], storageState } },
+    { name: "web-webkit", testMatch: /web\..*\.spec\.ts/, use: { ...devices["Desktop Safari"], storageState } },
   ],
   webServer: {
     command: `npx vite preview --port ${new URL(origin).port} --strictPort`,

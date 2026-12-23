@@ -77,7 +77,7 @@ for (const route of routes) {
       const context = await browser.newContext({ viewport: { width, height } });
       await context.addInitScript((value) => {
         if (!localStorage.getItem("szpmath")) localStorage.setItem("szpmath", value);
-      }, JSON.stringify({ state: { theme, sidebarOpen: true }, version: 1 }));
+      }, JSON.stringify({ state: { tourSeen: true, theme, sidebarOpen: true }, version: 1 }));
       const page = await context.newPage();
       const tag = `${route.replace(/\//g, "_")}.${theme}.${width}`;
       const log = (state, lines) => {

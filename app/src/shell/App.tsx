@@ -18,6 +18,7 @@ import { Glossary } from "./Glossary";
 import { Settings } from "./Settings";
 import { Statistics } from "./Statistics";
 import { Sidebar } from "./Sidebar";
+import { Tour } from "./Tour";
 import styles from "./Shell.module.css";
 
 function ModulePage() {
@@ -192,6 +193,7 @@ export function App() {
         </main>
         <Shortcuts />
         <FocusOnOpen />
+        <Tour />
       </div>
     </HashRouter>
   );

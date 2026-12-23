@@ -751,7 +751,7 @@ Asked by the author for the morning after the release. **Nothing was pushed, `ma
 
 **Result.** No blocker. Six major findings, fifteen minor, eight polish; 26 of the 29 are new. The six: `Tab` folds the sidebar on pages without a field (home, Statistiques); `1 2` in a cell is silently read as 2, `1/0` gives the generic failure card, `√2` is refused; nothing says that values and words can be clicked; 938 inspectable values have no accessible name and the matrix input has an invalid ARIA structure; the conclusion is three to five screens down with no outline.
 
-**Demos on the branch, one commit each** (before/after in the report): 1 `Tab` only moves the focus (`f2b2f4e`); 2 typed values (`38c4fc9`); 3 the tip about clicking (`fe126d8`); 4 accessible names and roles (`1dcf614`, `91ac760`); 5 the outline (`8434727`, `6d24388`, and two test-only commits `b9022b7`, `ccab5c7`); 6 « Accueil » and « 1 décimale » (`298f1cd`); 7 the practice verdict comes into view (`755167a`); 8 the shortcuts are shown (`ed01c55`). Recommendation: adopt 1, 2, 4, 6, 7, 8; adopt 3 and 5 with changes.
+**Demos on the branch, one commit each** (before/after in the report): 1 `Tab` only moves the focus (`f2b2f4e`); 2 typed values (`38c4fc9`); 3 the tip about clicking (`fe126d8`, since replaced by the guided tour, see below); 4 accessible names and roles (`1dcf614`, `91ac760`); 5 the outline (`8434727`, `6d24388`, and two test-only commits `b9022b7`, `ccab5c7`); 6 « Accueil » and « 1 décimale » (`298f1cd`); 7 the practice verdict comes into view (`755167a`); 8 the shortcuts are shown (`ed01c55`). Recommendation: adopt 1, 2, 4, 6, 7, 8; adopt 3 and 5 with changes.
 
 **Checks on the branch.** `npm run test` green (1 335 core tests, ruff, type check, the three lints, 41 unit tests). Web tests, Chromium, against the demo build: the 13 test files the demos touched plus `web.shell` and `web.determinant`, 119 passed. The whole Chromium web suite against the demo build: 389 passed, 0 failed. WebKit and the packaged app were not run.
 
@@ -767,3 +767,26 @@ Asked by the author for the morning after the release. **Nothing was pushed, `ma
 - Demo 4 left values in the titles of folded steps clickable (axe `nested-interactive` stays): making them inert removed the only keyboard path to them. Building it showed that values inside formulas and matrix cells have no keyboard path at all: recorded in the report as part of F5, not fixed.
 - Demo 2 also refuses `1 000`; and it fixed `sqrt(1,5)`, which went through a float.
 - To merge a demo: cherry-pick its commit(s) onto a branch from `main`; they are independent except that 5 and 3 share the top of the explanation, and `6d24388` belongs with `8434727`.
+
+### Guided tour (2026-12-23, same branch, local only; replaces demo 3)
+
+The author read the report and chose a guided tour on first launch instead of the tip of demo 3 ("no need to write it everywhere"). Nothing pushed.
+
+**What was built** (SPEC §8.12). `app/src/shell/Tour.tsx` (one component, rendered by `App`), `tourPlacement.ts` (pure geometry, unit tests in `app/tests/tour.test.ts`), `Tour.module.css`, `app/locales/fr/tour.json`. First launch: a welcome dialog, `Faire la visite` / `Passer`. The tour opens `pivot-gauss`, gives it its first built-in example and solves it through the page's own `szp:run`, then nine steps: a value (really clicked, the inspector opens), a key word (its glossary entry), practice mode (the page really switches, first question shown), Exemples, Historique, Formulaire, Exporter, the search and Ctrl+K, Réglages. Dimmed window with a hole and a ring on what is shown, a bubble beside it with the count, `Passer la visite`, `Précédent`, `Suivant` / `Terminer`. Échap leaves it first; the page behind cannot be clicked and the app shortcuts wait; Tab stays in the bubble, the arrows move between steps; focus goes to the bubble's main button at each step and back at the end. `Revoir la visite` in Réglages; `Tout effacer` resets it (offered at the next launch).
+
+**What it touches in the shared layer.** `data-tour` attributes on the inspector, the history button, the Exemples button, the mode switch, Formulaire, Exporter, the search box and the Réglages item; `SolverPage` listens to a `szp:mode` window event (as it does `szp:run`); the store has `tourSeen`; three tokens (`--z-tour`, `--tour-width`, `--tour-ring`). No page was edited.
+
+**What replaced demo 3.** The tip above the explanation, its `Compris` state (`inspectTipSeen`), its two strings, its CSS and its two tests in `web.ux.spec.ts` are removed; SPEC §8.2 now points to the tour. Nothing of `fe126d8` was kept. No per-page hint was added.
+
+**How the other tests stay clear of it.** The Playwright configuration gives both web projects a storage state where `szpmath` says `tourSeen: true` (`e2e/tests/storage.ts`); `web.tour.spec.ts` alone starts from an empty browser. `web.finish.spec.ts` seeds its own state over that start; the ten capture tools write `tourSeen: true` in the state they already seed; the desktop test declines the welcome (`declineTour` in `flow.ts`). `node e2e/tools/tour-shots.mjs <dir> [WxH]` captures the tour and its contact sheet.
+
+**A defect found on the way, fixed.** The shared `Dialog` focused its first button, not the one marked `data-autofocus` (the selector list took the first in document order): `Retour à l'accueil ?` focused `Annuler`. It now focuses the marked button.
+
+**Decisions taken for the author** (each easy to reverse):
+- The tour runs on `pivot-gauss` with the example "Une unique solution". It replaces what was typed on that page (a replay from Réglages does too); the example enters the input history, as any solved input.
+- An installation that already has data from v2.0.0 is offered the tour once as well (its stored state does not say `tourSeen`). To spare existing users, a store migration could mark them as seen: one line.
+- The value the tour clicks is the first one of the explanation the inspector does not cover; it is a coefficient of the statement, so the inspector says "vient de l'énoncé". The bubble's sentence covers both cases.
+- Replay starts at step 1 without the welcome.
+- The step on practice hides the statement behind the bubble at 1280×680 (the question and the mode switch stay clear).
+
+**Not done, not verified.** WebKit and the packaged app were not run (the desktop test was edited to decline the welcome, unrun). No real screen reader. `Cmd` is named on macOS through the existing `modifierName`, unverified there. `CLAUDE.md` does not mention the tour yet (its edit was refused by the session's permission mode): worth one line in its notes, that a tool or test writing the `szpmath` key itself must put `tourSeen: true` in it, and that `vite preview` needs `--bypass-lock` beside another preview of the same checkout.

@@ -109,7 +109,7 @@ export function Inspector({ open, onClose, onBack, title, rect, onRectChange, ch
 
   if (!open) return null;
   return (
-    <aside ref={ref} className={styles.inspector} style={{ left: rect.x, top: rect.y, width: rect.width, height: rect.height }} aria-label={t("ui.inspector.title")}>
+    <aside ref={ref} className={styles.inspector} data-tour="inspector" style={{ left: rect.x, top: rect.y, width: rect.width, height: rect.height }} aria-label={t("ui.inspector.title")}>
       <header className={styles.header} onPointerDown={drag("move")}>
         <IconButton size="s" label={t("ui.inspector.back")} disabled={!onBack} onClick={onBack}>
           <ArrowLeft />

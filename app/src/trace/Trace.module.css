@@ -27,18 +27,6 @@
   max-width: var(--figure-wide);
 }
 
-.tip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-4);
-}
-
-.tip > span {
-  flex: 1 1 calc(var(--space-12) * 5);
-}
-
 /* ---------- The outline: the parts of the explanation, one click away ---------- */
 .outline {
   display: flex;

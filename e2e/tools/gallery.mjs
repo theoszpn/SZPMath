@@ -16,7 +16,7 @@ for (const theme of ["light", "dark"]) {
   mkdirSync(dir, { recursive: true });
   // A tall viewport so every section fits without scrolling inside the page.
   const context = await browser.newContext({ viewport: { width: 1920, height: 4000 } });
-  await context.addInitScript((value) => localStorage.setItem("szpmath", value), JSON.stringify({ state: { theme, sidebarOpen: true }, version: 1 }));
+  await context.addInitScript((value) => localStorage.setItem("szpmath", value), JSON.stringify({ state: { tourSeen: true, theme, sidebarOpen: true }, version: 1 }));
   const page = await context.newPage();
   page.on("pageerror", (error) => console.log(`[${theme}] page error: ${error.message.slice(0, 200)}`));
 

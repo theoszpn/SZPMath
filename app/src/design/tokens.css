@@ -81,6 +81,8 @@
   --measure: 78ch;
   --dialog-width: 420px;
   --popover-min: 200px;
+  --tour-width: 340px;
+  --tour-ring: 2px;
   --splitter: 9px;
 
   /* ---------- Motion ---------- */
@@ -100,6 +102,8 @@
   --z-sheet: 30;
   --z-popover: 40;
   --z-dialog: 50;
+  /* The guided tour covers everything but a toast. */
+  --z-tour: 55;
   --z-toast: 60;
 
   /* ---------- Module hues (light) ---------- */

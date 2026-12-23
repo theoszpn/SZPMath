@@ -13,7 +13,7 @@ for (const spec of shots) {
   const size = flags.find((f) => /^\d+x\d+$/.test(f)) ?? "1440x900";
   const [width, height] = size.split("x").map(Number);
   const context = await browser.newContext({ viewport: { width, height } });
-  const state = { state: { theme: flags.includes("dark") ? "dark" : "light", sidebarOpen: !flags.includes("rail") }, version: 1 };
+  const state = { state: { tourSeen: true, theme: flags.includes("dark") ? "dark" : "light", sidebarOpen: !flags.includes("rail") }, version: 1 };
   await context.addInitScript((value) => {
     if (!localStorage.getItem("szpmath")) localStorage.setItem("szpmath", value);
   }, JSON.stringify(state));

@@ -242,6 +242,15 @@ Eight demos, one commit each on `claude/audit-2026-12-23-e97ac3`. "Before" is th
 - **To finish properly.** It costs about 60 px at the top of every explanation until dismissed, and stacks with the outline of demo 5. Better: show it once, on the first explanation only, or anchor it as a small bubble on the first clickable value. Also give value buttons a tooltip. One day.
 - **Risks.** When it disappears on the first use of the inspector the text below moves up by its height. It also shows above the readout of the two visual pages. A tip is read once and forgotten; the lasting fix is to make clickable values *look* clickable inside matrices (today only values in running text have a tinted background).
 - **Recommendation: adopt with changes** (once only, and merge its space with demo 5).
+- **Outcome (2026-12-23): replaced by the guided tour below.** The tip, its state and its tests are removed from the branch.
+
+### Guided tour on first launch (F4, F10) · replaces demo 3
+
+![The tour: welcome and nine steps, light and dark](img/tour/contact-sheet.png)
+- **What was built.** On the first launch a welcome offers `Faire la visite` or `Passer`. The tour opens Pivot de Gauss with a built-in example solved and highlights real elements one at a time, each with a short bubble (step count, `Passer la visite`, `Précédent`, `Suivant`): a value, which it really clicks so the inspector opens; a key word and its glossary entry; practice mode, really switched on; the examples; the history; the formula sheet; the export; the search with Ctrl+K; Réglages, where the shortcuts are listed. `Revoir la visite` in Réglages replays it and `Tout effacer` resets it. Captures of each step in both themes are in `img/tour/`.
+- **What replaced demo 3.** Nothing is written above the explanations any more: the tip of commit `fe126d8`, its "Compris" state and its strings are gone, and no per-page hint was added. The 60 px it cost and its stacking with the outline of demo 5 go with it.
+- **How it behaves.** `Échap` leaves it at any step, before the inspector or the "Retour à l'accueil ?" dialog; the page behind cannot be clicked; `Tab` stays in the bubble and the arrows change step; the focus moves to the bubble and comes back; reduced motion removes its fade; the highlighted element is scrolled into view and the bubble never covers it nor leaves the window (tested at 1280×680 and 1920×1080; both themes checked on the captures).
+- **Open points.** (1) Users who already have data from v2.0.0 are offered the tour once too; say if they should not be. (2) The first clickable value is a coefficient of the statement, so the inspector shows "vient de l'énoncé" rather than a computation; pointing at a computed value needs a marker the trace renderer does not expose yet. (3) The tour replaces what was typed on the Gauss page. (4) The lasting fix named under demo 3 still stands: values inside matrices do not look clickable. (5) Not run in WebKit, in the packaged app or with a real screen reader.
 
 ### Demo 4 — Names and roles for assistive technology (F5) · commits `1dcf614`, `91ac760`
 

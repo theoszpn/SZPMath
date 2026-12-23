@@ -17,8 +17,8 @@ interface State {
   /** A drawing stays at the top of the explanation while it is scrolled. */
   pinGraph: boolean;
   sidebarOpen: boolean;
-  /** The student knows that values and key words open the inspector: the tip is not shown again. */
-  inspectTipSeen: boolean;
+  /** The guided tour of the first launch was followed or skipped (SPEC §8.12): it is not offered again. */
+  tourSeen: boolean;
   /** The desktop app may ask once a day whether a newer version exists (SPEC §8.11). */
   updateCheck: boolean;
   updateCheckedAt: number;
@@ -49,7 +49,7 @@ const DEFAULTS = {
   chartGrid: true,
   pinGraph: true,
   sidebarOpen: true,
-  inspectTipSeen: false,
+  tourSeen: false,
   updateCheck: true,
   updateCheckedAt: 0,
   updateLatest: null as string | null,

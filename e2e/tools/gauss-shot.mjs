@@ -7,7 +7,7 @@ const [out, index = "0", theme = "light", display = "matrix", inspect = ""] = pr
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch();
 const context = await browser.newContext({ viewport: { width: 1440, height: Number(process.env.SHOT_HEIGHT ?? 1500) } });
-await context.addInitScript((value) => localStorage.setItem("szpmath", value), JSON.stringify({ state: { theme, sidebarOpen: true, systemDisplay: display }, version: 1 }));
+await context.addInitScript((value) => localStorage.setItem("szpmath", value), JSON.stringify({ state: { tourSeen: true, theme, sidebarOpen: true, systemDisplay: display }, version: 1 }));
 const page = await context.newPage();
 page.on("pageerror", (e) => console.log("pageerror:", e.message.slice(0, 400)));
 page.on("console", (m) => m.type() === "error" && console.log("console:", m.text().slice(0, 400)));

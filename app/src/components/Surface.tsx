@@ -53,7 +53,8 @@ export function Dialog(props: { open: boolean; onClose: () => void; title: React
   const ref = useRef<HTMLDivElement>(null);
   useDismiss(props.open, props.onClose, ref, null);
   useEffect(() => {
-    if (props.open) ref.current?.querySelector<HTMLElement>("[data-autofocus], button")?.focus();
+    // The button marked for it, wherever it stands among the actions; otherwise the first one.
+    if (props.open) (ref.current?.querySelector<HTMLElement>("[data-autofocus]") ?? ref.current?.querySelector<HTMLElement>("button"))?.focus();
   }, [props.open]);
   if (!props.open) return null;
   return (

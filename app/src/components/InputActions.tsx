@@ -18,7 +18,7 @@ export function InputActions(props: { history: HistoryEntry[]; onPick: (id: stri
   const [open, setOpen] = useState(false);
   return (
     <span className={styles.actions}>
-      <span ref={anchor}>
+      <span ref={anchor} data-tour="history">
         <IconButton size="s" label={t("ui.input.history")} active={open} onClick={() => setOpen(!open)}>
           <History />
         </IconButton>
