@@ -76,7 +76,8 @@ test("a value and a key word open the inspector", async ({ page }) => {
   const inspector = page.getByRole("complementary", { name: "Inspecteur" });
   await section(page, "sousespaces.zero").locator("[data-v]").first().click();
   await expect(inspector.getByTestId("value-view")).toBeVisible();
-  await explanation(page).locator("[data-concept]").first().click();
+  // From the keyboard: the floating inspector may lie over the first sentence.
+  await explanation(page).locator("[data-concept]").first().press("Enter");
   await expect(inspector.getByTestId("concept-view")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(inspector).toBeHidden();
