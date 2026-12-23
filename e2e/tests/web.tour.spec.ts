@@ -32,6 +32,8 @@ const STEPS: { id: string; title: string; target: (page: Page) => Locator }[] = 
 async function open(page: Page): Promise<void> {
   await page.goto(ORIGIN);
   await expect(welcome(page)).toContainText("Bienvenue dans SZPMath");
+  // The welcome has the keyboard: its chosen tile is focused, and its keys are listened to.
+  await expect(welcome(page).locator('[role="radio"][aria-checked="true"]')).toBeFocused();
 }
 
 /** Goes through the welcome to its last button, which starts the tour. */
@@ -52,6 +54,8 @@ async function backHome(page: Page): Promise<void> {
   await expect(page.getByTestId("tour")).toHaveCount(0);
   await expect(inspector(page)).toHaveCount(0);
   await expect(page).toHaveURL(/#\/$/);
+  // The home screen itself, not the page of the example on its way out.
+  await expect(page.getByTestId("solve")).toHaveCount(0);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 }
 
@@ -181,7 +185,10 @@ test("Échap leaves the tour before anything else, and the page cannot be used b
 test("the tour is usable from the keyboard alone and tells assistive technology what it shows", async ({ page }) => {
   await open(page);
   // Entrée goes through the welcome, and at its end into the tour.
-  for (let i = 0; i < 3; i++) await page.keyboard.press("Enter");
+  for (const id of ["theme", "notation", "rounding"]) {
+    await expect(page.getByTestId(`welcome-step-${id}`)).toBeVisible();
+    await page.keyboard.press("Enter");
+  }
   await expect(welcome(page)).toHaveCount(0);
   await expect(bubble(page)).toHaveAttribute("data-tour-step", "value", { timeout: 90_000 });
   // A modal dialog named by its title and described by its text; the keyboard is on its main button.

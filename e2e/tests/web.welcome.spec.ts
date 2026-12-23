@@ -24,6 +24,8 @@ async function open(page: Page): Promise<void> {
   await page.goto(ORIGIN);
   await expect(welcome(page)).toBeVisible();
   await expect(step(page, "theme")).toBeVisible();
+  // The welcome has the keyboard: its chosen tile is focused, and its keys are listened to.
+  await expect(step(page, "theme").locator('[role="radio"][aria-checked="true"]')).toBeFocused();
 }
 
 test("a first launch shows the welcome over the whole window, and nothing behind it can be used", async ({ page }) => {
@@ -203,7 +205,7 @@ test("Réglages shows the welcome again, and skipping it gives the keyboard back
   await expect(welcome(page)).toHaveCount(0);
   const again = page.getByRole("button", { name: "Revoir l'accueil" });
   await again.click();
-  await expect(step(page, "theme")).toBeVisible();
+  await expect(step(page, "theme").locator('[role="radio"][aria-checked="true"]')).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(welcome(page)).toHaveCount(0);
   await expect(page).toHaveURL(/#\/reglages$/);

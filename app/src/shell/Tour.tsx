@@ -71,7 +71,7 @@ interface Before {
 }
 let before: Before | null = null;
 
-/** Starts the tour (the end of the welcome, Réglages). `from` had the keyboard before the welcome took it. */
+/** Starts the tour (the end of the welcome, Réglages). `from` is what gets the keyboard back: the button pressed, or what had it before the welcome. */
 export function startTour(from?: Element | null): void {
   returnFocus = from instanceof Element ? from : document.activeElement;
   useTour.setState({ phase: "running", step: 0 });
@@ -82,12 +82,13 @@ function restore(navigate: (path: string) => void): void {
   const was = before;
   before = null;
   if (!was || was.path === PAGE) return;
-  const { pages } = useStore.getState();
-  const { [SOLVER]: _example, ...others } = pages;
-  useStore.getState().set({ pages: was.input === undefined ? others : { ...others, [SOLVER]: was.input } });
   navigate(was.path);
-  // Leaving the page counts as a visit of the one that comes back: the lists are put back after it.
-  requestAnimationFrame(() => useStore.getState().set({ recents: was.recents, lastPage: was.lastPage, sidebarOpen: was.sidebarOpen }));
+  // Once the page of the example is gone (it may still write its input while it leaves), and the
+  // page that comes back has counted as a visit: what was typed and the lists are put back.
+  requestAnimationFrame(() => {
+    const { [SOLVER]: _example, ...others } = useStore.getState().pages;
+    useStore.getState().set({ pages: was.input === undefined ? others : { ...others, [SOLVER]: was.input }, recents: was.recents, lastPage: was.lastPage, sidebarOpen: was.sidebarOpen });
+  });
 }
 
 function frame(): Promise<void> {

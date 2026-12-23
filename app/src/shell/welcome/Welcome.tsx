@@ -21,9 +21,9 @@ const useWelcome = create<{ open: boolean }>(() => ({ open: !useStore.getState()
 /** What had the keyboard before the welcome: it gets it back when the welcome is skipped. */
 let returnFocus: Element | null = null;
 
-/** Shows the welcome again (Réglages). */
-export function showWelcome(): void {
-  returnFocus = document.activeElement;
+/** Shows the welcome again (Réglages). `from` is the button pressed: a click does not focus it in every browser. */
+export function showWelcome(from?: Element | null): void {
+  returnFocus = from ?? document.activeElement;
   useStore.getState().set({ welcomeSeen: false });
   useWelcome.setState({ open: true });
 }

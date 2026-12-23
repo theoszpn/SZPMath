@@ -128,7 +128,7 @@ export function Settings() {
             <small>{t("tour.replay.hint")}</small>
           </span>
           <span data-tour="replay">
-            <Button variant="secondary" onClick={() => startTour()}>{t("tour.replay.action")}</Button>
+            <Button variant="secondary" onClick={(event) => startTour(event.currentTarget)}>{t("tour.replay.action")}</Button>
           </span>
         </div>
         <div className={styles.setting}>
@@ -137,7 +137,7 @@ export function Settings() {
             <small>{t("welcome.replay.hint")}</small>
           </span>
           <span data-tour="welcome">
-            <Button variant="secondary" onClick={showWelcome}>{t("welcome.replay.action")}</Button>
+            <Button variant="secondary" onClick={(event) => showWelcome(event.currentTarget)}>{t("welcome.replay.action")}</Button>
           </span>
         </div>
         <div className={styles.setting}>
