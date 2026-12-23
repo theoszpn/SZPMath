@@ -74,6 +74,7 @@
   --figure-width: 560px;
   /* A long data table scrolls inside this height. */
   --table-max-height: min(46vh, 420px);
+  --statement-max-height: 32vh;
   /* A drawing in its own column beside the explanation, and a chart on a wide window. */
   --figure-side: 720px;
   --figure-wide: 640px;

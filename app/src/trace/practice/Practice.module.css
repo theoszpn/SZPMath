@@ -23,9 +23,18 @@
   color: var(--color-text-secondary);
 }
 
+/* The statement stays in view while a tall answer is filled in and judged; its matrices are the
+   small ones, and a long statement scrolls inside its own height. */
 .statement {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-content);
   display: flex;
+  flex: 0 0 auto;
   flex-direction: column;
+  max-height: var(--statement-max-height);
+  overflow: auto;
+  background: var(--color-surface);
   padding-bottom: var(--space-2);
   border-bottom: var(--hairline) solid var(--color-border);
 }

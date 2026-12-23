@@ -12,6 +12,7 @@ import { engine, EngineRequestError } from "../../engine/client";
 import type { Question, Trace, Verdict } from "../../engine/protocol";
 import { t } from "../../i18n";
 import { addAttempt } from "../../platform/storage";
+import { TraceContext, useTrace } from "../context";
 import { StepView } from "../Explanation";
 import { NoteText, RichText } from "../RichText";
 import styles from "./Practice.module.css";
@@ -116,6 +117,7 @@ function AnswerInput({ question, answer, onChange, shape, wrong }: { question: Q
 
 export function Practice({ page, pageKey, trace, context, statement, matrixShape, guide, onShowExplanation, footer }: PracticeProps) {
   const questions = trace.questions;
+  const shown = useTrace();
   const [step, setStep] = useState(0);
   const [reached, setReached] = useState(0);
   const [done, setDone] = useState(false);
@@ -229,9 +231,9 @@ export function Practice({ page, pageKey, trace, context, statement, matrixShape
   const active = questions[step];
   return (
     <div className={styles.practice} data-testid="practice">
-      <div className={styles.statement}>
+      <div className={styles.statement} data-testid="statement">
         <span className={styles.label}>{t("practice.statement")}</span>
-        {statement}
+        <TraceContext.Provider value={{ ...shown, compact: true }}>{statement}</TraceContext.Provider>
       </div>
       <PracticeStepper
         steps={steps}
