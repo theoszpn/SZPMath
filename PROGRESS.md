@@ -814,3 +814,7 @@ Commits: demo 4 (keyboard and axe), item 9 (practice counting), item 10 (finding
 **Checks.** `npm run test` green (1 359 core tests, 52 unit tests). Whole Chromium web suite once: 403 passed, 3 failed, fixed, the affected files rerun green. axe on 57 routes: 40 nodes left, both justified in the report. Not run: real screen readers, WebKit, the packaged app.
 
 **For the author:** whether the module overview and the darker inks are wanted; `CLAUDE.md` "How to add a page" does not mention `purpose.json` yet. Something outside this session rewrote `algebre.familles-vecteurs.json` to its 2026-12-11 version while I was committing; it was restored and is not in any commit.
+
+### Final check of the three sessions together (2026-12-23, local only)
+
+Run once on `5b60455`, after all three sessions: `npm run test` green (1,359 core tests, ruff, type check, the three lints, 52 unit tests); fresh `npm run build`; whole Chromium web suite, 406 passed, 0 failed (24 min). Not run: WebKit, the packaged desktop app, a real screen reader. Nothing pushed; version still 2.0.0. Waiting for the author's review before any merge.
