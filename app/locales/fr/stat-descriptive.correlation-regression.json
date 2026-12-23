@@ -46,7 +46,7 @@
  "cr.test.hypotheses": "[[Hypothèses|hypothese-nulle]] : $H_0$, il n'y a pas de corrélation ($r = 0$) ; $H_1$, il y en a une ($r \\neq 0$). Ici $r$ est le coefficient dans la population.",
  "cr.test.risk": "Risque choisi : $\\alpha = 0{,}05$, test bilatéral.",
  "cr.test.law": "Statistique du [[test|test-de-correlation]] : sous $H_0$, $T$ suit la loi de [[Student|test-de-student]] à $n - 2$ degrés de liberté, soit {{df}}.",
- "cr.test.critical": "La table de Student à {{df}} degrés de liberté donne la valeur critique {{quantile}} (risque bilatéral de 5 %).",
+ "cr.test.critical": "La table de Student à {{df}} {{df|degré|degrés}} de liberté donne la valeur critique {{quantile}} (risque bilatéral de 5 %).",
  "cr.test.reject": "Avec $t =$ {{t}}, la valeur absolue $|t|$ atteint la valeur critique {{quantile}} : on rejette $H_0$.",
  "cr.test.keep": "Avec $t =$ {{t}}, la valeur absolue $|t|$ reste sous la valeur critique {{quantile}} : on ne rejette pas $H_0$.",
  "cr.test.perfect": "Les points sont exactement alignés ($R^2 = 1$) : le dénominateur de $t$ est nul et $|t|$ dépasse toute valeur critique. On rejette $H_0$.",

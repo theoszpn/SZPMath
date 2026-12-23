@@ -4,7 +4,7 @@
 import { Fragment, type ReactNode } from "react";
 import { ConceptLink, InlineMath, ValueChip } from "../components/math/tex";
 import type { Param, TextRef } from "../engine/protocol";
-import { frenchSpaces, template } from "../i18n";
+import { agree, frenchSpaces, template } from "../i18n";
 import { useTrace } from "./context";
 
 const PIECES = /(\{\{\w+\}\}|\[\[[^\]|]+\|[^\]]+\]\]|\$[^$]+\$)/g;
@@ -38,8 +38,14 @@ function Pieces({ source, params }: { source: string; params: Record<string, Par
 
 /** A sentence of a trace. */
 export function RichText({ text }: { text: TextRef }) {
+  const { trace } = useTrace();
   const count = text.params["count"];
-  const source = template(text.key, count && "plain" in count ? Number(count.plain) : undefined);
+  const source = agree(template(text.key, count && "plain" in count ? Number(count.plain) : undefined), (name) => {
+    const param = text.params[name];
+    if (!param) return undefined;
+    if ("plain" in param) return param.plain;
+    return "latex" in param ? param.latex : trace?.values[param.value]?.latex;
+  });
   return <Pieces source={source} params={text.params} />;
 }
 

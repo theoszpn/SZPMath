@@ -12,6 +12,7 @@ import { InlineMath, MathBlock } from "../components/math/tex";
 import { TreeDisplay } from "../components/math/TreeDisplay";
 import { ChartView } from "../components/charts/ChartView";
 import { Tag } from "../components/Surface";
+import { PAGES } from "../curriculum/registry";
 import type { Block, Step, TableCell, Trace } from "../engine/protocol";
 import { t } from "../i18n";
 import { useStore } from "../state/store";
@@ -110,7 +111,7 @@ function useReadDrawing(article: RefObject<HTMLElement | null>, stepIds: readonl
 }
 
 export function BlockView({ block }: { block: Block }) {
-  const { display, compact, onValue, columnTones } = useTrace();
+  const { trace, display, compact, onValue, columnTones } = useTrace();
   const drawing = useContext(PinnedDrawing);
   switch (block.type) {
     case "paragraph":
@@ -128,7 +129,8 @@ export function BlockView({ block }: { block: Block }) {
         <Callout tone={block.tone === "hors-programme" ? "remark" : block.tone}>
           {block.tone === "hors-programme" && (
             <>
-              <Tag tone="note">{t("label.hors-programme")}</Tag>{" "}
+              {/* On a bonus page what is off the programme is the chapter itself: it keeps the page's label. */}
+              <Tag tone="note">{t(PAGES.find((page) => page.id === trace?.page)?.labels?.includes("bonus") ? "label.bonus" : "label.hors-programme")}</Tag>{" "}
             </>
           )}
           <RichText text={block.text} />

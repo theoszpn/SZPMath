@@ -42,7 +42,7 @@
   "tg.histogram.counts": "Les amplitudes étant égales, la hauteur de chaque rectangle peut être l'effectif de la classe.",
   "tg.cumulative.discrete": "La courbe est en escalier : la fréquence cumulée ne change qu'au passage d'une valeur observée.",
   "tg.cumulative.continuous": "On part de la borne inférieure de la première classe à $0\\,\\%$, on place un point à la borne supérieure de chaque classe à sa fréquence cumulée, et on relie les points.",
-  "tg.reading.qualitative": "La modalité « {{name}} » est la plus fréquente : {{count}} individus sur {{n}}, soit {{share}} % de l'ensemble.",
+  "tg.reading.qualitative": "La modalité « {{name}} » est la plus fréquente : {{count}} {{count|individu|individus}} sur {{n}}, soit {{share}} % de l'ensemble.",
   "tg.reading.discrete": "La part des observations qui ne dépassent pas {{x}} est de {{share}} %.",
   "tg.reading.value": "La valeur la plus fréquente est {{x}} : elle représente {{share}} % des observations.",
   "tg.reading.class": "C'est dans la classe {{klass}} que les observations sont les plus concentrées ; elle en regroupe {{share}} %.",

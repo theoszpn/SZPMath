@@ -239,7 +239,10 @@ A sentence (`Text`) is `{key, params}`. The key names a French template in `app/
 
 - `{{name}}` is replaced by the parameter of that name;
 - `[[shown text|concept-id]]` makes the shown text a link to a glossary entry;
-- a `count` parameter below two selects the template `<key>.one` when it exists.
+- a `count` parameter below two selects the template `<key>.one` when it exists;
+- `{{name|one|many}}` writes the word `one` when the parameter `name` is below two, `many` otherwise (the number itself is `{{name}}`), so that several counts of one sentence agree each with its own.
+
+A `hors-programme` callout of a page labelled Bonus shows the label "Bonus".
 
 Content files (glossary entries, formula sheets) use the same link syntax, plus `$…$` for inline mathematics. Inside block-level LaTeX, a value is wrapped so the renderer can make it clickable (`\htmlData{v=<id>}{…}` with KaTeX `trust` limited to that command).
 

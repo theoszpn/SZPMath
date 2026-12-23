@@ -93,7 +93,7 @@
   "es.width.narrower": "L'intervalle est plus étroit quand $n$ augmente (on divise par $\\sqrt{n}$) et quand le niveau $\\beta$ diminue (le quantile est plus petit) ; mais un niveau plus faible donne moins de certitude.",
   "es.reading": "Ce que signifie « niveau 95 % » : si l'on répétait l'échantillonnage, 95 % des intervalles construits ainsi contiendraient la vraie valeur. Ce n'est pas « la probabilité que le paramètre soit dans cet intervalle » : le paramètre est fixe, c'est l'intervalle qui varie.",
   "es.step.exact": "L'intervalle exact du khi-deux (population normale)",
-  "es.exact.intro": "Pour une population normale, $\\frac{n V_x}{\\sigma^2}$ suit une [[loi du khi-deux|loi-khi2]] à {{k}} degrés de liberté. On en déduit un intervalle exact, avec les quantiles $q_1$ et $q_2$ qui laissent $\\frac{1 - \\beta}{2}$ à gauche et à droite :",
+  "es.exact.intro": "Pour une population normale, $\\frac{n V_x}{\\sigma^2}$ suit une [[loi du khi-deux|loi-khi2]] à {{k}} {{k|degré|degrés}} de liberté. On en déduit un intervalle exact, avec les quantiles $q_1$ et $q_2$ qui laissent $\\frac{1 - \\beta}{2}$ à gauche et à droite :",
   "es.exact.note": "Cet intervalle est une alternative acceptée à celui du cours : il n'est pas centré sur l'estimation et il est exact même pour un petit échantillon.",
   "es.conclusion": "Avec un niveau de confiance $\\beta =$ {{beta}}, l'intervalle de confiance de {{param}} est $[$ {{low}} $;$ {{high}} $]$.",
   "es.conclusion.reading": "Lecture correcte : la méthode produit un intervalle qui contient la vraie valeur dans une proportion $\\beta$ des échantillons. On ne dit pas que la probabilité que le paramètre soit dans cet intervalle vaut $\\beta$.",

@@ -91,8 +91,8 @@
   "ld.situation.3": "Un archer tire {{n}} flèches, indépendantes les unes des autres, et atteint la cible à chaque fois avec la probabilité {{p}}. On compte les flèches dans la cible.",
   "ld.situation.4": "Un questionnaire comporte {{n}} questions indépendantes ; on répond au hasard et chaque réponse est juste avec la probabilité {{p}}. On compte les bonnes réponses.",
   "ld.situation.5": "On lance {{n}} fois une pièce truquée qui donne pile avec la probabilité {{p}}. On compte les piles.",
-  "ld.situation.6": "Un standard téléphonique reçoit en moyenne {{lam}} appels par minute, au hasard. On compte les appels reçus en une minute.",
-  "ld.situation.7": "Un site web enregistre en moyenne {{lam}} pannes par an, survenant au hasard. On compte les pannes d'une année.",
-  "ld.situation.8": "Un tissu comporte en moyenne {{lam}} défauts par mètre, répartis au hasard. On compte les défauts d'un mètre.",
+  "ld.situation.6": "Un standard téléphonique reçoit en moyenne {{lam}} {{lam|appel|appels}} par minute, au hasard. On compte les appels reçus en une minute.",
+  "ld.situation.7": "Un site web enregistre en moyenne {{lam}} {{lam|panne|pannes}} par an, survenant au hasard. On compte les pannes d'une année.",
+  "ld.situation.8": "Un tissu comporte en moyenne {{lam}} {{lam|défaut|défauts}} par mètre, répartis au hasard. On compte les défauts d'un mètre.",
   "ld.conclusion.event": "Pour cette loi, {{event}} vaut environ {{p}}."
 }

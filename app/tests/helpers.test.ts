@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { rowOperationToLatex } from "../src/components/math/ExpressionField";
 import { gridToText, looksLikeEntry, parseGrid } from "../src/components/math/MatrixInput";
 import { plainMath } from "../src/components/math/tex";
-import { hasKey, t, template } from "../src/i18n";
+import { agree, hasKey, t, template } from "../src/i18n";
 import { formatNumber } from "../src/i18n/format";
 import { summarise } from "../src/state/records";
 
@@ -12,6 +12,12 @@ describe("strings", () => {
   it("resolves a key and fills its placeholders", () => {
     expect(t("ui.matrix.cell", { row: 2, col: 3 })).toBe("Ligne 2, colonne 3");
   });
+  it("agrees each word with its own count", () => {
+    const counts: Record<string, string> = { k: "1", n: "5", lam: "1{,}5", zero: "0" };
+    const source = "{{k}} {{k|objet|objets}}, {{n|objet|objets}}, {{lam|appel|appels}}, {{zero|cas|cas nuls}}";
+    expect(agree(source, (name) => counts[name])).toBe("{{k}} objet, objets, appel, cas");
+  });
+
   it("uses the singular form below two", () => {
     expect(t("practice.done.score", { count: 1, total: 4 })).toContain("1 réponse juste");
     expect(t("practice.done.score", { count: 3, total: 4 })).toContain("3 réponses justes");

@@ -144,6 +144,15 @@ test("the outline leads to the conclusion and stays in view", async ({ page }) =
   await expect(outline).toHaveCount(0);
 });
 
+test("a bonus page labels its note Bonus, not Hors programme", async ({ page }) => {
+  await page.goto(`${ORIGIN}/#/m/modeles-apprentissage/bayes-naif`);
+  await engineReady(page);
+  await page.getByRole("button", { name: "Exemples" }).click();
+  await page.getByRole("dialog", { name: "Exemples" }).getByRole("button").first().click();
+  await expect(explanation(page)).toContainText("Ce chapitre est un bonus du cours.");
+  await expect(explanation(page)).not.toContainText("Hors programme");
+});
+
 test("the verdict of a practice answer is brought into view in a small window", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 680 });
   await example(page, "algebre/pivot-gauss", "Une unique solution");

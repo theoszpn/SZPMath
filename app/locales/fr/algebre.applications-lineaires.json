@@ -128,7 +128,7 @@
   "applin.check.rank_rows": "Le rang n'est pas le nombre de lignes de $A$ : c'est le nombre de pivots, c'est-à-dire le nombre de colonnes principales de l'élimination.",
   "applin.check.rank_range": "Le rang est un entier positif qui ne dépasse ni le nombre de lignes de $A$ ({{p}}) ni son nombre de colonnes ({{n}}).",
   "applin.check.rank_is_kernel": "Vous avez donné la dimension du noyau, pas le rang. Le rang est le nombre de pivots ; d'après le théorème du rang, il vaut le nombre de colonnes moins la dimension du noyau.",
-  "applin.check.rank_theorem": "Ce n'est pas le rang. Il doit vérifier le théorème du rang : $\\dim \\ker(f) + \\mathrm{rg}(f) = n$, ici avec {{n}} colonnes. Le rang est aussi le nombre de pivots de l'élimination.",
+  "applin.check.rank_theorem": "Ce n'est pas le rang. Il doit vérifier le théorème du rang : $\\dim \\ker(f) + \\mathrm{rg}(f) = n$, ici avec {{n}} {{n|colonne|colonnes}}. Le rang est aussi le nombre de pivots de l'élimination.",
   "applin.check.basis_shape": "Écrivez chaque vecteur du noyau en colonne : chaque colonne a autant de coordonnées que $A$ a de colonnes.",
   "applin.check.basis_size": "Une base du noyau contient autant de vecteurs que sa dimension, soit {{dim}} ici : un vecteur par colonne.",
   "applin.check.basis_not_in_kernel": "Le vecteur de la colonne {{column}} n'est pas dans le noyau : en le multipliant par $A$, on n'obtient pas $0$. Vérifiez-le avec la définition $A\\,v = 0$.",

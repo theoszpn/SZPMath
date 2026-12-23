@@ -163,7 +163,7 @@
   "mod.theme.savonnerie.r.moulds": "Passages en moule",
   "mod.theme.savonnerie.s.oil": "Huile : {{a}} L par lot au miel et {{b}} L par lot à l'argile, avec {{amount}} L en réserve pour le mois.",
   "mod.theme.savonnerie.s.time": "Travail : {{a}} h par lot au miel et {{b}} h par lot à l'argile, avec {{amount}} h disponibles dans le mois.",
-  "mod.theme.savonnerie.s.moulds": "Moules : {{a}} passages par lot au miel et {{b}} par lot à l'argile, avec {{amount}} passages possibles dans le mois.",
+  "mod.theme.savonnerie.s.moulds": "Moules : {{a}} {{a|passage|passages}} par lot au miel et {{b}} par lot à l'argile, avec {{amount}} passages possibles dans le mois.",
   "mod.theme.savonnerie.margin": "Lot au miel : vendu {{p1}} €, matières {{m1}} €, emballage {{o1}} €. Lot à l'argile : vendu {{p2}} €, matières {{m2}} €, emballage {{o2}} €.",
   "mod.theme.elevage.intro": "Un éleveur compose la ration de ses chèvres à partir de deux aliments, des granulés et du foin enrichi.",
   "mod.theme.elevage.p1": "Granulés",
@@ -174,8 +174,8 @@
   "mod.theme.elevage.r.protein": "Protéines (portions)",
   "mod.theme.elevage.r.fibre": "Fibres (portions)",
   "mod.theme.elevage.r.calcium": "Calcium (portions)",
-  "mod.theme.elevage.s.protein": "Protéines : {{a}} portions par sac de granulés et {{b}} par botte de foin ; il en faut au moins {{amount}} par semaine.",
-  "mod.theme.elevage.s.fibre": "Fibres : {{a}} portions par sac de granulés et {{b}} par botte de foin ; il en faut au moins {{amount}} par semaine.",
-  "mod.theme.elevage.s.calcium": "Calcium : {{a}} portions par sac de granulés et {{b}} par botte de foin ; il en faut au moins {{amount}} par semaine.",
+  "mod.theme.elevage.s.protein": "Protéines : {{a}} {{a|portion|portions}} par sac de granulés et {{b}} par botte de foin ; il en faut au moins {{amount}} par semaine.",
+  "mod.theme.elevage.s.fibre": "Fibres : {{a}} {{a|portion|portions}} par sac de granulés et {{b}} par botte de foin ; il en faut au moins {{amount}} par semaine.",
+  "mod.theme.elevage.s.calcium": "Calcium : {{a}} {{a|portion|portions}} par sac de granulés et {{b}} par botte de foin ; il en faut au moins {{amount}} par semaine.",
   "mod.theme.elevage.gain": "Prix d'achat : {{a}} € le sac de granulés et {{b}} € la botte de foin."
 }

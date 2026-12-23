@@ -17,6 +17,7 @@
   "vd.phase.event": "Un événement",
   "vd.step.law": "Le tableau de la loi",
   "vd.law.intro": "La variable aléatoire $X$ prend {{count}} valeurs ; sa [[loi de probabilité|loi-de-probabilite]] donne la probabilité de chacune.",
+  "vd.law.intro.one": "La variable aléatoire $X$ ne prend qu'une valeur ; sa [[loi de probabilité|loi-de-probabilite]] lui donne la probabilité 1.",
   "vd.law.missing": "Une probabilité manque : celle de la valeur {{x}}. Comme la somme des probabilités vaut 1, on la déduit des autres.",
   "vd.step.check": "Est-ce bien une loi ?",
   "vd.check.intro": "Un tableau est une loi de probabilité si chaque probabilité est comprise entre 0 et 1 et si leur somme vaut 1.",

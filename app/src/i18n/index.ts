@@ -15,12 +15,23 @@ export function frenchSpaces(text: string): string {
 
 const strings: Record<string, string> = Object.fromEntries(Object.entries(Object.assign({}, ...Object.values(files)) as Record<string, string>).map(([key, value]) => [key, frenchSpaces(value)]));
 
+// `{{k|objet|objets}}` writes the word that agrees with the parameter `k`; the number itself is `{{k}}`.
+const AGREEMENT = /\{\{(\w+)\|([^{}|]*)\|([^{}|]*)\}\}/g;
+
+/** The words of a template agreed with their numbers. In French what is below two is singular. */
+export function agree(source: string, amount: (name: string) => string | number | undefined): string {
+  return source.replace(AGREEMENT, (_, name: string, one: string, many: string) => {
+    const value = Number(String(amount(name) ?? "?").replace(/[{}\s]/g, "").replace(",", "."));
+    return Math.abs(value) < 2 ? one : many;
+  });
+}
+
 export function t(key: string, params: Record<string, string | number> = {}): string {
   const count = params["count"];
   const singular = typeof count === "number" && count < 2 ? strings[`${key}.one`] : undefined;
   const template = singular ?? strings[key];
   if (template === undefined) return `⟦${key}⟧`;
-  return template.replace(/\{\{(\w+)\}\}/g, (_, name: string) => String(params[name] ?? ""));
+  return agree(template, (name) => params[name]).replace(/\{\{(\w+)\}\}/g, (_, name: string) => String(params[name] ?? ""));
 }
 
 /** The raw template of a key, placeholders and concept links intact (for rich rendering). */
