@@ -118,6 +118,7 @@ Fix: a one-line tip above the first explanations, dismissed for good on "Compris
 
 **F5 — A screen reader cannot read the inspectable values, and the matrix input has an invalid structure.** *Major · 48 pages (values), 12 pages (matrix input) · new.*
 axe-core, all pages, both themes, five states each (`axe-results.json`):
+**Status (session 3):** fixed; see demo 4 in section 7 for what remains.
 
 | Rule | WCAG | Impact | Nodes | Pages | What it is |
 |---|---|---|---|---|---|
@@ -154,8 +155,10 @@ Fix: an outline of the phases at the top of the explanation, the conclusion emph
 ![At 1280 the inspector hides the text it explains](img/inspector-covers.png)
 
 **F12 — A page does not say what it is for, and a module has no overview.** *Minor · all pages, home · new.* A module card opens the module's first page; the ten pills are the only map, and a pill such as "Familles", "Applications", "Qualité" or "Confusion" says little to a student who has not had the chapter yet (18 pages have a shortened pill). Page headers have a title and no sentence. Fix: one line under each title ("Résout un système linéaire par élimination…"), reused in search results and on a module overview. Cost **M** (53 sentences of original wording).
+**Status (session 3):** done: one sentence under each title and in the search results, and a module overview reached from a button before the pills.
 
 **F13 — Search knows nouns, not tasks.** *Minor · search · new.* "systeme" finds Pivot de Gauss and Cramer; "resoudre" finds no page (only glossary and formula sheets), nor does "équation" rank Gauss first. Fix: add verbs to the page keywords in the locale ("résoudre", "calculer l'inverse", "tester"). Cost **S**.
+**Status (session 3):** done: verbs and everyday words for the 53 pages; `résoudre` puts Pivot de Gauss first.
 
 **F14 — Long page titles are cut in the sidebar.** *Minor · Récents and Favoris · new.* Six titles are truncated with "…" at 240 px ("Régression multiple : méthode matricielle", "Classification bayésienne naïve", "Matrice de confusion et métriques"…; `overflow-report.txt`). Fix: use the short title there, as the pills do, or a tooltip. Cost **S**.
 
@@ -166,6 +169,7 @@ Fix: an outline of the phases at the top of the explanation, the conclusion emph
 **F17 — Small losses of state and feedback.** *Minor · all solver pages · new.* (a) After a reload the input is restored but the explanation is not: one more click. (b) Choosing a history entry restores the input only. (c) The web build gives no sign after an export; the desktop dialog was not judged. (d) Exports are named after the page only. Fix: solve again on restore; a toast "Exporté"; date in the file name. Cost **S** each.
 
 **F18 — After "Voir la correction" the question can still be answered and counted.** *Minor · practice mode · new.* With the correction on screen the field stays editable and "Valider" active (`img/practice-det-end-dark.png`); validating the same wrong answer twice counts two answers (Statistiques showed "2 réponses, 0 %" after one question). The success rate then measures clicks. Fix: lock the question once the correction is shown; ignore an identical resubmission. Cost **S**.
+**Status (session 3):** fixed: a corrected question is locked, and an answer already judged is not counted again.
 
 **F19 — No help about the application itself.** *Minor · whole app · new.* Accepted syntax is explained in fragments under some fields ("Écrivez exp( ), ln( ) et sqrt( )"), and not at all for matrix cells (fractions `1/3`, decimals with a comma, parameters, `sqrt(2)` all work). Fix: one "Aide" page: what can be typed, the shortcuts, the three icons, what the inspector is. Cost **M**.
 
@@ -207,8 +211,8 @@ Ranked by benefit to a student against cost.
 | 6 | Names for value buttons, valid matrix roles | F5 | The app becomes usable with a screen reader | M | 4 |
 | 7 | Show the shortcuts | F10 | Faster daily use | S | 8 |
 | 8 | "Accueil", "1 décimale", Bonus label | F7, F8, F15 | Removes small doubts | S | 6 (first two) |
-| 9 | Lock a question once corrected; ignore identical resubmissions | F18 | Statistics that mean something | S | — |
-| 10 | One sentence per page, verbs in search | F12, F13 | Students find the right page without knowing its name | M | — |
+| 9 | Lock a question once corrected; ignore identical resubmissions (**done**) | F18 | Statistics that mean something | S | — |
+| 10 | One sentence per page, verbs in search (**done**) | F12, F13 | Students find the right page without knowing its name | M | — |
 
 ---
 
@@ -273,6 +277,57 @@ No visible change, by design. Measured with axe-core on four pages (`pivot-gauss
 - **To finish properly.** Keyboard access to every inspectable value; the remaining `aria-required-children`, the stepper markers and drawing points (`label-content-name-mismatch`), values inside folded-step titles, keyboard access to wide tables, corner cells. Then a real test with NVDA and VoiceOver: axe finds structure errors, not whether the reading order of a matrix makes sense. Two to three days.
 - **Risks.** The spoken form of a value comes from a small LaTeX-to-text converter: unusual notation may be read as command names. Tests that select by accessible name; long names make a screen reader verbose inside a 4×5 matrix (the hint could be said once per matrix).
 - **Recommendation: adopt**, then finish the list.
+
+### Demo 4 finished, and items 9 and 10 (session 3)
+
+**Keyboard.** Every value that opens the inspector can now be reached and opened without a mouse. To keep the number of `Tab` stops low:
+
+- a value written in a sentence stays a button of its own;
+- a matrix is **one** stop: arrows, `Home` and `End` move between cells, `Entrée` or `Espace` opens. The hint is said once, in the name of the matrix;
+- a formula, and the title of a folded step, is **one** stop for all its values: buttons hidden from view, the value pointed at ringed where it is written;
+- opened from the keyboard, the inspector takes the focus; `Échap` gives it back.
+
+Recorded in SPEC §9.7.
+
+**axe-core on all 57 routes, both themes, five states** (`axe-results.json` before, `axe-results-after.json` after; the scan now asks for reduced motion, so that no fade is measured halfway):
+
+| Rule | Before (nodes / pages) | After |
+|---|---|---|
+| `button-name` (critical) | 938 / 48 | **0** |
+| `aria-required-children` (critical) | 128 / 12 | **0** |
+| `label-content-name-mismatch` (serious) | 520 / 52 | 24 / 5 |
+| `nested-interactive` (serious) | 104 / 19 | **0** |
+| `target-size` (serious) | 32 / 4 | 16 / 2 |
+| `scrollable-region-focusable` (serious) | 16 / 4 | **0** |
+| `summary-name` (serious) | 8 / 1 | **0** |
+| `color-contrast` (serious) | 6 / 2 | **0** |
+| `empty-table-header` (minor) | 1 774 / 29 | **0** |
+
+The two remainders are left on purpose:
+
+- `label-content-name-mismatch`: a value such as `x³ − x² − 4/x` is drawn in two dimensions and named `x^3 - x^2 - 4/x` in one line. No plain-text name can contain the drawn glyphs in their order; WCAG 2.5.3 is about saying the visible label to voice control, which has no form for a fraction.
+- `target-size`: the fields reported are whole (28 px high); at the moment of the scan the sticky row of buttons lies over their lower part. Scrolling shows them.
+
+**Visible changes that came with it.** Points of drawings are named `M1` as drawn (not `M_1`); two inks of the transformation page are a little darker in the light theme (contrast).
+
+**Practice (F18).** After `Voir la correction` the answer and `Valider` are locked. An answer already judged for a question shows its verdict again and is not counted (spaces and the order of ticked options aside).
+
+**Finding pages (F12, F13).** A sentence under each title (`purpose.json`), the same in the search results, verbs and everyday words in `search.json`, and a module overview (`#/m/<module>/apercu`) behind the button before the pills. Choosing a module still opens a page, as before.
+
+![The sentence under the title and in the search results](img/after/find-final.png)
+
+(The capture was taken before the sentence in the results was made to wrap; it is no longer cut.)
+
+**Not done, not verified.** No screen reader was run: axe checks structure, not what is heard. WebKit and the packaged app were not run.
+
+**To try with NVDA** (15 minutes, Chrome or the app, page Pivot de Gauss, first example):
+
+1. `Tab` into the explanation: is a matrix announced with its size and the hint once, then each cell with only its value?
+2. Arrows in the matrix: NVDA may need focus mode (`NVDA+Espace`). Do row and column make sense?
+3. `Entrée` on a cell: is the inspector read? Does `Échap` come back to the same cell?
+4. On a formula: is the formula itself read (with MathCAT or not), then the group of values, understandably?
+5. On Déterminant, the title of a folded step: are the values before the title confusing?
+6. A table (Tableaux et graphiques): are the headings read once, not twice?
 
 ### Demo 5 — An outline at the top of the explanation (F6) · commits `8434727`, `6d24388`, `b9022b7`, `ccab5c7`
 
@@ -350,12 +405,14 @@ After a click on "Conclusion":
 
 After demos 1, 2, 5, 6, 7 and 8 were finished (session 2): `npm run test` green (1 359 core tests, ruff, type check, the three lints, 48 unit tests). Whole Chromium web suite: 398 passed, 2 failed (a test id used twice; the inspector left open over an answer button in practice), both fixed in the next commit and their test files rerun with three others, 55 passed; the whole suite was not run again. WebKit and the packaged app were not run.
 
+After session 3 (demo 4, items 9 and 10): `npm run test` green (1 359 core tests, ruff, type check, the three lints, 52 unit tests). Whole Chromium web suite, run once: 403 passed, 3 failed (two tests used the old point name `M_1`; a 2 px sideways overflow caused by the new hidden buttons). Fixed; the three files and nine others, `web.shell` among them, rerun: 106 passed. A last fix (a blank column heading) was checked with its own page's tests and axe. The whole suite was not run a second time. WebKit and the packaged app were not run.
+
 ---
 
 ## 9. What could not be judged
 
 - **The packaged desktop app** (Windows and macOS): window chrome, save dialogs of the export, the update notice, `Cmd` shortcuts. Only the web build in Chromium was used. WebKit was not captured in this audit.
-- **Real screen readers.** axe-core checks structure; nobody listened to NVDA or VoiceOver reading a matrix.
+- **Real screen readers.** axe-core checks structure; nobody listened to NVDA or VoiceOver reading a matrix, and they still have not after the fixes (a short NVDA checklist is in section 7).
 - **Real students.** Every "a student would…" here is an expert's guess from heuristics. Five students for thirty minutes each would confirm or reorder the top ten; F4 and F6 are the two I would test first.
 - **The PDF export on paper**, and the PNG beyond its file name.
 - **Performance on a slow machine**: the engine was ready in about four seconds here.

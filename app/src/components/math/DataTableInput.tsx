@@ -93,7 +93,7 @@ export function DataTableInput({ columns, rows, onChange, minRows = 1, maxRows =
           <tr>
             <td className={styles.gutter} />
             {columns.map((column, c) =>
-              column.head ? (
+              plainMath(column.head) ? (
                 <th key={column.key} id={`${heads}-${c}`} scope="col"><NamedMath name={plainMath(column.head)}><InlineMath latex={column.head} /></NamedMath></th>
               ) : (
                 <td key={column.key} />

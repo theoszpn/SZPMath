@@ -805,4 +805,12 @@ Commits: 2 `469b565`, 5 `eb832f5`, 6 `837d561`, 7 `287506c`, 8 `9ea7f30` (demo 1
 
 **Checks.** After demos 1, 2, 5, 6, 7 and 8 were finished (session 2): `npm run test` green (1 359 core tests, ruff, type check, the three lints, 48 unit tests). Whole Chromium web suite: 398 passed, 2 failed (a test id used twice; the inspector left open over an answer button in practice), both fixed in the next commit and their test files rerun with three others, 55 passed; the whole suite was not run again. WebKit and the packaged app were not run.
 
-**Next:** session 3 (demo 4, top-ten items 9 and 10).
+### Demo 4 finished, top-ten items 9 and 10 (2026-12-23, session 3 of 3, local only)
+
+Commits: demo 4 (keyboard and axe), item 9 (practice counting), item 10 (finding pages), then one small fix. Details, the axe table and an NVDA checklist are in section 7 of the report.
+
+**Added to the shared layer:** `components/math/ValueKeys.tsx` (keyboard buttons for values in formulas and folded titles), the ARIA grid in `MatrixDisplay`, `components/scrollFocus.ts`, `NamedMath` (plain-text name of a mathematics-only heading), `.sr-only`, `shell/ModuleOverview.tsx`, `pagePurposeKey` with `locales/fr/purpose.json`. A new page needs its sentence in `purpose.json` and its words in `search.json` (a unit test checks the sentence).
+
+**Checks.** `npm run test` green (1 359 core tests, 52 unit tests). Whole Chromium web suite once: 403 passed, 3 failed, fixed, the affected files rerun green. axe on 57 routes: 40 nodes left, both justified in the report. Not run: real screen readers, WebKit, the packaged app.
+
+**For the author:** whether the module overview and the darker inks are wanted; `CLAUDE.md` "How to add a page" does not mention `purpose.json` yet. Something outside this session rewrote `algebre.familles-vecteurs.json` to its 2026-12-11 version while I was committing; it was restored and is not in any commit.

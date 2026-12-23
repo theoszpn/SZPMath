@@ -1,0 +1,742 @@
+[
+ {
+  "route": "m/analyse/derivation",
+  "theme": "light",
+  "state": "example",
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "tags": [
+   "wcag21a",
+   "wcag253"
+  ],
+  "help": "Elements must have their visible text as part of their accessible name",
+  "count": 2,
+  "nodes": [
+   {
+    "target": "._result_y405s_427[data-tone=\"result\"] > div:nth-child(1) > ._chip_y405s_33[data-v=\"v3\"]",
+    "html": "<button type=\"button\" class=\"_chip_y405s_33\" data-v=\"v3\" aria-label=\"(x - 1) (x + 3) e^x, afficher l'origine de cette valeur\">",
+    "summary": "  Text inside the element is not included in the accessible name"
+   },
+   {
+    "target": "div:nth-child(2) > ._chip_y405s_33[data-v=\"v6\"]",
+    "html": "<button type=\"button\" class=\"_chip_y405s_33\" data-v=\"v6\" aria-label=\"- 3 x - 3, afficher l'origine de cette valeur\">",
+    "summary": "  Text inside the element is not included in the accessible name"
+   }
+  ]
+ },
+ {
+  "route": "m/analyse/derivation",
+  "theme": "light",
+  "state": "inspector",
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "tags": [
+   "wcag21a",
+   "wcag253"
+  ],
+  "help": "Elements must have their visible text as part of their accessible name",
+  "count": 2,
+  "nodes": [
+   {
+    "target": "._result_y405s_427[data-tone=\"result\"] > div:nth-child(1) > ._chip_y405s_33[data-v=\"v3\"]",
+    "html": "<button type=\"button\" class=\"_chip_y405s_33\" data-v=\"v3\" aria-label=\"(x - 1) (x + 3) e^x, afficher l'origine de cette valeur\">",
+    "summary": "  Text inside the element is not included in the accessible name"
+   },
+   {
+    "target": "div:nth-child(2) > ._chip_y405s_33[data-v=\"v6\"]",
+    "html": "<button type=\"button\" class=\"_chip_y405s_33\" data-v=\"v6\" aria-label=\"- 3 x - 3, afficher l'origine de cette valeur\">",
+    "summary": "  Text inside the element is not included in the accessible name"
+   }
+  ]
+ },
+ {
+  "route": "m/analyse/derivation",
+  "theme": "dark",
+  "state": "example",
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "tags": [
+   "wcag21a",
+   "wcag253"
+  ],
+  "help": "Elements must have their visible text as part of their accessible name",
+  "count": 2,
+  "nodes": [
+   {
+    "target": "._result_y405s_427[data-tone=\"result\"] > div:nth-child(1) > ._chip_y405s_33[data-v=\"v3\"]",
+    "html": "<button type=\"button\" class=\"_chip_y405s_33\" data-v=\"v3\" aria-label=\"(x - 1) (x + 3) e^x, afficher l'origine de cette valeur\">",
+    "summary": "  Text inside the element is not included in the accessible name"
+   },
+   {
+    "target": "div:nth-child(2) > ._chip_y405s_33[data-v=\"v6\"]",
+    "html": "<button type=\"button\" class=\"_chip_y405s_33\" data-v=\"v6\" aria-label=\"- 3 x - 3, afficher l'origine de cette valeur\">",
+    "summary": "  Text inside the element is not included in the accessible name"
+   }
+  ]
+ },
+ {
+  "route": "m/analyse/derivation",
+  "theme": "dark",
+  "state": "inspector",
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "tags": [
+   "wcag21a",
+   "wcag253"
+  ],
+  "help": "Elements must have their visible text as part of their accessible name",
+  "count": 2,
+  "nodes": [
+   {
+    "target": "._result_y405s_427[data-tone=\"result\"] > div:nth-child(1) > ._chip_y405s_33[data-v=\"v3\"]",
+    "html": "<button type=\"button\" class=\"_chip_y405s_33\" data-v=\"v3\" aria-label=\"(x - 1) (x + 3) e^x, afficher l'origine de cette valeur\">",
+    "summary": "  Text inside the element is not included in the accessible name"
+   },
+   {
+    "target": "div:nth-child(2) > ._chip_y405s_33[data-v=\"v6\"]",
+    "html": "<button type=\"button\" class=\"_chip_y405s_33\" data-v=\"v6\" aria-label=\"- 3 x - 3, afficher l'origine de cette valeur\">",
+    "summary": "  Text inside the element is not included in the accessible name"
+   }
+  ]
+ },
+ {
+  "route": "m/analyse/integrales",
+  "theme": "light",
+  "state": "example",
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "tags": [
+   "wcag21a",
+   "wcag253"
+  ],
+  "help": "Elements must have their visible text as part of their accessible name",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "._result_y405s_427[data-tone=\"result\"] > div:nth-child(1) > ._chip_y405s_33[data-v=\"v4\"]",
+    "html": "<button type=\"button\" class=\"_chip_y405s_33\" data-v=\"v4\" aria-label=\"x^3 - x^2 - 4/x, afficher l'origine de cette valeur\">",
+    "summary": "  Text inside the element is not included in the accessible name"
+   }
+  ]
+ },
+ {
+  "route": "m/analyse/integrales",
+  "theme": "light",
+  "state": "inspector",
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "tags": [
+   "wcag21a",
+   "wcag253"
+  ],
+  "help": "Elements must have their visible text as part of their accessible name",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "._result_y405s_427[data-tone=\"result\"] > div:nth-child(1) > ._chip_y405s_33[data-v=\"v4\"]",
+    "html": "<button type=\"button\" class=\"_chip_y405s_33\" data-v=\"v4\" aria-label=\"x^3 - x^2 - 4/x, afficher l'origine de cette valeur\">",
+    "summary": "  Text inside the element is not included in the accessible name"
+   }
+  ]
+ },
+ {
+  "route": "m/analyse/integrales",
+  "theme": "dark",
+  "state": "example",
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "tags": [
+   "wcag21a",
+   "wcag253"
+  ],
+  "help": "Elements must have their visible text as part of their accessible name",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "._result_y405s_427[data-tone=\"result\"] > div:nth-child(1) > ._chip_y405s_33[data-v=\"v4\"]",
+    "html": "<button type=\"button\" class=\"_chip_y405s_33\" data-v=\"v4\" aria-label=\"x^3 - x^2 - 4/x, afficher l'origine de cette valeur\">",
+    "summary": "  Text inside the element is not included in the accessible name"
+   }
+  ]
+ },
+ {
+  "route": "m/analyse/integrales",
+  "theme": "dark",
+  "state": "inspector",
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "tags": [
+   "wcag21a",
+   "wcag253"
+  ],
+  "help": "Elements must have their visible text as part of their accessible name",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "._result_y405s_427[data-tone=\"result\"] > div:nth-child(1) > ._chip_y405s_33[data-v=\"v4\"]",
+    "html": "<button type=\"button\" class=\"_chip_y405s_33\" data-v=\"v4\" aria-label=\"x^3 - x^2 - 4/x, afficher l'origine de cette valeur\">",
+    "summary": "  Text inside the element is not included in the accessible name"
+   }
+  ]
+ },
+ {
+  "route": "m/analyse/plusieurs-variables",
+  "theme": "light",
+  "state": "example",
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "tags": [
+   "wcag21a",
+   "wcag253"
+  ],
+  "help": "Elements must have their visible text as part of their accessible name",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "div:nth-child(3) > ._chip_y405s_33[data-v=\"v6\"]",
+    "html": "<button type=\"button\" class=\"_chip_y405s_33\" data-v=\"v6\" aria-label=\"2 x + 4 y - 5, afficher l'origine de cette valeur\">",
+    "summary": "  Text inside the element is not included in the accessible name"
+   }
+  ]
+ },
+ {
+  "route": "m/analyse/plusieurs-variables",
+  "theme": "light",
+  "state": "inspector",
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "tags": [
+   "wcag21a",
+   "wcag253"
+  ],
+  "help": "Elements must have their visible text as part of their accessible name",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "div:nth-child(3) > ._chip_y405s_33[data-v=\"v6\"]",
+    "html": "<button type=\"button\" class=\"_chip_y405s_33\" data-v=\"v6\" aria-label=\"2 x + 4 y - 5, afficher l'origine de cette valeur\">",
+    "summary": "  Text inside the element is not included in the accessible name"
+   }
+  ]
+ },
+ {
+  "route": "m/analyse/plusieurs-variables",
+  "theme": "dark",
+  "state": "example",
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "tags": [
+   "wcag21a",
+   "wcag253"
+  ],
+  "help": "Elements must have their visible text as part of their accessible name",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "div:nth-child(3) > ._chip_y405s_33[data-v=\"v6\"]",
+    "html": "<button type=\"button\" class=\"_chip_y405s_33\" data-v=\"v6\" aria-label=\"2 x + 4 y - 5, afficher l'origine de cette valeur\">",
+    "summary": "  Text inside the element is not included in the accessible name"
+   }
+  ]
+ },
+ {
+  "route": "m/analyse/plusieurs-variables",
+  "theme": "dark",
+  "state": "inspector",
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "tags": [
+   "wcag21a",
+   "wcag253"
+  ],
+  "help": "Elements must have their visible text as part of their accessible name",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "div:nth-child(3) > ._chip_y405s_33[data-v=\"v6\"]",
+    "html": "<button type=\"button\" class=\"_chip_y405s_33\" data-v=\"v6\" aria-label=\"2 x + 4 y - 5, afficher l'origine de cette valeur\">",
+    "summary": "  Text inside the element is not included in the accessible name"
+   }
+  ]
+ },
+ {
+  "route": "m/optimisation/modelisation",
+  "theme": "light",
+  "state": "example",
+  "id": "target-size",
+  "impact": "serious",
+  "tags": [
+   "wcag22aa",
+   "wcag258"
+  ],
+  "help": "All touch targets must be 24px large, or leave sufficient space",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "input[aria-label=\"Unité du produit 2\"]",
+    "html": "<input class=\"_input_2zzmb_45\" spellcheck=\"false\" autocomplete=\"off\" aria-label=\"Unité du produit 2\" placeholder=\"bols fabriqués\" value=\"vases fabriqués\">",
+    "summary": "  Target has insufficient size because it is partially obscured (smallest space is 184px by 14.9px, should be at least 24px by 24px)   Target has insufficient space to its closest neighbors. Safe clic"
+   }
+  ]
+ },
+ {
+  "route": "m/optimisation/modelisation",
+  "theme": "light",
+  "state": "inspector",
+  "id": "target-size",
+  "impact": "serious",
+  "tags": [
+   "wcag22aa",
+   "wcag258"
+  ],
+  "help": "All touch targets must be 24px large, or leave sufficient space",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "input[aria-label=\"Unité du produit 2\"]",
+    "html": "<input class=\"_input_2zzmb_45\" spellcheck=\"false\" autocomplete=\"off\" aria-label=\"Unité du produit 2\" placeholder=\"bols fabriqués\" value=\"vases fabriqués\">",
+    "summary": "  Target has insufficient size because it is partially obscured (smallest space is 184px by 14.9px, should be at least 24px by 24px)   Target has insufficient space to its closest neighbors. Safe clic"
+   }
+  ]
+ },
+ {
+  "route": "m/optimisation/modelisation",
+  "theme": "light",
+  "state": "practice",
+  "id": "target-size",
+  "impact": "serious",
+  "tags": [
+   "wcag22aa",
+   "wcag258"
+  ],
+  "help": "All touch targets must be 24px large, or leave sufficient space",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "input[aria-label=\"Unité du produit 2\"]",
+    "html": "<input class=\"_input_2zzmb_45\" spellcheck=\"false\" autocomplete=\"off\" aria-label=\"Unité du produit 2\" placeholder=\"bols fabriqués\" value=\"vases fabriqués\">",
+    "summary": "  Target has insufficient size because it is partially obscured (smallest space is 184px by 14.9px, should be at least 24px by 24px)   Target has insufficient space to its closest neighbors. Safe clic"
+   }
+  ]
+ },
+ {
+  "route": "m/optimisation/modelisation",
+  "theme": "dark",
+  "state": "example",
+  "id": "target-size",
+  "impact": "serious",
+  "tags": [
+   "wcag22aa",
+   "wcag258"
+  ],
+  "help": "All touch targets must be 24px large, or leave sufficient space",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "input[aria-label=\"Unité du produit 2\"]",
+    "html": "<input class=\"_input_2zzmb_45\" spellcheck=\"false\" autocomplete=\"off\" aria-label=\"Unité du produit 2\" placeholder=\"bols fabriqués\" value=\"vases fabriqués\">",
+    "summary": "  Target has insufficient size because it is partially obscured (smallest space is 184px by 14.9px, should be at least 24px by 24px)   Target has insufficient space to its closest neighbors. Safe clic"
+   }
+  ]
+ },
+ {
+  "route": "m/optimisation/modelisation",
+  "theme": "dark",
+  "state": "inspector",
+  "id": "target-size",
+  "impact": "serious",
+  "tags": [
+   "wcag22aa",
+   "wcag258"
+  ],
+  "help": "All touch targets must be 24px large, or leave sufficient space",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "input[aria-label=\"Unité du produit 2\"]",
+    "html": "<input class=\"_input_2zzmb_45\" spellcheck=\"false\" autocomplete=\"off\" aria-label=\"Unité du produit 2\" placeholder=\"bols fabriqués\" value=\"vases fabriqués\">",
+    "summary": "  Target has insufficient size because it is partially obscured (smallest space is 184px by 14.9px, should be at least 24px by 24px)   Target has insufficient space to its closest neighbors. Safe clic"
+   }
+  ]
+ },
+ {
+  "route": "m/optimisation/modelisation",
+  "theme": "dark",
+  "state": "practice",
+  "id": "target-size",
+  "impact": "serious",
+  "tags": [
+   "wcag22aa",
+   "wcag258"
+  ],
+  "help": "All touch targets must be 24px large, or leave sufficient space",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "input[aria-label=\"Unité du produit 2\"]",
+    "html": "<input class=\"_input_2zzmb_45\" spellcheck=\"false\" autocomplete=\"off\" aria-label=\"Unité du produit 2\" placeholder=\"bols fabriqués\" value=\"vases fabriqués\">",
+    "summary": "  Target has insufficient size because it is partially obscured (smallest space is 184px by 14.9px, should be at least 24px by 24px)   Target has insufficient space to its closest neighbors. Safe clic"
+   }
+  ]
+ },
+ {
+  "route": "m/optimisation/prix-fictifs",
+  "theme": "light",
+  "state": "example",
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "tags": [
+   "wcag21a",
+   "wcag253"
+  ],
+  "help": "Elements must have their visible text as part of their accessible name",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "._result_y405s_427[data-tone=\"result\"] > div > ._chip_y405s_33[data-v=\"v19\"]",
+    "html": "<button type=\"button\" class=\"_chip_y405s_33\" data-v=\"v19\" aria-label=\"227/5, afficher l'origine de cette valeur\">",
+    "summary": "  Text inside the element is not included in the accessible name"
+   }
+  ]
+ },
+ {
+  "route": "m/optimisation/prix-fictifs",
+  "theme": "light",
+  "state": "inspector",
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "tags": [
+   "wcag21a",
+   "wcag253"
+  ],
+  "help": "Elements must have their visible text as part of their accessible name",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "._result_y405s_427[data-tone=\"result\"] > div > ._chip_y405s_33[data-v=\"v19\"]",
+    "html": "<button type=\"button\" class=\"_chip_y405s_33\" data-v=\"v19\" aria-label=\"227/5, afficher l'origine de cette valeur\">",
+    "summary": "  Text inside the element is not included in the accessible name"
+   }
+  ]
+ },
+ {
+  "route": "m/optimisation/prix-fictifs",
+  "theme": "dark",
+  "state": "example",
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "tags": [
+   "wcag21a",
+   "wcag253"
+  ],
+  "help": "Elements must have their visible text as part of their accessible name",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "._result_y405s_427[data-tone=\"result\"] > div > ._chip_y405s_33[data-v=\"v19\"]",
+    "html": "<button type=\"button\" class=\"_chip_y405s_33\" data-v=\"v19\" aria-label=\"227/5, afficher l'origine de cette valeur\">",
+    "summary": "  Text inside the element is not included in the accessible name"
+   }
+  ]
+ },
+ {
+  "route": "m/optimisation/prix-fictifs",
+  "theme": "dark",
+  "state": "inspector",
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "tags": [
+   "wcag21a",
+   "wcag253"
+  ],
+  "help": "Elements must have their visible text as part of their accessible name",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "._result_y405s_427[data-tone=\"result\"] > div > ._chip_y405s_33[data-v=\"v19\"]",
+    "html": "<button type=\"button\" class=\"_chip_y405s_33\" data-v=\"v19\" aria-label=\"227/5, afficher l'origine de cette valeur\">",
+    "summary": "  Text inside the element is not included in the accessible name"
+   }
+  ]
+ },
+ {
+  "route": "m/optimisation/descente-gradient-2d",
+  "theme": "light",
+  "state": "example",
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "tags": [
+   "wcag21a",
+   "wcag253"
+  ],
+  "help": "Elements must have their visible text as part of their accessible name",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "._result_y405s_427[data-tone=\"result\"] > div > ._chip_y405s_33[data-v=\"v10\"]",
+    "html": "<button type=\"button\" class=\"_chip_y405s_33\" data-v=\"v10\" aria-label=\"7/25, afficher l'origine de cette valeur\">",
+    "summary": "  Text inside the element is not included in the accessible name"
+   }
+  ]
+ },
+ {
+  "route": "m/optimisation/descente-gradient-2d",
+  "theme": "light",
+  "state": "inspector",
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "tags": [
+   "wcag21a",
+   "wcag253"
+  ],
+  "help": "Elements must have their visible text as part of their accessible name",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "._result_y405s_427[data-tone=\"result\"] > div > ._chip_y405s_33[data-v=\"v10\"]",
+    "html": "<button type=\"button\" class=\"_chip_y405s_33\" data-v=\"v10\" aria-label=\"7/25, afficher l'origine de cette valeur\">",
+    "summary": "  Text inside the element is not included in the accessible name"
+   }
+  ]
+ },
+ {
+  "route": "m/optimisation/descente-gradient-2d",
+  "theme": "dark",
+  "state": "example",
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "tags": [
+   "wcag21a",
+   "wcag253"
+  ],
+  "help": "Elements must have their visible text as part of their accessible name",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "._result_y405s_427[data-tone=\"result\"] > div > ._chip_y405s_33[data-v=\"v10\"]",
+    "html": "<button type=\"button\" class=\"_chip_y405s_33\" data-v=\"v10\" aria-label=\"7/25, afficher l'origine de cette valeur\">",
+    "summary": "  Text inside the element is not included in the accessible name"
+   }
+  ]
+ },
+ {
+  "route": "m/optimisation/descente-gradient-2d",
+  "theme": "dark",
+  "state": "inspector",
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "tags": [
+   "wcag21a",
+   "wcag253"
+  ],
+  "help": "Elements must have their visible text as part of their accessible name",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "._result_y405s_427[data-tone=\"result\"] > div > ._chip_y405s_33[data-v=\"v10\"]",
+    "html": "<button type=\"button\" class=\"_chip_y405s_33\" data-v=\"v10\" aria-label=\"7/25, afficher l'origine de cette valeur\">",
+    "summary": "  Text inside the element is not included in the accessible name"
+   }
+  ]
+ },
+ {
+  "route": "m/modeles-apprentissage/regression-multiple",
+  "theme": "light",
+  "state": "empty",
+  "id": "target-size",
+  "impact": "serious",
+  "tags": [
+   "wcag22aa",
+   "wcag258"
+  ],
+  "help": "All touch targets must be 24px large, or leave sufficient space",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "input[aria-label=\"Valeur de x1 pour la prévision\"]",
+    "html": "<input class=\"_input_2zzmb_45 _mono_2zzmb_63\" spellcheck=\"false\" autocomplete=\"off\" inputmode=\"decimal\" aria-label=\"Valeur de x1 pour la prévision\" value=\"\">",
+    "summary": "  Target has insufficient size because it is partially obscured (smallest space is 203px by 14.5px, should be at least 24px by 24px)   Target has insufficient space to its closest neighbors. Safe clic"
+   }
+  ]
+ },
+ {
+  "route": "m/modeles-apprentissage/regression-multiple",
+  "theme": "light",
+  "state": "examples-menu",
+  "id": "target-size",
+  "impact": "serious",
+  "tags": [
+   "wcag22aa",
+   "wcag258"
+  ],
+  "help": "All touch targets must be 24px large, or leave sufficient space",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "input[aria-label=\"Valeur de x1 pour la prévision\"]",
+    "html": "<input class=\"_input_2zzmb_45 _mono_2zzmb_63\" spellcheck=\"false\" autocomplete=\"off\" inputmode=\"decimal\" aria-label=\"Valeur de x1 pour la prévision\" value=\"\">",
+    "summary": "  Target has insufficient size because it is partially obscured (smallest space is 203px by 14.5px, should be at least 24px by 24px)   Target has insufficient space to its closest neighbors. Safe clic"
+   }
+  ]
+ },
+ {
+  "route": "m/modeles-apprentissage/regression-multiple",
+  "theme": "light",
+  "state": "example",
+  "id": "target-size",
+  "impact": "serious",
+  "tags": [
+   "wcag22aa",
+   "wcag258"
+  ],
+  "help": "All touch targets must be 24px large, or leave sufficient space",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "input[aria-label=\"Valeur de x1 pour la prévision\"]",
+    "html": "<input class=\"_input_2zzmb_45 _mono_2zzmb_63\" spellcheck=\"false\" autocomplete=\"off\" inputmode=\"decimal\" aria-label=\"Valeur de x1 pour la prévision\" value=\"4\">",
+    "summary": "  Target has insufficient size because it is partially obscured (smallest space is 203px by 14.5px, should be at least 24px by 24px)   Target has insufficient space to its closest neighbors. Safe clic"
+   }
+  ]
+ },
+ {
+  "route": "m/modeles-apprentissage/regression-multiple",
+  "theme": "light",
+  "state": "inspector",
+  "id": "target-size",
+  "impact": "serious",
+  "tags": [
+   "wcag22aa",
+   "wcag258"
+  ],
+  "help": "All touch targets must be 24px large, or leave sufficient space",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "input[aria-label=\"Valeur de x1 pour la prévision\"]",
+    "html": "<input class=\"_input_2zzmb_45 _mono_2zzmb_63\" spellcheck=\"false\" autocomplete=\"off\" inputmode=\"decimal\" aria-label=\"Valeur de x1 pour la prévision\" value=\"4\">",
+    "summary": "  Target has insufficient size because it is partially obscured (smallest space is 203px by 14.5px, should be at least 24px by 24px)   Target has insufficient space to its closest neighbors. Safe clic"
+   }
+  ]
+ },
+ {
+  "route": "m/modeles-apprentissage/regression-multiple",
+  "theme": "light",
+  "state": "practice",
+  "id": "target-size",
+  "impact": "serious",
+  "tags": [
+   "wcag22aa",
+   "wcag258"
+  ],
+  "help": "All touch targets must be 24px large, or leave sufficient space",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "input[aria-label=\"Valeur de x1 pour la prévision\"]",
+    "html": "<input class=\"_input_2zzmb_45 _mono_2zzmb_63\" spellcheck=\"false\" autocomplete=\"off\" inputmode=\"decimal\" aria-label=\"Valeur de x1 pour la prévision\" value=\"4\">",
+    "summary": "  Target has insufficient size because it is partially obscured (smallest space is 203px by 14.5px, should be at least 24px by 24px)   Target has insufficient space to its closest neighbors. Safe clic"
+   }
+  ]
+ },
+ {
+  "route": "m/modeles-apprentissage/regression-multiple",
+  "theme": "dark",
+  "state": "empty",
+  "id": "target-size",
+  "impact": "serious",
+  "tags": [
+   "wcag22aa",
+   "wcag258"
+  ],
+  "help": "All touch targets must be 24px large, or leave sufficient space",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "input[aria-label=\"Valeur de x1 pour la prévision\"]",
+    "html": "<input class=\"_input_2zzmb_45 _mono_2zzmb_63\" spellcheck=\"false\" autocomplete=\"off\" inputmode=\"decimal\" aria-label=\"Valeur de x1 pour la prévision\" value=\"\">",
+    "summary": "  Target has insufficient size because it is partially obscured (smallest space is 203px by 14.5px, should be at least 24px by 24px)   Target has insufficient space to its closest neighbors. Safe clic"
+   }
+  ]
+ },
+ {
+  "route": "m/modeles-apprentissage/regression-multiple",
+  "theme": "dark",
+  "state": "examples-menu",
+  "id": "target-size",
+  "impact": "serious",
+  "tags": [
+   "wcag22aa",
+   "wcag258"
+  ],
+  "help": "All touch targets must be 24px large, or leave sufficient space",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "input[aria-label=\"Valeur de x1 pour la prévision\"]",
+    "html": "<input class=\"_input_2zzmb_45 _mono_2zzmb_63\" spellcheck=\"false\" autocomplete=\"off\" inputmode=\"decimal\" aria-label=\"Valeur de x1 pour la prévision\" value=\"\">",
+    "summary": "  Target has insufficient size because it is partially obscured (smallest space is 203px by 14.5px, should be at least 24px by 24px)   Target has insufficient space to its closest neighbors. Safe clic"
+   }
+  ]
+ },
+ {
+  "route": "m/modeles-apprentissage/regression-multiple",
+  "theme": "dark",
+  "state": "example",
+  "id": "target-size",
+  "impact": "serious",
+  "tags": [
+   "wcag22aa",
+   "wcag258"
+  ],
+  "help": "All touch targets must be 24px large, or leave sufficient space",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "input[aria-label=\"Valeur de x1 pour la prévision\"]",
+    "html": "<input class=\"_input_2zzmb_45 _mono_2zzmb_63\" spellcheck=\"false\" autocomplete=\"off\" inputmode=\"decimal\" aria-label=\"Valeur de x1 pour la prévision\" value=\"4\">",
+    "summary": "  Target has insufficient size because it is partially obscured (smallest space is 203px by 14.5px, should be at least 24px by 24px)   Target has insufficient space to its closest neighbors. Safe clic"
+   }
+  ]
+ },
+ {
+  "route": "m/modeles-apprentissage/regression-multiple",
+  "theme": "dark",
+  "state": "inspector",
+  "id": "target-size",
+  "impact": "serious",
+  "tags": [
+   "wcag22aa",
+   "wcag258"
+  ],
+  "help": "All touch targets must be 24px large, or leave sufficient space",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "input[aria-label=\"Valeur de x1 pour la prévision\"]",
+    "html": "<input class=\"_input_2zzmb_45 _mono_2zzmb_63\" spellcheck=\"false\" autocomplete=\"off\" inputmode=\"decimal\" aria-label=\"Valeur de x1 pour la prévision\" value=\"4\">",
+    "summary": "  Target has insufficient size because it is partially obscured (smallest space is 203px by 14.5px, should be at least 24px by 24px)   Target has insufficient space to its closest neighbors. Safe clic"
+   }
+  ]
+ },
+ {
+  "route": "m/modeles-apprentissage/regression-multiple",
+  "theme": "dark",
+  "state": "practice",
+  "id": "target-size",
+  "impact": "serious",
+  "tags": [
+   "wcag22aa",
+   "wcag258"
+  ],
+  "help": "All touch targets must be 24px large, or leave sufficient space",
+  "count": 1,
+  "nodes": [
+   {
+    "target": "input[aria-label=\"Valeur de x1 pour la prévision\"]",
+    "html": "<input class=\"_input_2zzmb_45 _mono_2zzmb_63\" spellcheck=\"false\" autocomplete=\"off\" inputmode=\"decimal\" aria-label=\"Valeur de x1 pour la prévision\" value=\"4\">",
+    "summary": "  Target has insufficient size because it is partially obscured (smallest space is 203px by 14.5px, should be at least 24px by 24px)   Target has insufficient space to its closest neighbors. Safe clic"
+   }
+  ]
+ }
+]

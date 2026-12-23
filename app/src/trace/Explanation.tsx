@@ -196,7 +196,7 @@ export function BlockView({ block }: { block: Block }) {
     case "table": {
       const cell = (content: TableCell) => ("latex" in content ? <InlineMath latex={content.latex} onValueClick={onValue ? (id) => onValue(id) : undefined} /> : <RichText text={content.text} />);
       // An empty corner is no heading: it is left as a plain cell.
-      return <DataTableDisplay align="start" columns={block.head.map((content) => ("latex" in content && content.latex === "" ? "" : cell(content)))} columnNames={block.head.map((content) => ("latex" in content && !content.latex.includes("htmlData") ? plainMath(content.latex) : undefined))} rows={block.rows.map((row) => row.map(cell))} highlight={block.highlight} />;
+      return <DataTableDisplay align="start" columns={block.head.map((content) => ("latex" in content && plainMath(content.latex) === "" ? "" : cell(content)))} columnNames={block.head.map((content) => ("latex" in content && !content.latex.includes("htmlData") ? plainMath(content.latex) : undefined))} rows={block.rows.map((row) => row.map(cell))} highlight={block.highlight} />;
     }
     case "tree": {
       const cell = (content: TableCell) => ("latex" in content ? <InlineMath latex={content.latex} onValueClick={onValue ? (id) => onValue(id) : undefined} /> : <RichText text={content.text} />);
