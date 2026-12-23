@@ -1,6 +1,6 @@
 // Practice mode (SPEC §8.3): the checkpoints of a trace asked as questions, marked by the
 // engine. A wrong answer can be retried, corrected, or taken step by step with the page's guide.
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "../../components/Button";
 import { cx } from "../../components/cx";
 import { MatrixInput } from "../../components/math/MatrixInput";
@@ -120,6 +120,14 @@ export function Practice({ page, pageKey, trace, context, statement, matrixShape
   const [reached, setReached] = useState(0);
   const [done, setDone] = useState(false);
   const [progress, setProgress] = useState<Record<string, Progress>>({});
+  // After a validation the verdict is brought into view: in a small window it lands below the edge.
+  const feedback = useRef<HTMLDivElement>(null);
+  const [judged, setJudged] = useState(0);
+  useEffect(() => {
+    if (!judged) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    feedback.current?.scrollIntoView({ block: "nearest", behavior: still ? "auto" : "smooth" });
+  }, [judged]);
   const state = (id: string): Progress => progress[id] ?? { answer: {}, attempts: 0 };
   const update = (id: string, patch: Partial<Progress>) => setProgress((current) => ({ ...current, [id]: { ...(current[id] ?? { answer: {}, attempts: 0 }), ...patch } }));
 
@@ -128,6 +136,7 @@ export function Practice({ page, pageKey, trace, context, statement, matrixShape
     // A matrix left blank is not an answer: the engine would read its empty cells as zeros.
     if (question.answerType === "matrix" && !(current.answer.matrix ?? []).some((row) => row.some((cell) => cell.trim() !== ""))) {
       update(question.id, { unreadable: true, verdict: { verdict: "incorrect", noteKey: "practice.answer.blank", params: {} } });
+      setJudged((n) => n + 1);
       return;
     }
     update(question.id, { checking: true });
@@ -138,10 +147,12 @@ export function Practice({ page, pageKey, trace, context, statement, matrixShape
       // An answer the engine cannot read is not an attempt: say what is wrong and let the student fix it.
       const unreadable = error instanceof EngineRequestError && error.error.kind === "invalid-input";
       update(question.id, { checking: false, unreadable: true, verdict: { verdict: "incorrect", noteKey: unreadable ? error.error.messageKey : "page.error.title", params: unreadable ? error.error.params : {} } });
+      setJudged((n) => n + 1);
       return;
     }
     const solved = verdict.verdict !== "incorrect";
     update(question.id, { checking: false, unreadable: false, verdict, attempts: current.attempts + 1, solved: current.solved || solved, firstTry: current.attempts === 0 ? solved : current.firstTry });
+    setJudged((n) => n + 1);
     const concepts = trace.steps.find((s) => s.id === question.stepId)?.concepts ?? [];
     void addAttempt({ page: pageKey, kind: question.kind, concepts, verdict: verdict.verdict, helped: Boolean(current.helped), first: current.attempts === 0 });
   };
@@ -191,16 +202,19 @@ export function Practice({ page, pageKey, trace, context, statement, matrixShape
               </div>
             </>
           )}
-          {current.verdict && !current.guided && (
-            <div className={styles.feedback} data-verdict={current.verdict.verdict} data-unreadable={current.unreadable || undefined} role="status">
-              <Tag tone={current.unreadable ? "warning" : TONE[current.verdict.verdict]}>{t(current.unreadable ? "practice.verdict.unreadable" : `practice.verdict.${current.verdict.verdict}`)}</Tag>
-              {current.verdict.noteKey && (
-                <span>
-                  <NoteText noteKey={current.verdict.noteKey} params={current.verdict.params} />
-                </span>
-              )}
-            </div>
-          )}
+          {/* The live region is there before the verdict: one inserted with its text is not always read out. */}
+          <div ref={feedback} className={styles.verdictRegion} role="status">
+            {current.verdict && !current.guided && (
+              <div className={styles.feedback} data-verdict={current.verdict.verdict} data-unreadable={current.unreadable || undefined}>
+                <Tag tone={current.unreadable ? "warning" : TONE[current.verdict.verdict]}>{t(current.unreadable ? "practice.verdict.unreadable" : `practice.verdict.${current.verdict.verdict}`)}</Tag>
+                {current.verdict.noteKey && (
+                  <span>
+                    <NoteText noteKey={current.verdict.noteKey} params={current.verdict.params} />
+                  </span>
+                )}
+              </div>
+            )}
+          </div>
           {current.correction && correctionStep && (
             <div className={styles.correction}>
               <span className={styles.correctionTitle}>{t("practice.correction.title")}</span>

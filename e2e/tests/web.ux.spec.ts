@@ -157,3 +157,14 @@ test("the outline leads to the conclusion and stays in view", async ({ page }) =
   await page.getByRole("radiogroup", { name: "Mode" }).getByText("Entraînement").click();
   await expect(outline).toHaveCount(0);
 });
+
+test("the verdict of a practice answer is brought into view in a small window", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 680 });
+  await example(page, "algebre/pivot-gauss", "Une unique solution");
+  await page.getByRole("radiogroup", { name: "Mode" }).getByText("Entraînement").click();
+  const practice = page.getByTestId("practice");
+  await practice.getByRole("group", { name: "Votre matrice" }).getByRole("textbox").first().fill("7");
+  await practice.getByTestId("validate").click();
+  await expect(practice.locator("[data-verdict=incorrect]")).toBeInViewport({ ratio: 1 });
+  await expect(practice.getByRole("status")).toContainText("Incorrect");
+});
