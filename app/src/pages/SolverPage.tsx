@@ -13,6 +13,7 @@ import { engine } from "../engine/client";
 import type { Trace } from "../engine/protocol";
 import { t } from "../i18n";
 import { exportPdf, exportPng } from "../platform/export";
+import { isMac, modifierName } from "../platform/keys";
 import { addHistory, type HistoryRecord } from "../platform/storage";
 import { PageBody, PageHeader, type PageMode } from "../shell/PageScaffold";
 import { useStore } from "../state/store";
@@ -147,7 +148,7 @@ export function SolverPage<I extends object>(props: SolverPageProps<I>) {
         </span>
       )}
       <div className={`${styles.inputRow} ${styles.actionRow}`}>
-        <Button variant="primary" size="l" icon={<Play />} loading={state.status === "running"} disabled={engineStatus !== "ready"} onClick={() => run()} data-testid="solve">
+        <Button variant="primary" size="l" icon={<Play />} loading={state.status === "running"} disabled={engineStatus !== "ready"} onClick={() => run()} title={t("keys.run", { mod: modifierName() })} aria-keyshortcuts={isMac() ? "Meta+Enter" : "Control+Enter"} data-testid="solve">
           {props.actionLabel}
         </Button>
         {/* The secondary buttons stay together: when the main label is long they go to the next line as a pair. */}

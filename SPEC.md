@@ -362,7 +362,7 @@ Rules: no hex value outside `tokens.css`; every text and tint pair meets WCAG AA
 - **`solver` and `data` pages:** page header (title, labels, favourite star, `Explication` / `Entraînement` switch, `Formulaire` when available, export). Below: input zone on the left, output zone on the right, separated by a draggable divider limited to 280–520 px for the input zone (360 default; 440 default on `data` pages). When the page has a figure, it sits **above the explanation** in the output zone. The inspector floats over the content area only.
 - **`visual` pages:** controls on the left (same limits), the drawing on the right with its own controls (animation, legend), then the readout: the short explanation the engine returns, with the inspector. A visual page follows its input as it is typed, with no button to run. It places shapes on the screen itself (interpolation of an animation, projection, a combination driven by sliders); everything displayed as mathematics, and every number read in the explanation, still comes from the engine.
 - **Home, Glossaire, Statistiques, Réglages:** a single centred column, 960 px maximum.
-- **Réglages:** theme (clair, sombre, système), default system display (matrice, accolade), rounding (decimals for approximate values: 2 by default, 4 for probabilities), chart background grid (on by default; the two axes are always drawn), update check (desktop app only, on by default, §8.11), reset local data (with confirmation; erases settings, favourites, recents, input history and practice results).
+- **Réglages:** theme (clair, sombre, système), default system display (matrice, accolade), rounding (decimals for approximate values: 2 by default, 4 for probabilities), chart background grid (on by default; the two axes are always drawn), update check (desktop app only, on by default, §8.11), the list of keyboard shortcuts (§9.7), reset local data (with confirmation; erases settings, favourites, recents, input history and practice results).
 
 ### 9.5 States
 
@@ -383,7 +383,7 @@ One matrix input and one matrix display exist, used everywhere (v1 had five copi
 - Designed for 1920×1080. Fully usable at a 1280×680 viewport (a 1080p laptop at 150 % scaling). Minimum window 1100×640.
 - `Esc` closes the topmost open element (popover, palette, inspector, dialog, side sheet). If nothing is open, it asks `Retour à l'accueil ?`; confirming goes home.
 - `Tab` and `Shift+Tab` only move the focus, as in any application: with nothing focused, `Tab` goes to the first control; they never fold the sidebar (`Ctrl+B` does). A modal dialog keeps the focus inside it. A page that opens with nothing focused gives the keyboard to its first text field in view.
-- `Ctrl+K` search, `Ctrl+Entrée` run the page's main action, `Ctrl+D` favourite, `Alt+←` / `Alt+→` back and forward. On macOS, `Cmd` replaces `Ctrl`.
+- `Ctrl+K` search, `Ctrl+Entrée` run the page's main action, `Ctrl+D` favourite, `Alt+←` / `Alt+→` back and forward. On macOS, `Cmd` replaces `Ctrl`. The main button of a `solver` page names its shortcut in its tooltip, and Réglages lists them all.
 - Everything is reachable by keyboard, with visible focus.
 
 ## 10. Internationalisation and content rules

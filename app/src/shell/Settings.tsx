@@ -1,16 +1,50 @@
 import { useEffect, useState } from "react";
 import { Button } from "../components/Button";
 import { Segmented, Switch } from "../components/Choice";
+import { Kbd } from "../components/Feedback";
 import { Select } from "../components/Field";
 import { Card, Dialog } from "../components/Surface";
 import { engine } from "../engine/client";
 import { t } from "../i18n";
 import { clearRecords } from "../platform/storage";
+import { modifierName } from "../platform/keys";
 import { canCheckForUpdate, checkForUpdate } from "../platform/update";
 import { useStore, type SystemDisplay, type Theme } from "../state/store";
 import styles from "./Shell.module.css";
 
 const DECIMALS = [1, 2, 3, 4, 5, 6].map((count) => ({ value: String(count), label: t("settings.rounding.decimals", { count }) }));
+
+/** The shortcuts of SPEC §9.7: each row names what it does and the keys, a second pair after "or". */
+function Shortcuts() {
+  const mod = modifierName();
+  const rows: [string, string[][]][] = [
+    ["keys.search", [[mod, "K"]]],
+    ["keys.action", [[mod, t("keys.enter")]]],
+    ["keys.favourite", [[mod, "D"]]],
+    ["keys.sidebar", [[mod, "B"]]],
+    ["keys.history", [[t("keys.alt"), "←"], [t("keys.alt"), "→"]]],
+    ["keys.close", [[t("keys.escape")]]],
+  ];
+  return (
+    <section className={styles.shortcuts} aria-labelledby="shortcuts-title" data-testid="shortcuts">
+      <h2 id="shortcuts-title" className={styles.settingsHeading}>{t("keys.title")}</h2>
+      <Card className={styles.settings}>
+        {rows.map(([key, combos]) => (
+          <div key={key} className={styles.setting}>
+            <span className={styles.settingLabel}>{t(key)}</span>
+            <span className={styles.settingPair}>
+              {combos.map((keys, i) => (
+                <span key={i} className={styles.combo}>
+                  {keys.map((name) => <Kbd key={name}>{name}</Kbd>)}
+                </span>
+              ))}
+            </span>
+          </div>
+        ))}
+      </Card>
+    </section>
+  );
+}
 
 export function Settings() {
   const { theme, systemDisplay, rounding, chartGrid, pinGraph, updateCheck, set, reset } = useStore();
@@ -94,6 +128,7 @@ export function Settings() {
           <Button variant="secondary" onClick={() => setConfirm(true)}>{t("settings.reset.action")}</Button>
         </div>
       </Card>
+      <Shortcuts />
       <p className={styles.muted}>
         {t("settings.about", { version: __APP_VERSION__, sympy: state.status === "ready" ? state.versions.sympy : "…" })}
       </p>

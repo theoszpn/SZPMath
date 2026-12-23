@@ -168,3 +168,12 @@ test("the verdict of a practice answer is brought into view in a small window", 
   await expect(practice.locator("[data-verdict=incorrect]")).toBeInViewport({ ratio: 1 });
   await expect(practice.getByRole("status")).toContainText("Incorrect");
 });
+
+test("the shortcuts are written down: on the main button and in the settings", async ({ page }) => {
+  await page.goto(`${ORIGIN}/#/m/algebre/determinant`);
+  await expect(page.getByTestId("solve")).toHaveAttribute("title", /^(Ctrl|⌘)\+Entrée$/);
+  await page.goto(`${ORIGIN}/#/reglages`);
+  const list = page.getByTestId("shortcuts");
+  await expect(list.getByRole("heading", { name: "Raccourcis clavier" })).toBeVisible();
+  await expect(list.locator("kbd")).toHaveCount(13);
+});

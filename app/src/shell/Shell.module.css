@@ -586,6 +586,23 @@ div:first-child > .resultGroup {
   gap: var(--space-2);
 }
 
+.shortcuts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.settingsHeading {
+  margin: 0;
+  font-size: var(--text-heading);
+  font-weight: var(--weight-semibold);
+}
+
+.combo {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
 /* ---------- Glossary ---------- */
 .glossary {
   display: grid;
