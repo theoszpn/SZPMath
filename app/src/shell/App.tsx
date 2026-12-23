@@ -57,17 +57,21 @@ function Plain(props: { children: React.ReactNode }) {
   return <div className={styles.plain} data-scroll>{props.children}</div>;
 }
 
-/** Every element Tab stops on, in document order. */
-function tabStops(): HTMLElement[] {
-  const scope = document.querySelector<HTMLElement>('[aria-modal="true"]') ?? document.body;
-  return [...scope.querySelectorAll<HTMLElement>("a[href], button, input, select, textarea, [tabindex]")].filter(
-    (element) => element.tabIndex >= 0 && !(element as HTMLButtonElement).disabled && element.getClientRects().length > 0 && getComputedStyle(element).visibility !== "hidden",
-  );
+/** Tab stays inside a modal dialog: the page behind it cannot be reached until it is answered. */
+function keepTabInDialog(event: KeyboardEvent): void {
+  const dialog = document.querySelector<HTMLElement>('[aria-modal="true"]');
+  if (!dialog) return;
+  const stops = [...dialog.querySelectorAll<HTMLElement>("a[href], button:not([disabled]), input, select, textarea, [tabindex]")].filter((element) => element.tabIndex >= 0);
+  const edge = event.shiftKey ? stops[0] : stops[stops.length - 1];
+  if (document.activeElement === edge) {
+    event.preventDefault();
+    (event.shiftKey ? stops[stops.length - 1] : stops[0])?.focus();
+  }
 }
 
 /**
  * A page that opens with nothing focused gives the keyboard to its first text field, when one is
- * in view: the student types at once, and Tab moves on from there instead of folding the sidebar.
+ * in view: the student types at once, and Tab moves on from there.
  */
 function FocusOnOpen() {
   const { pathname } = useLocation();
@@ -102,22 +106,7 @@ function Shortcuts() {
         if (closeTopOverlay()) return;
         if (location.pathname !== "/") setAsking(true);
       } else if (event.key === "Tab" && !mod && !event.altKey) {
-        const active = document.activeElement;
-        if (active === document.body || active === null) {
-          // Tab folds the sidebar only when no element has focus; Shift+Tab still enters the page from its end.
-          if (event.shiftKey) return;
-          event.preventDefault();
-          toggleSidebar();
-        } else {
-          // Tabbing past the last control comes back to the first one: focus never falls back on the
-          // page itself, where the next Tab would fold the sidebar instead of moving on.
-          const stops = tabStops();
-          const edge = event.shiftKey ? stops[0] : stops[stops.length - 1];
-          if (active === edge && stops.length > 1) {
-            event.preventDefault();
-            (event.shiftKey ? stops[stops.length - 1] : stops[0])?.focus();
-          }
-        }
+        keepTabInDialog(event);
       } else if (mod && key === "b") {
         event.preventDefault();
         toggleSidebar();

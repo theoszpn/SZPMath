@@ -37,19 +37,18 @@ test("search finds a page from the keyboard", async ({ page }) => {
   await expect(page).toHaveURL(/#\/m\/algebre\/pivot-gauss$/);
 });
 
-test("Tab folds the sidebar only when nothing has focus; Ctrl+B always does", async ({ page }) => {
+test("Tab only moves the focus, even with nothing focused; Ctrl+B folds the sidebar", async ({ page }) => {
   await expect(app(page)).toHaveAttribute("data-sidebar", "open");
   // Retried: a freshly loaded page may not have keyboard focus yet.
   await expect(async () => {
-    // Nothing has focus: a Tab that arrived before the page had the keyboard may have focused a control.
     await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
-    if ((await app(page).getAttribute("data-sidebar")) === "open") await page.keyboard.press("Tab");
-    await expect(app(page)).toHaveAttribute("data-sidebar", "rail", { timeout: 500 });
+    await page.keyboard.press("Tab");
+    expect(await page.evaluate(() => document.activeElement !== document.body)).toBe(true);
   }).toPass();
-  await page.keyboard.press("Control+b");
   await expect(app(page)).toHaveAttribute("data-sidebar", "open");
-  await page.getByPlaceholder("Rechercher").focus();
-  await page.keyboard.press("Tab");
+  await page.keyboard.press("Control+b");
+  await expect(app(page)).toHaveAttribute("data-sidebar", "rail");
+  await page.keyboard.press("Control+b");
   await expect(app(page)).toHaveAttribute("data-sidebar", "open");
 });
 
